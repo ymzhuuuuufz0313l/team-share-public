@@ -8,7 +8,8 @@ Important Rules / 自查清单；把"模型记不记得规则"变成"过不过�
   L  lightbox      ：页面内有 id="lightbox"，或引用了站内 lightbox.js（文件须存在）
   T  TOC 折叠      ：有正文 markdown（id="md"）的页面，须在页面或其引用的站内 js 中含 toc-arrow
   H  标题编号      ：markdown 正文中 h2 须为 `## N.`、h3 须为 `### N.M`、h4 须为 `#### N.M.K`（代码块内跳过）
-  S  尾签名        ：最后一个非空行是 <!-- ymzhu YYYY-MM-DD HH:MM ... -->
+  S  尾签名        ：最后一个非空行是 <!-- ymzhu YYYY-MM-DD HH:MM ... -->；
+                    全文件签名行恰 1 处（多处 FAIL 报行号）；签名时间 ≤ 本机当前时间（未来即 FAIL）
 站点级：
   P  页面存在      ：站点目录内至少 1 个 .html 页面
   N  导航数量      ：js/site.js 的 NAV 数组条目数（或 index.html .navbar-links 内链接数）≤ 10（首页 + 9）
@@ -16,6 +17,7 @@ Important Rules / 自查清单；把"模型记不记得规则"变成"过不过�
 用法：python check_article.py <站点目录名或路径> [--only F,L,...]
 退出码：0 = 全过；1 = 有失败（逐条列出）；2 = 用法错误
 """
+import datetime
 import os
 import re
 import sys
@@ -78,6 +80,10 @@ def nav_count(site):
 
 
 def main():
+    try:
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     only = None
     for a in sys.argv[1:]:
@@ -123,9 +129,28 @@ def main():
             if bad:
                 fails.append(f'[H] {pg}: {len(bad)} 个标题未编号，如「{bad[0]}」')
         if want('S'):
-            last = [l for l in html.splitlines() if l.strip()][-1].strip() if html.strip() else ''
-            if not re.match(r'^<!-- ymzhu \d{4}-\d{2}-\d{2} \d{2}:\d{2}', last):
+            # 2026-11-30 rv-fig2 F4 / rv-site R2：S 规则加两条牙——
+            # (a) 全文件签名行必须恰 1 处（双签名 FAIL，报行号）；
+            # (b) 签名时间不得晚于本机当前时间（未来时间 FAIL，无容差）。
+            sig_re = re.compile(r'^<!--\s*ymzhu (\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})')
+            lines = html.splitlines()
+            sig_hits = [(i + 1, l.strip()) for i, l in enumerate(lines) if sig_re.match(l.strip())]
+            last = [l for l in lines if l.strip()][-1].strip() if html.strip() else ''
+            m = sig_re.match(last)
+            if not m:
                 fails.append(f'[S] {pg}: 末行不是 ymzhu 签名（{last[:50]}）')
+            else:
+                if len(sig_hits) != 1:
+                    where = '、'.join(f'L{n}' for n, _ in sig_hits)
+                    fails.append(f'[S] {pg}: 签名行出现 {len(sig_hits)} 处（应恰 1 处）：{where}')
+                try:
+                    sig_t = datetime.datetime(*(int(m.group(i)) for i in range(1, 6)))
+                    now = datetime.datetime.now()
+                    if sig_t > now:
+                        fails.append(f'[S] {pg}: 签名时间 {sig_t:%Y-%m-%d %H:%M} 晚于本机当前时间 '
+                                     f'{now:%Y-%m-%d %H:%M}（未来时间，无容差）')
+                except ValueError:
+                    fails.append(f'[S] {pg}: 签名时间无法解析（{last[:50]}）')
     if want('N'):
         n, src = nav_count(site)
         if n is None:
@@ -146,4 +171,4 @@ def main():
 if __name__ == '__main__':
     main()
 
-# ymzhu 2026-11-02 19:30
+# ymzhu 2026-11-30 09:53

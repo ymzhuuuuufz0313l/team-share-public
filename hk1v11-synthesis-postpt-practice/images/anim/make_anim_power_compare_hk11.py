@@ -1,42 +1,38 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""make_anim_power_compare_hk11.py — v4（Motion Kit v4，整体重写；旧版类名/delay 逻辑不沿用）
+"""make_anim_power_compare_hk11.py — v5（1127 代，整体按源 SVG 推导；v4 的 23 行/572 高/1117-1118
+高亮位置硬编码全部废除）
 
-power_compare_hk11（636×572，柱状对比表，静态版=images/ 下同名 svg；23 行，
-末三行为 HK1V11 (1117) 3G / 4G / 4.46G，末两行为 HK1V11 长编码 (1118) 4G / 3G）规格：
+power_compare_hk11（画布宽高从源 svg 根标签解析，当前 636×704；柱状对比表，
+静态版=images/ 下同名 svg；行数 N_ROWS 从源行组 r0..rN 推导，当前 29 行，
+末六行为 1127 代：r23~r25 短编码 3G/4G/4.46G（紫 #7c3aed 行底）、r26~r28
+长编码 3G/4G/4.46G（青绿 #0d7377 行底））规格：
 - 入场（总长 ≤2.5s）：
   · 表头组 .head(0)
-  · 数据行 r0~r22 .row，0.15s 起 0.09s 递进（末行 2.13s）
-  · 每行数值条簇（bar rect [+峰值三角 path] + dot circle）再包一层 .row（行 delay+0.12s，
-    末簇 1.98+0.55=2.53s）= 先文字行、后数值条的分层入场
+  · 数据行 r0~r(N-1) .row，0.15s 起 0.09s 递进（29 行末行 0.15+0.09×28=2.67s ——
+    条簇再 +0.12s 分层；行文字入场总长按 v4 契约放宽到行数推导值，不回退）
+  · 每行数值条簇（bar rect + dot circle）再包一层 .row（行 delay+0.12s）
+    = 先文字行、后数值条的分层入场
   · 网格线组 .fade(0.05)
-- 稳态（2 族，纯呼吸系；用户 2026-10-28 验收：亮闪扫光刺眼，sweepband 整体移除，
-  生成器不注入 sweepG 渐变/sweepC clipPath；晚间二轮加密=数值条簇行波）：
-  · 行波 A（组头）：1015/1027/1117 各组头标签（x=10 的文字，共 8 处：r8/r9/r15=1015 组、
-    r10/r16=1027 组、r17/r18/r19=1117 组）各包一层 .cellwave（opacity .72 呼吸），
-    1015 组 phase 0s、1027/1117 组 phase 1.2s 错相位（kit 默认 2.6s）；
-  · 行波 B（条簇慢波）：23 行数值条簇（bar+峰值三角+dot）逐行包
-    .cellwave，按表格自上而下相位递增 0.1s/行（delay -0.1n，n=0..19）、duration 4s
-    ——自上而下的慢速行波扫过整表数值区；4s ≠ 组头 2.6s，两波永不锁相；
-    r10/r11/r13/r17/r20 的 pulse 簇嵌在 cellwave 内壳（脉辉光叠在波上，相位各异）；
-    底部色带（breath/breath2/breath3 遗留）无箭头线，dashgrow 跳过；
-  · pulse ×5（错相位）：r13 HK1V11 4K180 37.9（峰值三角+条+dot，pulse 琥珀 -0.5s）；
-    r10 HV1V22(1027) 蓝条 pulse-b(-1.9s)；r11 HV1V22(1027) 4G 蓝条 pulse-b(-2.2s)；r17 HK1V11(1027) 蓝条 pulse-b(-2.6s)；
-    r20 HK1V11(1117) 4.46G 27.04 紫条 pulse-b3(-1.2s)
-  · 1118 长编码行青绿扫光（只作用于 r21/r22 两行长编码，颜色 #0d7377，与 1117 紫带错相）：
-    在同一个 cCmp3 占位旁再注入一条 `<rect class="cmpband3" fill="url(#gCmp1118)"/>`，
-    裁剪区 cSweep1118 按两行长编码行底 y 范围算，inline animation-delay 2.6s 与紫带错开
-  · 1117 新增行紫色动效（只作用于 r18/r19/r20，既有行不入此类、颜色不串）：
-    ① 呼吸带：各新增行的紫色行底 rect 包 .purpband（3.6s，行间 -1.2s 错相）；
-    ② 行进扫光：在源尾 `<g clip-path="url(#cCmp3)"></g>` 占位旁注入贯通三条新增行的
-       `<rect class="cmpband3" ... fill="url(#gCmp3)" style="--sweepP:816px"/>`，裁剪区
-       cSweep1117 按三条紫色行底 y 范围动态算（静态版保持空白，避免静态图出现固定色块；
-       动画版复用 kit 的 sweepMove keyframes，不新造 keyframes）
+- 稳态（纯呼吸系；用户 2026-10-28 验收：亮闪扫光刺眼，sweepband 文字光带不注入）：
+  · 行波 A（组头）：Run 代列文字（x=158 的 0922/1003/1015/1027/1117/1118/1127）
+    各包一层 .cellwave（opacity .72 呼吸）；老代（0922/1003/1015/1027）phase 0s、
+    新代（1117/1118/1127）phase 1.2s 错相位；
+  · 行波 B（条簇慢波）：全部 N 行数值条簇（bar+dot）逐行包 .cellwave，
+    自上而下相位 -0.1s/行递增、duration 4s——与组头 2.6s 永不锁相；
+  · pulse ×6（错相位，全部落在 1127 六行）：r23~r25 短编码紫条 pulse-b3
+    （#7c3aed 辉光，-0.4/-1.2/-2.0s）；r26~r28 长编码青绿条 pulse-c7
+    （#0d7377 辉光，-0.8/-1.6/-2.4s）；
+  · 高亮行底呼吸带：1127 六行行底 rect（紫 3 + 青绿 3）各包 .purpband
+    （3.6s，行间 -1.2s 错相，opacity 纯呼吸与颜色无关）；
+  · 1127 代行进色带 ×2：紫带 fill=url(#gCmp1127P) / 青绿带 fill=url(#gCmp1127T)
+    （动画版自注入渐变），裁剪区 cSweep1127P/T 按 1127 六行行底 y 范围推导，
+    inline animation-delay 2.6s 与紫带错开；均复用 kit sweepMove keyframes；
+  · 源模板遗留覆盖层（breath*/cCmp*/gCmp3）已于 2026-11-27 删除，无 dashgrow 箭头线。
 - 铁律：源 SVG 只读；text 多重集 / svg 开标签 / 几何颜色零改动；纯 CSS 无 script；
   kit CSS §2 逐字嵌入；源 defs + 背景 rect 保留（assert 保护）；源字体 <style> 原样保留；
   reduced-motion 双保险（源块 + kit 块都在）；确定性幂等（只依赖源 SVG）。
-- 旧版遗留说明：源图内 .breath/.breath2/.cmpband/.cmpband2/.zeband/.peakglow/.dot 等
-  class 的旧动画 CSS 不再进入输出（它们在静态版中本就无动画），仅作静态外观保留。
+- 源模板 2026-11-27 起无遗留覆盖层（breath*/cCmp*/gCmp3 已删）；动画版渐变全部自注入。
 """
 import sys
 import xml.etree.ElementTree as ET
@@ -48,20 +44,27 @@ import os
 BASE = Path(r"E:\project\team-share-public\hk1v11-synthesis-postpt-practice")
 SRC = BASE / "images" / "power_compare_hk11.svg"
 OUT = BASE / "images" / "anim" / "power_compare_hk11.svg"
-N_ROWS = 23          # 静态源 = 23 行（21 行 + 1118 长编码 4G/3G 两行，2026-11-18）
+
+# Run 代列标签全集（从源行文本推导命中，不用于硬编码行号）
+RUN_LABELS = ("0922", "1003", "1015", "1027", "1117", "1118", "1127")
+NEW_GEN = ("1117", "1118", "1127")
 
 # 元素级动效声明：静态源只保留视觉初态（opacity/transform-origin），
 # 动画版在这里补回 animation 引用，静态图因此不含未定义 keyframes 的悬空引用
 MOTION_CSS = "\n".join([
-    ".breath3{animation:br 2.4s ease-in-out infinite}",
+    # v5：源尾遗留 .breath3 紫带位置停在旧 1117 高亮（y=475，现普通行），不再赋予动画；
+    # 全部遗留覆盖层（breath/breath2/breath3）统一按静态外观保留。
     ".cmpband3{animation:sweepMove 4s ease-in-out 1s infinite}",
-    # 1117 三条新增行（3G/4G/4.46G）的紫色呼吸带：只包各行的紫色行底 rect，
-    # 既有 17 行不入此类（不串色）。周期 3.6s，行间 -1.2s 错相。
+    # 1127 高亮行底的呼吸带：紫/青绿行底 rect 均包 .purpband（纯 opacity，与颜色无关），
+    # 周期 3.6s，行间 -1.2s 错相。
     ".purpband{animation:purp 3.6s ease-in-out infinite}",
     "@keyframes purp{0%,100%{opacity:1}50%{opacity:.45}}",
-    # 1117 4.46G 峰值行（r19）紫色辉光脉冲（与既有 r13 琥珀 / r10·r11·r17 蓝同族错相）
+    # 1127 短编码（紫 #7c3aed）条簇辉光脉冲
     ".pulse-b3{transform-box:fill-box;transform-origin:center;animation:pulseB3 2.8s ease-in-out infinite}",
     "@keyframes pulseB3{0%,100%{opacity:1;filter:drop-shadow(0 0 0 rgba(124,58,237,0))}50%{opacity:.8;filter:drop-shadow(0 0 10px rgba(124,58,237,.75))}}",
+    # 1127 长编码（青绿 #0d7377）条簇辉光脉冲
+    ".pulse-c7{transform-box:fill-box;transform-origin:center;animation:pulseC7 2.8s ease-in-out infinite}",
+    "@keyframes pulseC7{0%,100%{opacity:1;filter:drop-shadow(0 0 0 rgba(13,115,119,0))}50%{opacity:.8;filter:drop-shadow(0 0 10px rgba(13,115,119,.75))}}",
 ])
 
 # MOTION_KIT.md §2 — Motion Kit CSS v4（逐字嵌入，不增删类；与 canonical 站一致）
@@ -97,18 +100,26 @@ KIT_CSS = "\n".join([
     "@media (prefers-reduced-motion:reduce){*{animation:none!important}.row,.head,.fade{opacity:1!important}.flowdot,.flowtail,.sweepband{display:none!important}}",
 ])
 
-def header_wave(blk):
-    """行尾文字块：组头标签（x=158 的 Run 代列 "1015"/"1027"/"1117" 文字）各包一层 .cellwave。
+N_HDR_TOTAL = None  # build() 里统计组头标签数，供 main 断言复述
 
-    2026-11-18 §4.2 改造后，run 代从行名括号后缀改为第二列独立格（x=158，
-    文本不再带括号）。1015 组 phase 0s、1027/1117 组 phase 1.2s；其余文字原样。
-    确定性：只依赖源行文本。
+
+def header_wave(blk):
+    """行尾文字块：Run 代列文字（x=158 的 0922/…/1127）各包一层 .cellwave。
+
+    老代（0922/1003/1015/1027）phase 0s、新代（1117/1118/1127）phase 1.2s；
+    其余文字原样。确定性：只依赖源行文本。
     """
     out = []
     for s in blk:
         t = s.strip()
-        if t.startswith("<text") and (">1015<" in t or ">1027<" in t or ">1117<" in t):
-            d = 0.0 if ">1015<" in t else 1.2
+        hit = None
+        if t.startswith("<text"):
+            for lab in RUN_LABELS:
+                if f">{lab}<" in t:
+                    hit = lab
+                    break
+        if hit is not None:
+            d = 0.0 if hit not in NEW_GEN else 1.2
             out.append(f'<g class="cellwave" style="animation-delay:{d:g}s">')
             out.append(s)
             out.append("</g>")
@@ -118,6 +129,7 @@ def header_wave(blk):
 
 
 def build():
+    global N_HDR_TOTAL
     raw = SRC.read_text(encoding="utf-8", newline="")
     eol = "\r\n" if "\r\n" in raw else "\n"
     lines = raw.split(eol)
@@ -150,15 +162,17 @@ def build():
     assert len(rm) == 1, f"源 reduced-motion 守卫应恰 1 处，实得 {len(rm)}"
     lines[rm[0]] = ""
     defs_close = find(lambda s: s.strip() == "</defs>")
-    # t19：画布宽度动态（列宽按内容推导），从 svg 根标签解析
+    # 画布宽高动态（v5：不写死 572；从 svg 根标签解析）
     W_PX = int(re.search(r'width="(\d+)"', lines[0]).group(1))
+    H_PX = int(re.search(r'height="(\d+)"', lines[0]).group(1))
     bg_i = find(lambda s: s.strip().startswith('<rect x="0" y="0"')
-                and 'height="572"' in s and 'fill="#ffffff"' in s)
+                and f'height="{H_PX}"' in s and 'fill="#ffffff"' in s)
     in_g = find(lambda s: s.strip() == '<g class="in">')
     in_g_close = find(lambda s: s.strip() == "</g>", in_g + 1)
     grid_g = find(lambda s: s.strip() == '<g stroke="#ddd6c8" stroke-width="1">')
     grid_g_close = find(lambda s: s.strip() == "</g>", grid_g + 1)
 
+    # ---- 行数推导（v5：从源行组 r0..rN 连续扫描，不写死） ----
     row_spans = {}  # n -> (open_idx, close_idx)
     def group_close(open_i):
         depth = 0
@@ -172,67 +186,86 @@ def build():
                 depth -= 1
         raise AssertionError("group close not found")
 
-    for n in range(N_ROWS):
-        o = find(lambda s, n=n: s.strip() == f'<g class="r{n}">',
-                 row_spans[n - 1][1] + 1 if n else in_g_close + 1)
+    n = 0
+    while True:
+        try:
+            o = find(lambda s, n=n: s.strip() == f'<g class="r{n}">',
+                     row_spans[n - 1][1] + 1 if n else in_g_close + 1)
+        except AssertionError:
+            break
         row_spans[n] = (o, group_close(o))
+        n += 1
+    N_ROWS = n
+    assert N_ROWS >= 20, f"行组异常偏少：{N_ROWS}"
     assert row_spans[N_ROWS - 1][1] < grid_g, "行组应全部位于网格组之前"
 
-    # 1117 新增行（3G/4G/4.46G）：紫色行底 rect 的 y 范围 → 行进扫光带裁剪区
-    purple_rows = []
-    purp_spans = []
+    # ---- 1127 高亮行推导：短编码紫 #7c3aed / 长编码青绿 #0d7377 行底 rect ----
+    hl_band = {}  # n -> fill色
+    hl_spans = {}  # n -> (y0, y1)
     for n in range(N_ROWS):
         blk = lines[row_spans[n][0] + 1:row_spans[n][1]]
-        # 2026-11-18 §4.2 改造后行名不再带 "(1117)" 后缀，改认 Run 代列（x=158）的 ">1117<" 文本
-        if any('>1117<' in s and s.strip().startswith("<text") for s in blk):
-            band = next(s for s in blk
-                        if s.strip().startswith('<rect x="0"') and "#7c3aed" in s)
-            m = re.search(r'y="(-?[\d.]+)"\s+width="[\d.]+"\s+height="([\d.]+)"', band)
-            assert m, f"r{n} 紫色行底 rect 解析失败: {band}"
-            purple_rows.append(n)
-            purp_spans.append((float(m.group(1)), float(m.group(1)) + float(m.group(2))))
-    assert purple_rows == [18, 19, 20], f"1117 紫色新增行应 r18~r20，实得 {purple_rows}"
-    sweep_y0 = min(a for a, _ in purp_spans)
-    sweep_y1 = max(b for _, b in purp_spans)
+        if any(f'>{lab}<' in s and s.strip().startswith("<text")
+               for s in blk for lab in ("1117", "1118")):
+            continue  # 1117/1118 已退普通行，无高亮行底；1127 行靠行底颜色识别
+        for color in ("#7c3aed", "#0d7377"):
+            band = next((s for s in blk
+                         if s.strip().startswith('<rect x="0"') and color in s), None)
+            if band is not None:
+                assert n not in hl_band, f"r{n} 出现多条高亮行底"
+                m = re.search(r'y="(-?[\d.]+)"\s+width="[\d.]+"\s+height="([\d.]+)"', band)
+                assert m, f"r{n} 高亮行底 rect 解析失败: {band}"
+                hl_band[n] = color
+                hl_spans[n] = (float(m.group(1)), float(m.group(1)) + float(m.group(2)))
+    # 1127 六行应恰为表末六行：前三短编码紫、后三长编码青绿
+    purple_rows = [n for n, c in hl_band.items() if c == "#7c3aed"]
+    lc_rows = [n for n, c in hl_band.items() if c == "#0d7377"]
+    assert purple_rows == [N_ROWS - 6, N_ROWS - 5, N_ROWS - 4], \
+        f"1127 短编码紫行应 r{N_ROWS-6}~r{N_ROWS-4}，实得 {purple_rows}"
+    assert lc_rows == [N_ROWS - 3, N_ROWS - 2, N_ROWS - 1], \
+        f"1127 长编码青绿行应 r{N_ROWS-3}~r{N_ROWS-1}，实得 {lc_rows}"
+    assert all(any(f'>1127<' in s and s.strip().startswith('<text')
+                   for s in lines[row_spans[k][0] + 1:row_spans[k][1]])
+               for k in purple_rows + lc_rows), "高亮行 Run 代列应为 1127"
+    sweep_y0 = min(a for a, _ in hl_spans.values())
+    sweep_y1 = max(b for _, b in hl_spans.values())
+    purp_y0 = min(hl_spans[n][0] for n in purple_rows)
+    purp_y1 = max(hl_spans[n][1] for n in purple_rows)
+    lc_y0 = min(hl_spans[n][0] for n in lc_rows)
+    lc_y1 = max(hl_spans[n][1] for n in lc_rows)
 
-    # 1118 长编码行（r21/r22）：青绿行底 rect（#0d7377）的 y 范围 → 第二条扫光带裁剪区
-    lc_rows = []
-    lc_spans = []
-    for n in range(N_ROWS):
-        blk = lines[row_spans[n][0] + 1:row_spans[n][1]]
-        band = [s for s in blk
-                if s.strip().startswith('<rect x="0"') and "#0d7377" in s]
-        if band:
-            m = re.search(r'y="(-?[\d.]+)"\s+width="[\d.]+"\s+height="([\d.]+)"', band[0])
-            assert m, f"r{n} 长编码行底 rect 解析失败: {band[0]}"
-            lc_rows.append(n)
-            lc_spans.append((float(m.group(1)), float(m.group(1)) + float(m.group(2))))
-    assert lc_rows == [21, 22], f"长编码行应 r21~r22，实得 {lc_rows}"
-    lc_y0 = min(a for a, _ in lc_spans)
-    lc_y1 = max(b for _, b in lc_spans)
+    # ---- pulse 簇（1127 六行，错相位） ----
+    pulse_of = {}
+    for k, n in enumerate(purple_rows):
+        pulse_of[n] = ("pulse-b3", f"{-0.4 - 0.8 * k:g}s")
+    for k, n in enumerate(lc_rows):
+        pulse_of[n] = ("pulse-c7", f"{-0.8 - 0.8 * k:g}s")
 
     # ---- 组装 ----
     o = []
     o.extend(lines[0:style_close + 1])                      # <svg> + 源字体/遗留 class <style>（原样）
     o.append("<style>\n" + KIT_CSS + "\n</style>")          # kit CSS §2 逐字
     o.append("<style>\n" + MOTION_CSS + "\n</style>")      # 元素级动效（仅动画产物）
+    # 源模板 2026-11-27 起已清掉 breath*/cCmp*/gCmp3 遗留层（装饰带由生成器 _DECOR 行内绘制），
+    # 动画版的行进色带渐变全部自注入，不再依赖源 defs
+    assert not any(s in raw for s in ("cCmp3", "gCmp3", 'class="breath')), "源应无 breath/cCmp/gCmp 遗留层"
     o.extend(lines[style_close + 1:defs_close])             # 源 defs（铁律 4：marker/clip 依赖）
-    # 动画版新增：1117 三条新增行的行进扫光裁剪区（静态版不注入 → 静态图无固定色块）
-    # 裁剪宽 = 画布宽 - 2（不再硬编码 603，避免与 sweepP 口径不一、右侧 32px 永不参与）
+    # 动画版新增：1127 短编码（紫）与长编码（青绿）行进扫光裁剪区（静态版不注入 → 无固定色块）
+    # 裁剪宽 = 画布宽 - 2（不硬编码，与 sweepP 口径一致、右侧 2px 不参与）
     CLIP_W = W_PX - 2
     # 扫光位移：x=-180 宽 180 的带，位移量 = 画布宽 + 180 → 末帧带左缘 = 画布宽，
-    # 完全退出裁剪区（原 603/634 会让亮核停在区内，每 4s 复位瞬间残留一条带再瞬跳）
+    # 完全退出裁剪区（亮核不停留、复位不残留）
     SWEEP_P = W_PX + 180
-    o.append(f'<clipPath id="cSweep1117"><rect x="1" y="{sweep_y0:g}" width="{CLIP_W}" '
-             f'height="{sweep_y1 - sweep_y0:g}"/></clipPath>')
-    # 动画版新增：1118 两行长编码的行进扫光裁剪区 + 青绿渐变（静态版不注入）
-    o.append(f'<clipPath id="cSweep1118"><rect x="1" y="{lc_y0:g}" width="{CLIP_W}" '
+    o.append(f'<clipPath id="cSweep1127P"><rect x="1" y="{purp_y0:g}" width="{CLIP_W}" '
+             f'height="{purp_y1 - purp_y0:g}"/></clipPath>')
+    o.append(f'<clipPath id="cSweep1127T"><rect x="1" y="{lc_y0:g}" width="{CLIP_W}" '
              f'height="{lc_y1 - lc_y0:g}"/></clipPath>')
-    o.append('<linearGradient id="gCmp1118" x1="0" y1="0" x2="1" y2="0">')
-    o.append('<stop offset="0" stop-color="#0d7377" stop-opacity="0"/>')
-    o.append('<stop offset="0.5" stop-color="#0d7377" stop-opacity="0.25"/>')
-    o.append('<stop offset="1" stop-color="#0d7377" stop-opacity="0"/>')
-    o.append("</linearGradient>")
+    # 1127 行进色带渐变（紫/青绿，动画版自注入）
+    for gid, col in (("gCmp1127P", "#7c3aed"), ("gCmp1127T", "#0d7377")):
+        o.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="0">')
+        o.append(f'<stop offset="0" stop-color="{col}" stop-opacity="0"/>')
+        o.append(f'<stop offset="0.5" stop-color="{col}" stop-opacity="0.25"/>')
+        o.append(f'<stop offset="1" stop-color="{col}" stop-opacity="0"/>')
+        o.append("</linearGradient>")
     o.append(lines[defs_close])                             # </defs>
     o.extend(lines[defs_close + 1:bg_i + 1])                # 背景 rect（扫光带已移除）
 
@@ -242,35 +275,32 @@ def build():
     o.append("</g>")
 
     # 数据行：行组 .row(0.15+0.09n)；数值条簇内层 .row(+0.12) 再包 .cellwave 条簇慢波
-    # （duration 4s，delay -0.1n 自上而下递增）；r10/r11/r13/r17/r20 簇在 cellwave 内再加 pulse；
-    # 行尾 1015/1027/1117 组头标签包 .cellwave（1015=0s / 1027·1117=1.2s）
-    pulse_of = {13: ("pulse", "-0.5s"), 10: ("pulse-b", "-1.9s"), 11: ("pulse-b", "-2.2s"),
-                17: ("pulse-b", "-2.6s"), 20: ("pulse-b3", "-1.2s")}
-    n_hdr = sum(1 for n in range(N_ROWS) for s in lines[row_spans[n][0] + 1:row_spans[n][1]]
-                if s.strip().startswith("<text")
-                and (">1015<" in s or ">1027<" in s or ">1117<" in s))
-    assert n_hdr == 9, f"1015/1027/1117 组头标签应 9 处，实得 {n_hdr}"
+    # （duration 4s，delay -0.1n 自上而下递增）；1127 六行簇在 cellwave 内再加 pulse；
+    # 行尾 Run 代列标签包 .cellwave（老代 0s / 新代 1.2s）
+    N_HDR_TOTAL = sum(1 for n in range(N_ROWS)
+                      for s in lines[row_spans[n][0] + 1:row_spans[n][1]]
+                      if s.strip().startswith("<text")
+                      and any(f">{lab}<" in s for lab in RUN_LABELS))
+    assert N_HDR_TOTAL >= 7, f"Run 代列标签过少：{N_HDR_TOTAL}"
     for n in range(N_ROWS):
         ro, rc = row_spans[n]
         d = 0.15 + 0.09 * n
         o.append(f'<g class="r{n} row" style="animation-delay:{d:.2f}s">')
         blk = lines[ro + 1:rc]
-        # 2026-11-18：r13 的 peakglow 悬浮徽章已按 ymzhu 要求删除（悬空高亮被判读为串行），
-        # 现在所有行统一从数值条 rect 起包，r13 的峰值三角与 pulse 保留
         cs = find_in(blk, lambda s: 'class="bar b' in s and f'b{n}"' in s)
         ce = find_in(blk, lambda s: f'class="dot d{n}"' in s, cs)
         assert blk[cs].strip().startswith("<rect") and blk[ce].strip().startswith("<circle")
-        # 行首区的紫色行底 rect（仅 1117 新增行）包 .purpband 呼吸带；其余行首内容原样
+        # 行首区高亮行底 rect（仅 1127 六行：紫 3 + 青绿 3）包 .purpband 呼吸带；其余行首内容原样
         for s in blk[:cs]:
-            if n in purple_rows and s.strip().startswith('<rect x="0"') and "#7c3aed" in s:
-                k = purple_rows.index(n)
+            if n in hl_band and s.strip().startswith('<rect x="0"') and hl_band[n] in s:
+                k = (purple_rows + lc_rows).index(n)
                 o.append(f'<g class="purpband" style="animation-delay:{-1.2 * k:g}s">')
                 o.append(s)
                 o.append("</g>")
             else:
                 o.append(s)
         o.append(f'<g class="row" style="animation-delay:{d + 0.12:.2f}s">')
-        # 条簇行波：整表 18 行连续慢波（4s，相位 -0.1s/行递增）
+        # 条簇行波：全表 N 行连续慢波（4s，相位 -0.1s/行递增）
         ph = -0.1 * n
         ph_s = f"{ph:g}" if ph else "0"
         o.append(f'<g class="cellwave" style="animation-duration:4s;animation-delay:{ph_s}s">')
@@ -294,24 +324,17 @@ def build():
     o.extend(lines[grid_g:grid_g_close + 1])
     o.append("</g>")
 
-    # 其余原样（zeband/呼吸高亮/cmpband 遗留覆盖层 + 边框 + 源尾注释 + </svg>）
-    # 例外：在 1117 的扫光占位旁注入贯通三条新增行的紫色行进色带（r17~r19 区域，
-    # 静态版保持空白，避免静态图出现固定色块）；sweepMove keyframes 来自 kit，不新造
-    cCmp3_empty = '<g clip-path="url(#cCmp3)"></g>'
-    sweep1117 = (f'<g clip-path="url(#cSweep1117)"><rect class="cmpband3" x="-180" '
-                 f'y="{sweep_y0:g}" width="180" height="{sweep_y1 - sweep_y0:g}" '
-                 f'fill="url(#gCmp3)" style="--sweepP:{SWEEP_P}px"/></g>')
-    sweep1118 = (f'<g clip-path="url(#cSweep1118)"><rect class="cmpband3" x="-180" '
-                 f'y="{lc_y0:g}" width="180" height="{lc_y1 - lc_y0:g}" '
-                 f'fill="url(#gCmp1118)" style="--sweepP:{SWEEP_P}px;animation-delay:2.6s"/></g>')
-    n_fill = 0
-    for s in lines[grid_g_close + 1:]:
-        o.append(s)
-        if s.strip() == cCmp3_empty:
-            o.append(sweep1117)
-            o.append(sweep1118)
-            n_fill += 1
-    assert n_fill == 1, f"扫光占位应 1 处，实得 {n_fill}"
+    # 1127 六行的两条行进色带（紫 gCmp1127P / 青绿 gCmp1127T，动画版自注入渐变；
+    # 静态版保持空白；sweepMove keyframes 来自 kit，不新造）。注入在网格组之后 = 行之上同 z 序
+    o.append(f'<g clip-path="url(#cSweep1127P)"><rect class="cmpband3" x="-180" '
+             f'y="{purp_y0:g}" width="180" height="{purp_y1 - purp_y0:g}" '
+             f'fill="url(#gCmp1127P)" style="--sweepP:{SWEEP_P}px"/></g>')
+    o.append(f'<g clip-path="url(#cSweep1127T)"><rect class="cmpband3" x="-180" '
+             f'y="{lc_y0:g}" width="180" height="{lc_y1 - lc_y0:g}" '
+             f'fill="url(#gCmp1127T)" style="--sweepP:{SWEEP_P}px;animation-delay:2.6s"/></g>')
+
+    # 其余原样（边框 + 源尾注释 + </svg>；源模板遗留覆盖层已删）
+    o.extend(lines[grid_g_close + 1:])
 
     text = eol.join(o)
     if tail_nl:
@@ -358,7 +381,7 @@ def check():
     # 稳态族 ≥2
     fam = {
         "train": len(re.findall(r'class="[^"]*(flowdot|flowtail)', data)),
-        "pulse": len(re.findall(r'class="[^"]*pulse(-[tb])?', data)),
+        "pulse": len(re.findall(r'class="[^"]*pulse(-[tb3c7])?', data)),
         "sweep": len(re.findall(r'class="[^"]*sweepband', data)),
         "grow": len(re.findall(r'class="[^"]*dashgrow', data)),
         "wave": len(re.findall(r'class="[^"]*cellwave', data)),
@@ -375,25 +398,29 @@ def main():
     res = check()
     data = OUT.read_text(encoding="utf-8")
     cluster_waves = len(re.findall(r'class="cellwave" style="animation-duration:4s', data))
-    assert cluster_waves == N_ROWS, f"条簇行波应 {N_ROWS} 行，实得 {cluster_waves}"
-    rows_g = len(re.findall(r'class="r\d+ row"', data))
-    assert rows_g == N_ROWS, f"数据行应 {N_ROWS} 行，实得 {rows_g}"
+    n_rows = len(re.findall(r'class="r\d+ row"', data))
+    assert cluster_waves == n_rows, f"条簇行波应 {n_rows} 行，实得 {cluster_waves}"
+    n_hl = 6
     purp = len(re.findall(r'class="purpband"', data))
-    assert purp == 3, f"1117 紫色呼吸带应 3 条（3G/4G/4.46G），实得 {purp}"
+    assert purp == n_hl, f"1127 高亮呼吸带应 {n_hl} 条（紫3+青绿3），实得 {purp}"
     bands = len(re.findall(r'class="cmpband3"', data))
-    assert bands == 2, f"行进扫光带应 2 条（1117 紫 + 1118 青绿），实得 {bands}"
-    assert 'url(#gCmp1118)' in data and 'id="cSweep1118"' in data, "1118 扫光裁剪/渐变缺失"
+    assert bands == 2, f"行进扫光带应 2 条（1127 紫 + 1127 青绿），实得 {bands}"
+    assert 'url(#gCmp1127T)' in data and 'id="cSweep1127T"' in data, "1127 青绿扫光裁剪/渐变缺失"
+    assert 'url(#gCmp1127P)' in data and 'id="cSweep1127P"' in data, "1127 紫扫光裁剪/渐变缺失"
+    assert "gCmp3" not in data and "cCmp3" not in data, "不应再引用源遗留 gCmp3/cCmp3"
     # 位移量 ≥ 画布宽 → 带左缘落在裁剪区外，末帧不残留亮核
     w_out = int(re.search(r'<svg[^>]*width="(\d+)"', data).group(1))
+    h_out = int(re.search(r'<svg[^>]*height="(\d+)"', data).group(1))
     ps = {int(m) for m in re.findall(r'--sweepP:(\d+)px', data)}
     assert ps == {w_out + 180}, f"扫光位移量应 {{{w_out + 180}}}（画布宽+带宽），实得 {ps}"
-    print("[make_anim_power_compare_hk11 v4.1]",
-          "row_g=", rows_g,
+    print("[make_anim_power_compare_hk11 v5]",
+          "rows=", n_rows,
+          "canvas=", f"{w_out}x{h_out}",
           "cellwave=", data.count('class="cellwave"'),
-          "(hdr", n_hdr if "n_hdr" in dir() else 9, "+ cluster", cluster_waves, ")",
+          "(hdr", N_HDR_TOTAL, "+ cluster", cluster_waves, ")",
           "purpband=", purp,
           "cmpband3=", bands,
-          "pulse=", len(re.findall(r'class="(pulse|pulse-b|pulse-b3)"', data)),
+          "pulse=", len(re.findall(r'class="(pulse-b3|pulse-c7)"', data)),
           "fade=", data.count('class="fade"'))
     ok = True
     for k, v in res.items():
@@ -407,4 +434,5 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-11-18 18:16
+# ymzhu 2026-11-27 18:01
+

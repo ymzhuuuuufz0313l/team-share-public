@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="501" height="152" viewBox="0 0 501 152">
+<style><![CDATA[
+text{font-family:ui-monospace,Consolas,monospace,"Microsoft YaHei",sans-serif;font-size:11px;}
+.r0{}
+.b0{}
+.d0{}
+.r1{}
+.b1{}
+.d1{}
+.r2{}
+.b2{}
+.d2{}
+.r3{}
+.b3{}
+.d3{}
+
+]]></style>
+<style>
+.row{opacity:0;animation:rowIn .55s cubic-bezier(.22,.7,.3,1) forwards}
+.head{opacity:0;animation:rowIn .55s cubic-bezier(.22,.7,.3,1) forwards}
+@keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.draw{stroke-dasharray:100;animation:drawIn .6s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes drawIn{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fadeIn .6s ease forwards}
+@keyframes fadeIn{to{opacity:1}}
+.flowdot{fill:none;stroke-linecap:round;stroke-dasharray:9 91;stroke-width:3.5;animation:flow 2.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-100}}
+.flowtail{fill:none;stroke-linecap:round;stroke-dasharray:4 96;stroke-width:8;opacity:.25;animation:flow 2.6s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;filter:drop-shadow(0 0 0 rgba(180,83,9,0))}50%{opacity:.8;filter:drop-shadow(0 0 10px rgba(180,83,9,.75))}}
+.pulse-t{transform-box:fill-box;transform-origin:center;animation:pulseT 2.8s ease-in-out infinite}
+@keyframes pulseT{0%,100%{opacity:1;filter:drop-shadow(0 0 0 rgba(14,116,144,0))}50%{opacity:.8;filter:drop-shadow(0 0 10px rgba(14,116,144,.75))}}
+.pulse-b{transform-box:fill-box;transform-origin:center;animation:pulseB 2.8s ease-in-out infinite}
+@keyframes pulseB{0%,100%{opacity:1;filter:drop-shadow(0 0 0 rgba(29,78,216,0))}50%{opacity:.8;filter:drop-shadow(0 0 10px rgba(29,78,216,.75))}}
+.sweepband{opacity:.85;animation:sweepMove 8s linear infinite}
+@keyframes sweepMove{to{transform:translateX(var(--sweepP,160px))}}
+.dashgrow{stroke-dasharray:7 5;animation:dashgrow 2.6s linear infinite}
+@keyframes dashgrow{from{stroke-dashoffset:72}to{stroke-dashoffset:0}}
+.march{animation:march 1.5s linear infinite}
+@keyframes march{to{stroke-dashoffset:-16}}
+.cellwave{animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,100%{opacity:1}50%{opacity:.72}}
+.breathe{animation:br 3.2s ease-in-out infinite}
+@keyframes br{0%,100%{opacity:1}50%{opacity:.55}}
+.step{animation:stepLit 6s ease-in-out infinite}
+@keyframes stepLit{0%,16%{filter:drop-shadow(0 0 9px rgba(29,78,216,.85))}24%,92%{filter:drop-shadow(0 0 0 rgba(29,78,216,0))}100%{filter:drop-shadow(0 0 9px rgba(29,78,216,.85))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.row,.head,.fade{opacity:1!important}.flowdot,.flowtail,.sweepband{display:none!important}}
+</style>
+<rect x="0" y="0" width="501" height="152" fill="#ffffff"/>
+<g class="in head">
+<rect x="0" y="0" width="501" height="30" fill="#1c2534"/>
+<text x="10" y="15.0" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">PowerPro 功耗对比 — 1V11 vs 1V22 · Pattern: H1LINE</text>
+<rect class="sweep" x="0" y="29" width="501" height="2" fill="#b45309"/>
+<rect x="0" y="30" width="501" height="26" fill="#1c2534"/>
+<text x="10" y="43.0" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">CHIP/Case</text>
+<text x="144" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Run 代</text>
+<text x="212" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Clk Freq</text>
+<text x="274" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Process</text>
+<text x="330" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Area</text>
+<text x="374" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Lane</text>
+<text x="491" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Total Power (mW)</text>
+</g>
+<g class="r0 row" style="animation-delay:0.15s">
+<rect x="0" y="56" width="501" height="22" fill="#b45309" fill-opacity="0.15"/>
+<g class="row" style="animation-delay:0.27s">
+<g class="cellwave" style="animation-duration:4s;animation-delay:0s">
+<rect class="bar b0" x="386" y="60" width="10" height="14" rx="2" fill="#b45309" fill-opacity="0.85"/>
+<circle class="dot d0" cx="396" cy="67" r="2.5" fill="#b45309"/>
+</g>
+</g>
+<g class="cellwave" style="animation-delay:0s">
+<text x="10" y="67.0" dominant-baseline="central" fill="#1c2534" font-weight="bold">HV1V22 H1LINE</text>
+</g>
+<text x="144" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1127</text>
+<text x="212" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">3G</text>
+<text x="274" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">145</text>
+<text x="330" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">162475</text>
+<text x="374" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1L</text>
+<text x="491" y="67.0" text-anchor="end" dominant-baseline="central" fill="#b45309" font-weight="bold">8.69</text>
+</g>
+<g class="r1 row" style="animation-delay:0.24s">
+<rect x="0" y="78" width="501" height="22" fill="#b45309" fill-opacity="0.15"/>
+<g class="row" style="animation-delay:0.36s">
+<g class="cellwave" style="animation-duration:4s;animation-delay:-0.1s">
+<rect class="bar b1" x="386" y="82" width="15" height="14" rx="2" fill="#b45309" fill-opacity="0.85"/>
+<circle class="dot d1" cx="401" cy="89" r="2.5" fill="#b45309"/>
+</g>
+</g>
+<g class="cellwave" style="animation-delay:0s">
+<text x="10" y="89.0" dominant-baseline="central" fill="#1c2534" font-weight="bold">HV1V22 H1LINE</text>
+</g>
+<text x="144" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1127</text>
+<text x="212" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">4.46G</text>
+<text x="274" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">145</text>
+<text x="330" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">162475</text>
+<text x="374" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1L</text>
+<text x="491" y="89.0" text-anchor="end" dominant-baseline="central" fill="#b45309" font-weight="bold">12.55</text>
+</g>
+<g class="r2 row" style="animation-delay:0.33s">
+<rect x="0" y="100" width="501" height="22" fill="#0e7490" fill-opacity="0.15"/>
+<g class="row" style="animation-delay:0.45s">
+<g class="cellwave" style="animation-duration:4s;animation-delay:-0.2s">
+<rect class="bar b2" x="386" y="104" width="14" height="14" rx="2" fill="#0e7490" fill-opacity="0.85"/>
+<circle class="dot d2" cx="400" cy="111" r="2.5" fill="#0e7490"/>
+</g>
+</g>
+<g class="cellwave" style="animation-delay:1.2s">
+<text x="10" y="111.0" dominant-baseline="central" fill="#1c2534" font-weight="bold">HK1V11 H1LINE</text>
+</g>
+<text x="144" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1127</text>
+<text x="212" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">3G</text>
+<text x="274" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">145</text>
+<text x="330" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">297037</text>
+<text x="374" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1L</text>
+<text x="491" y="111.0" text-anchor="end" dominant-baseline="central" fill="#0e7490" font-weight="bold">11.78</text>
+</g>
+<g class="r3 row" style="animation-delay:0.42s">
+<rect x="0" y="122" width="501" height="22" fill="#0e7490" fill-opacity="0.15"/>
+<g class="row" style="animation-delay:0.54s">
+<g class="cellwave" style="animation-duration:4s;animation-delay:-0.3s">
+<g class="pulse-t" style="animation-delay:-0.8s">
+<rect class="bar b3" x="386" y="126" width="21" height="14" rx="2" fill="#0e7490" fill-opacity="0.85"/>
+<circle class="dot d3" cx="407" cy="133" r="2.5" fill="#0e7490"/>
+</g>
+</g>
+</g>
+<g class="cellwave" style="animation-delay:1.2s">
+<text x="10" y="133.0" dominant-baseline="central" fill="#1c2534" font-weight="bold">HK1V11 H1LINE</text>
+</g>
+<text x="144" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1127</text>
+<text x="212" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">4.46G</text>
+<text x="274" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">145</text>
+<text x="330" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">297037</text>
+<text x="374" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1L</text>
+<text x="491" y="133.0" text-anchor="end" dominant-baseline="central" fill="#0e7490" font-weight="bold">17.76</text>
+</g>
+<g class="pulse-t" style="animation-delay:-0.8s">
+<path d="M495 136 L501 136 L498 130 Z" fill="#0e7490"/>
+</g>
+<g class="fade" style="animation-delay:0.05s">
+<g stroke="#ddd6c8" stroke-width="1">
+<line x1="0" y1="30" x2="0" y2="151"/>
+<line x1="0" y1="30" x2="0" y2="151"/>
+<line x1="99" y1="30" x2="99" y2="151"/>
+<line x1="154" y1="30" x2="154" y2="151"/>
+<line x1="222" y1="30" x2="222" y2="151"/>
+<line x1="284" y1="30" x2="284" y2="151"/>
+<line x1="340" y1="30" x2="340" y2="151"/>
+<line x1="384" y1="30" x2="384" y2="151"/>
+<line x1="0" y1="30" x2="501" y2="30"/>
+<line x1="0" y1="56" x2="501" y2="56"/>
+<line x1="0" y1="78" x2="501" y2="78"/>
+<line x1="0" y1="100" x2="501" y2="100"/>
+<line x1="0" y1="122" x2="501" y2="122"/>
+<line x1="0" y1="144" x2="501" y2="144"/>
+</g>
+</g>
+<rect x="0.5" y="0.5" width="500" height="151" fill="none" stroke="#ddd6c8" stroke-width="1"/>
+</svg>

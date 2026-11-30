@@ -30,6 +30,8 @@
 
 ## 二、快照登记（自动追加）
 
+> 位图（PNG）当前版 = 该主名下**最新的指纹后缀件**（同 md5 时与主名位文件一致）；裸名件为更早版本，按「只追加、图永不删除」规则保留作追溯。
+
 | 日期 | 文件 | md5 | 大小 | 说明 |
 |---|---|---|---|---|
 | 20261102 | `skew_probe_audit_1028_static.svg` | `41239d5c418cc0afef3b3ca28685af09` | 30763 B | skew_probe_audit_1028 静态版（A9-1 自动化归档） |
@@ -65,3 +67,12 @@
 | 20261118 | `56_signoff_shift_window_hk11_1118v1r2.png` | `4c1986ae7748e161c2d14962c65ca4e6` | 232375 B | 1118V1 r2 修正版 56（BMAX 由数据推出=3.0，柱不进面板①） |
 | 20261118 | `56_signoff_shift_window_hk11_1118v1r2.svg` | `9bab3f417cc701c525f2605566e40067` | 12380 B | 1118V1 r2 修正版 56 静态（主名同内容） |
 | 20261118 | `56_signoff_shift_window_hk11_1118v1r2_anim.svg` | `971dfcadd576f8f6e7e6ea0143811df0` | 13311 B | 1118V1 r2 修正版 56 动画（主名同内容） |
+| 20261127 | `power_compare_1v11_1v22_h1line.png` | `0663862ae4152a04caa875934defaffb` | 120456 B | 图② 1V11 vs 1V22 H1LINE 站点 PNG（1127 代，paper fork） |
+| 20261127 | `power_compare_1v11_1v22_h1line_v2.png` | `13144026eeb6c2028ef16c933c48750a` | 115776 B | 图② 1V11 vs 1V22 H1LINE 站点 PNG（标题精简版） |
+| 20261127 | `power_compare_1v11_1v22_h1line_v3.png` | `6f30c6e29fb88c6d659ac94a59f16dfe` | 70883 B | 图② 站点 PNG（标题精简 + 去图底注脚） |
+| 20261127 | `power_compare_hk11_1118g.svg` | `a91c9f92b991138f6f8d9bbf99898ca6` | 31580 B | 图① 1118 代旧静态版（补 1127 六行换版前的主名基线快照，主名现为 images/power_compare_hk11.svg） |
+| 20261127 | `power_compare_hk11_1118g_62df7d0e.svg` | `62df7d0eb3c81c1d8a351174a44b4396` | 39914 B | 图① 1118 代旧静态版指纹后缀副本（同日二次快照，内容与上件同源不同版本） |
+| 20261127 | `power_compare_hk11_1127g.png` | `2ae30c8d5b44a0e5e74965d2ec2213b2` | 388596 B | 图① 1127 补六行后站点 PNG 快照（对应主名 images/power_compare_hk11.svg / GITHUB back_ppt 同名 PNG） |
+| 20261127 | `power_compare_1127.png` | `138676045437ef3928850bb1eb60f7d7` | 350647 B | 图③ 1127 长短编码×图案 18 行站点 PNG 快照，重出图前旧版（保留仅作追溯；对应主名 images/power_compare_1127.svg） |
+| 20261127 | `power_compare_1127_178285cc.png` | `178285cc9f4a9957bbafe564eacee428` | 353191 B | 图③ 站点 PNG 指纹后缀副本，重出图后当前版（与 GITHUB/PPT/back_ppt/power_compare_1127.png 同 md5；列头改 Total Power (mW)、PNG 配色对齐 token）2026-11-30 |
+| 20261127 | `power_compare_1v11_1v22_h1line_77c4c1ff.png` | `77c4c1ff96366992c7d79f81e83103f8` | 71970 B | 图② 站点 PNG 指纹后缀副本（对应主名 images/power_compare_1v11_1v22_h1line.svg；2026-11-30 归档的指纹快照） |
