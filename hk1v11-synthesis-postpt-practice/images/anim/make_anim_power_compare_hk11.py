@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""make_anim_power_compare_hk11.py — v5（1127 代，整体按源 SVG 推导；v4 的 23 行/572 高/1117-1118
+"""make_anim_power_compare_hk11.py — v5（当代按源 SVG 末六行推导，2026-12-07 起 = 1207 代；v4 的 23 行/572 高/1117-1118
 高亮位置硬编码全部废除）
 
 power_compare_hk11（画布宽高从源 svg 根标签解析，当前 636×704；柱状对比表，
-静态版=images/ 下同名 svg；行数 N_ROWS 从源行组 r0..rN 推导，当前 29 行，
-末六行为 1127 代：r23~r25 短编码 3G/4G/4.46G（紫 #7c3aed 行底）、r26~r28
+静态版=images/svg/ 下同名 svg；行数 N_ROWS 从源行组 r0..rN 推导，当前 29 行，
+末六行为当代（1207）：r24~r26 短编码 3G/4G/4.46G（紫 #7c3aed 行底）、r27~r29
 长编码 3G/4G/4.46G（青绿 #0d7377 行底））规格：
 - 入场（总长 ≤2.5s）：
   · 表头组 .head(0)
@@ -20,7 +20,7 @@ power_compare_hk11（画布宽高从源 svg 根标签解析，当前 636×704；
     新代（1117/1118/1127）phase 1.2s 错相位；
   · 行波 B（条簇慢波）：全部 N 行数值条簇（bar+dot）逐行包 .cellwave，
     自上而下相位 -0.1s/行递增、duration 4s——与组头 2.6s 永不锁相；
-  · pulse ×6（错相位，全部落在 1127 六行）：r23~r25 短编码紫条 pulse-b3
+  · pulse ×6（错相位，全部落在当代六行，按行数推导 N-6..N-1）：短编码紫条 pulse-b3
     （#7c3aed 辉光，-0.4/-1.2/-2.0s）；r26~r28 长编码青绿条 pulse-c7
     （#0d7377 辉光，-0.8/-1.6/-2.4s）；
   · 高亮行底呼吸带：1127 六行行底 rect（紫 3 + 青绿 3）各包 .purpband
@@ -42,7 +42,7 @@ import re
 import os
 
 BASE = Path(r"E:\project\team-share-public\hk1v11-synthesis-postpt-practice")
-SRC = BASE / "images" / "power_compare_hk11.svg"
+SRC = BASE / "images" / "svg" / "power_compare_hk11.svg"
 OUT = BASE / "images" / "anim" / "power_compare_hk11.svg"
 
 # Run 代列标签全集（从源行文本推导命中，不用于硬编码行号）
@@ -223,9 +223,13 @@ def build():
         f"1127 短编码紫行应 r{N_ROWS-6}~r{N_ROWS-4}，实得 {purple_rows}"
     assert lc_rows == [N_ROWS - 3, N_ROWS - 2, N_ROWS - 1], \
         f"1127 长编码青绿行应 r{N_ROWS-3}~r{N_ROWS-1}，实得 {lc_rows}"
-    assert all(any(f'>1127<' in s and s.strip().startswith('<text')
+    # 当代标签从数据层取（2026-12-01 起为 1201；此前 1127）——不写死，换代不再改本文件
+    sys.path.insert(0, r"E:\project\HK1V11\GITHUB\PPT\back_ppt")
+    _CUR_TAG = [str(r[0]) for r in __import__("power_compare_rows").ROWS_FULL if str(r[0]).startswith("HK1V11 (")][-1]
+    _CUR_TAG = _CUR_TAG.split("(")[1].rstrip(")")
+    assert all(any(f'>{_CUR_TAG}<' in s and s.strip().startswith('<text')
                    for s in lines[row_spans[k][0] + 1:row_spans[k][1]])
-               for k in purple_rows + lc_rows), "高亮行 Run 代列应为 1127"
+               for k in purple_rows + lc_rows), "高亮行 Run 代列应为 %s" % _CUR_TAG
     sweep_y0 = min(a for a, _ in hl_spans.values())
     sweep_y1 = max(b for _, b in hl_spans.values())
     purp_y0 = min(hl_spans[n][0] for n in purple_rows)
@@ -434,5 +438,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-11-27 18:01
-
+# ymzhu 2026-12-07 20:14
