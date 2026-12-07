@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="3077" height="753" viewBox="0 0 3077 753">
-  <title>PowerPro 功耗对比 — HK1V11 1207 代（五项功耗 ECO 落地）</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="3671" height="753" viewBox="0 0 3671 753">
+  <title>PowerPro 功耗对比 — HK1V11 1207 代</title>
   <style>text{font-family:Consolas,'Microsoft YaHei',monospace;font-size:44px;}</style>
-  <rect x="0" y="0" width="3077" height="753" fill="rgb(255,255,255)" />
-  <rect x="0" y="0" width="3077" height="120" fill="rgb(28,37,52)" />
-  <text x="40" y="57" fill="rgb(244,241,234)" font-weight="bold">PowerPro 功耗对比 — HK1V11 1207 代（五项功耗 ECO 落地）</text>
-  <rect x="0" y="120" width="3077" height="104" fill="rgb(28,37,52)" />
+  <rect x="0" y="0" width="3671" height="753" fill="rgb(255,255,255)" />
+  <rect x="0" y="0" width="3671" height="120" fill="rgb(28,37,52)" />
+  <text x="40" y="57" fill="rgb(244,241,234)" font-weight="bold">PowerPro 功耗对比 — HK1V11 1207 代</text>
+  <rect x="0" y="120" width="3671" height="104" fill="rgb(28,37,52)" />
   <text x="40" y="177" fill="rgb(244,241,234)" font-weight="bold">CHIP/Case</text>
   <text x="566" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">编码</text>
   <text x="786" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">Run 代</text>
@@ -14,8 +14,10 @@
   <text x="1533" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">Area</text>
   <text x="1709" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">Lane</text>
   <text x="2176" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">Total Power (mW)</text>
-  <text x="2594" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">对比 1201</text>
-  <text x="3036" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">对比 1117</text>
+  <text x="2473" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">1201 (mW)</text>
+  <text x="2891" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">对比 1201</text>
+  <text x="3188" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">1117 (mW)</text>
+  <text x="3630" y="177" fill="rgb(244,241,234)" text-anchor="end" font-weight="bold">对比 1117</text>
   <rect x="1" y="225" width="392" height="87" fill="rgb(223,241,246)" />
   <text x="40" y="273" fill="rgb(28,37,52)" font-weight="bold">HK1V11 NORMAL</text>
   <rect x="395" y="225" width="210" height="87" fill="rgb(223,241,246)" />
@@ -32,10 +34,14 @@
   <text x="1709" y="273" fill="rgb(28,37,52)" text-anchor="end">1L</text>
   <rect x="1750" y="225" width="465" height="87" fill="rgb(223,241,246)" />
   <text x="2176" y="273" fill="rgb(28,37,52)" text-anchor="end">15.86</text>
-  <rect x="2217" y="225" width="416" height="87" fill="rgb(223,241,246)" />
-  <text x="2594" y="273" fill="rgb(28,37,52)" text-anchor="end">↓ 0.56 (-3.4%)</text>
-  <rect x="2635" y="225" width="440" height="87" fill="rgb(223,241,246)" />
-  <text x="3036" y="273" fill="rgb(14,116,144)" text-anchor="end" font-weight="bold">↓ 2.61 (-14.1%)</text>
+  <rect x="2217" y="225" width="295" height="87" fill="rgb(223,241,246)" />
+  <text x="2473" y="273" fill="rgb(28,37,52)" text-anchor="end">16.42</text>
+  <rect x="2514" y="225" width="416" height="87" fill="rgb(223,241,246)" />
+  <text x="2891" y="273" fill="rgb(28,37,52)" text-anchor="end">↓ 0.56 (-3.4%)</text>
+  <rect x="2932" y="225" width="295" height="87" fill="rgb(223,241,246)" />
+  <text x="3188" y="273" fill="rgb(28,37,52)" text-anchor="end">18.47</text>
+  <rect x="3229" y="225" width="440" height="87" fill="rgb(223,241,246)" />
+  <text x="3630" y="273" fill="rgb(14,116,144)" text-anchor="end" font-weight="bold">↓ 2.61 (-14.1%)</text>
   <rect x="1" y="313" width="392" height="87" fill="rgb(223,241,246)" />
   <text x="40" y="361" fill="rgb(28,37,52)" font-weight="bold">HK1V11 NORMAL</text>
   <rect x="395" y="313" width="210" height="87" fill="rgb(223,241,246)" />
@@ -52,10 +58,14 @@
   <text x="1709" y="361" fill="rgb(28,37,52)" text-anchor="end">1L</text>
   <rect x="1750" y="313" width="465" height="87" fill="rgb(223,241,246)" />
   <text x="2176" y="361" fill="rgb(28,37,52)" text-anchor="end">21.12</text>
-  <rect x="2217" y="313" width="416" height="87" fill="rgb(223,241,246)" />
-  <text x="2594" y="361" fill="rgb(28,37,52)" text-anchor="end">↓ 0.73 (-3.3%)</text>
-  <rect x="2635" y="313" width="440" height="87" fill="rgb(223,241,246)" />
-  <text x="3036" y="361" fill="rgb(14,116,144)" text-anchor="end" font-weight="bold">↓ 3.03 (-12.5%)</text>
+  <rect x="2217" y="313" width="295" height="87" fill="rgb(223,241,246)" />
+  <text x="2473" y="361" fill="rgb(28,37,52)" text-anchor="end">21.85</text>
+  <rect x="2514" y="313" width="416" height="87" fill="rgb(223,241,246)" />
+  <text x="2891" y="361" fill="rgb(28,37,52)" text-anchor="end">↓ 0.73 (-3.3%)</text>
+  <rect x="2932" y="313" width="295" height="87" fill="rgb(223,241,246)" />
+  <text x="3188" y="361" fill="rgb(28,37,52)" text-anchor="end">24.15</text>
+  <rect x="3229" y="313" width="440" height="87" fill="rgb(223,241,246)" />
+  <text x="3630" y="361" fill="rgb(14,116,144)" text-anchor="end" font-weight="bold">↓ 3.03 (-12.5%)</text>
   <rect x="1" y="401" width="392" height="87" fill="rgb(223,241,246)" />
   <text x="40" y="449" fill="rgb(28,37,52)" font-weight="bold">HK1V11 NORMAL</text>
   <rect x="395" y="401" width="210" height="87" fill="rgb(223,241,246)" />
@@ -72,10 +82,14 @@
   <text x="1709" y="449" fill="rgb(28,37,52)" text-anchor="end">1L</text>
   <rect x="1750" y="401" width="465" height="87" fill="rgb(223,241,246)" />
   <text x="2176" y="449" fill="rgb(28,37,52)" text-anchor="end">23.97</text>
-  <rect x="2217" y="401" width="416" height="87" fill="rgb(223,241,246)" />
-  <text x="2594" y="449" fill="rgb(28,37,52)" text-anchor="end">↓ 0.82 (-3.3%)</text>
-  <rect x="2635" y="401" width="440" height="87" fill="rgb(223,241,246)" />
-  <text x="3036" y="449" fill="rgb(14,116,144)" text-anchor="end" font-weight="bold">↓ 3.07 (-11.4%)</text>
+  <rect x="2217" y="401" width="295" height="87" fill="rgb(223,241,246)" />
+  <text x="2473" y="449" fill="rgb(28,37,52)" text-anchor="end">24.79</text>
+  <rect x="2514" y="401" width="416" height="87" fill="rgb(223,241,246)" />
+  <text x="2891" y="449" fill="rgb(28,37,52)" text-anchor="end">↓ 0.82 (-3.3%)</text>
+  <rect x="2932" y="401" width="295" height="87" fill="rgb(223,241,246)" />
+  <text x="3188" y="449" fill="rgb(28,37,52)" text-anchor="end">27.04</text>
+  <rect x="3229" y="401" width="440" height="87" fill="rgb(223,241,246)" />
+  <text x="3630" y="449" fill="rgb(14,116,144)" text-anchor="end" font-weight="bold">↓ 3.07 (-11.4%)</text>
   <rect x="1" y="489" width="392" height="87" fill="rgb(222,247,242)" />
   <text x="40" y="537" fill="rgb(28,37,52)" font-weight="bold">HK1V11 NORMAL</text>
   <rect x="395" y="489" width="210" height="87" fill="rgb(222,247,242)" />
@@ -92,10 +106,14 @@
   <text x="1709" y="537" fill="rgb(28,37,52)" text-anchor="end">1L</text>
   <rect x="1750" y="489" width="465" height="87" fill="rgb(222,247,242)" />
   <text x="2176" y="537" fill="rgb(28,37,52)" text-anchor="end">23.57</text>
-  <rect x="2217" y="489" width="416" height="87" fill="rgb(222,247,242)" />
-  <text x="2594" y="537" fill="rgb(28,37,52)" text-anchor="end">↓ 1.25 (-5.0%)</text>
-  <rect x="2635" y="489" width="440" height="87" fill="rgb(222,247,242)" />
-  <text x="3036" y="537" fill="rgb(13,115,119)" text-anchor="end" font-weight="bold">↓ 2.66 (-10.1%)</text>
+  <rect x="2217" y="489" width="295" height="87" fill="rgb(222,247,242)" />
+  <text x="2473" y="537" fill="rgb(28,37,52)" text-anchor="end">24.82</text>
+  <rect x="2514" y="489" width="416" height="87" fill="rgb(222,247,242)" />
+  <text x="2891" y="537" fill="rgb(28,37,52)" text-anchor="end">↓ 1.25 (-5.0%)</text>
+  <rect x="2932" y="489" width="295" height="87" fill="rgb(222,247,242)" />
+  <text x="3188" y="537" fill="rgb(28,37,52)" text-anchor="end">26.23</text>
+  <rect x="3229" y="489" width="440" height="87" fill="rgb(222,247,242)" />
+  <text x="3630" y="537" fill="rgb(13,115,119)" text-anchor="end" font-weight="bold">↓ 2.66 (-10.1%)</text>
   <rect x="1" y="577" width="392" height="87" fill="rgb(222,247,242)" />
   <text x="40" y="625" fill="rgb(28,37,52)" font-weight="bold">HK1V11 NORMAL</text>
   <rect x="395" y="577" width="210" height="87" fill="rgb(222,247,242)" />
@@ -112,10 +130,14 @@
   <text x="1709" y="625" fill="rgb(28,37,52)" text-anchor="end">1L</text>
   <rect x="1750" y="577" width="465" height="87" fill="rgb(222,247,242)" />
   <text x="2176" y="625" fill="rgb(28,37,52)" text-anchor="end">31.38</text>
-  <rect x="2217" y="577" width="416" height="87" fill="rgb(222,247,242)" />
-  <text x="2594" y="625" fill="rgb(28,37,52)" text-anchor="end">↓ 1.66 (-5.0%)</text>
-  <rect x="2635" y="577" width="440" height="87" fill="rgb(222,247,242)" />
-  <text x="3036" y="625" fill="rgb(13,115,119)" text-anchor="end" font-weight="bold">↓ 3.84 (-10.9%)</text>
+  <rect x="2217" y="577" width="295" height="87" fill="rgb(222,247,242)" />
+  <text x="2473" y="625" fill="rgb(28,37,52)" text-anchor="end">33.04</text>
+  <rect x="2514" y="577" width="416" height="87" fill="rgb(222,247,242)" />
+  <text x="2891" y="625" fill="rgb(28,37,52)" text-anchor="end">↓ 1.66 (-5.0%)</text>
+  <rect x="2932" y="577" width="295" height="87" fill="rgb(222,247,242)" />
+  <text x="3188" y="625" fill="rgb(28,37,52)" text-anchor="end">35.22</text>
+  <rect x="3229" y="577" width="440" height="87" fill="rgb(222,247,242)" />
+  <text x="3630" y="625" fill="rgb(13,115,119)" text-anchor="end" font-weight="bold">↓ 3.84 (-10.9%)</text>
   <rect x="1" y="665" width="392" height="87" fill="rgb(222,247,242)" />
   <text x="40" y="713" fill="rgb(28,37,52)" font-weight="bold">HK1V11 NORMAL</text>
   <rect x="395" y="665" width="210" height="87" fill="rgb(222,247,242)" />
@@ -132,10 +154,14 @@
   <text x="1709" y="713" fill="rgb(28,37,52)" text-anchor="end">1L</text>
   <rect x="1750" y="665" width="465" height="87" fill="rgb(222,247,242)" />
   <text x="2176" y="713" fill="rgb(28,37,52)" text-anchor="end">35.56</text>
-  <rect x="2217" y="665" width="416" height="87" fill="rgb(222,247,242)" />
-  <text x="2594" y="713" fill="rgb(28,37,52)" text-anchor="end">↓ 1.90 (-5.1%)</text>
-  <rect x="2635" y="665" width="440" height="87" fill="rgb(222,247,242)" />
-  <text x="3036" y="713" fill="rgb(13,115,119)" text-anchor="end" font-weight="bold">—</text>
+  <rect x="2217" y="665" width="295" height="87" fill="rgb(222,247,242)" />
+  <text x="2473" y="713" fill="rgb(28,37,52)" text-anchor="end">37.46</text>
+  <rect x="2514" y="665" width="416" height="87" fill="rgb(222,247,242)" />
+  <text x="2891" y="713" fill="rgb(28,37,52)" text-anchor="end">↓ 1.90 (-5.1%)</text>
+  <rect x="2932" y="665" width="295" height="87" fill="rgb(222,247,242)" />
+  <text x="3188" y="713" fill="rgb(28,37,52)" text-anchor="end">—</text>
+  <rect x="3229" y="665" width="440" height="87" fill="rgb(222,247,242)" />
+  <text x="3630" y="713" fill="rgb(13,115,119)" text-anchor="end" font-weight="bold">—</text>
   <line x1="0" y1="120" x2="0" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
   <line x1="394" y1="120" x2="394" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
   <line x1="606" y1="120" x2="606" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
@@ -145,14 +171,16 @@
   <line x1="1573" y1="120" x2="1573" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
   <line x1="1749" y1="120" x2="1749" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
   <line x1="2216" y1="120" x2="2216" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
-  <line x1="2634" y1="120" x2="2634" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
-  <line x1="3076" y1="120" x2="3076" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
-  <line x1="0" y1="120" x2="3077" y2="120" stroke="rgb(221,214,200)" stroke-width="1" />
-  <line x1="0" y1="224" x2="3077" y2="224" stroke="rgb(221,214,200)" stroke-width="1" />
-  <line x1="0" y1="312" x2="3077" y2="312" stroke="rgb(221,214,200)" stroke-width="1" />
-  <line x1="0" y1="400" x2="3077" y2="400" stroke="rgb(221,214,200)" stroke-width="1" />
-  <line x1="0" y1="488" x2="3077" y2="488" stroke="rgb(221,214,200)" stroke-width="1" />
-  <line x1="0" y1="576" x2="3077" y2="576" stroke="rgb(221,214,200)" stroke-width="1" />
-  <line x1="0" y1="664" x2="3077" y2="664" stroke="rgb(221,214,200)" stroke-width="1" />
-  <rect x="0.5" y="0.5" width="3076" height="752" fill="none" stroke="rgb(201,191,168)" stroke-width="4" />
+  <line x1="2513" y1="120" x2="2513" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="2931" y1="120" x2="2931" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="3228" y1="120" x2="3228" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="3670" y1="120" x2="3670" y2="753" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="0" y1="120" x2="3671" y2="120" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="0" y1="224" x2="3671" y2="224" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="0" y1="312" x2="3671" y2="312" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="0" y1="400" x2="3671" y2="400" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="0" y1="488" x2="3671" y2="488" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="0" y1="576" x2="3671" y2="576" stroke="rgb(221,214,200)" stroke-width="1" />
+  <line x1="0" y1="664" x2="3671" y2="664" stroke="rgb(221,214,200)" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="3670" height="752" fill="none" stroke="rgb(201,191,168)" stroke-width="4" />
 </svg>
