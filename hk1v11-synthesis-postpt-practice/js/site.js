@@ -53,7 +53,7 @@
     return location.pathname.split('/').pop() || 'index.html';
   }
 
-  /* ---------- navbar（两行：一行=平铺章节+搜索，二行=下拉组+GitHub）
+  /* ---------- navbar（两行：一行=平铺章节+搜索，二行=下拉组）
      下拉交互：hover 展开（CSS）+ 点 ▾ 钉开/关（JS，触屏可用），点外部 / Esc 关闭 */
   var navBox = document.getElementById('navbar-links');
   if (navBox) {
@@ -125,15 +125,6 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeDrops(navBox);
     });
-
-    /* 第二行右侧：GitHub 仓库入口 */
-    var gh = document.createElement('a');
-    gh.className = 'nav-gh';
-    gh.href = 'https://github.com/ymzhuuuuufz0313l/team-share-public';
-    gh.target = '_blank';
-    gh.rel = 'noopener';
-    gh.innerHTML = 'GitHub';
-    rowSub.appendChild(gh);
 
     /* 移动端导航抽屉：≤768px hamburger（缓办项实施） */
     var burger = document.createElement('button');

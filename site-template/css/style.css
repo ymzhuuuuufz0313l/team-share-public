@@ -129,6 +129,8 @@ body {
   gap: 4px;
   flex-wrap: wrap;
 }
+/* 空行不占位：第二行没有下拉组时不留 4px 行距 */
+.nav-row:empty { display: none; }
 .nav-row a {
   padding: 5px 10px;
   border-radius: 6px;
@@ -188,21 +190,6 @@ body {
 }
 .nav-drop-menu a:hover { background: var(--chip); color: var(--text); }
 .nav-drop-menu a.active { background: var(--accent); color: #fff; font-weight: 600; }
-/* 第二行右侧：GitHub 入口 */
-.nav-gh {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 12px !important;
-  color: var(--muted) !important;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-.nav-gh:hover {
-  color: var(--accent) !important;
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
 @media (max-width: 640px) {
   .navbar-inner { padding: 6px 14px; gap: 10px; }
   .navbar-brand { font-size: 13px; }
