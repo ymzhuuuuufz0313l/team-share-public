@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <title>POSTPT（PrimeTime 时序分析） · ASIC IP Synthesis &amp; Integration Flow 工具使用指南</title>
+  <title>POSTPT（PrimeTime 时序分析） · 综合与集成签核流程手册</title>
   <script src="./js/marked.min.js"></script>
   <script src="./glossary.js"></script>
   <script src="./js/mermaid.min.js"></script>
@@ -400,7 +400,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 }
 </style>
   <script src="./search.js" defer></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
+  <link rel="stylesheet" href="./fx.css?v=11">
 </head>
 <body>
   <nav class="navbar">
@@ -468,7 +468,7 @@ prePT 的作用：把 constraint 展开成完整形式、检查 SDC 语法、做
 - `pt.log` 无 Error
 - `*.rpt` 中 timing slack &gt; 0
 
-运行路径：IP 路径和 TOP 路径下都有 prePT 脚本（两套环境的工具版本不同：IP 级用 pt1706，TOP 级用 pt1806），当前一般使用 TOP 路径下的版本；IP 路径下的脚本目前跑不过、待排查（在 IP 下跑的好处是 signoff 时 PT log / report 可以一起 signoff）。
+运行路径：IP 路径和 TOP 路径下都有 prePT 脚本（两套环境的工具版本不同：IP 级用 pt1706，TOP 级用 pt1806），统一使用 TOP 路径下的版本；IP 路径下的脚本不在本流程支持范围内，不要用。
 
 prePT 产物中还可以查到（真实文件名）：
 - unconstrained（未约束）路径列表——在 `pt_rpt/${TOP_NAME}_cons.rpt`
@@ -1338,7 +1338,7 @@ const chapters = [
   ['lec', 'LEC 验证'],
   ['signoff-timing', 'APR SIGNOFF'],
   ['pt-intro', 'POSTPT'],
-  ['memory-power', 'PTPX'],
+  ['memory-power', 'Memory 与功耗'],
   ['powerpro', 'PowerPro'],
   ['to-signoff', 'TO SIGNOFF'],
 ];
@@ -1550,8 +1550,8 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
 headings.forEach(h => observer.observe(h));
 </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=13"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-17 20:50 -->
+<!-- ymzhu 2026-12-15 17:09 -->

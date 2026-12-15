@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>ASIC IP Synthesis &amp; Integration Flow 工具使用指南</title>
+  <title>综合与集成签核流程手册 · HV2M23</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
@@ -436,7 +436,7 @@
     .lightbox .close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
   </style>
   <script src="./search.js" defer></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
+  <link rel="stylesheet" href="./fx.css?v=11">
 </head>
 <body>
   <nav class="navbar">
@@ -448,22 +448,22 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="kicker">HV2M23 · DC 综合流程 · 工具指南</div>
+      <div class="kicker">HV2M23 · DC 综合到签核 · 流程手册</div>
       <h1>Synthesis &amp; Integration Flow<br><span class="thin">指南</span></h1>
       <p class="lead">面向数字 IC 设计工程师的综合与集成签核流程手册：环境、脚本、LEC、PT、功耗，一站查齐。</p>
       <div class="meta">
         <span>AUTHOR <b>ymzhuuuu</b></span>
         <span>PROJECT <b>HV2M23</b></span>
-        <span>TOPIC <b>DC signoff flow</b></span>
+        <span>TOPIC <b>DC → PT signoff flow</b></span>
       </div>
       <div class="hero-hint">
         <span>⭐</span>
         <span>推荐阅读顺序：先 <a href="./environment.html">环境与配置</a> 搭好环境 <span class="arrow">→</span> 随手查 <a href="./script-dict.html">脚本字典</a> <span class="arrow">→</span> 重点啃 <a href="./lec.html">LEC 验证</a> 与 <a href="./pt-intro.html">POSTPT</a> 签核</span>
       </div>
       <div class="reg">
-        CURRENT
-        <span class="ver">2026-09</span>
-        REV 2026-09
+        UPDATED
+        <span class="ver">2026-12</span>
+        REV 2026-12-15
       </div>
     </div>
   </header>
@@ -471,25 +471,25 @@
   <div class="container">
     <div class="latest">
       <div class="badge">
-        <span class="tag">LATEST</span>
-        <span class="num">08-20</span>
+        <span class="tag">BASELINE</span>
+        <span class="num">HV2M23</span>
       </div>
       <div class="body">
         <div class="t">当前流程基线要点（HV2M23）</div>
         <ul>
           <li>换项目只改 <code>design.set</code> 的 <code>TOP_NAME</code> / <code>SDC_NAME</code> 两行；filelist 必须与 HDL 侧 <code>.f</code> 严格同版（拿错 = 白综合）</li>
           <li>已从 LVT 换到 SVT 库：<code>report_vt_cell_usage</code> 输出 SVT 100%；综合 / prePT / postPT 三处 design.set 口径需一致</li>
-          <li>PowerPro RTL 级功耗实测数据已入库（2026-08-20）；UPF 步骤当前 Driver 项目不做</li>
+          <li>PowerPro RTL 级功耗实测数据已入库（2026-08-20），见第八章</li>
         </ul>
       </div>
       <a class="more" href="./faq.html">全部检查清单 →</a>
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="v">12</div><div class="k">Sheet 页面</div></div>
+      <div class="stat"><div class="v">12</div><div class="k">个章节（按学习顺序编号）</div></div>
       <div class="stat"><div class="v">39</div><div class="k">脚本条目（脚本字典收录）</div></div>
-      <div class="stat"><div class="v">9</div><div class="k">覆盖环节（环境 → 签核 → 功耗）</div></div>
-      <div class="stat"><div class="v">2026<em>-07-16</em></div><div class="k">文档建立（首次入库）</div></div>
+      <div class="stat"><div class="v">3</div><div class="k">LEC 必做节点（综合后 / APR 后 / ECO 后）</div></div>
+      <div class="stat"><div class="v">2026<em>-12-15</em></div><div class="k">最近更新</div></div>
     </div>
 
     <div class="section-title">章节索引 · 按学习顺序</div>
@@ -507,7 +507,7 @@
       <a class="chapter-card" href="./synthesis-upf.html">
         <div class="num">三</div>
         <div class="title">综合</div>
-        <div class="desc">DC / Genus 综合（UPF 步骤当前 Driver 项目不做）</div>
+        <div class="desc">DC / Genus 综合、don't touch 使用纪律、日志与报告检查</div>
       </a>
       <a class="chapter-card" href="./lec.html">
         <div class="num">四</div>
@@ -517,7 +517,7 @@
       <a class="chapter-card" href="./signoff-timing.html">
         <div class="num">五</div>
         <div class="title">APR SIGNOFF</div>
-        <div class="desc">Signoff 检查与交付、时序分析、流程依赖</div>
+        <div class="desc">交付 APR 前：版本一致性检查、release、落盘到 DataBase</div>
       </a>
       <a class="chapter-card" href="./pt-intro.html">
         <div class="num">六</div>
@@ -537,7 +537,7 @@
       <a class="chapter-card" href="./to-signoff.html">
         <div class="num">九</div>
         <div class="title">TO SIGNOFF</div>
-        <div class="desc">APR 完成后最终时序确认、五个 csv 各看什么</div>
+        <div class="desc">APR 全部改完后的终审：五个 csv 各看什么、IO buf type 确认</div>
       </a>
       <a class="chapter-card" href="./faq.html">
         <div class="num">十</div>
@@ -592,7 +592,7 @@
       ['lec', 'LEC 验证'],
       ['signoff-timing', 'APR SIGNOFF'],
       ['pt-intro', 'POSTPT'],
-      ['memory-power', 'PTPX'],
+      ['memory-power', 'Memory 与功耗'],
       ['powerpro', 'PowerPro'],
       ['to-signoff', 'TO SIGNOFF'],
     ];
@@ -691,8 +691,8 @@
       if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
     });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=13"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-17 19:43 -->
+<!-- ymzhu 2026-12-15 17:09 -->

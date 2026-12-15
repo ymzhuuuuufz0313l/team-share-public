@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <title>APR SIGNOFF · ASIC IP Synthesis &amp; Integration Flow 工具使用指南</title>
+  <title>APR SIGNOFF · 综合与集成签核流程手册</title>
   <script src="./js/marked.min.js"></script>
   <script src="./glossary.js"></script>
   <script src="./js/mermaid.min.js"></script>
@@ -375,7 +375,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 }
 </style>
   <script src="./search.js" defer></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
+  <link rel="stylesheet" href="./fx.css?v=11">
 </head>
 <body>
   <nav class="navbar">
@@ -487,8 +487,8 @@ cd /HV2M23/DataBase/Digital/Release/HV2M23_digital_top_to_APR
 
 各步骤的并行与串行关系如下：
 
-- CKF、nLint、lec_upf、DC/Genus 原则上可并行。
-- 为保证 signoff 的版本一致性检查，DC/Genus 需在 CKF、nLint 之后运行。
+- CKF、nLint、lec_upf 三者互不依赖，可以并行跑。
+- DC/Genus 必须等 CKF、nLint 都通过后再运行——RTL 检查没过就综合等于白跑，signoff 的版本一致性 check 也过不了。
 - Pre-PT 与 LEC 可并行。
 
 整体执行顺序：CKF + nLint（语法通过）→ DC → LEC 和 prePT → 逐个查看 report 确认无 error → DC / PT 均无 violation → 交付。
@@ -520,7 +520,7 @@ const chapters = [
   ['lec', 'LEC 验证'],
   ['signoff-timing', 'APR SIGNOFF'],
   ['pt-intro', 'POSTPT'],
-  ['memory-power', 'PTPX'],
+  ['memory-power', 'Memory 与功耗'],
   ['powerpro', 'PowerPro'],
   ['to-signoff', 'TO SIGNOFF'],
 ];
@@ -732,8 +732,8 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
 headings.forEach(h => observer.observe(h));
 </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=13"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-10-27 14:01 -->
+<!-- ymzhu 2026-12-15 17:09 -->
