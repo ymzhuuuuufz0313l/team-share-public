@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""make_anim_power_compare_hk11.py — v5（当代按源 SVG 末六行推导，2026-12-07 起 = 1207 代；v4 的 23 行/572 高/1117-1118
+"""make_anim_power_compare_hk11.py — v5（当代按源 SVG 末六行推导，2026-12-17 起 = 1217 代；v4 的 23 行/572 高/1117-1118
 高亮位置硬编码全部废除）
 
-power_compare_hk11（画布宽高从源 svg 根标签解析，当前 636×704；柱状对比表，
-静态版=images/svg/ 下同名 svg；行数 N_ROWS 从源行组 r0..rN 推导，当前 29 行，
-末六行为当代（1207）：r24~r26 短编码 3G/4G/4.46G（紫 #7c3aed 行底）、r27~r29
-长编码 3G/4G/4.46G（青绿 #0d7377 行底））规格：
+power_compare_hk11（画布宽高从源 svg 根标签解析，当前 636×858；柱状对比表，
+静态版=images/svg/ 下同名 svg；行数 N_ROWS 从源行组 r0..rN 推导，当前 36 行，
+末六行为当代（1217）：r30~r32 短编码 3G/4G/4.46G（紫 #7c3aed 行底）、r33~r35
+长编码 3G/4G/4.46G（青绿 #0d7377 行底）；1207 六行 2026-12-17 退为历史行、无行底）规格：
 - 入场（总长 ≤2.5s）：
   · 表头组 .head(0)
-  · 数据行 r0~r(N-1) .row，0.15s 起 0.09s 递进（29 行末行 0.15+0.09×28=2.67s ——
+  · 数据行 r0~r(N-1) .row，0.15s 起 0.09s 递进（36 行末行 0.15+0.09×35=3.30s ——
     条簇再 +0.12s 分层；行文字入场总长按 v4 契约放宽到行数推导值，不回退）
   · 每行数值条簇（bar rect + dot circle）再包一层 .row（行 delay+0.12s）
     = 先文字行、后数值条的分层入场
@@ -21,7 +21,7 @@ power_compare_hk11（画布宽高从源 svg 根标签解析，当前 636×704；
   · 行波 B（条簇慢波）：全部 N 行数值条簇（bar+dot）逐行包 .cellwave，
     自上而下相位 -0.1s/行递增、duration 4s——与组头 2.6s 永不锁相；
   · pulse ×6（错相位，全部落在当代六行，按行数推导 N-6..N-1）：短编码紫条 pulse-b3
-    （#7c3aed 辉光，-0.4/-1.2/-2.0s）；r26~r28 长编码青绿条 pulse-c7
+    （#7c3aed 辉光，-0.4/-1.2/-2.0s）；N-3..N-1 长编码青绿条 pulse-c7
     （#0d7377 辉光，-0.8/-1.6/-2.4s）；
   · 高亮行底呼吸带：1127 六行行底 rect（紫 3 + 青绿 3）各包 .purpband
     （3.6s，行间 -1.2s 错相，opacity 纯呼吸与颜色无关）；
@@ -223,7 +223,8 @@ def build():
         f"1127 短编码紫行应 r{N_ROWS-6}~r{N_ROWS-4}，实得 {purple_rows}"
     assert lc_rows == [N_ROWS - 3, N_ROWS - 2, N_ROWS - 1], \
         f"1127 长编码青绿行应 r{N_ROWS-3}~r{N_ROWS-1}，实得 {lc_rows}"
-    # 当代标签从数据层取（2026-12-01 起为 1201；此前 1127）——不写死，换代不再改本文件
+    # Current tag comes from the data layer (1217 since 2026-12-17; 1207 / 1201 / 1127 before):
+    # never hard-coded, so a generation switch does not need logic changes in this file.
     sys.path.insert(0, r"E:\project\HK1V11\GITHUB\PPT\back_ppt")
     _CUR_TAG = [str(r[0]) for r in __import__("power_compare_rows").ROWS_FULL if str(r[0]).startswith("HK1V11 (")][-1]
     _CUR_TAG = _CUR_TAG.split("(")[1].rstrip(")")
@@ -438,4 +439,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-12-07 20:14
+# ymzhu 2026-12-17 17:18
