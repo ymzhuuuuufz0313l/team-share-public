@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 """make_anim_power_compare_1v11_1v22_h1line.py — v4（Motion Kit v4，图② 动画版）
 
-power_compare_1v11_1v22_h1line（471×152，柱状对比表，静态版=images/ 下同名 svg；4 行：
-HV1V22 H1LINE 3G 8.69 / 4.46G 12.55（琥珀 #b45309）、HK1V11 H1LINE 3G 11.78 / 4.46G 17.76
-（深青 #0e7490），1127 代）。套路照 make_anim_power_compare_hk11.py（图① v4 kit）：
+power_compare_1v11_1v22_h1line（501×152，柱状对比表，静态版=images/svg/ 下同名 svg；4 行：
+HV1V22 H1LINE 3G 8.69 / 4.46G 12.55（琥珀 #b45309，1127 代，不变）、HK1V11 H1LINE 3G 10.70 / 4.46G 16.13
+（深青 #0e7490，1217 代——2026-12-17 换代，静态源重出；行数/结构不变，本脚本只读静态源、
+峰值行由静态源推导不写死）。套路照 make_anim_power_compare_hk11.py（图① v4 kit）：
 - 入场（总长 ≤1.1s，行少故步进更短）：
   · 表头组 .head(0)
   · 数据行 r0~r3 .row，0.15s 起 0.09s 递进（末行 0.42s）
@@ -17,7 +18,7 @@ HV1V22 H1LINE 3G 8.69 / 4.46G 12.55（琥珀 #b45309）、HK1V11 H1LINE 3G 11.78
   · 行波 B（条簇慢波）：4 行数值条簇（bar+dot）逐行包 .cellwave，自上而下相位递增
     0.1s/行（delay -0.1n，n=0..3）、duration 4s——自上而下的慢速行波扫过数值区；
     4s ≠ 组头 2.6s，两波永不锁相；
-  · pulse（峰值）：r3 HK1V11 4.46G 17.76（Normal 最大行）条簇+峰值三角包 .pulse-t
+  · pulse（峰值）：Normal 最大行（HK1V11 4.46G，由静态源推导）条簇+峰值三角包 .pulse-t
     （深青辉光，delay -0.8s 错相）
 - 铁律：源 SVG 只读；text 多重集 / svg 开标签 / 几何颜色零改动；纯 CSS 无 script；
   kit CSS §2 逐字嵌入；源背景 rect 保留（assert 保护）；源字体 <style> 原样保留
@@ -32,13 +33,23 @@ import re
 import os
 
 BASE = Path(r"E:\project\team-share-public\hk1v11-synthesis-postpt-practice")
-SRC = BASE / "images" / "power_compare_1v11_1v22_h1line.svg"
+SRC = BASE / "images" / "svg" / "power_compare_1v11_1v22_h1line.svg"
 OUT = BASE / "images" / "anim" / "power_compare_1v11_1v22_h1line.svg"
 N_ROWS = 4           # 1V22 3G/4.46G + 1V11 3G/4.46G
-# 峰值 pulse 行：Normal 最大行 = r3 HK1V11 H1LINE 4.46G 17.76
-PEAK_ROW = 3
 # 组头 cellwave 相位：HV1V22（r0/r1）= 0s，HK1V11（r2/r3）= 1.2s
 GROUP_PHASE = {0: 0.0, 1: 0.0, 2: 1.2, 3: 1.2}
+
+
+def peak_row_of(lines, row_spans, n_rows):
+    """峰值 pulse 行 = Normal 文本（行组最后一个 <text>）最大的数据行；只读静态源，不写死行号。"""
+    best, best_v = 0, None
+    for n in range(n_rows):
+        ro, rc = row_spans[n]
+        tl = [s for s in lines[ro + 1:rc] if s.strip().startswith("<text")]
+        v = float(re.search(r">([^<]+)</text>", tl[-1]).group(1))
+        if best_v is None or v > best_v:
+            best, best_v = n, v
+    return best
 
 # MOTION_KIT.md §2 — Motion Kit CSS v4（逐字嵌入，不增删类；与 canonical 站一致）
 KIT_CSS = "\n".join([
@@ -134,7 +145,7 @@ def build():
     in_g_close = find(lambda s: s.strip() == "</g>", in_g + 1)
     grid_g = find(lambda s: s.strip() == '<g stroke="#ddd6c8" stroke-width="1">')
     grid_g_close = find(lambda s: s.strip() == "</g>", grid_g + 1)
-    # 峰值三角（表末独立 path，Normal 最大行 = r3）
+    # 峰值三角（表末独立 path，Normal 最大行——行号由静态源推导）
     tri_i = find(lambda s: s.strip().startswith("<path d=") and " Z" in s)
 
     row_spans = {}  # n -> (open_idx, close_idx)
@@ -155,6 +166,7 @@ def build():
                  row_spans[n - 1][1] + 1 if n else in_g_close + 1)
         row_spans[n] = (o, group_close(o))
     assert row_spans[N_ROWS - 1][1] < tri_i < grid_g, "峰值三角应位于行组之后、网格组之前"
+    PEAK_ROW = peak_row_of(lines, row_spans, N_ROWS)
 
     # ---- 组装 ----
     o = []
@@ -168,7 +180,7 @@ def build():
     o.append("</g>")
 
     # 数据行：行组 .row(0.15+0.09n)；数值条簇内层 .row(+0.12) 再包 .cellwave 条簇慢波
-    # （duration 4s，delay -0.1n 自上而下递增）；r3 峰值簇在 cellwave 内再加 .pulse-t；
+    # （duration 4s，delay -0.1n 自上而下递增）；峰值行（静态源推导）条簇在 cellwave 内再加 .pulse-t；
     # 行尾 CHIP/Case 组头标签包 .cellwave（HV1V22=0s / HK1V11=1.2s）
     for n in range(N_ROWS):
         ro, rc = row_spans[n]
@@ -196,7 +208,7 @@ def build():
         o.extend(header_wave(blk[ce + 1:]))
         o.append("</g>")
 
-    # 行组与网格之间的峰值三角：包 .pulse-t（与 r3 簇同色同错相）
+    # 行组与网格之间的峰值三角：包 .pulse-t（与峰值行簇同色同错相）
     o.append('<g class="pulse-t" style="animation-delay:-0.8s">')
     o.append(lines[tri_i])
     o.append("</g>")
@@ -274,7 +286,7 @@ def main():
     rows_g = len(re.findall(r'class="r\d+ row"', data))
     assert rows_g == N_ROWS, f"数据行应 {N_ROWS} 行，实得 {rows_g}"
     pulses = len(re.findall(r'class="pulse-t"', data))
-    assert pulses == 2, f"峰值 pulse-t 应 2 处（r3 条簇 + 峰值三角），实得 {pulses}"
+    assert pulses == 2, f"峰值 pulse-t 应 2 处（峰值行条簇 + 峰值三角），实得 {pulses}"
     print("[make_anim_power_compare_1v11_1v22_h1line v4]",
           "row_g=", rows_g,
           "cellwave=", data.count('class="cellwave"'),
@@ -293,4 +305,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-11-30 09:55
+# ymzhu 2026-12-17 18:03

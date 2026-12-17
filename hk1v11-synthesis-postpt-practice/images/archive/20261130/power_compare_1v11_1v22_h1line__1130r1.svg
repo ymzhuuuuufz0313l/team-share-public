@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="501" height="152" viewBox="0 0 501 152">
+<style><![CDATA[
+text{font-family:ui-monospace,Consolas,monospace,"Microsoft YaHei",sans-serif;font-size:11px;}
+.r0{}
+.b0{}
+.d0{}
+.r1{}
+.b1{}
+.d1{}
+.r2{}
+.b2{}
+.d2{}
+.r3{}
+.b3{}
+.d3{}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+]]></style>
+<rect x="0" y="0" width="501" height="152" fill="#ffffff"/>
+<g class="in">
+<rect x="0" y="0" width="501" height="30" fill="#1c2534"/>
+<text x="10" y="15.0" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">PowerPro 功耗对比 — 1V11 vs 1V22 · Pattern: H1LINE</text>
+<rect class="sweep" x="0" y="29" width="501" height="2" fill="#b45309"/>
+<rect x="0" y="30" width="501" height="26" fill="#1c2534"/>
+<text x="10" y="43.0" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">CHIP/Case</text>
+<text x="144" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Run 代</text>
+<text x="212" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Clk Freq</text>
+<text x="274" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Process</text>
+<text x="330" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Area</text>
+<text x="374" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Lane</text>
+<text x="491" y="43.0" text-anchor="end" dominant-baseline="central" fill="#f4f1ea" font-weight="bold">Total Power (mW)</text>
+</g>
+<g class="r0">
+<rect x="0" y="56" width="501" height="22" fill="#b45309" fill-opacity="0.15"/>
+<rect class="bar b0" x="386" y="60" width="10" height="14" rx="2" fill="#b45309" fill-opacity="0.85"/>
+<circle class="dot d0" cx="396" cy="67" r="2.5" fill="#b45309"/>
+<text x="10" y="67.0" dominant-baseline="central" fill="#1c2534" font-weight="bold">HV1V22 H1LINE</text>
+<text x="144" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1127</text>
+<text x="212" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">3G</text>
+<text x="274" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">145</text>
+<text x="330" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">162475</text>
+<text x="374" y="67.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1L</text>
+<text x="491" y="67.0" text-anchor="end" dominant-baseline="central" fill="#b45309" font-weight="bold">8.69</text>
+</g>
+<g class="r1">
+<rect x="0" y="78" width="501" height="22" fill="#b45309" fill-opacity="0.15"/>
+<rect class="bar b1" x="386" y="82" width="15" height="14" rx="2" fill="#b45309" fill-opacity="0.85"/>
+<circle class="dot d1" cx="401" cy="89" r="2.5" fill="#b45309"/>
+<text x="10" y="89.0" dominant-baseline="central" fill="#1c2534" font-weight="bold">HV1V22 H1LINE</text>
+<text x="144" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1127</text>
+<text x="212" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">4.46G</text>
+<text x="274" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">145</text>
+<text x="330" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">162475</text>
+<text x="374" y="89.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1L</text>
+<text x="491" y="89.0" text-anchor="end" dominant-baseline="central" fill="#b45309" font-weight="bold">12.55</text>
+</g>
+<g class="r2">
+<rect x="0" y="100" width="501" height="22" fill="#0e7490" fill-opacity="0.15"/>
+<rect class="bar b2" x="386" y="104" width="14" height="14" rx="2" fill="#0e7490" fill-opacity="0.85"/>
+<circle class="dot d2" cx="400" cy="111" r="2.5" fill="#0e7490"/>
+<text x="10" y="111.0" dominant-baseline="central" fill="#1c2534" font-weight="bold">HK1V11 H1LINE</text>
+<text x="144" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1127</text>
+<text x="212" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">3G</text>
+<text x="274" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">145</text>
+<text x="330" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">297037</text>
+<text x="374" y="111.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1L</text>
+<text x="491" y="111.0" text-anchor="end" dominant-baseline="central" fill="#0e7490" font-weight="bold">11.78</text>
+</g>
+<g class="r3">
+<rect x="0" y="122" width="501" height="22" fill="#0e7490" fill-opacity="0.15"/>
+<rect class="bar b3" x="386" y="126" width="21" height="14" rx="2" fill="#0e7490" fill-opacity="0.85"/>
+<circle class="dot d3" cx="407" cy="133" r="2.5" fill="#0e7490"/>
+<text x="10" y="133.0" dominant-baseline="central" fill="#1c2534" font-weight="bold">HK1V11 H1LINE</text>
+<text x="144" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1127</text>
+<text x="212" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">4.46G</text>
+<text x="274" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">145</text>
+<text x="330" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">297037</text>
+<text x="374" y="133.0" text-anchor="end" dominant-baseline="central" fill="#1c2534">1L</text>
+<text x="491" y="133.0" text-anchor="end" dominant-baseline="central" fill="#0e7490" font-weight="bold">17.76</text>
+</g>
+<path d="M495 136 L501 136 L498 130 Z" fill="#0e7490"/>
+<g stroke="#ddd6c8" stroke-width="1">
+<line x1="0" y1="30" x2="0" y2="151"/>
+<line x1="0" y1="30" x2="0" y2="151"/>
+<line x1="99" y1="30" x2="99" y2="151"/>
+<line x1="154" y1="30" x2="154" y2="151"/>
+<line x1="222" y1="30" x2="222" y2="151"/>
+<line x1="284" y1="30" x2="284" y2="151"/>
+<line x1="340" y1="30" x2="340" y2="151"/>
+<line x1="384" y1="30" x2="384" y2="151"/>
+<line x1="0" y1="30" x2="501" y2="30"/>
+<line x1="0" y1="56" x2="501" y2="56"/>
+<line x1="0" y1="78" x2="501" y2="78"/>
+<line x1="0" y1="100" x2="501" y2="100"/>
+<line x1="0" y1="122" x2="501" y2="122"/>
+<line x1="0" y1="144" x2="501" y2="144"/>
+</g>
+<rect x="0.5" y="0.5" width="500" height="151" fill="none" stroke="#ddd6c8" stroke-width="1"/>
+</svg>

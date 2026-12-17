@@ -1,6 +1,6 @@
 # images/archive/ — 图版快照与重复对账
 
-> 规则：图**永不删除**；主名 = 当前采纳版；被替换/发布过的版本快照进 `<采纳日期>/`（PNG 只进日期夹）。
+> 规则（2026-11-30 ymzhu 拍板改版）：图**永不删除**；当前生效版全集分三目录 `images/svg/` `images/anim/` `images/png/`（不论图是哪天做的）；被替换的旧版整套进 `archive/<旧版内容日>/`——日期是**被替换那一版自己的内容日**，不是归档动作日；新图永远在主名位不进 archive；零引用的孤儿件进 `archive/<清理日>/orphan/`；本目录只增不改不删（要当前版就复制走，不搬原件）。
 > 本文件由 `images/tools/archive_snapshot.py` 在生成器收尾时自动维护「快照登记」表；
 > 「同 md5 快照对账」由 2026-11-17 审计 A6-2 补入（人工核对，结论见下）。
 
@@ -76,3 +76,42 @@
 | 20261127 | `power_compare_1127.png` | `138676045437ef3928850bb1eb60f7d7` | 350647 B | 图③ 1127 长短编码×图案 18 行站点 PNG 快照，重出图前旧版（保留仅作追溯；对应主名 images/power_compare_1127.svg） |
 | 20261127 | `power_compare_1127_178285cc.png` | `178285cc9f4a9957bbafe564eacee428` | 353191 B | 图③ 站点 PNG 指纹后缀副本，重出图后当前版（与 GITHUB/PPT/back_ppt/power_compare_1127.png 同 md5；列头改 Total Power (mW)、PNG 配色对齐 token）2026-11-30 |
 | 20261127 | `power_compare_1v11_1v22_h1line_77c4c1ff.png` | `77c4c1ff96366992c7d79f81e83103f8` | 71970 B | 图② 站点 PNG 指纹后缀副本（对应主名 images/power_compare_1v11_1v22_h1line.svg；2026-11-30 归档的指纹快照） |
+| 20261127 | `power_compare_hk11__1127r1.svg` | `918754929612198605ccb25660a63155` | 37222 B | 2026-11-30 换 1130 数据前快照（1127 代版） |
+| 20261127 | `power_compare_hk11__1127r1_anim.svg` | `bc21408a3af4314b5d31ff65862ab108` | 47872 B | 2026-11-30 换 1130 数据前快照（1127 代版） |
+| 20261127 | `power_compare_1127__1127r1.svg` | `27b60580d04ed93dc4da35ff31585bbd` | 22905 B | 2026-11-30 换 1130 数据前快照（1127 代版） |
+| 20261127 | `power_compare_1127__1127r1_anim.svg` | `73a024e22c917345acf7aae9c708ddb3` | 29759 B | 2026-11-30 换 1130 数据前快照（1127 代版） |
+
+## 三、orphan 归档登记（2026-11-30 目录迁移：`images/` 顶层清空，零引用件保留不删）
+
+| 日期 | 文件 | md5 | 字节数 | 说明 |
+|---|---|---|---|---|
+| 20261130 | `orphan/power_1117_3tier.png` | `308b1ad9fb7971b266935a53cf8ea9e3` | 66574 B | 原在 `images/` 顶层，全站 html 零引用，迁移时归档保留 |
+| 20261130 | `orphan/power_1117_3tier.svg` | `49332e83da7adc378bf351d8468287a3` | 5232 B | 原在 `images/` 顶层，全站 html 零引用，迁移时归档保留 |
+| 20261130 | `orphan/power_compare_hk11_slim.png` | `44228801e7ddd88e1b43aae3314f075a` | 210250 B | 原在 `images/` 顶层，全站 html 零引用，迁移时归档保留 |
+| 20261130 | `orphan/power_compare_hk11_slim.svg` | `f5daf5f7e5d53254c6b624cc75c3cb31` | 19584 B | 原在 `images/` 顶层，全站 html 零引用，迁移时归档保留 |
+
+<!-- ymzhu 2026-11-30 18:00 -->
+
+## 四、`png_preview/` 旧预览归档登记（2026-11-30 目录迁移：该目录违反"PNG 只进 png/ 或 archive/"，整体归档，目录删除）
+
+| 日期 | 文件 | md5 | 字节数 | 说明 |
+|---|---|---|---|---|
+| 20261130 | `preview/power_1117_3tier.png` | `44a11b97c8b306b372fb7d11bb27e71b` | 66693 B | 与 orphan/ 同图异 md5 的旧版 |
+| 20261130 | `preview/power_compare_hk11.png` | `acc07e1022c8f1b90a787730592f299c` | 301489 B | 29 行旧版全表 |
+| 20261130 | `preview/power_composition_donut_1v11_1v22.png` | `b5f1c774b91898e4de972a04ff30a417` | 302109 B | canon2 旧版 |
+| 20261130 | `preview/power_composition_donut_1v11_1v22_3g.png` | `60bb7b4805d2b22c6c5852233fe98303` | 291512 B | 11-17 旧版预览 |
+| 20261130 | `preview/power_module_compare_1v11_1v22.png` | `1d769422cb19f2b546476c76ab245859` | 210306 B | 11-17 旧版预览 |
+| 20261130 | `preview/power_module_compare_1v11_1v22_3g.png` | `48259d5a4942128f09323e3e561090f4` | 210953 B | 11-17 旧版预览 |
+
+| 20261130 | `power_compare_hk11__1130r1.svg` | `72e8e4c71e4a40f250a32735c9df4f0e` | 38487 B | 2026-12-01 换 1201 数据前快照（1130 代 30 行版：V22 1027 组三行 + 1127 六行） |
+| 20261130 | `power_compare_hk11__1130r1_anim.svg` | `c7ce38fbf56fe38e97c6078048316daa` | 49353 B | 同上，动画版 |
+| 20261130 | `power_compare_hk11__1130r1.png` | `c0b4e0de044496d0ffc85861a89e903f` | 402354 B | 同上，PIL 版 PNG |
+| 20261207 | `power_compare_hk11_1207r1.svg` | `bf1b7f82b808bf49310af20637126971` | 38484 B | 2026-12-17 换 1217 数据前快照（1207 代 30 行版：末六行为 1207 当代紫/青绿高亮，Area 311772）；被 36 行 1217 版替换 |
+| 20261207 | `power_compare_hk11_1207r1_anim.svg` | `8143a6f10a88d4961a16189a5d570f94` | 49020 B | 同上，动画版（make_anim v5 由 1207 版静态源派生） |
+| 20261207 | `power_compare_hk11_1207r1.png` | `65c61dac8a5677fef28bcc8493713a72` | 397568 B | 同上，PIL 版 PNG（gen_power_compare_hk11_site.py，2489×2865，S=4） |
+| 20261130 | `power_compare_1127__1130r1.svg` | `4d135cfdefcdf58089d5554d17303768` | 22905 B | 2026-12-17 换 1217 数据前快照（图③ 1127 代 18 行版：Run 代 1127 / Area 297037，2026-11-30 采纳）。被替换的是工作区版：4.46G 两行 NORMAL 已是 1130 run 值 24.79/37.46、其余 NORMAL 四行仍为 1126 run 值，与 HEAD 84037ec 及 20261127/…__1127r1 均不同；被 24 行 1217 版替换 |
+| 20261130 | `power_compare_1127__1130r1_anim.svg` | `53010fb1258126a64f6763ddab8393c8` | 29759 B | 同上，动画版（由上述工作区静态源派生，make_anim v4） |
+| 20261130 | `power_compare_1127__1130r1.png` | `52cc02a240c6e0171739d04bcd56a0fd` | 354117 B | 同上，PIL 版 PNG（gen_power_compare_1127_site.py，2217×1897，S=4；与 GITHUB/PPT/back_ppt/power_compare_1127.png 同 md5） |
+| 20261130 | `power_compare_1v11_1v22_h1line__1130r1.svg` | `2db3ca97aa822eb8679138d2d458e900` | 6256 B | 2026-12-17 换 1217 数据前快照（图② 1127 代版 4 行：HK1V11 H1LINE Run 1127 / Area 297037 / 11.78 / 17.76，HV1V22 两行 8.69 / 12.55）；被 1217 版替换（HK1V11 两行 10.70 / 16.13，Area 311772，HV1V22 两行不变） |
+| 20261130 | `power_compare_1v11_1v22_h1line__1130r1_anim.svg` | `d16f7525bc28a60586309c936f8f1c17` | 9684 B | 同上，动画版（由上述静态源派生，make_anim v4） |
+| 20261130 | `power_compare_1v11_1v22_h1line_77c4c1ff.png`（位于 `20261127/`，同 md5 复用） | `77c4c1ff96366992c7d79f81e83103f8` | 71970 B | 图② 1127 代版 PNG（被 1217 版替换；原主名 images/png/power_compare_1v11_1v22_h1line.png）。与 20261127/ 既有指纹快照同 md5，archive_snapshot 去重复用、未重复拷贝——20261130/ 夹内本图无独立 PNG 件，即指此复用件 |

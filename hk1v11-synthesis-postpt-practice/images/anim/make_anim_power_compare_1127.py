@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""make_anim_power_compare_1127.py — 图③ 1127 长短编码 × 测试图案 动画版（Motion Kit v4）。
+"""make_anim_power_compare_1127.py — 图③ HK1V11 长短编码 × 测试图案 动画版（Motion Kit v4）。
 
-power_compare_1127（532×478，静态版 = images/ 下同名 svg；18 行 = 短编码 9 + 长编码 9，
-行名 HK1V11 × 四 pattern，NORMAL = 原测试模式为表格末 9px 灰字脚注）规格：
-- 入场（两段递进，总长 ≈2.5s）：
+图 id「power_compare_1127」是历史名；静态源自 2026-12-17 起为 1217 代（24 行 = 短编码 12 + 长编码 12，
+Run 代 1217 / Area 311772；同名换代，先例 power_compare_hk11）。本脚本只依赖静态源：行数由常量给出，
+峰值行与其辉光色一律从静态源读出（不写死行号 / 数值 / 颜色）。
+
+power_compare_1127（554×610，静态版 = images/svg/ 下同名 svg；行名 HK1V11 × 四 pattern，
+NORMAL = 原测试模式为表格末 9px 灰字脚注）规格：
+- 入场（两段递进，总长 ≈2.8s；18 行版为 2.54s）：
   · 表头组 .head(0)
-  · 短编码 9 行 r0~r8 .row，0.15s 起 0.09s 递进（末行 0.87s）；
-    长编码 9 行 r9~r17 第二段，1.15s 起 0.09s 递进（末行 1.87s）——先短后长两段递进
+  · 短编码 12 行 r0~r11 .row，0.15s 起 0.09s 递进（末行 1.14s）；
+    长编码 12 行 r12~r23 第二段，1.15s 起 0.09s 递进（末行 2.14s）——先短后长两段递进
   · 每行数值条簇（bar rect + dot circle）再包一层 .row（行 delay+0.12s）
-    = 先文字行、后数值条的分层入场；末簇 1.87+0.12+0.55 ≈ 2.54s
-  · 峰值三角 path（r14 峰值行 36.66 mW）包 .fade(2.0s) 后入
+    = 先文字行、后数值条的分层入场；末簇 2.14+0.12+0.55 ≈ 2.81s
+  · 峰值三角 path（全表 Total Power 最大行；1217 代为长编码 4.46G NORMAL）包 .fade(2.0s) 后入
   · 网格线组 .fade(0.05)
 - 稳态（3 族）：
   · 编码组头 cellwave：每行「短编码/长编码」文字（x=117）包 .cellwave（2.6s 呼吸），
     短编码组 phase 0s、长编码组 phase 1.2s 错相；
-  · 条簇慢波：18 行数值条簇（bar+dot）逐行包 .cellwave duration 4s、
+  · 条簇慢波：24 行数值条簇（bar+dot）逐行包 .cellwave duration 4s、
     相位 -0.1s/行自上而下递增 —— 4s ≠ 2.6s 两波永不锁相；
-  · 峰值 pulse：r14（长编码 4.46G NORMAL 36.66，紫 #7c3aed）条簇 pulse-p 辉光（-1.2s）。
+  · 峰值 pulse：全表最大行条簇 pulse-p 辉光（-1.2s），辉光色 = 该行条色 token（由静态源读出）。
 - 铁律：源 SVG 只读；text 多重集 / svg 开标签 / 几何颜色零改动；纯 CSS 无 script；
   kit CSS §2 逐字嵌入；源字体 <style> 原样保留（reduced-motion 守卫只留 kit 一块）；
   确定性幂等（只依赖源 SVG）。
@@ -30,18 +34,33 @@ import re
 import os
 
 BASE = Path(r"E:\project\team-share-public\hk1v11-synthesis-postpt-practice")
-SRC = BASE / "images" / "power_compare_1127.svg"
+SRC = BASE / "images" / "svg" / "power_compare_1127.svg"
 OUT = BASE / "images" / "anim" / "power_compare_1127.svg"
-N_ROWS = 18          # 静态源 = 18 行（短编码 9 + 长编码 9）
-N_SHORT = 9          # 短编码段行数（r0~r8）
+N_ROWS = 24          # 静态源 = 24 行（短编码 12 + 长编码 12；2026-12-17 起 1217 代）
+N_SHORT = 12         # 短编码段行数（r0~r11）
 
-# 元素级动效：峰值行紫色辉光脉冲（r14 长 4.46G NORMAL #7c3aed——配色按「编码 × 速率」，
-# ymzhu 2026-11-27 定稿；与 kit 琥珀/深青/蓝 pulse 同族错相）
-MOTION_CSS = "\n".join([
-    ".pulse-p{transform-box:fill-box;transform-origin:center;animation:pulseP 2.8s ease-in-out infinite}",
-    "@keyframes pulseP{0%,100%{opacity:1;filter:drop-shadow(0 0 0 rgba(124,58,237,0))}"
-    "50%{opacity:.8;filter:drop-shadow(0 0 10px rgba(124,58,237,.75))}}",
-])
+
+def motion_css(rgb):
+    """元素级动效：峰值行辉光脉冲。辉光色 = 峰值行条色 token（静态源读出的 #rrggbb → rgb），
+    配色按「编码 × 速率」（ymzhu 2026-11-27 定稿；与 kit 琥珀/深青/蓝 pulse 同族错相）。"""
+    c = "%d,%d,%d" % tuple(rgb)
+    return "\n".join([
+        ".pulse-p{transform-box:fill-box;transform-origin:center;animation:pulseP 2.8s ease-in-out infinite}",
+        "@keyframes pulseP{0%,100%{opacity:1;filter:drop-shadow(0 0 0 rgba(" + c + ",0))}"
+        "50%{opacity:.8;filter:drop-shadow(0 0 10px rgba(" + c + ",.75))}}",
+    ])
+
+
+def peak_row_of(lines, row_spans, n_rows):
+    """峰值行 = Total Power 文本（行组最后一个 <text>）最大的数据行；只读静态源，不写死行号。"""
+    best, best_v = 0, None
+    for n in range(n_rows):
+        ro, rc = row_spans[n]
+        tl = [s for s in lines[ro + 1:rc] if s.strip().startswith("<text")]
+        v = float(re.search(r">([^<]+)</text>", tl[-1]).group(1))
+        if best_v is None or v > best_v:
+            best, best_v = n, v
+    return best
 
 # MOTION_KIT.md §2 — Motion Kit CSS v4（逐字嵌入，不增删类；与 canonical 站一致）
 KIT_CSS = "\n".join([
@@ -75,10 +94,6 @@ KIT_CSS = "\n".join([
     "@keyframes stepLit{0%,16%{filter:drop-shadow(0 0 9px rgba(29,78,216,.85))}24%,92%{filter:drop-shadow(0 0 0 rgba(29,78,216,0))}100%{filter:drop-shadow(0 0 9px rgba(29,78,216,.85))}}",
     "@media (prefers-reduced-motion:reduce){*{animation:none!important}.row,.head,.fade{opacity:1!important}.flowdot,.flowtail,.sweepband{display:none!important}}",
 ])
-
-# 峰值行 = 长编码 4.46G NORMAL（36.66 mW，全表最大）→ r14（紫色，编码×速率配色）
-PEAK_ROW = 14
-
 
 def row_delay(n):
     """两段递进入场 delay：短编码 0.15s 起，长编码 1.15s 起，段内均 0.09s 递进。"""
@@ -161,12 +176,17 @@ def build():
                  row_spans[n - 1][1] + 1 if n else in_g_close + 1)
         row_spans[n] = (o, group_close(o))
     assert row_spans[N_ROWS - 1][1] < grid_g, "行组应全部位于网格组之前"
+    # 峰值行与辉光色：从静态源推导（全表 Total Power 最大行；辉光色 = 该行 bar 的 fill token）
+    PEAK_ROW = peak_row_of(lines, row_spans, N_ROWS)
+    _bar = lines[find_in(lines, lambda s: 'class="bar b%d"' % PEAK_ROW in s)]
+    _hex = re.search(r'fill="#([0-9a-f]{6})"', _bar).group(1)
+    GLOW = tuple(int(_hex[k:k + 2], 16) for k in (0, 2, 4))
 
     # ---- 组装 ----
     o = []
     o.extend(lines[0:style_close + 1])                      # <svg> + 源字体/遗留 class <style>（原样）
     o.append("<style>\n" + KIT_CSS + "\n</style>")          # kit CSS §2 逐字
-    o.append("<style>\n" + MOTION_CSS + "\n</style>")      # 元素级动效（仅动画产物）
+    o.append("<style>\n" + motion_css(GLOW) + "\n</style>")  # 元素级动效（仅动画产物）
     o.extend(lines[style_close + 1:bg_i + 1])               # 背景 rect（无 defs，源本无 defs）
 
     # 表头 .head(0)
@@ -175,7 +195,7 @@ def build():
     o.append("</g>")
 
     # 数据行：两段递进 .row；数值条簇内层 .row(+0.12) 再包 .cellwave 条簇慢波
-    # （duration 4s，delay -0.1n 自上而下递增）；r14 峰值簇在 cellwave 内加 pulse-n；
+    # （duration 4s，delay -0.1n 自上而下递增）；峰值行（静态源推导）条簇在 cellwave 内加 pulse-p；
     # 每行「短编码/长编码」文字包 .cellwave（短=0s / 长=1.2s 错相）
     for n in range(N_ROWS):
         ro, rc = row_spans[n]
@@ -187,7 +207,7 @@ def build():
         assert blk[cs].strip().startswith("<rect") and blk[ce].strip().startswith("<circle")
         o.extend(blk[:cs])                                  # 行底色带 + 行首文字区（原样）
         o.append(f'<g class="row" style="animation-delay:{d + 0.12:.2f}s">')
-        # 条簇行波：整表 18 行连续慢波（4s，相位 -0.1s/行递增）
+        # 条簇行波：整表连续慢波（4s，相位 -0.1s/行递增）
         ph = -0.1 * n
         ph_s = f"{ph:g}" if ph else "0"
         o.append(f'<g class="cellwave" style="animation-duration:4s;animation-delay:{ph_s}s">')
@@ -322,4 +342,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-11-30 09:55
+# ymzhu 2026-12-17 18:02
