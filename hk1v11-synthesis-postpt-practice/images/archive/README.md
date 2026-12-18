@@ -115,3 +115,12 @@
 | 20261130 | `power_compare_1v11_1v22_h1line__1130r1.svg` | `2db3ca97aa822eb8679138d2d458e900` | 6256 B | 2026-12-17 换 1217 数据前快照（图② 1127 代版 4 行：HK1V11 H1LINE Run 1127 / Area 297037 / 11.78 / 17.76，HV1V22 两行 8.69 / 12.55）；被 1217 版替换（HK1V11 两行 10.70 / 16.13，Area 311772，HV1V22 两行不变） |
 | 20261130 | `power_compare_1v11_1v22_h1line__1130r1_anim.svg` | `d16f7525bc28a60586309c936f8f1c17` | 9684 B | 同上，动画版（由上述静态源派生，make_anim v4） |
 | 20261130 | `power_compare_1v11_1v22_h1line_77c4c1ff.png`（位于 `20261127/`，同 md5 复用） | `77c4c1ff96366992c7d79f81e83103f8` | 71970 B | 图② 1127 代版 PNG（被 1217 版替换；原主名 images/png/power_compare_1v11_1v22_h1line.png）。与 20261127/ 既有指纹快照同 md5，archive_snapshot 去重复用、未重复拷贝——20261130/ 夹内本图无独立 PNG 件，即指此复用件 |
+| 20261217 | `power_compare_hk11_1217r1.svg` | `45929f39b08e984edf4a21de4e69af9a` | 45250 B | 2026-12-18 换 Area 325881 前快照（Area 标 311772；36 行 1217 代版：末六行为 1217 当代高亮，1217 六行 Area 沿用 1207 的 311772） |
+| 20261217 | `power_compare_hk11_1217r1_anim.svg` | `45419f3f751f7239d7bbfece4aba6519` | 56762 B | 同上，动画版（make_anim 由上述静态源派生） |
+| 20261217 | `power_compare_hk11_1217r1.png` | `d6135bc44cd8ea69e15ed7290fa1a21b` | 465605 B | 同上，PIL 版 PNG（gen_power_compare_hk11_site.py，2489×3393，S=4） |
+| 20261217 | `power_compare_1127_1217r1.svg` | `2460c11a009cd4511ea5e7f42c61eff8` | 29764 B | 2026-12-18 换 Area 325881 前快照（Area 标 311772；图③ 1217 代 24 行版：Run 代 1217，Area 沿用 1207 的 311772） |
+| 20261217 | `power_compare_1127_1217r1_anim.svg` | `44d9d6562bb6f2a203d7b7253919ad53` | 37916 B | 同上，动画版（make_anim 由上述静态源派生） |
+| 20261217 | `power_compare_1127_1217r1.png` | `447ee96de1a4472962b7d4b961ba3d85` | 406955 B | 同上，PIL 版 PNG（gen_power_compare_1127_site.py，2217×2425，S=4） |
+| 20261217 | `power_compare_1v11_1v22_h1line_1217r1.svg` | `4b0099da486f6dc1ff79454ffae919d5` | 6255 B | 2026-12-18 换 Area 325881 前快照（Area 标 311772；图② 1217 代版 4 行：HK1V11 H1LINE 两行 Run 1217 / Area 311772，HV1V22 两行不变） |
+| 20261217 | `power_compare_1v11_1v22_h1line_1217r1_anim.svg` | `1cf2c5ce71d337312acb9fc6f002c213` | 9683 B | 同上，动画版（make_anim 由上述静态源派生） |
+| 20261217 | `power_compare_1v11_1v22_h1line_1217r1.png` | `1eafa76ad6d1ccbba29d359ff502b787` | 68890 B | 同上，PIL 版 PNG（gen_power_compare_h1line_site.py，2005×577，S=4） |

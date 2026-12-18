@@ -3,7 +3,8 @@
 """make_anim_power_compare_1127.py — 图③ HK1V11 长短编码 × 测试图案 动画版（Motion Kit v4）。
 
 图 id「power_compare_1127」是历史名；静态源自 2026-12-17 起为 1217 代（24 行 = 短编码 12 + 长编码 12，
-Run 代 1217 / Area 311772；同名换代，先例 power_compare_hk11）。本脚本只依赖静态源：行数由常量给出，
+Run 代 1217 / Area 325881（ymzhu 2026-12-18 给出 1217 代面积，替换沿用 1207 的 311772）；同名换代，
+先例 power_compare_hk11）。本脚本只依赖静态源：行数由常量给出，
 峰值行与其辉光色一律从静态源读出（不写死行号 / 数值 / 颜色）。
 
 power_compare_1127（554×610，静态版 = images/svg/ 下同名 svg；行名 HK1V11 × 四 pattern，
@@ -342,4 +343,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-12-17 18:02
+# ymzhu 2026-12-18 09:59
