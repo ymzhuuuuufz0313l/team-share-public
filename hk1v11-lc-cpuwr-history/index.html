@@ -440,7 +440,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="v">11</div><div class="k">章节页面</div></div>
+      <div class="stat"><div class="v">13</div><div class="k">章节页面</div></div>
       <div class="stat"><div class="v">49</div><div class="k">归档版本（0612 → 1106v4）</div></div>
       <div class="stat"><div class="v">3</div><div class="k">道验收关（iverilog / review / trace）</div></div>
       <div class="stat"><div class="v">06-15</div><div class="k">归档体系建立</div></div>
@@ -460,6 +460,7 @@
       <a class="chapter-card" href="./sync-1106.html"><div class="num">10</div><div class="title">1106 服务器同步 → 1106v1</div><div class="desc">1106 服务器回传包批准覆盖 + 三件套升 1106v1：SMART_CS 恒直出 / VPS_EN_0 新端口 / khead 消费链 [2:0] 收窄 / env_cfg 19 hunk（10 corner 验证收敛）</div></a>
       <a class="chapter-card" href="./sync-1106v2.html"><div class="num">11</div><div class="title">1106v2 · 20261106 全链更新<span class="star">最新</span></div><div class="desc">20261106 新表全链更新（四字段迁址 + unlock reset 6 组迁 RSTN + env 追平；双盲审→交叉验证→RTL 三关，NO57）+ <strong>1106v3 用户 review 修复</strong>：VPS_EN_0 输出口归属迁 LC_REG_MAPPING（地址规则；全库排查唯一违规；三关全过，NO58）+ <strong>1106v4 复位修复</strong>：PORSD 写门控漏改（直写绕 chksum 门控 + update_en_a 回填移除；三路盲审四维度全过，NO59）</div></a>
       <a class="chapter-card" href="./reset-spec.html"><div class="num">12</div><div class="title">复位规格 · 20261106</div><div class="desc">用户补充复位规格三条落地：unlock reset 例外 13 组全 RSTN / I2C_EN=1 全免 / PORSD 不受 password&amp;checksum 保护 / password error reset 例外地址段（1106v2）</div></a>
+      <a class="chapter-card" href="./ngunlock.html"><div class="num">13</div><div class="title">NG Unlock 专题图解<span class="star">提案</span></div><div class="desc">现行 1216v1 旧 one-shot 两图 vs 2026-12-18 提案：只报错不直写、sticky NG_UNLOCK_ERR、reset owner 建议（提案未上线，4 张原图）</div></a>
     </div>
 
     <div class="footer">SHARED FROM TEAM KNOWLEDGE BASE</div>
@@ -537,8 +538,8 @@
       if (e.key === 'Escape') document.querySelectorAll('.nav-drop.open').forEach(w => w.classList.remove('open'));
     });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-04 16:18 -->
+<!-- ymzhu 2026-12-21 18:09 -->

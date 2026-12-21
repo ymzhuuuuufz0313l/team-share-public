@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>NG Unlock 专题：现行 one-shot 与 2026-12-18 提案图解 · LC_CPUWR 修改记录</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+:root {
+      --bg: #f4f1ea;
+      --surface: #fffdf7;
+      --text: #1c2534;
+      --muted: #667180;
+      --accent: #b45309;
+      --accent-soft: #f7e8d4;
+      --line: #ddd6c8;
+      --shadow: 0 12px 32px rgba(28,37,52,0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1420;
+        --surface: #161f31;
+        --text: #e9e5d9;
+        --muted: #9aa4b5;
+        --accent: #f0a137;
+        --accent-soft: #3a2f1a;
+        --line: #2b3852;
+        --shadow: 0 12px 32px rgba(0,0,0,0.45);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      font-size: 15px;
+    }
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: visible; /* 2026-11-09 fix: overflow-x:auto clipped the absolute dropdown menu */
+      flex-wrap: wrap;
+      flex: 1;
+      scrollbar-width: none;
+    }
+    .navbar-links::-webkit-scrollbar { display: none; }
+    .navbar-links a {
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--text);
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .navbar-links a:hover { background: var(--bg); text-decoration: none; }
+    .navbar-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    /* ---------- nav dropdown (2026-11-09, practice-site hybrid dropdown pattern) ---------- */
+    .nav-drop { position: relative; display: flex; }
+    .nav-drop-btn .caret {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 12px;
+      opacity: 0.85;
+      transition: transform 0.15s ease;
+      cursor: pointer;
+    }
+    .nav-drop:hover .caret, .nav-drop:focus-within .caret, .nav-drop.open .caret { transform: rotate(180deg); }
+    .nav-drop.active-parent > .nav-drop-btn { background: var(--accent); color: #fff; font-weight: 600; }
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      z-index: 1000;
+      min-width: 150px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+    }
+    .nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu, .nav-drop.open .nav-drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-drop-menu a { display: block; padding: 6px 10px; border-radius: 5px; font-size: 13px; }
+    @media (max-width: 640px) {
+      .navbar-inner { padding: 10px 16px; gap: 10px; }
+      .navbar-brand { font-size: 14px; }
+      .navbar-links a { font-size: 13px; padding: 5px 8px; }
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
+    .container.with-toc { display: flex; gap: 32px; align-items: stretch; }
+    .toc-wrapper { width: 260px; flex-shrink: 0; align-self: stretch; }
+    .toc {
+      position: sticky;
+      top: 64px;
+      max-height: calc(100vh - 88px);
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc a { display: block; padding: 6px 8px; border-radius: 6px; color: var(--muted); margin: 2px 0; transition: background 0.15s, color 0.15s; }
+    .toc a:hover { background: var(--bg); color: var(--accent); text-decoration: none; }
+    .toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .toc a.toc-h1 { font-weight: 700; color: var(--accent); margin-bottom: 8px; cursor: default; }
+    .toc a.toc-h2 { position: relative; padding-left: 24px; } /* all h2 reserve the arrow slot so entries align */
+    .toc a.toc-h3 { padding-left: 38px; font-size: 13px; }
+    .toc a.toc-parent { position: relative; }
+    .toc .toc-arrow {
+      position: absolute; left: 6px; top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      font-size: 11px; color: var(--muted);
+      cursor: pointer; user-select: none; padding: 2px 4px;
+      transition: transform .15s, color .15s;
+    }
+    .toc a.collapsed .toc-arrow { transform: translateY(-50%) rotate(0deg); }
+    .toc .toc-arrow:hover { color: var(--accent); }
+    .toc-h3-group.collapsed { display: none; } /* 折叠整组 h3 缩进项（箭头在父 a.toc-parent 内） */
+    h2, h3 { scroll-margin-top: 72px; }
+    .content { flex: 1; min-width: 0; }
+    .article {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 56px 64px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 640px) {
+      .container { padding: 24px 16px; }
+      .article { padding: 32px 24px; border-radius: 16px; }
+      .toc-wrapper { display: none; }
+      .container.with-toc { display: block; }
+    }
+    h1 { font-size: 36px; margin: 0 0 20px; color: var(--accent); font-weight: 700; letter-spacing: -0.5px; }
+    h2 { font-size: 26px; margin: 48px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 600; }
+    h3 { font-size: 20px; margin: 32px 0 14px; color: var(--text); font-weight: 600; }
+    p { margin: 14px 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; display: block; margin: 28px auto; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.5px; }
+    th, td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; }
+    th { background: var(--accent-soft); font-weight: 600; }
+    tr:nth-child(even) { background: rgba(0,0,0,0.02); }
+    code { background: var(--bg); padding: 3px 7px; border-radius: 5px; font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace; font-size: 14px; color: var(--accent); }
+    pre { background: var(--bg); padding: 18px; border-radius: 10px; overflow-x: auto; border: 1px solid var(--line); }
+    pre code { padding: 0; background: transparent; color: var(--text); }
+    blockquote { border-left: 4px solid var(--accent); margin: 20px 0; padding: 14px 20px; background: var(--accent-soft); border-radius: 0 10px 10px 0; }
+    ul, ol { padding-left: 28px; }
+    li { margin: 8px 0; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+    .footer { text-align: center; color: var(--muted); margin-top: 48px; font-size: 13px; }
+    .page-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+    .page-nav a { display: block; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); transition: border-color 0.2s, box-shadow 0.2s; }
+    .page-nav a:hover { border-color: var(--accent); box-shadow: var(--shadow); text-decoration: none; }
+    .page-nav a.next { text-align: right; margin-left: auto; }
+    .page-nav .label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .page-nav .title { font-weight: 600; color: var(--accent); }
+    @media (max-width: 640px) { .page-nav { grid-template-columns: 1fr; } .page-nav a.next { text-align: left; margin-left: 0; } }
+    .hero { text-align: center; margin-bottom: 40px; }
+    .hero h1 { margin-bottom: 12px; }
+    .hero .author { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .hero .lead { font-size: 17px; max-width: 720px; margin: 0 auto; }
+    .section-title { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 40px 0 16px; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .chapter-card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; color: var(--text); transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s; }
+    .chapter-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
+    .chapter-card .num { display: inline-block; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 10px; }
+    .chapter-card .title { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+    .chapter-card .desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* Image lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      cursor: grab;
+    }
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox img {
+      max-width: none;
+      max-height: none;
+      border: none;
+      border-radius: 4px;
+      cursor: grab;
+      transform-origin: center center;
+      transition: none;
+      margin: 0;
+    }
+    .lightbox img.grabbing { cursor: grabbing; }
+    .lightbox .hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      pointer-events: none;
+      user-select: none;
+      background: rgba(0,0,0,0.4);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .lightbox .close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      color: rgba(255,255,255,0.8);
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+    .lightbox .close:hover { background: rgba(255,255,255,0.15); color: #fff; }
+  </style>
+  <link rel="stylesheet" href="./fx.css?v=10">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="./">LC_CPUWR</a>
+      <div class="navbar-links" id="navbar-links"></div>
+    </div>
+  </nav>
+
+  <div class="container with-toc">
+    <aside class="toc-wrapper" id="toc-wrapper"><nav class="toc" id="toc"></nav></aside>
+    <div class="content">
+      <article class="article" id="article"></article>
+      <div class="page-nav">
+      <a href="./checksum.html"><span class="label">相关章节 · 04</span><span class="title">校验和机制演进</span></a>
+      <a class="next" href="./index.html"><span class="label">专题索引</span><span class="title">LC_CPUWR 修改记录 · 首页</span></a>
+      </div>
+      <div class="footer">Shared from team knowledge base</div>
+    </div>
+  </div>
+
+  <script type="text/template" id="md">
+# 十三、NG Unlock 专题：现行 one-shot 与 2026-12-18 提案图解
+
+> **性质声明（先读）**：本页并列两套内容——**现行方案**是正式 RTL `1216v1`（2026-12-16）仍在使用的旧 one-shot 机制；**2026-12-18 新方案是提案、未上线**：只有 `07.NG解锁错误信号方案/LC_CPUWR.v` 提案副本实现了检测侧，正式 active `HDL/`、`LC_CPUWR_history/`、上层、DV、规格、`CHANGES.md` 均未改。提案图中的 reset owner 电路是**建议示意、非已实现 RTL**，时序图为**逻辑示意、非仿真**。本页不改变 [校验和机制演进](./checksum.html) §5 对现行机制的描述。
+
+## 1. 概览：同一套检测，两种处置
+
+两套方案共用同一套检测与阈值：**`F0` 只作种子 → `F1..F5` 连续 5 次合法 mismatch → 第 5 次的帧尾沿动作**。分歧只在"检测到之后做什么"：现行方案由 CPUWR 下一帧直接写 active 逃生；提案改为把事件变成 sticky 错误信号交给 reset owner，CPUWR 不再直写、也不自己发复位。
+
+| 维度 | 现行方案（旧，正式生效） | 2026-12-18 提案（新，未上线） |
+|------|--------------------------|-------------------------------|
+| 依据 | 正式 RTL `LC_CPUWR 1216v1`（2026-12-16），active 与 history 已同步 | 仅 `内部分享/20261218/07.NG解锁错误信号方案/LC_CPUWR.v` 提案副本（3157 行，基准 1216v1）；未进正式 HDL/history/上层/DV/规格 |
+| 置位 | 第 5 次合法 mismatch 的 `frame_end` 置位 `unlock_one_shot_a` | 同一拍位置位 `ng_unlock_err_a`，sticky，输出 `NG_UNLOCK_ERR` |
+| 保持/清除 | 只高一帧；F6 尾沿自动清 0，`!chksum_mode` 也清 | 无 else，一直保持；**唯一清零**是 `N_RST_NLOCK_NORMAL` 异步复位（测试模式例外见 §3.5） |
+| 检测后的动作 | 下一帧 F6 整帧绕过 checksum 直写 active（含 `SCREN`），F7 起恢复保护 | **CPUWR 不再直写**：23 处 one-shot 旁路删除；只报错给 reset owner；复位/恢复由 owner 决定 |
+| 复位与恢复 | 无复位；one-shot 自动恢复 checksum | reset owner：OSC 2FF + 上升沿 + RSTN 域计数展宽 `ng_rst_hold`，同时拉低 `N_RST_NLOCK` 与 `BWDBL_PHY_RSTN`（**建议示意，非已实现**）；释放后首帧明文直写生效（现有 RTL 行为） |
+| 状态 | **现行生效**；2026-09-18 起 TX 不再加扰，仅作防偶发误报兜底 | **提案**：07 副本独立评审 PASS WITH NOTES，无 RTL 必改项；量产/最终方案仍有残留待确认（§3.5） |
+
+> **一句话记住新提案**：`F0` 种子 → `F1..F5` 连续 5 次合法 mismatch → F5 帧尾置位 `ng_unlock_err_a` 并 sticky 输出 `NG_UNLOCK_ERR`（仅 `N_RST_NLOCK_NORMAL` 异步清）→ CPUWR 不再直写 → reset owner 建议（未实现）用 `ng_rst_hold` 同时拉低 `N_RST_NLOCK`（数字域清，ERR 自清是正常握手）与 `BWDBL_PHY_RSTN`（复位 PHY → 期望 CRDONE↓ → TX 重训）→ 释放后 `chksum_mode=0` 首帧明文直写生效（不参与 checksum）→ K1 后 M1 种子 / M2 匹配 / M3 才 `update_en_a` 提交。
+
+## 2. 现行方案（旧）：one-shot 一次直写
+
+> **适用版本**：正式 RTL `1216v1`（2026-12-16）**现行生效**的旧方案。以下两张图来自内部分享 `20261218/08.NG解锁旧方案_设计思路图解`，对应当前 RTL 的真实行为；均为逻辑示意，非仿真。点击图片可放大。
+
+### 2.1 流程图：旧方案的设计思路
+
+![图 1｜现行旧方案（one-shot）设计思路流程图：F0 种子 → F1..F5 连续合法 mismatch → F5 帧尾置位 unlock_one_shot_a → F6 整帧直写 active → F6 尾沿自动清 0 → F7 恢复 checksum 保护（现行 RTL 1216v1，逻辑示意非仿真）](./images/png/ng_unlock_oneshot_flow.png?v=20261218)
+
+**图 1｜现行旧方案（one-shot）设计思路流程图**（`images/png/ng_unlock_oneshot_flow.png`，3600×2912）。性质：**现行 RTL 1216v1 行为，逻辑示意非仿真**。可编辑原生源 `old_flow.vsdx`，图文册 `旧方案图解.xlsx`。
+
+### 2.2 帧级时序：F0..F6 七帧
+
+![图 2｜现行旧方案（one-shot）帧级时序图：F0 只作种子、F1..F5 连续合法 mismatch 计数累加、F5 帧尾置位 one-shot、F6 整帧直写（含 SCREN）、F6 尾沿清零、F7 恢复 checksum 保护（现行 RTL 1216v1，逻辑示意非仿真）](./images/png/ng_unlock_oneshot_timing.png?v=20261218)
+
+**图 2｜现行旧方案（one-shot）帧级时序图**（`images/png/ng_unlock_oneshot_timing.png`，3600×2296）。性质：**现行 RTL 1216v1 行为，逻辑示意非仿真**。可编辑原生源 `old_timing.vsdx`，图文册 `旧方案图解.xlsx`。
+
+### 2.3 要点：为何曾是"逃生门"
+
+- **背景是 0612 的 scramble 死锁**：TX 端数据经过加扰发送，RX 端 `descramble_en`（`SCREN`）本身受 checksum 保护。初始 mismatch 使解扰无法正确使能 → RX 解出乱数 → checksum 永远不匹配 → 寄存器永远无法更新（详见 [校验和机制演进](./checksum.html) §1.2）。
+- **直写是死锁时唯一出路**：死锁时 `update_en_a` 的 shadow→active 提交不可达，只能在下一帧绕过它直接写 active。
+- **one-shot 的取舍**：0618 Owner 口径是"完成一次直写后自动恢复 checksum"，所以 `unlock_one_shot_a` 只高一帧，而不是持续到退出 checksum 的 sticky 锁存。
+- **逐拍链条**：`F0` 种子（`prev_valid=0`，不比较、不计数）→ `F1..F5` 五次连续合法 mismatch → `F5` 帧尾沿置位 `unlock_one_shot_a` → `F6` 整帧直写 active（各 `ADDRxx_F` beat 用 `DATA_C/D/F`，含 `SCREN`；shadow 同拍也写）→ `F6` 帧尾沿自动清 0（`unmatch_cnt_a` 封顶保持 5）→ `F7` 起恢复 checksum 保护。按采样帧是 `F0..F6` 共 7 个帧。
+
+### 2.4 2026-09-18 起：死锁前提已消除，NG Unlock 仅作兜底
+
+- **TX 已不再对这部分寄存器配置数据加扰**，`初始 mismatch → descramble 无法使能 → 乱数 → checksum 永不匹配` 的链条从源头断开，不会再产生当时的问题。
+- RX `descramble_en`（`SCREN`）**仍受 checksum 保护**；正式 RTL `1216v1` 仍保留旧 one-shot（`unlock_one_shot_a` 在位），并保留 1023v1 的 `prev_valid_a` + `frm_seen_start_a` 合法性防护。
+- 现行定位：NG Unlock 只作为**防偶发误报的兜底**保留，不是常规解锁路径。
+
+### 2.5 旧方案的风险（2026-12-18 改方案动因）
+
+若 TX/RX 加扰状态错配，`F6` 直写下去的是未解调的乱数（每 bit 约 50% 错、整字节全对约 1/256），可能写坏 `SCREN` 本身等受保护寄存器——"逃生"反而可能扩大故障。这是提案改方案的动因，属于设计风险评估，不是已发生的线上事故。
+
+## 3. 2026-12-18 提案（新）：只报错、不直写
+
+> **性质**：**提案，未上线**。只有 `07` 提案副本实现了检测侧；reset owner 电路（2FF + 沿检测 + hold 展宽、并入 `N_RST_NLOCK` / `BWDBL_PHY_RSTN`）是**建议示意，非已实现 RTL**；以下两张图均为**逻辑示意、非仿真**，时序图横轴按事件压缩、非等周期。正式 active/history/上层/DV/规格未改。
+
+### 3.1 流程图：检测 → 错误输出 → reset owner 建议 → 复位后恢复
+
+![图 3｜2026-12-18 提案（未上线）设计思路与代码流程图：① WCK1_A 域检测与 sticky 置位 ② NG_UNLOCK_ERR 输出、旧 one-shot 直写旁路已删除 ③ reset owner 采样/展宽/施复位（建议示意） ④ 复位释放后首帧明文直写与 M1/M2/M3 提交（逻辑示意非仿真）](./images/png/ng_unlock_errsignal_flow.png?v=20261218)
+
+**图 3｜2026-12-18 提案设计思路与代码流程图**（`images/png/ng_unlock_errsignal_flow.png`，4080×3080）。性质：**提案、未上线；reset owner 侧为建议示意，非已实现 RTL**。可编辑原生源 `new_flow.vsdx`，图文册 `新方案图解.xlsx`。
+
+### 3.2 逻辑时序图：错误置位/复位握手 + 复位后恢复
+
+![图 4｜2026-12-18 提案（未上线）逻辑时序图：Panel A 错误置位与复位握手（F0 种子 + F1..F5 连续合法 mismatch → F5 帧尾置位 → reset owner 握手）；Panel B 复位后重发与 checksum 恢复（首帧明文直写生效 → M1 种子 / M2 匹配 / M3 提交）；逻辑示意、非仿真、非等周期](./images/png/ng_unlock_errsignal_timing.png?v=20261218)
+
+**图 4｜2026-12-18 提案逻辑时序图**（`images/png/ng_unlock_errsignal_timing.png`，4080×2800）。性质：**提案、未上线；reset owner 电路为建议示意；逻辑示意、非仿真、非等周期（横轴事件压缩）**。可编辑原生源 `new_timing.vsdx`，图文册 `新方案图解.xlsx`。
+
+### 3.3 关键设计点
+
+| 设计点 | 提案口径 |
+|--------|----------|
+| 检测阈值不变 | `F0` 只作种子；`F1..F5` 连续 5 次**合法** mismatch；第 5 次 `frame_end_a` 沿（沿前 `unmatch_cnt_a == 3'd4`）置位。非法比较（种子、幻影帧、截断帧）不置位、不计数；合法 match 只清 `unmatch_cnt_a`，不清错误位 |
+| sticky 错误标志（07 副本已实现） | 新增 1-bit 输出 `NG_UNLOCK_ERR`（`07` 副本 `:501`）；`reg ng_unlock_err_a`（`WCK1_A` 域，异步复位 `N_RST_NLOCK_NORMAL`）；置位后无 else，一直保持；`assign NG_UNLOCK_ERR = ng_unlock_err_a`（`:3144`）；非 `CHKSUM_A_EN` 分支兜底输出 0（`:3147-3150`） |
+| 唯一清零点 | `N_RST_NLOCK_NORMAL` 异步复位：reset owner 施加 unlock reset 将其拉低 → 标志自动清 0，**这是正常握手，不是丢请求**；owner 靠自己的展宽寄存器完成剩余脉宽。注意 `N_RST_NLOCK_NORMAL = N_RST_NLOCK 或 I_TEST_REG_EN`，测试模式下该清零被旁路 |
+| CPUWR 不再直写（07 副本已实现） | 23 处写门控去掉 one-shot 项：22 个受保护寄存器/写标志门只余 `!chksum_mode`（含 `R_REG00_F[4]` `SCREN`），`R_REG39_F` 余 `(!chksum_mode)` 或 `update_en_a`；副本中 `unlock_one_shot` 标识符 `grep -c` = 0。`update_en_a`、`PORSD[5]` 非受控直写、普通/I2C 模式直写语义均未改 |
+| reset owner（**建议，非已实现 RTL**） | `OSC_CLK` 域 2FF 同步 + 上升沿检测（one-shot）+ **仅由 `RSTN` 异步复位**的计数器/专用 flop 产生宽度 `N` 拍的 `ng_rst_hold`；并入 `N_RST_NLOCK`（数字域立即清：SCREN、解扰 KEY/SYNC、checksum FSM、错误标志自清）与 `BWDBL_PHY_RSTN` 清除条件（PHY 复位 → 期望宏撤 CRDONE → TX 重训）。**严禁把 `NG_UNLOCK_ERR` 组合进复位方程**（err↑→reset↓→err 清→reset↑ 窄毛刺/振荡） |
+| 复位释放后首帧明文窗口 | **现有 RTL 行为，非新增逻辑**：释放后 `chksum_mode=0` 窗口内（`K1_FIND_LATCH_1D=0`），TX 先发的 `K4+CTRL_F` 与明文 setting 首帧不参与 checksum，明文 DATA 直接写 active + shadow（含 `SCREN`）并立即生效；K1 重新识别后 `chksum_mode=1`，被监视帧 `M1` 只作种子、`M2` 匹配只计 `match_cnt_a`、`M3` 再匹配才 `update_en_a=1` 提交。前提：首帧必须真明文；若 setting 要 `SCREN=1`，TX 应在 `K3_FIND` 之后再切回加扰（或保持明文覆盖 M1~M3） |
+
+### 3.4 评审结论：PASS WITH NOTES（仅针对 07 提案副本）
+
+`07/04_独立评审.md`（评审人 ymzhu，2026-12-18 17:14）：**PASS WITH NOTES**——无 blocker/critical/high 代码缺陷、无 RTL 必改项，可进入下一步集成讨论；但"sticky 电平 + owner 采样"不是即插即用，残留项须 owner/系统书面接受。
+
+- diff 纯净：38 hunk、+96/−50；非注释改动仅新端口 1、reg 改名 1、23 处写门控、sticky always 1、输出 assign 1、非 CHKSUM `else` assign 1。
+- 23 处穷尽：基准去注释后 `unlock_one_shot_a` 出现 27 次 = 声明 1 + 消费点 23 + always 内 3；副本代码与注释标识符命中 0。
+- 静态检查：临时桩下 iverilog `-Wall` 基线与副本均 exit 0、verilator lint 副本 exit 0；**仅静态文本/diff/编译检查，未跑仿真/形式/综合**。
+- 结论边界：PASS WITH NOTES 不等于"方案已验收"；正式接入前 R-01～R-08 等须闭合或书面接受。
+
+### 3.5 残留风险与待确认（R-01..R-13 摘要）
+
+| 编号 | 级别 | 残留项 |
+|------|------|--------|
+| R-01 | HIGH（集成硬约束） | **禁止把 `NG_UNLOCK_ERR` 组合进复位方程、禁止电平重触发**；必须按建议做 OSC 域 2FF + 上升沿 one-shot + RSTN-only 计数 hold + 专用 flop |
+| R-02 | HIGH | `WCK1_A→OSC_CLK` 异步电平的**并发复位漏采窗口**（约 1–3 OSC 周期）：ERR 可能被其它复位源在 owner 采到前清掉，OSC 停振则永不采；需系统书面接受或另立清除架构 |
+| R-03 | HIGH | **宏/系统黑盒前提**：`OSC_CLK_I` 常开；`rstn_async↓` 必使 `cr_done_lane↓`；TX 因 CRDONE 掉低而重训并重发真明文 `K4+setting`；CRDONE 长期不回/抖动无超时——不成立时只能算"数字复位脉冲 + 错误上报"，不能宣称自愈 |
+| R-04 | MEDIUM | **测试模式旁路与 stale-high**：`I_TEST_REG_EN=1` 时 `N_RST_NLOCK_NORMAL` 被 OR 为 1 → 已置位 ERR **清不掉**（连硬复位也不清）；测试模式下新 ERR 不会置位，但退出测试后 ERR 仍高，owner 若用 `~I_TEST_REG_EN` 门控会在退出瞬间补一次 NG reset。清除策略/测试流程需设计、系统确认 |
+| R-05 | MEDIUM | **auto-EQ 旁路 PHY**：`AUTO_EQ_EN & AUTO_EQ_PERIOD=1` 时 `N_RST_PHY_PRE_OSC` 被强制置 1，即使 `BWDBL_PHY_RSTN=0`；NG reset 只剩数字域生效，PHY 未复位、CRDONE 未掉、TX 不重训，可能再次累计 5 次 mismatch 而循环 |
+| R-06 | MEDIUM | **`R_REG07=5` 逃生口与 sticky**：主机写 `R_REG07[3:0]=5` 仍可关 checksum 直写恢复，但**不清 ERR**；若软件已恢复而 ERR 仍高，owner 之后可能对旧错误复位；`R_REG07_F` 属 RSTN 域豁免，unlock reset 后若软件之前写过 5，checksum 模式不会自动恢复 |
+| R-07 | MEDIUM | **复位后首帧直写窗口**：释放后到 K1 重新锁存前 `chksum_mode=0`，保护寄存器（含 SCREN）可被总线上当时任何数据直写，且 ERR 不可能置位；窗口安全全靠 TX 重训后首帧是真明文。需系统/TX 确认，否则需另设 RX 未就绪写保护 |
+| R-08 | MEDIUM | **`NG_RST_HOLD` 与模拟延迟参数待定**：`N`、`T_rstn_min`、`T_cr_fall`、`T_cr_rise`、`f_OSC` 待模拟/系统给值；`NG_RST_HOLD=8` 只是伪代码占位，8-bit 计数最大 255，**不能直接当推荐值**；`OSC_CLK_I` 是否常开决定同步/计数/去抖是否有效 |
+| R-09～R-13 | LOW/INFO | 伪代码门级细节与位宽参数化、注释措辞、仅副本未接线（正式接通需 6 模块/7 文件透传 + active/history 双份切换）、位置连接 wrapper 复核、是否需要额外 clear/握手端口（当前需求下不需要） |
+
+> 完整 R-01..R-13 原文与"结论边界"见 `内部分享/20261218/09.NG解锁新方案_设计思路图解/01_新方案代码与设计说明.md` §8.3。
+
+### 3.6 影响面与本次未做事项
+
+- **未改**：正式 active `HDL/.../LC_CPUWR.v`（3123 行，1216v1）、`LC_CPUWR_history/LC_CPUWR.v`（3111 行，1216v1）、上层、DV、规格、`CHANGES.md` 全部未改；`NG_UNLOCK_ERR`/`ng_unlock_err_a` 在 active 中 0 命中，只在 07 副本。
+- **若将来正式采纳**：需 active + history 套 patch、上层 6 模块/7 文件透传 `NG_UNLOCK_ERR`、RSTNGEN 按建议实现 owner 电路、走 L2 闸门；DV 需改 8 个资产、回归 29 个 case（5 个旧 `ng_unlock` case + 2 个 `unlock_chip0/1` + 通用 checker 等）——均为**提案评估，本轮未做**。
+- **不受影响**：`LC_MONBLOCK.v:226` 的 `FRAME_WR_FLAG = update_en_a_ext | (~K1_FIND_LATCH) & one_wr_flag` 不依赖 one-shot；`update_en_a` 通路定义与连接不变。
+- **06 前序方案作废**：`06.NG解锁改复位方案` 曾提 `NG_UNLOCK_RST_REQ`（CPUWR 出请求、片内自复位），最终 07 口径改为 sticky 错误输出、由 reset owner 决定执行；06 的旧占位名作废，只保留复位域背景参考。
+
+## 4. 文件与依据
+
+### 4.1 上游定稿（内部分享 `20261218`）
+
+| 目录 | 内容 | 说明 |
+|------|------|------|
+| `08.NG解锁旧方案_设计思路图解/` | `old_flow.png`、`old_timing.png`；可编辑原生 `old_flow.vsdx`、`old_timing.vsdx`；`旧方案图解.xlsx`（3 sheet 图文册）；`01_旧方案设计复盘与图解说明.md`；`gen/` | 对应现行 RTL 1216v1 的旧 one-shot；只读复盘，未改正式 HDL/DV/规格 |
+| `09.NG解锁新方案_设计思路图解/` | `new_flow.png`、`new_timing.png`；可编辑原生 `new_flow.vsdx`、`new_timing.vsdx`；`新方案图解.xlsx`（3 sheet 图文册）；`01_新方案代码与设计说明.md`；`gen/` | 2026-12-18 提案图解；图与文只做图解，不替代 07；`gen/verify.py` 交付自检 177 项 ALL PASS 是作图自检，不等于站点审查 |
+| `07.NG解锁错误信号方案/` | `LC_CPUWR.v`（提案副本，3157 行，md5 `1c7d452d…`，基准 1216v1）、`LC_CPUWR_ng_err.patch`（38 hunk，+96/−50）、`01_RTL改动说明.md`～`04_独立评审.md`（PASS WITH NOTES） | 事实源；仅提案副本，未进 `HDL/`、`LC_CPUWR_history/`，未改上层/DV/规格 |
+| `06.NG解锁改复位方案/` | `NG_UNLOCK_RST_REQ` 自复位前序方案与复位域/CRDONE 调查 | 前序方案已被 07 取代；仅背景参考，不是最终口径 |
+
+### 4.2 站点侧文件与重跑
+
+| 站点路径 | 作用 |
+|----------|------|
+| `images/png/ng_unlock_oneshot_flow.png`、`ng_unlock_oneshot_timing.png` | 现行旧方案两张图，**源 PNG 原字节入站**（3600×2912 / 3600×2296），不重编码、不重绘 |
+| `images/png/ng_unlock_errsignal_flow.png`、`ng_unlock_errsignal_timing.png` | 2026-12-18 提案两张图，原字节入站（4080×3080 / 4080×2800） |
+| `images/data/ng_unlock_figures.json` | 四图来源/口径/字节/md5/sha256 清单（不入网页，只做漂移与来源校验） |
+| `images/tools/ingest_ng_unlock_figs.py` | 入站/校验小工具：纯拷贝 + 校验 + 清单 + 换版归档，不画图；`--check` 判漂移，默认幂等 |
+
+- **无 SVG 源豁免**：四张图是 Visio 原生 `.vsdx` + Pillow 2x 预览 PNG，没有也不会手写 SVG 源；按 `blueprint-ui-style`"无 SVG 源的站点主配图可占主名位"直接放 `images/png/`，不进 `images/anim/`、不伪造 SVG，也不把 `.vsdx/.xlsx` 拷进站点（原生源留在内部分享）。
+- **首次入站无归档**：四张均为新增的当前展示内容（旧方案图不是"旧版位图"），`images/archive/` 本次无新增。将来任一张被新版替换：旧 PNG 按旧版自己的内容日归档到 `images/archive/<旧版内容日YYYYMMDD>/`，文件名带版本标签，同名不覆盖，旧版永不删除；新图回主名位。
+- **上游重跑**：旧方案在 `08…/gen/` 下 `python gen_flow.py`、`python gen_timing.py`；新方案在 `09…/` 条目根下 `python gen/build_flow.py`、`python gen/build_timing.py`（Python 3.10+、Pillow、msyh/arial 字体）。重跑后由站点线执行 `python images/tools/ingest_ng_unlock_figs.py --check` 核对字节；若上游图变了需走换版归档流程（`--content-date`），不得直接覆盖主名位。
+
+  </script>
+  <script>
+    (function renderMarkdown() {
+      /* F08 降级兜底：marked 由 jsdelivr CDN 提供，内网/断网/被墙时 typeof marked === 'undefined'，
+         旧代码会在这里抛 ReferenceError，整页 article 空白（17 页里 15 页依赖此路径）。
+         兜底策略：拿不到 marked 就把 Markdown 原文放进 <pre> 显示，导航/图/表格骨架照常可用。 */
+      var mdEl = document.getElementById('md');
+      var art = document.getElementById('article');
+      if (!mdEl || !art) return;
+      var raw = mdEl.textContent.trim();
+      if (typeof marked !== 'undefined' && marked && typeof marked.parse === 'function') {
+        art.innerHTML = marked.parse(raw);
+        return;
+      }
+      art.innerHTML = '';
+      var tip = document.createElement('p');
+      tip.style.cssText = 'margin:0 0 14px;padding:10px 14px;border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;font-size:13px;border-radius:4px;';
+      tip.textContent = '渲染库 marked 未加载（CDN 不可达），以下为原始 Markdown 文本；页面导航与图表不受影响。';
+      var pre = document.createElement('pre');
+      pre.style.cssText = 'white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:13px;line-height:1.7;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:0;';
+      pre.textContent = raw;
+      art.appendChild(tip);
+      art.appendChild(pre);
+    })();
+const chapters = [
+      ['index', '首页'],
+      ['intro', '引言'],
+      ['diagrams', '图解'],
+      ['timeline', '时间线'],
+      ['checksum', '校验和'],
+      ['ngunlock', 'NG专题'],
+      ['regmap', '寄存器'],
+      ['register-research', '交叉验证'],
+      ['verification', '验证'],
+      ['status', '后续'],
+      { label: '同步与规格', href: 'sync-1106v2.html', children: [
+        ['sync-1104', '1104同步'],
+        ['sync-1106', '1106同步'],
+        ['sync-1106v2', '1106v2全链'],
+        ['reset-spec', '复位规格']
+      ] }
+    ];
+    const currentPath = location.pathname.split('/').pop() || 'index.html';
+    const linksContainer = document.getElementById('navbar-links');
+    function navFile(slug) { return slug === 'index' ? 'index.html' : slug + '.html'; }
+    function isActive(slug) { return currentPath === navFile(slug) || currentPath.endsWith('/' + navFile(slug)) || (currentPath === '' && slug === 'index'); }
+    chapters.forEach(item => {
+      if (Array.isArray(item)) {
+        const a = document.createElement('a');
+        a.href = item[0] === 'index' ? './' : './' + item[0] + '.html';
+        a.textContent = item[1];
+        if (isActive(item[0])) a.classList.add('active');
+        linksContainer.appendChild(a);
+      } else {
+        const wrap = document.createElement('div');
+        wrap.className = 'nav-drop';
+        const btn = document.createElement('a');
+        btn.className = 'nav-drop-btn';
+        btn.href = './' + item.href;
+        btn.innerHTML = item.label + ' <span class="caret" role="button" tabindex="0" aria-expanded="false" aria-label="展开子菜单">▾</span>';
+        const menu = document.createElement('div');
+        menu.className = 'nav-drop-menu';
+        let childActive = false;
+        item.children.forEach(([slug, label]) => {
+          const a = document.createElement('a');
+          a.href = slug === 'index' ? './' : './' + slug + '.html';
+          a.textContent = label;
+          if (isActive(slug)) { a.classList.add('active'); childActive = true; }
+          menu.appendChild(a);
+        });
+        if (childActive) wrap.classList.add('active-parent');
+        const caret = btn.querySelector('.caret');
+        caret.addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          const open = wrap.classList.toggle('open');
+          caret.setAttribute('aria-expanded', String(open));
+        });
+        caret.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); caret.click(); }
+        });
+        wrap.appendChild(btn);
+        wrap.appendChild(menu);
+        linksContainer.appendChild(wrap);
+      }
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-drop.open').forEach(w => {
+        w.classList.remove('open');
+        const c = w.querySelector('.caret');
+        if (c) c.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.querySelectorAll('.nav-drop.open').forEach(w => w.classList.remove('open'));
+    });
+const article = document.getElementById('article');
+    const toc = document.getElementById('toc');
+    const h1 = article.querySelector('h1');
+    if (h1) {
+      const a = document.createElement('a');
+      a.href = '#';
+      a.textContent = h1.textContent;
+      a.className = 'toc-h1';
+      toc.appendChild(a);
+    }
+    /* TOC 折叠（对齐 site-template/js/site.js）：带 h3 子标题的 h2 挂 ▸ 箭头，点箭头只折叠/展开不跳转；
+       h3 成组缩进跟随；折叠时高亮落回父级 h2；默认全展开。标题 id 保持 toc-N 以不改既有锚点。 */
+    const headings = Array.from(article.querySelectorAll('h2, h3'));
+    headings.forEach((h, i) => { h.id = 'toc-' + i; });
+    const tocLinks = [];
+    const h3ToH2 = {};   /* h3 id -> 父 h2 id（折叠组激活时高亮回父级） */
+    headings.forEach((h, i) => {
+      if (h.tagName !== 'H2') return;
+      const children = [];
+      let j = i + 1;
+      while (j < headings.length && headings[j].tagName === 'H3') { children.push(headings[j]); j++; }
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      a.className = 'toc-h2' + (children.length > 0 ? ' toc-parent' : '');
+      toc.appendChild(a);
+      tocLinks.push(a);
+      if (children.length === 0) return;
+      const group = document.createElement('div');
+      group.className = 'toc-h3-group';
+      group.setAttribute('data-parent', h.id);
+      children.forEach(c => {
+        h3ToH2[c.id] = h.id;
+        const link = document.createElement('a');
+        link.href = '#' + c.id;
+        link.textContent = c.textContent;
+        link.className = 'toc-h3';
+        group.appendChild(link);
+        tocLinks.push(link);
+      });
+      toc.appendChild(group);
+      const arrow = document.createElement('span');
+      arrow.className = 'toc-arrow';
+      arrow.textContent = '▸';
+      a.insertBefore(arrow, a.firstChild);
+      arrow.addEventListener('click', (e) => {
+        e.preventDefault(); /* 箭头 = 折叠/展开，不跳转 */
+        const nowCollapsed = a.classList.toggle('collapsed');
+        group.classList.toggle('collapsed', nowCollapsed);
+        if (nowCollapsed) { /* 折叠时高亮移回父 h2 */
+          const activeInGroup = group.querySelector('a.active');
+          if (activeInGroup) { activeInGroup.classList.remove('active'); a.classList.add('active'); }
+        }
+      });
+    });
+    function updateTocActive() {
+      let current = '';
+      headings.forEach(h => { if (h.getBoundingClientRect().top < 100) current = h.id; });
+      tocLinks.forEach(a => a.classList.remove('active'));
+      if (!current) return;
+      const parentId = h3ToH2[current];
+      if (parentId) { /* 所在 h3 组已折叠 → 高亮落父级 h2 */
+        const group = toc.querySelector('.toc-h3-group[data-parent="' + parentId + '"]');
+        if (group && group.classList.contains('collapsed')) current = parentId;
+      }
+      const active = tocLinks.find(a => a.getAttribute('href') === '#' + current);
+      if (active) active.classList.add('active');
+    }
+    window.addEventListener('scroll', updateTocActive);
+    updateTocActive();
+  </script>
+
+  <div class="lightbox" id="lightbox">
+    <span class="close" id="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="">
+    <div class="hint">滚轮缩放 · 拖拽移动 · 点击空白处或右上角关闭</div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+    let scale = 1, translateX = 0, translateY = 0, baseW = 0, baseH = 0;
+    let isDragging = false, startX = 0, startY = 0, initialTranslateX = 0, initialTranslateY = 0;
+    /* v4.3 清晰缩放：放大用真实布局尺寸（width/height = base×scale），transform 只做平移。
+       Chromium 按"布局尺寸×DPR"重栅格化 SVG；transform:scale 在高 DPR 屏会走纹理拉伸导致模糊。 */
+    function updateTransform() {
+      if (scale === 1) { lightboxImg.style.width = ''; lightboxImg.style.height = ''; }
+      else {
+        if (!baseW) { baseW = lightboxImg.clientWidth || lightboxImg.naturalWidth; baseH = lightboxImg.clientHeight || lightboxImg.naturalHeight; }
+        if (baseW) { lightboxImg.style.width = baseW * scale + 'px'; lightboxImg.style.height = baseH * scale + 'px'; }
+      }
+      lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px)`;
+    }
+    function resetTransform() { scale = 1; translateX = 0; translateY = 0; baseW = 0; baseH = 0; updateTransform(); }
+    function openLightbox(src) { lightboxImg.src = src; resetTransform(); lightbox.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeLightbox() { lightbox.classList.remove('active'); document.body.style.overflow = ''; setTimeout(() => { lightboxImg.src = ''; }, 250); }
+    document.querySelectorAll('.article img').forEach(img => img.addEventListener('click', () => openLightbox(img.src)));
+    lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    lightbox.addEventListener('wheel', (e) => { e.preventDefault(); scale = Math.min(Math.max(0.5, scale + (e.deltaY > 0 ? -0.15 : 0.15)), 5); updateTransform(); }, { passive: false });
+    lightboxImg.addEventListener('mousedown', (e) => { e.preventDefault(); isDragging = true; lightboxImg.classList.add('grabbing'); startX = e.clientX; startY = e.clientY; initialTranslateX = translateX; initialTranslateY = translateY; });
+    window.addEventListener('mousemove', (e) => { if (!isDragging) return; translateX = initialTranslateX + (e.clientX - startX); translateY = initialTranslateY + (e.clientY - startY); updateTransform(); });
+    window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+  <script src="./fx.js?v=12"></script>
+</body>
+</html>
+
+<!-- ymzhu 2026-12-21 18:09 -->

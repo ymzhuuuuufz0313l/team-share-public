@@ -1,0 +1,70 @@
+{
+  "schema": "ng_unlock_figures/v1",
+  "site": "hk1v11-lc-cpuwr-history",
+  "generated_by": "images/tools/ingest_ng_unlock_figs.py",
+  "upstream_rel": "内部分享/20261218",
+  "content_date": "2026-12-18",
+  "note": "NG Unlock 四张定稿 PNG 的来源/字节/口径清单（不入网页）。现行两张=正式 RTL 1216v1 旧 one-shot；提案两张=2026-12-18 提案、未上线。首次入站无归档；将来换版按 images/archive/<旧版内容日>/ 归档。",
+  "figures": [
+    {
+      "logical_name": "ng_unlock_oneshot_flow",
+      "site_path": "images/png/ng_unlock_oneshot_flow.png",
+      "source_item": "08.NG解锁旧方案_设计思路图解",
+      "source_file": "old_flow.png",
+      "content_date": "2026-12-18",
+      "status": "rtl_current_oneshot",
+      "role": "现行 RTL 1216v1 旧方案（one-shot）流程图",
+      "width": 3600,
+      "height": 2912,
+      "bytes": 1058888,
+      "md5": "22c2b85d37fb43d517ab4912e104b273",
+      "sha256": "f672fa8a99143eb5d4a5cf9f8b8fe3f1e7e56565c6d5350e221aec34ed67de0b",
+      "note": "现行正式 RTL 1216v1（2026-12-16）仍是旧 one-shot 方案；本图对应现行行为，逻辑示意非仿真。上游 Visio 源 old_flow.vsdx；无 SVG 源、无动画版，原字节入站。"
+    },
+    {
+      "logical_name": "ng_unlock_oneshot_timing",
+      "site_path": "images/png/ng_unlock_oneshot_timing.png",
+      "source_item": "08.NG解锁旧方案_设计思路图解",
+      "source_file": "old_timing.png",
+      "content_date": "2026-12-18",
+      "status": "rtl_current_oneshot",
+      "role": "现行 RTL 1216v1 旧方案（one-shot）帧级时序图",
+      "width": 3600,
+      "height": 2296,
+      "bytes": 517010,
+      "md5": "a4fbeb63be11e170d8a2a4bb56ca3735",
+      "sha256": "d7fb754dd912e0a074859fcd0de257ee4a933b6e1f4c20e96e01d5c26cfd40ec",
+      "note": "现行正式 RTL 1216v1（2026-12-16）仍是旧 one-shot 方案；本图对应现行行为，逻辑示意非仿真。上游 Visio 源 old_timing.vsdx；无 SVG 源、无动画版，原字节入站。"
+    },
+    {
+      "logical_name": "ng_unlock_errsignal_flow",
+      "site_path": "images/png/ng_unlock_errsignal_flow.png",
+      "source_item": "09.NG解锁新方案_设计思路图解",
+      "source_file": "new_flow.png",
+      "content_date": "2026-12-18",
+      "status": "proposal_20261218_not_adopted",
+      "role": "2026-12-18 提案（未上线）设计思路与代码流程图",
+      "width": 4080,
+      "height": 3080,
+      "bytes": 1601869,
+      "md5": "d80498dad3e82a318adb4643057ade92",
+      "sha256": "437496416dee4240daf41885470dbe61befe7d99d52c8356b72373b1f8c595ad",
+      "note": "2026-12-18 提案，未上线：仅 07 提案副本实现检测侧；reset owner 电路为建议示意、非已实现 RTL。上游 Visio 源 new_flow.vsdx；无 SVG 源、无动画版，原字节入站。"
+    },
+    {
+      "logical_name": "ng_unlock_errsignal_timing",
+      "site_path": "images/png/ng_unlock_errsignal_timing.png",
+      "source_item": "09.NG解锁新方案_设计思路图解",
+      "source_file": "new_timing.png",
+      "content_date": "2026-12-18",
+      "status": "proposal_20261218_not_adopted",
+      "role": "2026-12-18 提案（未上线）逻辑时序图（逻辑示意、非仿真、非等周期）",
+      "width": 4080,
+      "height": 2800,
+      "bytes": 885292,
+      "md5": "5eb39d14435be029593fb9e73df8e18a",
+      "sha256": "fa98a45f6041e397770bd54414bf110243bb9a2290e10cd7e5c9c34f3eae5afc",
+      "note": "2026-12-18 提案，未上线：reset owner 电路为建议示意；时序为逻辑示意、非仿真、非等周期（横轴事件压缩）。上游 Visio 源 new_timing.vsdx；无 SVG 源、无动画版，原字节入站。"
+    }
+  ]
+}

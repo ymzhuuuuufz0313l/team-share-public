@@ -395,6 +395,8 @@ LC_CPUWR 的寄存器更新核心机制：**写入一个寄存器需要连续 3 
 
 为防止偶发误报导致寄存器长期被锁，引入 NG Unlock 机制。
 
+> **现行 vs 提案**：本节是**现行 RTL 1216v1** 仍生效的旧 one-shot 机制（2026-09-18 起 TX 不再加扰，NG Unlock 仅作防偶发误报兜底）。**2026-12-18 新方案（sticky `NG_UNLOCK_ERR` + reset owner，CPUWR 不再直写）是提案、未上线**，正式 RTL/DV/规格未改；新旧对照与四张图详见专题页，详细时序见 [ngunlock.html](./ngunlock.html)。
+
 ### 5.1 方案演进
 
 | 版本 | 方案 | 说明 |
@@ -743,8 +745,8 @@ const article = document.getElementById('article');
     window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-18 17:13 -->
+<!-- ymzhu 2026-12-21 18:09 -->
