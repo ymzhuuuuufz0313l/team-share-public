@@ -6,7 +6,7 @@
 `make_anim_power_module_compare_1v11_1v22.py`（Motion Kit v4，逐字嵌入 kit CSS、
 源 SVG 只读、text 多重集零改动、确定性幂等），只把它的 SRC/OUT 指向 3G 档静态源与动画产物：
 
-  源   images/power_module_compare_1v11_1v22_3g.svg        （gen_power_module_compare_svg.py --write 产）
+  源   images/svg/power_module_compare_1v11_1v22_3g.svg        （gen_power_module_compare_svg.py --write 产）
   产物 images/anim/power_module_compare_1v11_1v22_3g.svg   （本脚本产）
 
 因此 3G 动画版与 4.46G 版是同一套入场时序 / 稳态呼吸族 / reduced-motion 守卫，
@@ -27,11 +27,11 @@ spec = importlib.util.spec_from_file_location("make_anim_module_canon", CANON)
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
-mod.SRC = BASE / "images" / "power_module_compare_1v11_1v22_3g.svg"
+mod.SRC = BASE / "images" / "svg" / "power_module_compare_1v11_1v22_3g.svg"
 mod.OUT = HERE / "power_module_compare_1v11_1v22_3g.svg"
 
 if __name__ == "__main__":
     assert mod.SRC.exists(), f"缺 3G 静态源: {mod.SRC}"
     print(f"[3G] SRC={mod.SRC.name}  OUT={mod.OUT.name}")
     mod.main()
-# ymzhu 2026-11-17 17:35
+# ymzhu 2026-12-23 14:24

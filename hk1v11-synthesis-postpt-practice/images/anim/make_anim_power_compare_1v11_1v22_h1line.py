@@ -3,8 +3,8 @@
 """make_anim_power_compare_1v11_1v22_h1line.py — v4（Motion Kit v4，图② 动画版）
 
 power_compare_1v11_1v22_h1line（501×152，柱状对比表，静态版=images/svg/ 下同名 svg；4 行：
-HV1V22 H1LINE 3G 8.69 / 4.46G 12.55（琥珀 #b45309，1127 代，不变）、HK1V11 H1LINE 3G 10.70 / 4.46G 16.13
-（深青 #0e7490，1223 代——2026-12-23 换代，静态源重出；行数/结构不变，本脚本只读静态源、
+HV1V22 H1LINE 3G 8.69 / 4.46G 12.55（琥珀 #b45309，1127 代历史 Initial 基线，不变）、HK1V11 H1LINE 3G 10.7 / 4.46G 16.12
+（深青 #0e7490，1223 代 TOSIGNOFF 优化后最终值——2026-12-23 换代，静态源重出；行数/结构不变，本脚本只读静态源、
 峰值行由静态源推导不写死）。套路照 make_anim_power_compare_hk11.py（图① v4 kit）：
 - 入场（总长 ≤1.1s，行少故步进更短）：
   · 表头组 .head(0)
@@ -25,6 +25,8 @@ HV1V22 H1LINE 3G 8.69 / 4.46G 12.55（琥珀 #b45309，1127 代，不变）、HK
   （其中 reduced-motion 守卫置空，只留 kit 块的守卫，避免双守卫）；确定性幂等
   （只依赖源 SVG）。
 """
+# Title caliber fix (2026-12-23 r1): static source title now states 1223 (TOSIGNOFF, post-optimization final value);
+# geometry / values are untouched and the animated version is derived from the static source as before.
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -305,4 +307,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-12-23 10:20
+# ymzhu 2026-12-23 15:49

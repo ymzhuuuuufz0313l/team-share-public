@@ -25,8 +25,10 @@ power_module_compare_1v11_1v22（1260×688，双条横向柱状图，静态版=�
     （delay -0.15i，i=0..10）、duration 4s——柱区自上而下的慢速行波；
     4s ≠ 模块名 2.6s，两波永不锁相；数值文本不入波（保持可读性）；
     g0/g9 的 pulse 包在 cellwave 外壳内（辉光叠在波上）；
-  · pulse ×2（错相位）：g0 峰值对（短编码解码 10294 vs 8590，全图最大条）pulse-t(-0.9s)；
+  · pulse ×2（错相位）：g0 峰值对（短编码解码 10526.54 vs 8590，全图最大条）pulse-t(-0.9s)；
     g9（rx_phy(EQ/LEQ) 4196，1V22 独有大条）pulse(-2.3s)
+  （2026-12-23：静态源 1V11 侧换 1223 Initial Design 值，峰值仍为 g0；
+    1V22 独有大条仍为 g9 rx_phy；动画逻辑/锚点不变，本文件仅更新注释）
 - 铁律：源 SVG 只读；text 多重集 / svg 开标签 / 几何颜色零改动；纯 CSS 无 script；
   kit CSS §2 逐字嵌入；源 defs（softGlow/sweepGrad marker 依赖）/背景 rect 保留；
   源字体 <style> 保留（除上述中和项）；reduced-motion 双保险；确定性幂等。
@@ -39,7 +41,7 @@ import re
 import os
 
 BASE = Path(r"E:\project\team-share-public\hk1v11-synthesis-postpt-practice")
-SRC = BASE / "images" / "power_module_compare_1v11_1v22.svg"
+SRC = BASE / "images" / "svg" / "power_module_compare_1v11_1v22.svg"
 OUT = BASE / "images" / "anim" / "power_module_compare_1v11_1v22.svg"
 
 # MOTION_KIT.md §2 — Motion Kit CSS v4（逐字嵌入，不增删类；与 canonical 站一致）
@@ -315,4 +317,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-11-17 16:01
+# ymzhu 2026-12-23 14:24

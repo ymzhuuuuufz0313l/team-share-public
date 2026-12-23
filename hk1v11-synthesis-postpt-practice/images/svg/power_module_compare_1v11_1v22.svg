@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 688" width="1260" height="688" role="img" aria-label="1V11 vs 1V22 模块功耗对比 @4.46G">
-  <title>1V11 vs 1V22 模块功耗对比 @4.46G</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 688" width="1260" height="688" role="img" aria-label="1V11（1223 Initial Design） vs 1V22 模块功耗对比 @4.46G">
+  <title>1V11（1223 Initial Design） vs 1V22 模块功耗对比 @4.46G</title>
   <style>
     text{font-family:"Microsoft YaHei",sans-serif;fill:#1c2534}
     .mono{font-family:ui-monospace,Consolas,monospace}
@@ -63,47 +63,47 @@
 
   <!-- 双条：组 i 延时 .30s+.06s*i，自基线（左端）生长 -->
   <g>
-    <!-- g0 短编码解码 SHORT_ENCODING↔CSPIF 10763.34 / 8590（@4.46G） -->
-      <rect class="bar" data-g="0" data-s="11" x="210" y="77" width="963.6" height="16" fill="#0e7490"/>
+    <!-- g0 短编码解码 SHORT_ENCODING↔CSPIF 10526.54 / 8590（@4.46G） -->
+      <rect class="bar" data-g="0" data-s="11" x="210" y="77" width="942.4" height="16" fill="#0e7490"/>
       <rect class="bar" data-g="0" data-s="22" x="210" y="97" width="769" height="16" fill="#b45309"/>
-      <text class="val peak" data-g="0" data-s="11" x="1181.6" y="85" dominant-baseline="central">10763.34</text>
+      <text class="val peak" data-g="0" data-s="11" x="1160.4" y="85" dominant-baseline="central">10526.54</text>
       <text class="val" data-g="0" data-s="22" x="987" y="105" dominant-baseline="central">8590</text>
-    <!-- g1 显示时序 DTCTL↔TOTAL_DTCTL 4874.10 / 3294（@4.46G） -->
-      <rect class="bar" data-g="1" data-s="11" x="210" y="127" width="436.3" height="16" fill="#0e7490"/>
+    <!-- g1 显示时序 DTCTL↔TOTAL_DTCTL 3538.64 / 3294（@4.46G） -->
+      <rect class="bar" data-g="1" data-s="11" x="210" y="127" width="316.8" height="16" fill="#0e7490"/>
       <rect class="bar" data-g="1" data-s="22" x="210" y="147" width="294.9" height="16" fill="#b45309"/>
-      <text class="val" data-g="1" data-s="11" x="654.3" y="135" dominant-baseline="central">4874.10</text>
+      <text class="val" data-g="1" data-s="11" x="534.8" y="135" dominant-baseline="central">3538.64</text>
       <text class="val" data-g="1" data-s="22" x="512.9" y="155" dominant-baseline="central">3294</text>
-    <!-- g2 面板SD时序 PANEL_CTRL(融合) 3127.70 / 0（@4.46G） -->
-      <rect class="bar" data-g="2" data-s="11" x="210" y="177" width="280" height="16" fill="#0e7490"/>
-      <text class="val" data-g="2" data-s="11" x="498" y="185" dominant-baseline="central">3127.70</text>
+    <!-- g2 面板SD时序 PANEL_CTRL(融合) 1448.37 / 0（@4.46G） -->
+      <rect class="bar" data-g="2" data-s="11" x="210" y="177" width="129.7" height="16" fill="#0e7490"/>
+      <text class="val" data-g="2" data-s="11" x="347.7" y="185" dominant-baseline="central">1448.37</text>
       <text class="val" data-g="2" data-s="22" x="218" y="205" dominant-baseline="central">0</text>
-    <!-- g3 输入同步 BUFFER_I→rx_phy 2505.31 / 0（@4.46G） -->
-      <rect class="bar" data-g="3" data-s="11" x="210" y="227" width="224.3" height="16" fill="#0e7490"/>
-      <text class="val" data-g="3" data-s="11" x="442.3" y="235" dominant-baseline="central">2505.31</text>
+    <!-- g3 输入同步 BUFFER_I→rx_phy 3036.52 / 0（@4.46G） -->
+      <rect class="bar" data-g="3" data-s="11" x="210" y="227" width="271.8" height="16" fill="#0e7490"/>
+      <text class="val" data-g="3" data-s="11" x="489.8" y="235" dominant-baseline="central">3036.52</text>
       <text class="val" data-g="3" data-s="22" x="218" y="255" dominant-baseline="central">0</text>
-    <!-- g4 长编码 LONG_ENCODING 885.54 / 0（@4.46G） -->
-      <rect class="bar" data-g="4" data-s="11" x="210" y="277" width="79.3" height="16" fill="#0e7490"/>
-      <text class="val" data-g="4" data-s="11" x="297.3" y="285" dominant-baseline="central">885.54</text>
+    <!-- g4 长编码 LONG_ENCODING 15.46 / 0（@4.46G） -->
+      <rect class="bar" data-g="4" data-s="11" x="210" y="277" width="1.4" height="16" fill="#0e7490"/>
+      <text class="val" data-g="4" data-s="11" x="219.4" y="285" dominant-baseline="central">15.46</text>
       <text class="val" data-g="4" data-s="22" x="218" y="305" dominant-baseline="central">0</text>
-    <!-- g5 寄存器配置 CONFIG↔CPUWR 1600.46 / 727（@4.46G） -->
-      <rect class="bar" data-g="5" data-s="11" x="210" y="327" width="143.3" height="16" fill="#0e7490"/>
+    <!-- g5 寄存器配置 CONFIG↔CPUWR 1678.26 / 727（@4.46G） -->
+      <rect class="bar" data-g="5" data-s="11" x="210" y="327" width="150.2" height="16" fill="#0e7490"/>
       <rect class="bar" data-g="5" data-s="22" x="210" y="347" width="65.1" height="16" fill="#b45309"/>
-      <text class="val" data-g="5" data-s="11" x="361.3" y="335" dominant-baseline="central">1600.46</text>
+      <text class="val" data-g="5" data-s="11" x="368.2" y="335" dominant-baseline="central">1678.26</text>
       <text class="val" data-g="5" data-s="22" x="283.1" y="355" dominant-baseline="central">727</text>
-    <!-- g6 ANCTL 1260.73 / 218（@4.46G） -->
-      <rect class="bar" data-g="6" data-s="11" x="210" y="377" width="112.9" height="16" fill="#0e7490"/>
+    <!-- g6 ANCTL 1270.98 / 218（@4.46G） -->
+      <rect class="bar" data-g="6" data-s="11" x="210" y="377" width="113.8" height="16" fill="#0e7490"/>
       <rect class="bar" data-g="6" data-s="22" x="210" y="397" width="19.5" height="16" fill="#b45309"/>
-      <text class="val" data-g="6" data-s="11" x="330.9" y="385" dominant-baseline="central">1260.73</text>
+      <text class="val" data-g="6" data-s="11" x="331.8" y="385" dominant-baseline="central">1270.98</text>
       <text class="val" data-g="6" data-s="22" x="237.5" y="405" dominant-baseline="central">218</text>
-    <!-- g7 时钟生成 CLKGEN↔CLKGEN_U0 526.81 / 8（@4.46G） -->
-      <rect class="bar" data-g="7" data-s="11" x="210" y="427" width="47.2" height="16" fill="#0e7490"/>
+    <!-- g7 时钟生成 CLKGEN↔CLKGEN_U0 532.10 / 8（@4.46G） -->
+      <rect class="bar" data-g="7" data-s="11" x="210" y="427" width="47.6" height="16" fill="#0e7490"/>
       <rect class="bar" data-g="7" data-s="22" x="210" y="447" width="0.7" height="16" fill="#b45309"/>
-      <text class="val" data-g="7" data-s="11" x="265.2" y="435" dominant-baseline="central">526.81</text>
+      <text class="val" data-g="7" data-s="11" x="265.6" y="435" dominant-baseline="central">532.10</text>
       <text class="val" data-g="7" data-s="22" x="218.7" y="455" dominant-baseline="central">8</text>
-    <!-- g8 其他小模块 1500.20 / 447（@4.46G） -->
-      <rect class="bar" data-g="8" data-s="11" x="210" y="477" width="134.3" height="16" fill="#0e7490"/>
+    <!-- g8 其他小模块 1456.73 / 447（@4.46G） -->
+      <rect class="bar" data-g="8" data-s="11" x="210" y="477" width="130.4" height="16" fill="#0e7490"/>
       <rect class="bar" data-g="8" data-s="22" x="210" y="497" width="40" height="16" fill="#b45309"/>
-      <text class="val" data-g="8" data-s="11" x="352.3" y="485" dominant-baseline="central">1500.20</text>
+      <text class="val" data-g="8" data-s="11" x="348.4" y="485" dominant-baseline="central">1456.73</text>
       <text class="val" data-g="8" data-s="22" x="258" y="505" dominant-baseline="central">447</text>
     <!-- g9 rx_phy(EQ/LEQ) 1V22独有 0 / 4196（@4.46G） -->
       <rect class="bar" data-g="9" data-s="22" x="210" y="547" width="375.6" height="16" fill="#b45309"/>
@@ -116,22 +116,22 @@
   </g>
 
   <!-- 持续柔光脉冲 -->
-  <rect class="glow" x="205" y="72" width="973.6" height="26" rx="8" fill="#0e7490" filter="url(#softGlow)"/>
+  <rect class="glow" x="205" y="72" width="952.4" height="26" rx="8" fill="#0e7490" filter="url(#softGlow)"/>
   <rect class="glow glow2" x="205" y="542" width="385.6" height="26" rx="8" fill="#b45309" filter="url(#softGlow)"/>
 
   <!-- 图例 -->
   <g class="hdr">
     <rect x="872" y="552" width="316" height="56" rx="6" fill="#fffdf7" stroke="#ddd6c8" stroke-width="1"/>
     <rect x="888" y="564" width="18" height="12" fill="#0e7490"/>
-    <text class="mono" x="914" y="574" font-size="12" fill="#1c2534">1V11 @4.46G (27.04 mW)</text>
+    <text class="mono" x="914" y="574" font-size="12" fill="#1c2534">1V11 1223 @4.46G (23.50 mW)</text>
     <rect x="888" y="586" width="18" height="12" fill="#b45309"/>
     <text class="mono" x="914" y="596" font-size="12" fill="#1c2534">1V22 @4.46G (18.97 mW)</text>
   </g>
 
   <!-- 标题 -->
-  <text class="hdr" x="630" y="38" font-size="20" font-weight="bold" text-anchor="middle" fill="#1c2534">1V11 vs 1V22 模块功耗对比 @4.46G</text>
+  <text class="hdr" x="630" y="38" font-size="20" font-weight="bold" text-anchor="middle" fill="#1c2534">1V11（1223 Initial Design） vs 1V22 模块功耗对比 @4.46G</text>
 
   <!-- 基线扫光 -->
   <rect class="sweep" x="95" y="610" width="120" height="20" fill="#efe8d8"/>
 </svg>
-<!-- ymzhu 2026-11-17 17:45 -->
+<!-- ymzhu 2026-12-23 14:21 -->

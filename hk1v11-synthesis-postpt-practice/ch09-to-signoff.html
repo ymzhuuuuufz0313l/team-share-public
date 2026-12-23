@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>九、TO SIGNOFF · HK1V11 综合/签核流程实践</title>
-  <meta name="description" content="最终签核前的最后一道确认：APR 修改全部完成后重跑 postPT + run_summary，时序全部 ready 才进入 signoff。1118V1 代（2026-11-18）：hold 全角零违例、setup 30 条收敛至 wc 三颗、sdskew 全在窗——本章含五张签核表图与时钟偏移容限换算。">
+  <meta name="description" content="最终签核前的最后一道确认：APR 修改全部完成后重跑 postPT + run_summary，时序全部 ready 才进入 signoff。最新 2026-12-23 TOSIGNOFF PT run（1223）：PBA setup 400 违例全在 WC 三角、hold 0 违例但余量最薄 +0.000563 ns、DRV cap 10 + trans 12；GBA 口径 setup 518 / hold 6 并存，不构成放行结论。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
@@ -25,54 +25,34 @@
   <div class="container with-toc">
     <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
     <div class="content">
-      <!-- 最新 · 1118V1 签核状态（2026-11-18 换正，canonical 记录版） -->
-      <div class="section-title">最新 · 1118V1 post-PT 签核状态（10 corner · 2026-11-18 重跑 · canonical 记录版）</div>
+      <!-- 最新 · 2026-12-23 TOSIGNOFF PT run（1223）实测（未放行；口径由负责人定） -->
+      <div class="section-title">最新 · 2026-12-23 TOSIGNOFF PT run（1223）实测（10 corner · PBA 逐路径口径）</div>
       <div class="chapter-grid" style="margin-bottom: 12px;">
         <div class="chapter-card card-span card-hero card-center">
-          <div class="num">1118V1 · PACK_TAR_1118V1 · 数据源 <code>summary/latest/report_*.csv</code>（PT 代 20261118_0 · HK1V11 commit 82db2cfea）· 表图见本章 §6</div>
-          <div class="title" style="font-family: var(--font-mono); font-weight: 600; color: var(--ok);">hold 全 10 角零违例 · setup 收敛 196 → 30 · 首个 hold-ready 代</div>
-          <div class="desc" style="margin-top: 8px;">1118 代际 APR 后 postPT 重跑（PT 2026-11-18，run 代 20261118_0）· setup 30 条 / 9 红格 / 3 域（全落 wc 三颗，其余 7 颗零违例）· hold 0 违例（全局最小 +0.001875 @lt_cbest_m40，余量薄）· trans 33 条 transition（capacitance 清零）· sdskew 160 格全在窗 · 本版为网站 canonical 记录版</div>
+          <div class="num">1223 · PACK_TAR_1223V3 · 数据源 <code>summary/latest/*.csv</code>（PBA）＋原包 native GBA 读数 · 服务器 2026-12-23 11:29～11:30 · 包内无 RUN_ID，不猜</div>
+          <div class="title" style="font-family: var(--font-mono); font-weight: 600; color: var(--warn);">PBA：setup 400 违例（全在 WC 三角）· hold 0 违例（余量最薄 +0.000563 ns）· DRV cap 10 + trans 12</div>
+          <div class="desc" style="margin-top: 8px;">GBA 原生口径并存：setup 518 违例 / hold 6 违例（lt_cbest 2、lt_typical 4）。全包无正式 TO 放行 / waiver 文件——以下为实测与违例现状，waive / 口径由负责人定；详见正文「最新实测」。</div>
         </div>
         <div class="chapter-card card-center card-mini">
-          <div class="num">setup（10 角）</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--warn);">30 条 / 9 格 3 域</div>
-          <div class="desc">worst −0.087954（RX_CLK @wc_cworst）· wc 三颗各 10 条</div>
+          <div class="num">setup · PBA（10 角）</div>
+          <div class="title" style="font-family: var(--font-mono); color: var(--warn);">400 条 · WC 三角</div>
+          <div class="desc">worst −0.389980（RX_CLK @wc_cworst_125）· 上一轮 375 条</div>
         </div>
         <div class="chapter-card card-center card-mini">
-          <div class="num">hold（10 角）</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--ok);">0 违例</div>
-          <div class="desc">全局最小 +0.001875（@lt_cbest_m40，余量薄）</div>
+          <div class="num">hold · PBA vs GBA</div>
+          <div class="title" style="font-family: var(--font-mono); color: var(--warn);">PBA 0 / GBA 6</div>
+          <div class="desc">PBA 最薄 +0.000563 @lt_typical_m40 · GBA 最差 −0.010694 @lt_cbest_m40</div>
         </div>
         <div class="chapter-card card-center card-mini">
-          <div class="num">trans / cap</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--warn);">33 条 / 4 格</div>
-          <div class="desc">worst −0.155971（@wc_cbest）· capacitance 10 → 0 清零</div>
-        </div>
-        <div class="chapter-card card-center card-mini">
-          <div class="num">skew margin</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--ok);">160 格 0 出窗</div>
-          <div class="desc">b 组 20/20 · 1p 80/80 · a 侧 r_min 收回窗内</div>
-        </div>
-        <div class="chapter-card card-center card-mini">
-          <div class="num">演进</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--muted);">0918V2 → 1008V3 → 1029V0 → 1104V0 → 1104V2 → 1118V1</div>
-          <div class="desc">绝对值跨代际不可横比（新 P&amp;R）· 更早代际卡片见下方归档链接</div>
-        </div>
-      </div>
-
-      <!-- 前代 · 1104V2（历史仅保留最近一次；更早代际折叠进整页快照归档） -->
-      <div class="section-title">前代 · 1104V2 post-PT 签核状态（10 corner · 1104 代际 hold 修复迭代 · 最近一次历史）</div>
-      <div class="chapter-grid" style="margin-bottom: 12px;">
-        <div class="chapter-card card-span card-hero card-center">
-          <div class="num">1104V2 · PACK_TAR_1104V2 · hold 修复迭代 run（DC 11-03 → write_sdc 11-03 → PT STA 11-04，三方对齐）· 2026-11-18 被 1118V1 换正</div>
-          <div class="title" style="font-family: var(--font-mono); font-weight: 600; color: var(--accent);">setup 196 条 / 9 格 3 域 · hold 22 条 / 7 格 2 域 · trans 147 + cap 10</div>
-          <div class="desc" style="margin-top: 8px;">worst setup −0.43070（DCLK_DATA_MUX_SHORT @wc_cbest）· worst hold −0.03583（RX_CLK @ml_cbest）· b 组 margin 20/20 在窗 · 时钟偏移容限 左 0.646 / 右 0.449。更早代际对比卡（1029V0 / 1008V3 / 0918V2）、V0↔V2 对比段与旧逐角换算表已随本次换版折叠进整页快照：<a href="./images/archive/20261118/ch09-to-signoff_1104v2.html">ch09-to-signoff_1104v2.html</a>（图/页永不删除，归档只增不改）</div>
+          <div class="num">DRV · PBA summary</div>
+          <div class="title" style="font-family: var(--font-mono); color: var(--warn);">cap 10 / trans 12</div>
+          <div class="desc">capacitance 10 角各 1 条 · transition 12 条 · 上一轮 cap 0 / trans 25</div>
         </div>
       </div>
 
       <article class="article loading" id="article"></article>
       <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-11-18</div>
+      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-23</div>
     </div>
   </div>
   <script type="text/template" id="md">
@@ -80,6 +60,65 @@
 # 九、TO SIGNOFF
 
 &gt; 最终签核前的最后一道确认：APR 把全部内容修改完成后，**再跑一次 postPT + run_summary**，确认时序全部 ready，才进入 signoff。1V11 当前处于"约束迭代收敛期"，本章先落判读框架与当前实测基线。
+
+## 最新实测 · 2026-12-23 TOSIGNOFF PT run（1223）
+
+> **口径定位**：本节为 2026-12-23 回传包 `PACK_TAR_1223V3` 的 post-route PT 实测（`SYNTHESIS/top/sta/post/pt/`，10 corner，PBA 数据源 `summary/latest/*.csv`；GBA 取自原包 `latest/log/report_global_timing.rpt`，只在原包、未入库）。上一轮 `20261218_0` 已原样轮转到各 `history/latest-before-20261223/`。
+
+### 最新 · PBA 逐路径实测（10 corner）
+
+| corner | setup WNS ns（路径组） | setup 违例 | hold WNS ns（路径组） | hold 违例 | DRV cap / trans |
+|---|---|---:|---|---:|---|
+| wc_cworst_125 | −0.389980（RX_CLK） | 108 | +0.050380（RX_CLK） | 0 | 1 / 1 |
+| wc_cbest_125 | −0.368936（gating） | 156 | +0.093571（RX_CLK） | 0 | 1 / 3 |
+| wc_typical_125 | −0.334505（RX_CLK） | 136 | +0.096099（RX_CLK） | 0 | 1 / 1 |
+| lt_cworst_m40 | +0.427332（RX_CLK） | 0 | +0.001068（RX_CLK） | 0 | 1 / 1 |
+| lt_cbest_m40 | +0.452536（RX_CLK） | 0 | +0.001016（OSC_CLK） | 0 | 1 / 1 |
+| lt_typical_m40 | +0.422287（RX_CLK） | 0 | **+0.000563**（OSC_CLK） | 0 | 1 / 1 |
+| ml_cbest_125 | +0.437199（gating） | 0 | +0.031773（OSC_CLK） | 0 | 1 / 1 |
+| tt_cworst_25 | +0.497908（RX_CLK） | 0 | +0.073975（DCLK_DATA_MUX_LONG） | 0 | 1 / 1 |
+| tt_cbest_25 | +0.461585（gating） | 0 | +0.083851（OSC_CLK） | 0 | 1 / 1 |
+| tt_typical_25 | +0.530530（RX_CLK） | 0 | +0.082739（RX_CLK） | 0 | 1 / 1 |
+| **合计** | worst **−0.389980**（RX_CLK @wc_cworst_125） | **400** | 最小正余量 **+0.000563**（OSC_CLK @lt_typical_m40） | **0** | **10 / 12** |
+
+- **读法**：setup 取 `setup.rpt` 汇总行 / 逐角 `<corner>_setup.csv` 的最差 slack 与违例条数；hold 取 `hold.rpt` 汇总行，全 10 角 0 违例，括号内是 0 违例下取得**最小正余量**的路径组（不是负 slack）。DRV 取 `report_trans.csv` / 逐角 `_trans.csv` 的违例条数。
+- **tt_typical_25 哨兵 0**：合并表 `report_setup.csv` 的 `tt_typical_25` setup 列写 `0` 是脚本初值哨兵（该角无违例时汇总行未回填），**不是零余量**；本表取逐角 `tt_typical_25_setup.csv` 真值，其余零违例角同按逐角 csv / 本轮 README 列示。
+- **计数口径**：签核计数用 `setup.rpt` 总行；`report_setup.csv` 分组行与总行有个位数出入（统计口径 / 阈值差），**以 CSV 原文为准、分组行不作加总**，逐条分布见 CSV。
+- **DRV**：capacitance / transition 违例逐角见上表；clock_period、pulse_width 0。
+
+### 与上一轮（20261218_0）对比读数
+
+| 指标（PBA，10 角合计） | 20261218_0（上一轮） | 2026-12-23 TOSIGNOFF（1223） | 读数 |
+|---|---|---|---|
+| setup 违例 | 375 | 400 | **+25**，全部在 WC 三角：wc_cworst 93→108（+15）、wc_cbest 170→156（−14）、wc_typical 112→136（+24）；其余 7 角两轮均 0 |
+| setup 全局最差 WNS ns | −0.467697（gating @wc_cbest_125） | −0.389980（RX_CLK @wc_cworst_125） | 最差数值收窄 +0.077717 ns（负得更少），但条数仍增——条数与 WNS 是两个读数，不能互相替代 |
+| hold 违例 | 72 | 0 | **−72 全清零（PBA 口径）**；上一轮分布 lt_cworst 16 / lt_cbest 18 / lt_typical 22 / ml_cbest 12 / tt_cworst 1 / tt_cbest 2 / tt_typical 1 |
+| hold 全局最差 ns | −0.100531（RX_CLK @lt_typical_m40） | +0.000563（OSC_CLK @lt_typical_m40） | 由负转正，但 PBA 最小余量仅 **0.563 ps**、仍是最薄角；lt_cbest +0.001016、lt_cworst +0.001068 也仅约 1 ps，余量极薄 |
+| DRV | cap 0 / trans 25 | cap 10 / trans 12 | capacitance 0→10（10 角各 1 条）；transition 25→12 |
+
+
+### PBA vs GBA：两套口径并存，不能混读
+
+- **PBA（path-based analysis）**：逐路径报告由 `../common/report_timing_prj.tcl` 以 `-pba_mode path` 生成，`summary/latest/*.csv` 从这些逐路径报告汇总。上面 10 corner 主表、上一轮对比、DRV 都是这套口径（已落盘、可逐文件复核）。
+- **GBA（graph-based analysis）**：PT 原生 `report_global_timing` / `report_constraint -all_violators`（`*.sum.rpt`）。本轮读数来自原包 `latest/log/report_global_timing.rpt`（只在原包、未入库；`rpt/summary/HK1V11_digital_top.sum.rpt` 同证）：
+
+| corner | GBA setup 违例 | GBA setup WNS ns | GBA setup TNS ns | GBA hold 违例 | GBA hold WNS ns | GBA hold TNS ns |
+|---|---:|---:|---:|---:|---:|---:|
+| wc_cworst_125 | 143 | −0.425380 | −17.588682 | 0 | — | — |
+| wc_cbest_125 | 218 | −0.465738 | −29.298233 | 0 | — | — |
+| wc_typical_125 | 157 | −0.407639 | −18.984801 | 0 | — | — |
+| lt_cworst_m40 | 0 | — | — | 0 | — | — |
+| lt_cbest_m40 | 0 | — | — | 2 | −0.010694 | −0.013043 |
+| lt_typical_m40 | 0 | — | — | 4 | −0.005025 | −0.012027 |
+| ml_cbest_125 | 0 | — | — | 0 | — | — |
+| tt_cworst_25 | 0 | — | — | 0 | — | — |
+| tt_cbest_25 | 0 | — | — | 0 | — | — |
+| tt_typical_25 | 0 | — | — | 0 | — | — |
+| **合计** | **518** | 全局最差 −0.465738（@wc_cbest_125） | | **6** | 全局最差 −0.010694（@lt_cbest_m40） | |
+
+**并存说明**：PBA 对逐条路径做路径级重分析（含 common path pessimism 等逐路径修正），GBA 是基于时序图的全域悲观分析，两者算法与统计对象不同，条数和 slack 都不可互换、不可互相抵消。引用时必须写明口径：PBA hold=0 不等于全口径 hold 清零，GBA 读数也不能替换 PBA 逐角表。
+
+> **红线声明（口径）**：全包无正式 TO 放行 / waiver 文件；本页只记录 1223 run 的实测与违例现状，不构成签核放行结论，是否 waive、采用 PBA 还是 GBA 口径由负责人定。两套口径下均仍有未清零项，PBA hold=0 仅指逐路径口径下 hold 违例计数为 0，不构成放行依据。
 
 ## 1. 最终确认流程
 
@@ -107,24 +146,11 @@ flowchart LR
 
 残留违例必须**逐条能说清来历**：已豁免的要能对上 ip_cons 里的 mc / max_delay 条目，说不清的不能放行。
 
-## 3. 1V11 当前基线与违例分级判读
-
-1118V1 run（2026-11-18 重跑，PT 代 20261118_0；违例处置追踪见 <a href="./ch14-violation-disposition.html">ch14 §5</a>）：
-
-| 指标 | wc_cworst_125 | wc_cbest_125 | wc_typical_125 |
-|---|---|---|---|
-| setup | **10 / −0.087954** | 10 / −0.067471 | 10 / −0.059758 |
-| hold | 0 违例 | 0 违例 | 0 违例 |
-
-hold 全 10 角零违例，全表全局最小 +0.001875 @lt_cbest_m40（余量薄，见 §6.1）。0918V2 历史基线（setup 29/129/39 · hold 1752/1742/1750，worst −5.141）等更早代际数字已折叠进整页快照归档：<a href="./images/archive/20261118/ch09-to-signoff_1104v2.html">ch09-to-signoff_1104v2.html</a>。
-
-违例分级判读（三类，处置不同）：
+## 3. 违例分级判读（三类）
 
 1. **真时序违例**：同域单周期数据路径 → 交 APR 修线或设计打拍。实例：RX_CLK 组 50 条逐族判定（ch10 案例 14）——A1 族 24 条（已由 G13 打一拍解决）、B 族 16 条 negedge 半周期（设计评审可改 posedge）、A2 族 6 条（G13 侧已解决）、A3/A0 轻微随 APR。
 2. **准静态配置跨域**：`R_REG*_L_*` / `R_REG*_F_reg*` 配置写 → mc / 更具体的 max_delay 已收敛（G 系列 + G10，ch10 案例 2/8）。
 3. **报告假值**：哨兵值 / 探针失配 / 非法起点回退（ch10 案例 3/9）→ **修脚本，不是修时序**。
-
-KEY: 0918V2 时代的 hold 大亏空 P0（~1742 条/corner、worst −5.078，曾是每轮 run 逐条相同的零回归基线）已随多轮约束迭代收敛——1104V2 剩 22 条，1118V1 全角清零；当前 hold 侧关注点转为「零违例但余量薄」（全局最小 +0.001875 @lt_cbest_m40），签核说明须注明。
 
 ## 4. IO buf type 确认
 
@@ -141,80 +167,7 @@ KEY: 0918V2 时代的 hold 大亏空 P0（~1742 条/corner、worst −5.078，�
 - [ ] unconstrained 清零、SEL=0
 - [ ] IO buf type 核对完成
 
-## 6. 1118V1 全量 signoff 报表（2026-11-18 表图 · PT 代 20261118_0 · canonical 记录版）
-
-> 五张表**逐项沿用 2M23 signoff 表图体系**（结构/配色/动画照抄 synthesis-integration-flow-guide），唯一改动：**违例红显**（负 slack / 出窗 → 红 `#7f1d1d`）。零手工录入：生成脚本归档于 `images/tools/`（`gen_signoff_1118v1.py`，模板谱系 = `gen_signoff_1104v2.py`，仅改数据源/标题代际/输出路径/换版自动归档/hold 副标题五处），直读本地库 `SYNTHESIS/top/sta/post/pt/summary/latest` csv（PACK_TAR_1118V1 overlay 后，PT 代 20261118_0，HK1V11 commit 82db2cfea），XML / 无 script / 转录逐值 / 成对完整 / 幂等校验每次生成自动跑。**本版为网站记录的 canonical signoff 图**（1104V2 → 1118V1 换正于 2026-11-18，前代套图与整页快照见 §6.5「图版归档」）。
->
-> **口径注意（R1）**：lt_cbest_m40 / tt_typical_25 / wc_cbest_125 三颗包内未带 `latest/rpt/`，本章数字与图**仅 summary csv 口径**，不声称 rpt 明细支撑；§6.3 换算的「input port 即头名」行语义沿用 1104V2 代 rpt 核验结论。
->
-> **较前代 1104V2（hold 修复迭代后的新 P&R 重跑）**：setup **196 → 30**（worst −0.43070 → −0.087954；违例角从 wc 系 3 颗 + lt_cworst 15 条收窄为 wc 系 3 颗各 10 条，其余 7 颗零违例）；hold **22 → 0**（worst −0.03583 → 零违例，全局最小 +0.001875 @lt_cbest_m40，余量薄）；trans **147 → 33**、capacitance **10 → 0**（worst transition −1.997428 → −0.155971）；sdskew 由「b 组 20/20 在窗 + a 侧 1 红格」→ **160 格全在窗**；时钟偏移容限 左 **0.646 → 1.038** / 右 **0.449 → 0.485**。
-
-### 6.1 setup / hold 总表
-
-![setup 总表](./images/anim/51_signoff_setup_hk11.svg?v=20261118r2)
-
-![hold 总表](./images/anim/52_signoff_hold_hk11.svg?v=20261118r2)
-
-- setup 30 违例 / 9 红格 / 3 域（RX_CLK + DCLK_DATA_MUX_SHORT + gating），worst −0.087954（RX_CLK @wc_cworst_125，8 条）。总违例 30 全部集中在 wc 系三颗（wc_cworst 10 / wc_cbest 10 / wc_typical 10，`setup.rpt` 总行口径），其余 7 颗零违例（lt_cworst 自 1104V2 的 15 条清零）；红格分布：RX_CLK 3 格（wc_cbest 7 / wc_cworst 8 / wc_typical 9 条）、DCLK_DATA_MUX_SHORT 3 格（2/3/2）、gating 3 格（2/1/1）——分域行按各自 report 文件计条，与总行（merge 总数）为 csv 内两套并行口径，图内并排呈现，签核计数以 `setup.rpt` 总行为准。
-- hold 全表（34 分域行 + 总行）**零违例**，无一处红格；图副标题提示「全 0 违例·全局最小 +0.001875 @lt_cbest_m40（余量薄）」——全局最小 = 全表最小正 slack（0 值格为无检查行不参与），csv 直算。1104V2 的 7 格 / 2 域（RX_CLK + OSC_CLK）全数清零。
-- 读法照抄 2M23：绿 0 = 零违例；深色正数 = 有 margin 的最差路径余量；深红 = 违例（**浅红底格**），括号内为该角该域违例条数（呼吸常驻）；全表统一 5 位小数；sdskew 表窗口同步写在每行行首。
-
-### 6.2 trans / cap 总表
-
-![trans 总表](./images/anim/53_signoff_trans_hk11.svg?v=20261118r2)
-
-- 33 条 / 4 红格，全部为 transition 行：ml_cbest_125 24 条（worst −0.083512）+ wc_cbest 3（−0.155971，全表 worst）+ wc_cworst 3（−0.154928）+ wc_typical 3（−0.121504）；capacitance / pulse_width / clock_period 全角清零（1104V2：trans 147 + cap 每角 1 条 → 本代 33 + 0）。
-
-### 6.3 PHY bus skew
-
-![phy busskew](./images/anim/54_signoff_physkew_hk11.svg?v=20261118r2)
-
-- `rx0_00_max`（setup 侧）与 `rx0_00_min`（hold 侧）**全角为正**：最紧分别 +0.33822 @lt_cworst / +0.03453 @lt_cbest（浅蓝高亮格）——1104V2 的两处微负（max @lt_cworst −0.054 / min @lt_typical −0.0005）本代转正；按 2M23 原样负值不红显（本代无负值）。`sd_l/r_*` 8 行全正（7.76–12.61 ns），真探针持续产出（1118 代际延续，无回归）。
-
-> **时钟偏移容限换算（2M23 同款口径，从 1118V1 现有报告还原，未改任何脚本/约束）**
->
-> 1V11 的采样窗预算已写进约束：`set_input_delay 0.3/-0.3`（±0.3 = 外部数据眼窗）+ RX_CLK `uncertainty setup 0.4 / hold 0.15`——PT 出的 slack 是**扣除预算后的净余量**，要得到 2M23 风格的"时钟可左移/右移 X ns"裸口径，把扣掉的预算**加回去**：
->
-> - **左移容限（setup 方向）= port→FF setup slack + 0.3 + 0.4**
-> - **右移容限（hold 方向）= port→FF hold slack + 0.3 + 0.15**　（把 min input delay −0.3 与 hold uncertainty 0.15 还原）
->
-> port→FF setup / hold 即 phy csv `rx0_00_max` / `rx0_00_min` 行（本代 csv 直读，逐角值见上图 54）：
->
-> | 角 | port→FF setup | 左移容限 (+0.7) | port→FF hold | 右移容限 (+0.45) |
-> |---|---|---|---|---|
-> | wc_cworst_125 | +1.99210 | 2.69210 | +0.39513 | 0.84513 |
-> | wc_cbest_125 | +2.00851 | 2.70851 | +0.35832 | 0.80832 |
-> | wc_typical_125 | +1.98111 | 2.68111 | +0.39504 | 0.84504 |
-> | lt_cworst_m40 | +0.33822 | **1.03822** ←全角最小 | +0.03506 | 0.48506 |
-> | lt_cbest_m40 | +0.38719 | 1.08718 | +0.03453 | **0.48453** ←全角最小 |
-> | lt_typical_m40 | +0.35138 | 1.05138 | +0.03497 | 0.48497 |
-> | ml_cbest_125 | +0.71687 | 1.41687 | +0.08370 | 0.53370 |
-> | tt_cworst_25 | +0.80837 | 1.50837 | +0.15173 | 0.60173 |
-> | tt_cbest_25 | +0.85286 | 1.55286 | +0.14904 | 0.59904 |
-> | tt_typical_25 | +0.81552 | 1.51552 | +0.15058 | 0.60058 |
->
-> **结论（1118V1，裸口径）**：采样时钟相对数据**最多左移 1.038 ns**（lt_cworst，setup 侧先碰界）、**最多右移 0.485 ns**（lt_cbest，hold 侧先碰界）。较 1104V2（左 0.646 / 右 0.449）**左移 +0.392 / 右移 +0.036 ns**——先碰界角仍落 lt 系，port→FF 两行由「lt 系微负」转全角为正，采样窗两侧同代放宽。
->
-> 注：① 本代换算全部由 phy csv `rx0_00_max/min` 行直算（无手录）；「input port 即头名」的行语义沿用 1104V2 代 rpt 核验（本代 rpt 仅 7/10 颗在库，见 §6 口径注意）；② 2M23 的 2.375 修正项是其 `set_input_delay 0` 裸口径下的人工精装修，1V11 预算已在约束内，**不可再叠加同类修正**。
-
-![时钟偏移容限](./images/anim/56_signoff_shift_window_hk11.svg?v=20261118r2)
-
-上图：① 全景轴——0 为名义采样沿，数据有效窗居中，蓝箭头到红线即左/右可偏移量；② 逐角双条——蓝=左移（setup 侧）、青=右移（hold 侧），红虚线为全角最小（左 1.03822 @lt_cworst / 右 0.48453 @lt_cbest）；① 的「数据有效窗」宽度为示意量级（非 csv 直算），判读以 ②的逐角容限为准。
-
-### 6.4 SD skew margin（P1 生效实证延续）
-
-![sdskew margin](./images/anim/55_signoff_sdskew_margin_hk11.svg?v=20261118r2)
-
-- **全 160 格 0 出窗**（16 行 margin × 10 角）：1p 8 行 80/80 在窗 [−3.5,+3.5]（a_min 行最差 r 侧 −0.79996 / l 侧 −0.25810）；dplc 8 行 80/80 在窗 [−0.9,+4.1]——**b 组 20/20 在窗延续**（l dplc margin_b 0.32–1.11 全正 · r dplc margin_b 0.014–0.327），前代 P11 红格（1029V0 = 4.25906 出上界 +4.1）自 1104V2 收回后本代延续在窗（该行本代最差 3.25191 @wc_cworst_125）。**160 格全局最贴界的两个上/下界点**：`sd_l_dplc_margin_b_max` 3.865812 @wc_cbest_125（距上界 +4.1 剩 0.234188）、`sd_r_dplc_margin_a_min` −0.799960 @wc_cbest_125（距下界 −0.9 剩 0.10004，即全表最近界一格）。
-- 前代 P5 悬置的「dplc 窗套 a 侧」红格（1104V2：`sd_r_dplc_margin_a_min` −1.02462 @wc_cbest 出下界 −0.9）本代**收回窗内**（该行最差 −0.79996，距下界 0.10）；口径问题（CLKA 两模式恒 SD_CLK_INV，窗口适用性）仍待规格收口，非新违例。
-
-### 6.5 图版归档（2026-11-04 起执行的图版标准）
-
-- **主名 = 当前采纳版**：`images/NN_*.svg`（静态）/ `images/anim/NN_*.svg`（动画）永远是网站记录的 canonical 图（现 = 1118V1）；换版只覆盖主名，引用路径不变、`?v=` 递增。
-- **被替换套图快照进 `images/archive/<采纳日期>/`**，文件名带版本标签：1104V2 主名 12 张（静态+动画各 6）快照于 `20261104/_1104v2(_anim)`；1118V1 新代 PNG ×6 快照于 `20261118/_1118v1`；**本页 1104V2 canonical 整页快照**（含 1029V0 / 1008V3 / 0918V2 对比卡、V0↔V2 对比段与旧逐角换算表）= `20261118/ch09-to-signoff_1104v2.html`——被裁剪历史段落的可追溯入口。**56 换正当日修正**（面板②柱高溢出，BMAX 由数据推出 3.0 后重做）另留 `20261118/_1118v1r0`（废弃首版静态+动画）与 `_1118v1r2`（修正版静态+动画+PNG）两组快照，`?v=` 递增至 `20261118r2`。**PNG 快照只进日期夹**，不占主名；**生成脚本统一归拢 `images/tools/`**（标注每个脚本生成哪组图）；**图/页永不删除、归档只增不改**。
-- 当前 `images/archive/` 清单：`20261118/`（1118V1 换正当日：signoff PNG ×6 + ch09 页快照 + 功耗线快照）、`20261104/`（1104V2 换正当日 `_1029v0`/`_1104v0`/`_1104v2` 三代快照 + ch09_1029v0 页快照）、`20261027/`、`qa/`（历次 QA 截图）等，全量以 `images/archive/README.md` 快照登记表为准。
-
-## 7. 交叉引用
+## 6. 交叉引用
 
 - 指南站同章：<a href="../synthesis-integration-flow-guide/to-signoff.html" target="_blank">SYN_FLOW_GUIDE · TO SIGNOFF</a>（五个 csv 报告实例 / IO buf type 判读全文）
 - 违例定性方法：<a href="./ch06-postpt.html">六、POSTPT</a>；逐族判定实例：<a href="./ch10-warstories.html">十、排障实录</a> 案例 14
@@ -222,7 +175,7 @@ KEY: 0918V2 时代的 hold 大亏空 P0（~1742 条/corner、worst −5.078，�
   <script src="./js/mermaid.min.js"></script>
   <script src="./js/lightbox.js"></script>
   <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-18 18:10 -->
+<!-- ymzhu 2026-12-23 16:43 -->

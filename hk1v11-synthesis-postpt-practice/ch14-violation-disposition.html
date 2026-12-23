@@ -27,7 +27,7 @@
     <div class="content">
       <article class="article loading" id="article"></article>
       <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-10-19</div>
+      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-23</div>
     </div>
   </div>
   <script type="text/template" id="md">
@@ -563,122 +563,46 @@ RTL 行号首版转录自 `ip_cons` L385-412 审计注释、后经 RTL 改动漂
 
 ---
 
-## 5. 1008 run 判定更新（2026-10-08）
+## 6. 当前违例快照 · 2026-12-23 TOSIGNOFF PT run（1223）
 
-### 5.1 C 簇 27 条 R_REG03_L→PIX_DATA_ASYNC：BKDU 未同步消费者（t9 P1）
+> **口径定位**：本节追加 1223 run（`PACK_TAR_1223V3`，服务器 2026-12-23 11:29～11:30；包内无 `RUN_ID`，不猜）的 post-route PT 实测，**不覆盖 §1～§4 的历史记录**。PBA 数字来自 `SYNTHESIS/top/sta/post/pt/summary/latest/*.csv`（已入库）；GBA 读数来自原包 `latest/log/report_global_timing.rpt`（只在原包、未入库）。上一轮 `20261218_0` 已原样轮转到 `summary/history/latest-before-20261223/`。
 
-1008 代 wc_cbest_125 setup 67 条中的 **C 簇 27 条**（worst −0.45，跨时钟 WCLK1_A_CHPI_DCLK_SHORT→RX_CLK）判定为 **BKDU 未同步消费者**（不可 mc，BKDU 口径全站权威见 ch17 §2）。RTL 实读三条证据：① R_BKDU 在 DCLK 域逐拍直通消费（`LONG_ENCODING_OUTPUT.v:411-417`/L345，BKDU=1 时每拍强制 `PIX_DATA_ASYNC <= VBK` 且 PIX_CLK_EN 常开）；② 综合器将其实现为 PIX_DATA_ASYNC 的 ICG 使能（违例首条 endpoint 即该 CG latch/E）；③ 1008 网表 `BKDU_SYNC_reg` 只覆盖 LC_REG_MAPPING/HSR_ACTIVE 消费者，LONG_ENCODING_OUTPUT 族未同步。
+### 6.1 两套口径的总量
 
-**修法 = BKDU_SYNC 两级同步器扩展到 LONG_ENCODING_OUTPUT 消费者（结构根治 27 条）**。
+| 口径 | setup 违例 / 最差 WNS ns | hold 违例 / 最差 WNS ns | DRV | 来源 |
+|---|---|---|---|---|
+| PBA 逐路径（本轮 1223） | **400** / −0.389980（RX_CLK @wc_cworst_125） | **0** / 最小正余量 +0.000563（OSC_CLK @lt_typical_m40） | cap 10 + trans 12 | `summary/latest/*.csv` |
+| GBA 原生（本轮 1223） | **518** / 全局最差 −0.465738（@wc_cbest_125；WC 三角 −0.425380 / −0.465738 / −0.407639） | **6** / −0.010694（lt_cbest_m40 2 条 −0.010694；lt_typical_m40 4 条 −0.005025） | —（本节 DRV 只引 PBA summary） | 原包 `latest/log/report_global_timing.rpt`；`*.sum.rpt` 同证 |
+| PBA 逐路径（上一轮 20261218_0） | 375 / −0.467697（gating @wc_cbest_125） | 72 / −0.100531（RX_CLK @lt_typical_m40） | cap 0 + trans 25 | `summary/history/latest-before-20261223/*.csv` |
 
-### 5.2 G15 新增约束记录：SMT_CS FLAG_1H→ANCTL ACS 计数器 ICG 使能 mc2/1
+### 6.2 setup 违例的路径组归属（gating 与 RX_CLK 写清）
 
-1008 代 A 簇最差 2 条（`SMT_CS/FLAG_1H_H2L_reg` → `ANCTL/SNPS_CG_CELL_CLK_IDLE_CNT/CLK_TRIGGER_CNT latch/E`，worst **−1.10/−1.07**，wc_cbest 全局最差）已按"仿照 ip_cons L38 FLAG_1H→CS_SYNC 先例"处置：**G15 新增 mc2/1**（`-from SMT_CS/FLAG_1H_* -to ANCTL ACS 计数器 ICG 使能 latch/E`，dc/pt 双分支，commit **2d0cc6f9**）；预期下次 run **wc_cbest worst −1.10 清除**。
+路径组名取自 `report_setup.csv` 的 report file 行（PT `report_timing` 路径组），**不是**上文 §2 那套 DC 违例九组；本节只到 PT 路径组层级，未做逐起点 / 逐 RTL 归因，不把 §2 的旧结论直接套到 1223 数字上。下表每格为「违例条数 / 该组最差 slack ns」，**加粗** = 该角 `setup.rpt` 总行 WNS 所在组。
 
-### 5.3 V3 run 验证：今日三笔约束全部生效（V3 run 10-08，`PACK_TAR_1008V3`）
+| corner | setup.rpt 总违例 / WNS ns | RX_CLK | gating | DCLK_DATA_MUX_SHORT | WCLK1_A_DCLK_LONG |
+|---|---|---|---|---|---|
+| wc_cworst_125 | 108 / **−0.389980** | 66 / **−0.389980**（WNS 所在） | 7 / −0.354739 | 37 / −0.201200 | 0 / +0.175046 |
+| wc_cbest_125 | 156 / **−0.368936** | 77 / −0.315510 | 27 / **−0.368936**（WNS 所在） | 52 / −0.305748 | 3 / −0.012336 |
+| wc_typical_125 | 136 / **−0.334505** | 73 / **−0.334505**（WNS 所在） | 15 / −0.331902 | 50 / −0.181972 | 0 / +0.084455 |
 
-**S1 生效实证（read_cons.log / exceptions rpt applied，wc_cworst_125 核验、10 角同）**：
+- **角内 WNS 归属**：见上表加粗格（wc_cbest 在 gating，wc_cworst / wc_typical 在 RX_CLK）；setup 违例全部在 WC 三个慢角，其余 7 角 0 违例。
+- **RX_CLK 与 gating 组**：两组都在违例账上，不能只处置一组；逐角条数与最差 slack 见上表。
+- **其他组**：逐角条数与最差 slack 见上表；WCLK1_A_DCLK_LONG 仅在 wc_cbest 有违例。
+- **计数口径**：三颗 WC 角的分组行相加与 `setup.rpt` 汇总行有个位数差（统计口径 / 阈值差）；以 CSV 原文为准、**分组行不作加总**，总数与签核计数一律用 `setup.rpt` 汇总行。
+- **tt_typical_25 哨兵**：合并表 `report_setup.csv` 的 `tt_typical_25` setup 列写 `0` 是脚本初值哨兵，不是零余量；本表取逐角 `tt_typical_25_setup.csv` 真值。
+- **与上一轮比**：总量对比见 §6.1 表；条数与 WNS 是两个读数，不能互相替代。
 
-| 约束笔 | commit | applied 证据 | 分组效果 |
-|---|---|---|---|
-| G15 FLAG_1H mc2/1 | `2d0cc6f9` | `SMT_CS/FLAG_1H_{L2H,H2L}` mc 组 8 处在列 | wc_cbest setup.rpt **FLAG_1H 族 20 路全 MET**（A 簇 2 条清零） |
-| K1 latch/E mc（pt_shell 拆分） | `a33c68d8`+`af45ba94` | `SNPS_CG_CELL_WCK1_A_* latch/E` mc **136 处匹配** | **K1_FIND_LATCH 族 15 路全 MET**（K1 worst +0.141，D 簇 18 条清零） |
-| hold fix B：I2C_CLK↔WCLK1_A_I2C async 对 | `629ec58a` | `set_clock_groups -asynchronous -name WCLK1_A_I2C_1 -group [WCLK1_A_I2C] -group [RX_CLK DCLK_*…]` applied | **WCLK1_A_I2C 族 hold 489/角 → 0**（全 10 角）；async 178-306/角 → 0-4 |
+### 6.3 hold 清零但余量极薄、DRV、两套口径并存
 
-SEL-004=0、/D1/D2=0（10 角核验）；run 晚于三笔约束 push，ip_cons 服务器/本地同代。
+- **PBA hold 清零但余量极薄**：本轮 10 角全部 0 违例，最薄路径组与余量见 §6.1 表；零违例不等于余量宽裕。
+- **DRV（PBA summary `report_trans.csv`）**：capacitance 违例 10 条（10 角各 1）、transition 违例 12 条（逐角分布见 ch09 最新 PBA 表）；clock_period、pulse_width 0。
+- **PBA hold=0 与 GBA hold=6 为什么并存**：PBA 对逐条路径做路径级重分析，GBA 是基于时序图的全域悲观分析，算法与统计对象不同，数字不可互换、不可互相抵消。引用必须带口径名，不能把 PBA hold=0 说成全口径清零；逐角数值见 §6.1 表。
 
-**S2 数字盘点（全实测 csv，图 = V3 run `report_setup.csv` / `report_hold.csv` 快照表格）**：
-
-![V3 setup 快照（10 corner csv）](./images/archive/20261009/sta1008v3_report_setup_k3.png)
-
-- setup：**119 → 87**（wc_cworst 7→5、worst −0.144→**−0.0909**；wc_cbest 67→49、−1.10→−0.692；wc_typical 41→33；ml/tt 6 角全 0）；
-- hold（9 可比角）：**7563 → 242**（−7321），全角 worst −2.32 → **−0.2667**：
-
-![V3 hold 快照（10 corner csv）](./images/archive/20261009/sta1008v3_report_hold_k3.png)
-
-**SD 总线 skew（1P+DPLC 合并表，判读窗 normal(1p) ±3.5 / dplc −0.9~+4.1）**：
-
-![V3 SD bus-skew 合并表](./images/archive/20261009/sta1008v3_report_sd_busskew_k3.png)
-
-**剩余真违例**（setup Σ87 / hold Σ244）：
-- setup 87 全在 RX_CLK + gating：wc_cbest startpoint 构成与旧 run 完全一致（LC_CPUWR R_REG03_L 28 = C 簇、方案已决策不实施存档见 §5.4、SCREN_SYNC_K3 23、K2_FIND 16、o_raw_data 11、K1_FIND 7）+ gating 1/9/1（B/E 族）；
-- hold 244：RX_CLK 12-37/角 + WCLK1_A_DCLK 5-12 + async/gating 零星（PIX_DATA_START_DLY 29、FCONFIG_ADD 24+22、CONFIG_DATA 14 = hold ECO 35 条范畴）。
-
-**gating hold 待办**：B/E gating 族残余 0-9 条/角（wc_cbest 9 条 −0.455 最差），处置方案（是否结构改 ICG）待 ECO 评审定。
-
-**skew 探针现状**：V3 服务器 run 的 skew_sd.tcl 仍是旧探针（MUX2X2/O）→ dplc_clk_b 仍空、csv 999/−993 哨兵保留——探针修复（`6a5e7ec8`）与 `merge_sd_busskew.pl` 判读窗修正同在**待回传清单**，下次 run 验收 dplc_clk_b 真数据（详见 <a href="./ch18-skew.html">ch18 skew 教程 §4.1/§4.4</a>）。
-
-### 5.4 P1 实施计划：BKDU_SYNC 扩展【已决策：不实施（模块 owner=他人），方案存档】
-
-> **决策框（ymzhu 2026-10-09）**：① **不打拍、不实施**——LONG_ENCODING_OUTPUT 非本人模块，改动权在模块 owner；② RTL `v1009v1 bkdu_sync` 曾实施→**已回退**（HK1V11 commit `23ed4377` → 回退 `d16c3bc5`）；③ **C 簇 27 条 setup 保留在违例账**；方案与全部评估材料（t46/t47 报告 + 2FF 代码于 git 历史 `23ed4377`）**移交模块 owner**，owner 未来实施可直接复用；④ spec 证据（BKDU = CHPI 带内 V-blanking 指示位）**保留**，见 §5.4.2。
-
-> 以下为存档的实施方案原文（未实施，供 owner 复用）。
-
-#### 5.4.1 背景与动机
-
-- C 簇 **27 条 setup 违例**（wc_cbest 为主，worst **−0.54**；路径 `R_REG03_L_reg_2_` → `LONG_ENCODING_OUTPUT/PIX_DATA_ASYNC` latch/E 等；rpt = `SYNTHESIS/top/sta/post/pt/wc_cbest_125/latest/rpt/setup/`）；
-- **真路径判定**：`LONG_ENCODING_OUTPUT.v` L345/L411 R_BKDU 在 DCLK 域逐拍直通消费，**不可 mc**（0928 终局裁决：`cpuwr_reg_grp` 唯一永久排除项）；
-- V3/V4 run 实测 **27 条恒在**（§5.3 剩余真违例大头 R_REG03_L 28 中的主体）。
-
-#### 5.4.2 BKDU 功能定论（spec 证据）
-
-**CHPI 带内 V-blanking 指示位**：T5 V-Blanking dummy 行的 CTRL_L 携带 `bkdu=1`（spec："only can be set to H after K4"）；T4 视频行 `bkdu=0`（line1 另带 `fsync=1`）。`R_REG03_L[2]` = RX 侧逐帧锁存的"当前处于 V-blanking"指示器，**逐帧翻转**（K4 置位 / 首视频行清除）。
-
-消费者全景（按域分组）：
-
-| 域 | 消费者 | 现状 |
-|---|---|---|
-| DCLK（逐拍直通） | 长编码消隐注入（L411 mux）、PIX_CLK_EN 使能锥（L345）、训练禁用、FLAG 冻结 | **C 簇违例所在** |
-| DCLK（已打拍） | LC_REG_MAPPING BIT_ALIGN_PT 门控采样版→HSR_ACTIVE、CHPI_SCR_DEC→DATA_16_ORG | 已有 BKDU_SYNC 先例 ✅ |
-| 慢域 | 功控（R_PWRCP/R_PWRCN）、调试读出 | 当前 MET，raw 消费无违例 |
-
-#### 5.4.3 修改方案
-
-**唯一修改文件** = `HDL/HK1V11_digital_top/long_encoding/LONG_ENCODING_OUTPUT.v`：
-
-1. 新增 **2FF 跟随式同步器**（DCLK 域，`N_RST_NLOCK` 复位 0）：
-
-```verilog
-// before（无，raw 直通）：
-//   L345: else if (R_BKDU || HBK_ACTIVE || !PIX_STREAM_ACTIVE)
-//   L411: if(R_BKDU)
-// after（新增同步器 + 两处换用）：
-reg R_BKDU_SYNC1, R_BKDU_SYNC2;
-always @(posedge DCLK or negedge N_RST_NLOCK) begin
-    if (!N_RST_NLOCK) begin R_BKDU_SYNC1 <= 1'b0; R_BKDU_SYNC2 <= 1'b0; end
-    else              begin R_BKDU_SYNC1 <= R_BKDU;  R_BKDU_SYNC2 <= R_BKDU_SYNC1; end
-end
-// L345: else if (R_BKDU_SYNC2 || HBK_ACTIVE || !PIX_STREAM_ACTIVE)   // PIX_CLK_EN 使能锥
-// L411: if(R_BKDU_SYNC2)                                             // 消隐注入 mux
-```
-
-2. **不动清单**：LC_REG_MAPPING 同域消费者、已有 BKDU_SYNC 的两处、其余域当前 MET 的 raw 消费者——只动违例起点到 LONG_ENCODING_OUTPUT 的两条消费链。
-
-#### 5.4.4 风险与必查项
-
-1. **清零沿竞速（对抗评审必查）**：BKDU=0（首视频行 CTRL_L）经寄存器写路径 vs 首行数据经解码管道（K1 对齐 + 桶形 + 解码）到 OUTPUT 的延迟对比——预期**数据管道远长**，2 拍同步后的清除仍早于首行数据到达，无伪影；**若不成立则首行头部 2 拍 VBK 伪影**，方案需回炉；
-2. PIX_CLK_EN 使能锥连带（L345 同步器进锥后时序重排）；
-3. BKDU 生效晚 2 个 DCLK 拍（~7.6ns）——V-blanking 整窗合法，功能无感；
-4. **对 designer 确认项**：消隐边界移 2 像素是否有面板 spec 要求。
-
-#### 5.4.5 验证流程
-
-iverilog（`HDL_define.v` 同编）→ `rtl-code-review` 对抗评审（门禁 critical==0 && high≤1，**必含重定时消费者审计 + 清零沿竞速专项**）→ `rtl-signal-trace` 信号链路 → 长编码变更记 `longcode_ver/CHANGELOG.md`（非 Register Change，寄存器映射无变）。
-
-#### 5.4.6 服务器决策点
-
-- 本改动 = **RTL 功能变更**，生效需服务器重跑 DC+PT（非约束回传可及）；
-- **传** = C 簇 27 条清零 + 首行 DV 波形核验（首行前 2 拍无 VBK 伪影）；
-- **不传** = 27 条保留在账（§5.3 剩余真违例构成不变）；
-- 回滚 = `git revert` 单文件，无约束/网表连带。
-
-#### 5.4.7 版本纪律
-
-固定文件名 + 版本头注释（`// LONG_ENCODING_OUTPUT v1010v1 bkdu_sync`）；`HDL/` 与长编码归档目录**双轨记录**（CHANGES.md 两线并行）。
+> **红线声明（口径）**：全包无正式 TO 放行 / waiver 文件；本页只记录 1223 run 的实测与违例现状，不构成签核放行结论，是否 waive、采用 PBA 还是 GBA 口径由负责人定。两套口径下均仍有未清零项，PBA hold=0 仅指逐路径口径下 hold 违例计数为 0，不构成放行依据。
   </script>
   <script src="./js/lightbox.js"></script>
   <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-04 16:06 -->
+<!-- ymzhu 2026-12-23 16:40 -->

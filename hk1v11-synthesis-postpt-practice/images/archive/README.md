@@ -142,3 +142,50 @@
 | 20261223 | `power_compare_1v11_1v22_h1line_1217r2.png` | `759db783e9a9e80a7775b6ce1415a069` | 70660 B | 图② 1217r2 旧 PNG（gen_power_compare_h1line_site.py，2005×577，S=4），被 1223 版替换 |
 
 <!-- ymzhu 2026-12-23 10:48 -->
+
+### 2026-12-23 单报告构成饼图三张（零引用孤儿）换代：1201 → 1223（TOSIGNOFF）Initial Design
+
+旧版 1201 代三张单报告环图（`images/svg/` 静态 + `images/png/` 位图）已归档为下列 `*_1201r1` 件；`images/anim/` 在主名位本就没有这三张的旧动画件，故无 `*_1201r1_anim.svg` 可归档。三张主名已换代：数据取 `rep_dir_1222_1lane_3g_{short_black,420b_normal,short_normal}/hier_pwr_detail.csv` 的 Initial Design（优化前 CSV 顶层）口径，新图为 **1223（TOSIGNOFF）Initial Design**；三张均为零引用孤儿，**暂无页面引用**（不涉及 `?v=`）。
+
+| 日期 | 文件 | md5 | 大小 | 说明 |
+|---|---|---|---|---|
+| 20261223 | `power_composition_donut_black_3g_1201r1.svg` | `a07ae9b9c9e0364f424ccfb0fd6380b8` | 7545 B | 单报告构成环 black 旧静态版（1201 代，短编码 · BLACK @3G，中心 10842.44 µW），被 1223 版替换 |
+| 20261223 | `power_composition_donut_black_3g_1201r1.png` | `cae85045a278e02714a6cd1755b4a09b` | 237624 B | 同上旧 PNG（2680×2568，DPR2），被 1223 版替换 |
+| 20261223 | `power_composition_donut_long_3g_1201r1.svg` | `138ac8547d31380f8c99cb327baac34c` | 7442 B | 单报告构成环 long 旧静态版（1201 代，长编码（420b）· NORMAL @3G，中心 24823.32 µW），被 1223 版替换 |
+| 20261223 | `power_composition_donut_long_3g_1201r1.png` | `6e056434fd8b95a2bee7b1d09784f41b` | 247091 B | 同上旧 PNG（2680×2568，DPR2），被 1223 版替换 |
+| 20261223 | `power_composition_donut_short_3g_1201r1.svg` | `c86f9123987f41d89f6550f4d00a1529` | 7551 B | 单报告构成环 short 旧静态版（1201 代，短编码 · NORMAL @3G，中心 16422.00 µW），被 1223 版替换 |
+| 20261223 | `power_composition_donut_short_3g_1201r1.png` | `a4260f59224a1644ab58600b8ae945d3` | 246202 B | 同上旧 PNG（2680×2568，DPR2），被 1223 版替换 |
+
+### module_compare / 3way 旧版归档（2026-12-23 补登，终审 C5 发现漏登 12 件）
+
+以下 12 件为本轮 1223 换代时归档的 module_compare（1117r1，含动版）与 3way（1201r1）旧版；md5/大小由 lead 直接对归档实件计算生成：
+
+| 日期 | 文件 | md5 | 大小 | 说明 |
+|---|---|---|---|---|
+| 20261223 | `power_compare_3way_3g_1201r1.png` | `3ec84b920efa4466f85f934e007003f0` | 94797 B | module/3way 旧版归档：旧 PNG；3way @3G 旧版（1V11=1201 代分解） |
+| 20261223 | `power_compare_3way_3g_1201r1.svg` | `2c16b4d3c2fb3c873d1be5430321410e` | 4364 B | module/3way 旧版归档：旧静态版（SVG）；3way @3G 旧版（1V11=1201 代分解） |
+| 20261223 | `power_compare_3way_45g_1201r1.png` | `71474769802cf4af8dcf8b2876d6bf77` | 92158 B | module/3way 旧版归档：旧 PNG；3way @4.46G 旧版（1V11=1201 代分解） |
+| 20261223 | `power_compare_3way_45g_1201r1.svg` | `3c378bc1213c4398a56eee92a008875d` | 4372 B | module/3way 旧版归档：旧静态版（SVG）；3way @4.46G 旧版（1V11=1201 代分解） |
+| 20261223 | `power_compare_3way_4g_1201r1.png` | `e3858cace8affd23da65f000c32c8d37` | 92113 B | module/3way 旧版归档：旧 PNG；3way @4G 旧版（1V11=1201 代分解） |
+| 20261223 | `power_compare_3way_4g_1201r1.svg` | `0e6de1eb20f4f06723d57f2bc4cabb4a` | 4366 B | module/3way 旧版归档：旧静态版（SVG）；3way @4G 旧版（1V11=1201 代分解） |
+| 20261223 | `power_module_compare_1v11_1v22_1117r1.png` | `1d769422cb19f2b546476c76ab245859` | 210306 B | module/3way 旧版归档：旧 PNG；module_compare @4.46G 旧版（1V11=1117 代 4g5 27.04 mW） |
+| 20261223 | `power_module_compare_1v11_1v22_1117r1.svg` | `8028f96de748284e6aee9583bba4b368` | 9739 B | module/3way 旧版归档：旧静态版（SVG）；module_compare @4.46G 旧版（1V11=1117 代 4g5 27.04 mW） |
+| 20261223 | `power_module_compare_1v11_1v22_1117r1_anim.svg` | `2ef6c1ba8c45019d7a92cc885af6b32e` | 14050 B | module/3way 旧版归档：旧动版；module_compare @4.46G 旧版（1V11=1117 代 4g5 27.04 mW） |
+| 20261223 | `power_module_compare_1v11_1v22_3g_1117r1.png` | `48259d5a4942128f09323e3e561090f4` | 210953 B | module/3way 旧版归档：旧 PNG；module_compare @3G 旧版（1V11=1117 代 3g 18.47 mW） |
+| 20261223 | `power_module_compare_1v11_1v22_3g_1117r1.svg` | `07060a688dc25b2cb69420d9e865c525` | 9688 B | module/3way 旧版归档：旧静态版（SVG）；module_compare @3G 旧版（1V11=1117 代 3g 18.47 mW） |
+| 20261223 | `power_module_compare_1v11_1v22_3g_1117r1_anim.svg` | `a1d19359cd705b193b20b94c4b5a18d4` | 14052 B | module/3way 旧版归档：旧动版；module_compare @3G 旧版（1V11=1117 代 3g 18.47 mW） |
+
+### 2026-12-23 标签口径修正前版本（1223r1）：power_compare_1127 / power_compare_1v11_1v22_h1line
+
+2026-12-23 下午终审确认：1223 代截图/汇总的功耗值是 **PowerPro 优化后最终值**，不是 Initial Design（优化前）。下列 6 件为**标签口径修正前版本**（当日上午产出的 1223 错标版：图题/图注口径写错或未写明，数值本身即最终值、未改动）归档留痕；主名已换为标题写明「1223（TOSIGNOFF，优化后最终值）」的重出版（静态/动版/PNG 三件套），本次只改标题文字，数值与几何不动。
+
+| 日期 | 文件 | md5 | 大小 | 说明 |
+|---|---|---|---|---|
+| 20261223 | `power_compare_1127_1223r1.svg` | `22c5c9720949cf282fc8bf9374393de4` | 29763 B | 图③ 标签口径修正前版本（静态版）：24 行 1223 最终值，旧标题未标明口径，被 r1 修正版替换 |
+| 20261223 | `power_compare_1127_1223r1_anim.svg` | `452e58bfe84291970b6b22b8371e9a21` | 37915 B | 图③ 标签口径修正前版本（动版，make_anim 由上述静态源派生） |
+| 20261223 | `power_compare_1127_1223r1.png` | `3612b7b87952d951d839b288e3d288d8` | 437428 B | 图③ 标签口径修正前版本（PNG，原管线 2217×2425，S=4） |
+| 20261223 | `power_compare_1v11_1v22_h1line_1223r1.svg` | `1e0deda38ac320c219d9b85b5aa5aa0a` | 6255 B | 图② 标签口径修正前版本（静态版）：1V11 1223 最终值 10.7 / 16.12，旧标题未标明口径，被 r1 修正版替换 |
+| 20261223 | `power_compare_1v11_1v22_h1line_1223r1_anim.svg` | `8ca9913a27b4a24c8cbda2565482b960` | 9683 B | 图② 标签口径修正前版本（动版，make_anim 由上述静态源派生） |
+| 20261223 | `power_compare_1v11_1v22_h1line_1223r1.png` | `5e3c7ee90d4324e3b2cc8fb5d6ad059a` | 71175 B | 图② 标签口径修正前版本（PNG，原管线 2005×577，S=4） |
+
+<!-- ymzhu 2026-12-23 15:43 -->

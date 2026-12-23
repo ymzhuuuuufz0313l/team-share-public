@@ -27,6 +27,8 @@ NORMAL = 原测试模式为表格末 9px 灰字脚注）规格：
   kit CSS §2 逐字嵌入；源字体 <style> 原样保留（reduced-motion 守卫只留 kit 一块）；
   确定性幂等（只依赖源 SVG）。
 """
+# Title caliber fix (2026-12-23 r1): static source title now states 1223 (TOSIGNOFF, post-optimization final value);
+# geometry / values are untouched and the animated version is derived from the static source as before.
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -343,4 +345,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-12-23 11:47
+# ymzhu 2026-12-23 15:43

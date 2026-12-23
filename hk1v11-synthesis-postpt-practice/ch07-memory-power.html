@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>七、Memory 与功耗 · HK1V11 综合/签核流程实践</title>
-  <meta name="description" content="本章对应指南站的 memory compiler 流程与 PTPX 功耗仿真。1V11 现状：flow 配置就位、实测数据未产生（PTPX / memory 清单尚未在本项目跑过）…">
+  <meta name="description" content="本章对应指南站的 memory compiler 流程与 PTPX 功耗仿真。1V11 现状：PTPX 已产出 1223（TOSIGNOFF）25 例实测（2026-12-23 归档），memory 清单未产生…">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
@@ -27,14 +27,14 @@
     <div class="content">
       <article class="article loading" id="article"></article>
       <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-09-20</div>
+      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-23</div>
     </div>
   </div>
   <script type="text/template" id="md">
 
 # 七、Memory 与功耗
 
-&gt; 本章对应指南站的 memory compiler 流程与 PTPX 功耗仿真。1V11 现状：**flow 配置就位、实测数据未产生**（PTPX / memory 清单尚未在本项目跑过），本章先落方法论框架与 1V11 的脚本入口，实测数据产生后回填。
+&gt; 本章对应指南站的 memory compiler 流程与 PTPX 功耗仿真。1V11 现状：**PTPX 已产出 1223（TOSIGNOFF）25 例实测**（2026-12-23 归档，`SYNTHESIS/ip/.../ptpx/rep_dir_1222_*` 与 `report_1222/`，见 §3）；**memory 清单未产生**（memlist / memory compiler 部分尚未在本项目跑过），§1 的脚本入口与指南站流程仍作方法论保留。
 
 ## 1. Memory 与 memlist
 
@@ -67,19 +67,50 @@ memory compiler 生成 / lib-DB 整理 / mem_wrap 生成的完整步骤（word/b
 
 前置依赖：VCD 生成前需在 post-PT 对应 corner 开 `DUMP_SDF` 生成 SDF、后仿 case 读 SDF——DUMP_SDF 的互斥分支坑（忘改回 0 → latest 指向空 run）见 <a href="./ch06-postpt.html">六、POSTPT</a> §3 与指南站 §5。
 
-## 3. 1V11 现状与回填计划
+上述流程已在 1223（TOSIGNOFF）跑出 25 例实测，结果与读数见 §3。
 
-- 1V11 的 PTPX 场景（lane 数 × 速率 × normal/dplc/drdod 模式矩阵）尚未定义，活动文件（VCD）尚未截取。
-- 实测数据产生后，按指南站的呈现规格回填本章：六组模式 Total 功耗表（数据源 `rep_dir_*/hier_pwr_detail.csv` total 块）+ 功耗构成占比（寄存器 internal / 时钟网络 / 组合逻辑 / leakage）+ 造图脚本。
-- 功耗横向对比（PowerPro RTL/Gate + PTPX，跨项目）的方法论与表格模板见指南站 memory-power §2.4 与 powerpro §3~§4。
+## 3. PTPX 实测（1223 TOSIGNOFF，25 例）
 
-## 4. 交叉引用
+1223（TOSIGNOFF）代门级 PTPX **25 例**：短码 / 长码（420b）× 3G / 4G / 4.46G × 4 种图案共 24 例，另加短码 3G DPLC 1 例。2026-12-23 归档，逐例目录 `SYNTHESIS/ip/syn_HK1V11_digital_top/ptpx/rep_dir_1222_1lane_<tag>/`，汇总 `ptpx/report_1222/`。下表取 `power_report_1222.csv` 的 `Total_uW`（Int + Switch + Leak），mW = µW ÷ 1000 保留两位；报告头细节见 `report_1222`。
+
+**总表：PTPX Total 功耗（µW / mW，25 例）**
+
+| 编码 | case（tag 后缀） | 3G · 120 fps | 4G · 160 fps | 4.46G · 181 fps |
+|---|---|---:|---:|---:|
+| 短码（short） | `short_normal` | 26000 / 26.00 | 34600 / 34.60 | 39100 / 39.10 |
+|  | `short_dplc` | 26000 / 26.00 | — | — |
+|  | `short_black` | 15900 / 15.90 | 21100 / 21.10 | 23900 / 23.90 |
+|  | `short_white` | 19200 / 19.20 | 25400 / 25.40 | 28800 / 28.80 |
+|  | `short_h1line` | 17600 / 17.60 | 23200 / 23.20 | 26300 / 26.30 |
+| 长码（420b） | `420b_normal` | 28800 / 28.80 | 38200 / 38.20 | 43300 / 43.30 |
+|  | `420b_black` | 20500 / 20.50 | 27100 / 27.10 | 30700 / 30.70 |
+|  | `420b_white` | 22100 / 22.10 | 29300 / 29.30 | 33200 / 33.20 |
+|  | `420b_h1line` | 21300 / 21.30 | 28200 / 28.20 | 32000 / 32.00 |
+
+> 读表：每格 = µW / mW；行名是 CSV `tag` 去掉速率前缀后的后缀，三列对应的 tag 前缀依次为 `3g` / `4g` / `45g`（CSV 的 `45g_*` 即对外 4.46G 档）。`short_dplc` 只跑了 3G，其余两档为未测 `—`（不是 0）。25 例中最高为长码 4.46G normal 43300 µW（43.30 mW），最低为短码 3G BLACK 15900 µW（15.90 mW）。
+
+**读数**
+
+- **速率近似线性**：功耗随工作频率近似成比例上升。3G→4G 频比 160/120 = 1.333，8 组图案的 PTPX 比值为 1.318~1.333；4G→4.46G 频比 181/160 = 1.131，比值为 1.130~1.135。以 normal 为例：短码 26.00 → 34.60 → 39.10 mW（×1.331、×1.130），长码 28.80 → 38.20 → 43.30 mW（×1.326、×1.134）。
+- **图案差异小，BLACK 最低**：同编码同速率下 normal（原测试模式）最高，三个测试图案都更低且彼此接近（WHITE > H1LINE > BLACK，全档同序）；BLACK 比同档 normal 低 28.8%~39.0%，为各档最低。normal 口径下长码比短码高 10.4%~10.8%（3G 28.80 vs 26.00、4G 38.20 vs 34.60、4.46G 43.30 vs 39.10 mW）。
+- **PowerPro / PTPX = 0.575~0.623**：PowerPro 最终值（`pp1222_data.json` 的 `final_total_uW`）对同例 PTPX `Total_uW` 求比，25 例全部落在 0.575~0.623（最低 3G 短码 WHITE 11039.5 / 19200 = 0.575，最高 4.46G 短码 BLACK 14882.4 / 23900 = 0.623），即 PowerPro 约为 PTPX 的 57.5%~62.3%。口径：两者是不同工具、不同功耗模型与激励口径，比值只作同代相对参考，不能直接当作精度误差；PowerPro 侧绝对值与其口径见 <a href="./ch08-powerpro.html">八、PowerPro 功耗评估</a>（§4.8 两侧对照），逐例数据见 `report_1222/pp_vs_ptpx_1222.csv`。
+
+> 对外汇总：功耗汇总工作簿（`1223` sheet：左块 PowerPro、右块 PTPX，Run 代均为 1223）见外部分享 `20261223/01.HK1V11功耗汇总1223/HK1V11_power_1223.xlsx`（同目录 `readme.md` 为口径说明）。xlsx 右块 24 行按 mW 一位小数呈现，DPLC 3G 26.0 mW 记在短码 3G normal 行的 DPLC 列；本页总表按 csv 原值 µW/mW 全列 25 例，DPLC 单列一行，两处数值一致。
+
+## 4. 现状与遗留
+
+- **memory 清单未产生**：1V11 未使用 memory，memlist / memory compiler 部分维持原状（§1）。
+- **PTPX 侧**：1223 TOSIGNOFF 25 例总量已回填（§3）。功耗构成占比（寄存器 internal / 时钟网络 / 组合逻辑 / leakage）与分模块明细本次未上页。
+- 功耗横向对比（PowerPro + PTPX，跨项目）的方法论与表格模板见指南站 memory-power §2.4 与 powerpro §3~§4。
+
+## 5. 交叉引用
 
 - 指南站同章：<a href="../synthesis-integration-flow-guide/memory-power.html" target="_blank">SYN_FLOW_GUIDE · Memory 与功耗仿真</a>（memory compiler 全流程 / PTPX 实例与六组实测）
-- 功耗评估工具对比：<a href="./ch08-powerpro.html">八、PowerPro 功耗评估</a>
+- 实测对照：<a href="./ch08-powerpro.html">八、PowerPro 功耗评估</a> §4.8（PowerPro 与 PTPX 同代对照）
+- 六、POSTPT：<a href="./ch06-postpt.html">六、POSTPT</a> §3（VCD / SDF 前置依赖）
 </script>
   <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-02 19:20 -->
+<!-- ymzhu 2026-12-23 16:27 -->

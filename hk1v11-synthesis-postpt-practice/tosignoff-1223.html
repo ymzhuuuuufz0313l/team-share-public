@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>TOSIGNOFF 1223 运行现状 · HK1V11 综合/签核流程实践</title>
+  <meta name="description" content="TOSIGNOFF 1223（PACK_TAR_1223V3）运行现状一页汇总：Area 327916 与 PowerPro 25 case 优化收益、PTPX 对照、PBA/GBA 双口径时序、功能验证快照、签核红线与待办。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/marked.min.js"></script>
+  <style>
+    /* TOSIGNOFF 1223 专题页 Hero：沿用首页 hero 色板与网格底纹，不引入新色/新字体 */
+    .ts-hero {
+      position: relative;
+      background:
+        radial-gradient(900px 320px at 85% -10%, rgba(240, 161, 55, 0.14), transparent 60%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 56px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 56px),
+        linear-gradient(160deg, #0d1526 0%, #131f38 100%);
+      color: #ece7d9;
+      overflow: hidden;
+    }
+    .ts-hero-inner { max-width: 1120px; margin: 0 auto; padding: 68px 24px 52px; position: relative; }
+    .ts-hero .kicker {
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 13px; letter-spacing: 0.22em; color: #f0a137; text-transform: uppercase;
+      margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+    }
+    .ts-hero .kicker::before { content: ""; display: inline-block; width: 34px; height: 2px; background: #f0a137; }
+    .ts-hero h1 {
+      font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 900;
+      font-size: clamp(30px, 4.6vw, 50px); line-height: 1.2; margin: 0 0 16px;
+      letter-spacing: 0.01em; color: #f7f3e8;
+    }
+    .ts-hero .lead { font-size: 16.5px; color: rgba(236, 231, 217, 0.82); max-width: 720px; margin: 0 0 26px; }
+    .ts-hero .meta {
+      display: flex; flex-wrap: wrap; gap: 10px 26px;
+      font-family: "IBM Plex Mono", Consolas, monospace; font-size: 12.5px;
+      color: rgba(236, 231, 217, 0.55); margin-bottom: 20px;
+    }
+    .ts-hero .meta b { color: rgba(236, 231, 217, 0.9); font-weight: 500; }
+    .ts-hero .src {
+      border: 1px solid rgba(240, 161, 55, 0.38); border-radius: 12px;
+      background: rgba(240, 161, 55, 0.08); padding: 14px 18px; max-width: 900px;
+    }
+    .ts-hero .src-t {
+      font-family: "IBM Plex Mono", Consolas, monospace; font-size: 11.5px;
+      letter-spacing: 0.12em; color: #f0a137; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .ts-hero .src-list {
+      display: flex; flex-wrap: wrap; gap: 8px 10px;
+      font-family: "IBM Plex Mono", Consolas, monospace; font-size: 12.5px;
+      color: rgba(236, 231, 217, 0.78);
+    }
+    .ts-hero .src-list span {
+      padding: 3px 10px; border-radius: 7px;
+      border: 1px solid rgba(236, 231, 217, 0.16); background: rgba(255,255,255,0.04);
+    }
+    .ts-hero .src-list b { color: #f7f3e8; font-weight: 600; }
+    @media (max-width: 720px) {
+      .ts-hero-inner { padding: 44px 18px 36px; }
+      .ts-hero .lead { font-size: 15px; }
+    }
+  </style>
+  <link rel="stylesheet" href="./fx.css?v=10">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
+      <div class="navbar-links" id="navbar-links"></div>
+    </div>
+  </nav>
+
+  <header class="ts-hero">
+    <div class="ts-hero-inner">
+      <div class="kicker">HK1V11 · TOSIGNOFF 1223 · RUN SNAPSHOT</div>
+      <h1>HK1V11 · TOSIGNOFF 1223 运行现状</h1>
+      <p class="lead">一页汇总 2026-12-23 回传包的实测现状：面积与功耗收益、PBA / GBA 双口径时序、功能验证快照，以及签核红线与待办。</p>
+      <div class="meta">
+        <span>DATE <b>2026-12-23</b></span>
+        <span>PACKAGE <b>PACK_TAR_1223V3</b></span>
+        <span>AUTHOR <b>ymzhuuuu</b></span>
+      </div>
+      <div class="src">
+        <div class="src-t">数据来源 · PACK_TAR_1223V3</div>
+        <div class="src-list">
+          <span>APR <b>20261223_4</b></span>
+          <span>PT <b>20261223 run</b></span>
+          <span>PowerPro / PTPX <b>rep_dir_1222 ×25</b></span>
+          <span>DC <b>rep_dir_1219</b></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container with-toc">
+    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+    <div class="content">
+      <article class="article loading" id="article"></article>
+      <div class="page-nav" id="page-nav"></div>
+      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-23</div>
+    </div>
+  </div>
+  <script type="text/template" id="md">
+
+> **本页定位**：TOSIGNOFF（对外代号 **1223**）专题汇总页，只引用站内 1223 实测与回传包原始读数。逐项证据链在 [ch08 §4.8](./ch08-powerpro.html#48-TOSIGNOFF1223门级-PowerPro-与优化收益)、[ch09 最新实测](./ch09-to-signoff.html#最新实测--2026-12-23-TOSIGNOFF-PT-run1223)、[ch14 §6](./ch14-violation-disposition.html#6-当前违例快照--2026-12-23-TOSIGNOFF-PT-run1223)、[ch07 §3](./ch07-memory-power.html#3-PTPX-实测1223-TOSIGNOFF25-例)。
+
+## 1. PPA：面积与功耗
+
+### 1.1 面积（DC `rep_dir_1219`）
+
+| 指标 | 读数 | 说明 |
+|---|---|---|
+| Total cell area（页面 / 图表口径） | **327916** | DC 报告实测 **327916.923316** |
+| 上一代 1217（`rep_dir_1217`） | 325880.648063 | 旧记录整数口径 325881 |
+| 变化（vs 1217） | **+2036.275253（+0.6249%，约 +0.62%）** | 新值 − 旧值，均为 DC 报告实数 |
+
+分项：Combinational 165749.07、Noncombinational 161591.50、Buf/Inv 15695.08、Macro 576.36（源 `dc/rep_dir_1219/HK1V11_digital_top.rpt`）。
+
+### 1.2 PowerPro 25 case 优化收益
+
+口径：门级 PowerPro，服务器 1222 run（`powerpro/rep_dir_1222_1lane_*` ×25，汇总 `report_1222/`）；**最终值 = PowerPro 优化后段，优化前 = Initial Design**（与 `hier_pwr_detail.csv` 前段同口径）。汇总 CSV 25 行均为 `status=PASS`。
+
+| 指标 | 读数 |
+|---|---|
+| 覆盖 | **25 / 25** case（短码 13 + 长码 420b 12） |
+| 优化前后方向 | **25 / 25 全部下降**，无一回退 |
+| 绝对收益 Δ（最终 − 优化前） | **−189.0 ～ −739.2 µW** |
+| 相对降幅 Δ% | **−1.70% ～ −3.00%** |
+| 收益最大 | `45g_420b_normal`：−739.2 µW（−2.74%） |
+| 收益最小 | `3g_short_black`：−189.0 µW（−1.88%） |
+| 最终值区间（优化后段） | 9875.2 ～ 26229.3 µW（最低 `3g_short_black`，最高 `45g_420b_normal`） |
+
+[ch08 §4.8.1](./ch08-powerpro.html#48-TOSIGNOFF1223门级-PowerPro-与优化收益) 有逐 case 的 25 行「优化前 → 最终 → ΔµW → Δ%」全表；本页只摘区间与极值。
+
+![HK1V11 vs 其他项目 PowerPro 功耗对比（1223 代）](./images/anim/power_compare_hk11.svg?v=20261223a)
+
+> **图 1**：站内已有主图 `images/anim/power_compare_hk11.svg?v=20261223a`（1223 代更新，HK1V11 行 Run 代为 1223；跨项目、非同速率，口径见 ch08 §4.2）。
+
+### 1.3 PTPX 对照与 PP/PTPX 比值
+
+PTPX 1222 结果 25 例齐全（纯 PTPX，未与 PowerPro merge；`ptpx/report_1222/`，`tt_typ/25CTT1P8`）。
+
+| 指标 | 读数 |
+|---|---|
+| PTPX Total_uW 区间（25 例） | **15900 ～ 43300 µW**（15.90 ～ 43.30 mW；最低 `3g_short_black`，最高 `45g_420b_normal`） |
+| PowerPro 最终 / PTPX | **约 0.575 ～ 0.623**，25 / 25 例 PowerPro 优化后段低于 PTPX |
+| 口径边界 | 两套工具库角与活动率 / 翻转率反标口径不同，比值只作同代量级参考，不是精度误差、不作签核对错依据；PTPX 原始仅 3 位有效数字（约 10 µW 精度），不要把比值小数第 3 位当精确物理量 |
+
+PTPX 25 例实测全表见 [ch07 §3](./ch07-memory-power.html#3-PTPX-实测1223-TOSIGNOFF25-例)；逐例 PP/PTPX 对照见 [ch08 §4.8.2](./ch08-powerpro.html#48-TOSIGNOFF1223门级-PowerPro-与优化收益)。
+
+## 2. 时序：PBA / GBA 双口径
+
+> **口径**：**PBA** = 逐路径报告（`report_timing_prj.tcl -pba_mode path`）及其汇总 `summary/latest/*.csv`（已落盘）；**GBA** = PT 原生 `report_global_timing` / `*.sum.rpt`（读数只在原包、未入库）。两套算法与统计对象不同，**条数与 slack 都不可互换、不可互相抵消**。报告日期 2026-12-23 11:29～11:30，包内无 RUN_ID，不猜。
+
+### 2.1 PBA 逐路径（10 corner）
+
+- **setup 400 条**全部落在 WC 三个慢角（wc_cworst 108 / wc_cbest 156 / wc_typical 136），其余 7 角 0 违例；角内 WNS：wc_cworst、wc_typical 在 RX_CLK，wc_cbest 在 gating（全局最差 −0.389980 ns，RX_CLK @wc_cworst_125）。`report_setup.csv` 分组行与 `setup.rpt` 汇总行有个位数口径差，**签核计数以汇总行 400 为准、分组行不作加总**；`tt_typical_25` setup 列写 0 是脚本初值哨兵，以逐角 csv 真值为准。
+- **hold**：10 / 10 角 PBA **0 违例**，但只是逐路径口径的违例计数为 0，余量极薄——最薄三颗 lt_typical_m40 +0.000563 ns、lt_cbest_m40 +0.001016 ns、lt_cworst_m40 +0.001068 ns，仅约 0.6～1.1 ps。**零违例不等于 hold 已签核**。
+- **DRV**：capacitance 违例 10 条（10 角各 1）、transition 违例 12 条；clock_period、pulse_width 均为 0。
+- 逐角十格明细见 [ch09 最新实测 · 2026-12-23 TOSIGNOFF PT run（1223）](./ch09-to-signoff.html#最新实测--2026-12-23-TOSIGNOFF-PT-run1223)。
+
+### 2.2 GBA 原生（10 corner）
+
+- **GBA setup 518 条**全在 WC 三角，全局最差 −0.465738 ns @wc_cbest_125；其余 7 角 0 条。
+- **GBA hold 6 条**：lt_cbest_m40 2 条、lt_typical_m40 4 条；其余角 0 条。本节 DRV 只引 PBA summary，GBA 侧不另列。逐角 GBA 表见 ch09 最新实测。
+
+### 2.3 与上一轮（20261218_0）对比
+
+- **setup 375 → 400（+25）**，增量全在 WC 三角；全局最差 WNS 由 −0.467697 收窄至 −0.389980 ns（负得更少），但条数仍增——**条数与 WNS 是两个读数，不能互相替代**。
+- **hold 72 → 0（−72）**，PBA 口径下 10 角全清零；由负转正但最小余量仅 **+0.000563 ns**（约 0.563 ps），仍是最薄角。**DRV** 由 cap 0 / trans 25 变为 cap 10 / trans 12。
+- 上一轮数字按旧 CSV（`summary/history/latest-before-20261223/*.csv`）重核；GBA 只有本轮读数，未做跨轮对比。逐角对比见 ch09。
+
+## 3. 功能 / 验证快照
+
+功能验证侧：据 DV_TCON_C 1223V2 记录，新增 case 含 VBK_EN_SEL1 ×3、cosim ×2 等，明细见 DV 仓库，本页不展开。
+
+## 4. 签核状态与待办
+
+> **红线声明（口径）**：全包无正式 TO 放行/waiver 文件，页面只陈述实测与违例现状，不构成签核放行结论；口径（PBA vs GBA、优化前 vs 最终）由负责人定。
+
+**现状要点**：两套口径下都还有未清零项；PBA hold=0 只说明逐路径口径下 hold 违例计数为 0，不构成放行依据（数值见 ch09 最新实测）。
+
+**待办**
+
+1. **waive / 口径决策**：是否 waive、采用 PBA 还是 GBA 作为签核口径、功耗采用优化前还是最终口径，均由负责人定。
+2. **1223 原始报告归档**：原包 native GBA 的 `report_global_timing.rpt` / `*.sum.rpt` 目前只在原包、未入库；1223 原始报告需归档，归档后方可逐文件复核。
+
+## 5. 深链
+
+- **ch08 §4.8**：门级 PowerPro 25 case 优化全表 + PTPX 逐例对照 → [ch08 §4.8 TOSIGNOFF（1223）门级 PowerPro 与优化收益](./ch08-powerpro.html#48-TOSIGNOFF1223门级-PowerPro-与优化收益)
+- **ch09 最新小节**：PBA 10 角实测、DRV、上一轮对比、GBA 原生表 → [ch09 最新实测 · 2026-12-23 TOSIGNOFF PT run（1223）](./ch09-to-signoff.html#最新实测--2026-12-23-TOSIGNOFF-PT-run1223)
+- **ch14 §6**：当前违例快照、WC 三角路径组归属、两套口径并存说明 → [ch14 §6 当前违例快照 · 2026-12-23 TOSIGNOFF PT run（1223）](./ch14-violation-disposition.html#6-当前违例快照--2026-12-23-TOSIGNOFF-PT-run1223)
+- **ch07 §3**：PTPX 25 例实测表与读数 → [ch07 §3 PTPX 实测（1223 TOSIGNOFF，25 例）](./ch07-memory-power.html#3-PTPX-实测1223-TOSIGNOFF25-例)
+- **外部分享 20261223 条目**（在 HK1V11 仓库内，不在本站发布域，按仓库路径引用）：`外部分享/20261223/01.HK1V11功耗汇总1223/readme.md`（功耗汇总工作簿 1223 版，`HK1V11_power_1223.xlsx`）、`外部分享/20261223/02.1223代PowerPro功耗变化/readme.md`、`外部分享/20261223/03.四项目图案功耗汇总1223/readme.md`；台账见 `外部分享/README.md` 的 20261223 行。
+  </script>
+  <script src="./js/mermaid.min.js"></script>
+  <script src="./js/lightbox.js"></script>
+  <script src="./js/site.js?v=3"></script>
+  <script src="./fx.js?v=12"></script>
+</body>
+</html>
+<!-- ymzhu 2026-12-23 16:41 -->
