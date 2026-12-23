@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""make_anim_power_compare_hk11.py — v5（当代按源 SVG 末六行推导，2026-12-17 起 = 1217 代；v4 的 23 行/572 高/1117-1118
+"""make_anim_power_compare_hk11.py — v5（当代按源 SVG 末六行推导，2026-12-23 起 = 1223 代；v4 的 23 行/572 高/1117-1118
 高亮位置硬编码全部废除）
 
 power_compare_hk11（画布宽高从源 svg 根标签解析，当前 636×858；柱状对比表，
 静态版=images/svg/ 下同名 svg；行数 N_ROWS 从源行组 r0..rN 推导，当前 36 行，
-末六行为当代（1217）：r30~r32 短编码 3G/4G/4.46G（紫 #7c3aed 行底）、r33~r35
+末六行为当代（1223）：r30~r32 短编码 3G/4G/4.46G（紫 #7c3aed 行底）、r33~r35
 长编码 3G/4G/4.46G（青绿 #0d7377 行底）；1207 六行 2026-12-17 退为历史行、无行底）规格：
 - 入场（总长 ≤2.5s）：
   · 表头组 .head(0)
@@ -223,7 +223,7 @@ def build():
         f"1127 短编码紫行应 r{N_ROWS-6}~r{N_ROWS-4}，实得 {purple_rows}"
     assert lc_rows == [N_ROWS - 3, N_ROWS - 2, N_ROWS - 1], \
         f"1127 长编码青绿行应 r{N_ROWS-3}~r{N_ROWS-1}，实得 {lc_rows}"
-    # Current tag comes from the data layer (1217 since 2026-12-17; 1207 / 1201 / 1127 before):
+    # Current tag comes from the data layer (1223 since 2026-12-23; 1217 / 1207 / 1201 / 1127 before):
     # never hard-coded, so a generation switch does not need logic changes in this file.
     sys.path.insert(0, r"E:\project\HK1V11\GITHUB\PPT\back_ppt")
     _CUR_TAG = [str(r[0]) for r in __import__("power_compare_rows").ROWS_FULL if str(r[0]).startswith("HK1V11 (")][-1]
@@ -439,4 +439,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-12-17 17:18
+# ymzhu 2026-12-23 10:20

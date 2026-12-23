@@ -124,3 +124,21 @@
 | 20261217 | `power_compare_1v11_1v22_h1line_1217r1.svg` | `4b0099da486f6dc1ff79454ffae919d5` | 6255 B | 2026-12-18 换 Area 325881 前快照（Area 标 311772；图② 1217 代版 4 行：HK1V11 H1LINE 两行 Run 1217 / Area 311772，HV1V22 两行不变） |
 | 20261217 | `power_compare_1v11_1v22_h1line_1217r1_anim.svg` | `1cf2c5ce71d337312acb9fc6f002c213` | 9683 B | 同上，动画版（make_anim 由上述静态源派生） |
 | 20261217 | `power_compare_1v11_1v22_h1line_1217r1.png` | `1eafa76ad6d1ccbba29d359ff502b787` | 68890 B | 同上，PIL 版 PNG（gen_power_compare_h1line_site.py，2005×577，S=4） |
+
+## 五、20261223 换代归档登记（1223 接替 1217）
+
+2026-12-23 功耗数据轨由 1217 换代到 1223（站点三图 HK1V11 行换为 1223 值、Run 代 1223；1223 代 Area 327916 经 ymzhu 2026-12-23 确认，修正初值 325881；下列旧快照仍为 1217r2 的 325881），下列 9 件为换代前 1217r2 旧图快照：三图 × svg/png/anim。
+
+| 日期 | 文件 | md5 | 大小 | 说明 |
+|---|---|---|---|---|
+| 20261223 | `power_compare_hk11_1217r2.svg` | `27dbf2e468ae68a1ba06cd33c1af7db8` | 45250 B | 图① 36 行全表 1217r2 旧静态版（Area 325881；末六行 1217 当代高亮），被 1223 版替换 |
+| 20261223 | `power_compare_hk11_1217r2_anim.svg` | `07957670f35f392df49ec9157eebf3f9` | 56762 B | 图① 1217r2 旧动画版（make_anim v5 由上述静态源派生），被 1223 版替换 |
+| 20261223 | `power_compare_hk11_1217r2.png` | `b1b1a7536e98917dfad092bf85d70c8e` | 470965 B | 图① 1217r2 旧 PNG（gen_power_compare_hk11_site.py，2489×3393，S=4），被 1223 版替换 |
+| 20261223 | `power_compare_1127_1217r2.svg` | `f59be629e69142acb2f63559e5d6d386` | 29764 B | 图③ 1217 代 24 行旧静态版（Run 代 1217 / Area 325881 / HK1V11 H1LINE 16.13），被 1223 版替换 |
+| 20261223 | `power_compare_1127_1217r2_anim.svg` | `47139bb0dcaa61db4966855727d5a322` | 37916 B | 图③ 1217r2 旧动画版（make_anim 由上述静态源派生），被 1223 版替换 |
+| 20261223 | `power_compare_1127_1217r2.png` | `fe027343bc3801283d07d412349cef50` | 427049 B | 图③ 1217r2 旧 PNG（gen_power_compare_1127_site.py，2217×2425，S=4），被 1223 版替换 |
+| 20261223 | `power_compare_1v11_1v22_h1line_1217r2.svg` | `ff07c57eecba97f5cce7781f3a063573` | 6255 B | 图② 1217 代版 4 行旧静态版（HK1V11 H1LINE 两行 Run 1217 / Area 325881 / 10.70 / 16.13；HV1V22 两行不变），被 1223 版替换 |
+| 20261223 | `power_compare_1v11_1v22_h1line_1217r2_anim.svg` | `2b3fc2d82fa69477e96bcded2c6a6af7` | 9683 B | 图② 1217r2 旧动画版（make_anim 由上述静态源派生），被 1223 版替换 |
+| 20261223 | `power_compare_1v11_1v22_h1line_1217r2.png` | `759db783e9a9e80a7775b6ce1415a069` | 70660 B | 图② 1217r2 旧 PNG（gen_power_compare_h1line_site.py，2005×577，S=4），被 1223 版替换 |
+
+<!-- ymzhu 2026-12-23 10:48 -->

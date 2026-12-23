@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """make_anim_power_compare_1127.py — 图③ HK1V11 长短编码 × 测试图案 动画版（Motion Kit v4）。
 
-图 id「power_compare_1127」是历史名；静态源自 2026-12-17 起为 1217 代（24 行 = 短编码 12 + 长编码 12，
-Run 代 1217 / Area 325881（ymzhu 2026-12-18 给出 1217 代面积，替换沿用 1207 的 311772）；同名换代，
+图 id「power_compare_1127」是历史名；静态源自 2026-12-23 起为 1223 代（24 行 = 短编码 12 + 长编码 12，
+Run 代 1223 / Area 327916（ymzhu 2026-12-23 确认；1217 代为 325881、1207 代为 311772）；同名换代，
 先例 power_compare_hk11）。本脚本只依赖静态源：行数由常量给出，
 峰值行与其辉光色一律从静态源读出（不写死行号 / 数值 / 颜色）。
 
@@ -15,7 +15,7 @@ NORMAL = 原测试模式为表格末 9px 灰字脚注）规格：
     长编码 12 行 r12~r23 第二段，1.15s 起 0.09s 递进（末行 2.14s）——先短后长两段递进
   · 每行数值条簇（bar rect + dot circle）再包一层 .row（行 delay+0.12s）
     = 先文字行、后数值条的分层入场；末簇 2.14+0.12+0.55 ≈ 2.81s
-  · 峰值三角 path（全表 Total Power 最大行；1217 代为长编码 4.46G NORMAL）包 .fade(2.0s) 后入
+  · 峰值三角 path（全表 Total Power 最大行；1223 代为长编码 4.46G NORMAL）包 .fade(2.0s) 后入
   · 网格线组 .fade(0.05)
 - 稳态（3 族）：
   · 编码组头 cellwave：每行「短编码/长编码」文字（x=117）包 .cellwave（2.6s 呼吸），
@@ -37,7 +37,7 @@ import os
 BASE = Path(r"E:\project\team-share-public\hk1v11-synthesis-postpt-practice")
 SRC = BASE / "images" / "svg" / "power_compare_1127.svg"
 OUT = BASE / "images" / "anim" / "power_compare_1127.svg"
-N_ROWS = 24          # 静态源 = 24 行（短编码 12 + 长编码 12；2026-12-17 起 1217 代）
+N_ROWS = 24          # 静态源 = 24 行（短编码 12 + 长编码 12；2026-12-23 起 1223 代）
 N_SHORT = 12         # 短编码段行数（r0~r11）
 
 
@@ -343,4 +343,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-12-18 09:59
+# ymzhu 2026-12-23 11:47
