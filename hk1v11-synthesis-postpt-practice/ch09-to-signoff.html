@@ -14,6 +14,15 @@
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/marked.min.js"></script>
   <link rel="stylesheet" href="./fx.css?v=10">
+  <style>
+    .article details.signoff-figure-note { margin: 14px 0 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .article details.signoff-figure-note summary { padding: 10px 14px; cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 600; list-style: none; }
+    .article details.signoff-figure-note summary::-webkit-details-marker { display: none; }
+    .article details.signoff-figure-note summary::before { content: "▸"; margin-right: 8px; color: var(--accent); }
+    .article details.signoff-figure-note[open] summary::before { content: "▾"; }
+    .article details.signoff-figure-note[open] summary { border-bottom: 1px solid var(--line); color: var(--text); }
+    .article details.signoff-figure-note > p { margin: 0; padding: 12px 16px 14px; }
+  </style>
 </head>
 <body>
   <nav class="navbar">
@@ -147,11 +156,18 @@ capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮�
 
 #### 1.4.3 RX_CLK 采样时钟偏移容限
 
-![1224V0 RX_CLK sampling edge shift window，10 corners](./images/anim/76_signoff_shift_window_1224.svg?v=20261224V0r1)
+![1224V0 RX_CLK sampling edge shift window，10 corners](./images/anim/76_signoff_shift_window_1224.svg?v=20261224V0r2)
 
-按本轮 SDC 的 `dout_lane` 输入延迟与 RX_CLK uncertainty，逐角换算 RX_CLK input port → FF 的采样时钟偏移窗口。左移容限为 `rx0_00_max + 0.30 ns + 0.20 ns`，右移容限为 `rx0_00_min − (−0.30 ns) + 0.15 ns`。10 角中最先碰 setup 边界的是 `lt_typical_m40`，左移 **1.116472 ns**；最先碰 hold 边界的是 `wc_cworst_125`，右移 **0.858777 ns**。因此当前共同窗口为 **−1.116472 ns 至 +0.858777 ns**，以名义采样沿为 0。
+按本轮 SDC 的 `dout_lane` 输入延迟与 RX_CLK uncertainty，逐角换算 RX_CLK input port → FF 的采样时钟偏移窗口。10 角中最先碰 setup 边界的是 `lt_typical_m40`，左移 **1.116472 ns**；最先碰 hold 边界的是 `wc_cworst_125`，右移 **0.858777 ns**。当前共同窗口为 **−1.116472 ns 至 +0.858777 ns**，以名义采样沿为 0。
 
-图内数据窗只作位置示意。这个窗口是由 RX_CLK 端口到触发器路径及 SDC 预算换算的相位容限，补充展示 PHY / SD skew 数值，不代表 PHY bus skew 或 SD margin 的规格通过结论。
+<details class="signoff-figure-note">
+<summary>图注与换算口径 · RX_CLK 采样时钟偏移容限</summary>
+
+左移容限 = `rx0_00_max + 0.30 ns`（max input delay）`+ 0.20 ns`（RX_CLK setup uncertainty）。右移容限 = `rx0_00_min − (−0.30 ns)`（min input delay 还原）`+ 0.15 ns`（RX_CLK hold uncertainty）。预算数值来自 1224 pre-PT SDC，slack 来自 `report_phy_busskew.csv` 的 `rx0_00_max/min` 行。
+
+图内数据窗是视觉示意。此相位容限用于补充展示 PHY / SD skew 结果，不代表 PHY bus skew 或 SD margin 已满足规格窗口。
+
+</details>
 
 ### 1.5 结果解释与待办
 
@@ -292,4 +308,4 @@ flowchart LR
   <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:59 -->
+<!-- ymzhu 2026-12-24 19:12 -->
