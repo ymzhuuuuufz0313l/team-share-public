@@ -11,6 +11,7 @@ the pages: headings are numbered sec-0, sec-1, ... in document order.
 Run: python generate_search_index.py [--page to-signoff.html]
 """
 import argparse
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -28,14 +29,16 @@ def extract_title(html):
     if not m:
         return ''
     # titles look like "环境与配置 · ASIC IP Synthesis ..." -> keep first part
-    return re.split(r'[·|]', m.group(1))[0].strip()
+    return unescape(re.split(r'[·|]', m.group(1))[0].strip())
 
 
 def strip_md(text):
-    text = re.sub(r'!\[[^\]]*\]\([^)]*\)', ' ', text)          # images
-    text = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', text)       # links -> text
-    text = re.sub(r'<[^>]+>', ' ', text)                       # inline html
-    text = re.sub(r'[`*~]', '', text)                         # preserve identifiers such as RX0_CLK_DIV1P5_1P
+    text = re.sub(r'!\[[^\]]*\]\([^)]*\)', ' ', text)
+    text = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', text)
+    # Keep inline code and wildcard names (get_*.pl) intact. Only strip markup.
+    text = re.sub(r'`+([^`]+)`+|</?[a-zA-Z][\w:-]*(?:\s+[^<>]*)?/?>|\*\*|~~',
+                  lambda m: m[1] if m[1] is not None else (' ' if m[0].startswith('<') else ''), text)
+    text = unescape(text)
     return re.sub(r'\s+', ' ', text).strip()
 
 
@@ -103,4 +106,4 @@ if __name__ == '__main__':
     parser.add_argument('--page', help='Refresh one HTML page in the existing JSON index')
     generate(GUIDE_DIR, parser.parse_args().page)
 
-# ymzhu 2026-12-24 19:47
+# ymzhu 2026-12-24 20:23

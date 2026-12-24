@@ -1,430 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HV2M23 · POSTPT。配置 PrimeTime，解读余量和时钟偏差。">
+  <title>POSTPT（PrimeTime 时序分析） · 综合与集成签核流程手册</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <title>POSTPT（PrimeTime 时序分析） · 综合与集成签核流程手册</title>
-  <script src="./js/marked.min.js"></script>
-  <script src="./glossary.js"></script>
-  <script src="./js/mermaid.min.js"></script>
-  <style>
-
-:root {
-  --bg: #f4f1ea;
-  --surface: #fffdf7;
-  --text: #1c2534;
-  --muted: #667180;
-  --accent: #b45309;
-  --accent-strong: #92400e;
-  --accent-soft: #f7e8d4;
-  --line: #ddd6c8;
-  --chip: #efe9db;
-  --ink: #0d1526;
-  --ink-2: #131f38;
-  --shadow: 0 12px 32px rgba(28, 37, 52, 0.10);
-  --ok: #047857;
-  --ok-bg: rgba(4, 120, 87, 0.08);
-  --bad: #b91c1c;
-  --bad-bg: rgba(185, 28, 28, 0.08);
-  --warn: #b45309;
-  --warn-bg: rgba(180, 83, 9, 0.10);
-  --info: #1d4ed8;
-  --info-bg: rgba(29, 78, 216, 0.08);
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --font-serif: "Noto Serif SC", "Songti SC", serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1420;
-    --surface: #161f31;
-    --text: #e9e5d9;
-    --muted: #9aa4b5;
-    --accent: #f0a137;
-    --accent-strong: #f6b95c;
-    --accent-soft: #3a2f1a;
-    --line: #2b3852;
-    --chip: #1e2a44;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    --ok: #34d399;
-    --ok-bg: rgba(52, 211, 153, 0.10);
-    --bad: #f87171;
-    --bad-bg: rgba(248, 113, 113, 0.10);
-    --warn: #f0a137;
-    --warn-bg: rgba(240, 161, 55, 0.12);
-    --info: #93c5fd;
-    --info-bg: rgba(147, 197, 253, 0.10);
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 16px;
-  line-height: 1.75;
-}
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-}
-.navbar-inner {
-  max-width: 1288px;
-  margin: 0 auto;
-  padding: 10px 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-      flex-wrap: wrap;
-      row-gap: 4px;
-}
-.navbar-brand {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  white-space: nowrap;
-  font-size: 14px;
-  text-decoration: none;
-}
-.navbar-brand:hover { text-decoration: none; }
-.navbar-links {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  flex-wrap: wrap;
-  flex: 1;
-  scrollbar-width: none;
-}
-.navbar-links::-webkit-scrollbar { display: none; }
-.navbar-links a {
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 13px;
-  color: var(--text);
-  white-space: nowrap;
-  transition: background 0.15s;
-  text-decoration: none;
-}
-.navbar-links a:hover { background: var(--chip); text-decoration: none; }
-.navbar-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
-@media (max-width: 640px) {
-  .navbar-inner { padding: 10px 16px; gap: 10px; }
-  .navbar-brand { font-size: 14px; }
-  .navbar-links a { font-size: 13px; padding: 5px 8px; }
-}
-.container { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
-.container.with-toc { display: flex; gap: 32px; align-items: stretch; }
-.toc-wrapper { width: 260px; flex-shrink: 0; align-self: stretch; }
-.toc {
-  position: sticky;
-  top: 64px;
-  max-height: calc(100vh - 88px);
-  overflow-y: auto;
-  padding: 16px;
-  background: var(--surface);
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  font-size: 14px;
-  box-shadow: var(--shadow);
-}
-.toc a { display: block; padding: 6px 8px; border-radius: 6px; color: var(--muted); margin: 2px 0; transition: background 0.15s, color 0.15s; text-decoration: none; }
-.toc a:hover { background: var(--chip); color: var(--accent); text-decoration: none; }
-.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.toc a.toc-h1 { font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 8px; cursor: default; }
-.toc a.toc-h3 { padding-left: 18px; font-size: 13px; }
-.toc li.toc-h2-item { display: flex; align-items: center; gap: 2px; }
-.toc li.toc-h2-item > a { flex: 1; min-width: 0; }
-.toc .toc-arrow { flex-shrink: 0; width: 16px; text-align: center; cursor: pointer; color: var(--muted); font-size: 12px; user-select: none; transition: transform 0.2s ease, color 0.15s ease; }
-.toc .toc-arrow:hover { color: var(--accent); }
-.toc .toc-arrow.open { transform: rotate(90deg); }
-.toc .toc-arrow-spacer { flex-shrink: 0; width: 16px; }
-.toc .toc-h3-group.collapsed { display: none; }
-.toc .toc-h3-group a.toc-h3 { padding-left: 34px; }
-h2, h3 { scroll-margin-top: 72px; }
-.content { flex: 1; min-width: 0; }
-.article {
-  background: var(--surface);
-  border-radius: 20px;
-  padding: 56px 64px;
-  box-shadow: var(--shadow);
-}
-@media (max-width: 640px) {
-  .container { padding: 24px 16px; }
-  .article { padding: 32px 24px; border-radius: 16px; }
-  .toc-wrapper { display: none; }
-  .container.with-toc { display: block; }
-}
-h1 { font-family: var(--font-serif); font-size: 34px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01em; margin: 0 0 22px; color: var(--text); }
-h2 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; margin: 48px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--text); }
-h3 { font-size: 20px; margin: 32px 0 14px; color: var(--text); font-weight: 600; }
-p { margin: 14px 0; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; display: block; margin: 28px auto; }
-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.5px; }
-td, th { overflow-wrap: anywhere; }
-td code { word-break: break-all; }
-th, td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; }
-th { background: var(--accent-soft); font-weight: 600; }
-tr:nth-child(even) { background: rgba(0,0,0,0.02); }
-code { background: var(--chip); padding: 2px 7px; border-radius: 5px; font-family: var(--font-mono); font-size: 13.5px; color: var(--accent-strong); }
-pre { background: linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%); border: 1px solid var(--ink); padding: 18px 20px; border-radius: 10px; overflow-x: auto; box-shadow: var(--shadow); }
-pre code { padding: 0; background: transparent; color: #e9e5d9; font-size: 13.5px; line-height: 1.7; }
-blockquote { border-left: 4px solid var(--accent); margin: 20px 0; padding: 14px 20px; background: var(--accent-soft); border-radius: 0 10px 10px 0; }
-ul, ol { padding-left: 28px; }
-li { margin: 8px 0; }
-hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
-.footer { text-align: center; color: var(--muted); margin-top: 48px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; }
-.page-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
-.page-nav a { display: block; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); transition: border-color 0.2s, box-shadow 0.2s; text-decoration: none; }
-.page-nav a:hover { border-color: var(--accent); box-shadow: var(--shadow); text-decoration: none; }
-.page-nav a.next { text-align: right; margin-left: auto; }
-.page-nav .label { display: block; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-.page-nav .title { font-weight: 600; color: var(--accent); }
-@media (max-width: 640px) { .page-nav { grid-template-columns: 1fr; } .page-nav a.next { text-align: left; margin-left: 0; } }
-.hero { text-align: center; margin-bottom: 40px; }
-.hero h1 { margin-bottom: 12px; }
-.hero .author { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-.hero .lead { font-size: 17px; max-width: 720px; margin: 0 auto; }
-.section-title { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 40px 0 16px; }
-.chapter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.chapter-card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; color: var(--text); transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s; text-decoration: none; }
-.chapter-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
-.chapter-card .num { display: inline-block; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 10px; }
-.chapter-card .title { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
-.chapter-card .desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
-
-/* Image lightbox */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.92);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
-  cursor: grab;
-}
-.lightbox.active {
-  opacity: 1;
-  visibility: visible;
-}
-.lightbox img {
-  max-width: none;
-  max-height: none;
-  border: none;
-  border-radius: 4px;
-  cursor: grab;
-  transform-origin: center center;
-  transition: none;
-  margin: 0;
-}
-.lightbox img.grabbing { cursor: grabbing; }
-.lightbox .hint {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: rgba(255,255,255,0.7);
-  font-size: 13px;
-  pointer-events: none;
-  user-select: none;
-  background: rgba(0,0,0,0.4);
-  padding: 6px 14px;
-  border-radius: 20px;
-}
-.lightbox .close {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  color: rgba(255,255,255,0.8);
-  font-size: 32px;
-  line-height: 1;
-  cursor: pointer;
-  user-select: none;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: background 0.2s;
-}
-.lightbox .close:hover { background: rgba(255,255,255,0.15); color: #fff; }
-
-/* Hover glossary tooltip */
-.term {
-  position: relative;
-  border-bottom: 1px dashed var(--accent);
-  cursor: help;
-  color: var(--accent);
-  transition: background 0.15s ease, border-bottom-style 0.15s ease;
-}
-.term:hover {
-  background: var(--accent-soft);
-  border-bottom-style: solid;
-  border-radius: 4px;
-}
-.term-tooltip {
-  position: fixed;
-  max-width: 320px;
-  padding: 14px 18px;
-  --tooltip-bg-rgb: 247, 232, 212;
-  background: rgba(var(--tooltip-bg-rgb), 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  font-size: 14px;
-  line-height: 1.7;
-  z-index: 1000;
-  opacity: 0;
-  transform: translateY(8px) scale(0.98);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  pointer-events: none;
-}
-.term-tooltip.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-.term-tooltip::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  transform: translateX(-50%);
-}
-.term-tooltip.arrow-bottom::after {
-  bottom: -10px;
-  border-width: 10px 8px 0 8px;
-  border-color: var(--line) transparent transparent transparent;
-}
-.term-tooltip.arrow-bottom::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -8px;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 8px 7px 0 7px;
-  border-color: rgba(var(--tooltip-bg-rgb), 0.88) transparent transparent transparent;
-  transform: translateX(-50%);
-}
-.term-tooltip.arrow-top::after {
-  top: -10px;
-  border-width: 0 8px 10px 8px;
-  border-color: transparent transparent var(--line) transparent;
-}
-.term-tooltip.arrow-top::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -8px;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 0 7px 8px 7px;
-  border-color: transparent transparent rgba(var(--tooltip-bg-rgb), 0.88) transparent;
-  transform: translateX(-50%);
-}
-
-  
-@media (prefers-color-scheme: dark) {
-  .term-tooltip {
-    --tooltip-bg-rgb: 58, 47, 26;
-  }
-}
-
-/* Metric highlight cards */
-.metric-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 14px;
-  margin: 20px 0;
-}
-.metric-card {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px 18px;
-  text-align: center;
-}
-.metric-card .metric-value {
-  font-family: var(--font-mono);
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: -0.5px;
-  line-height: 1.3;
-}
-.metric-card .metric-label { font-size: 13px; color: var(--text); margin-top: 6px; }
-.metric-card .metric-note { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-
-/* Mermaid diagrams */
-.mermaid { margin: 28px 0; text-align: center; }
-.mermaid svg { max-width: 100%; }
-
-/* ===== team-share 组件库：状态徽章 badge ===== */
-.badge { display: inline-block; padding: 2px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1.7; white-space: nowrap; }
-.badge-fixed   { background: var(--ok-bg); color: var(--ok); }
-.badge-pending { background: rgba(202, 138, 4, 0.12); color: #a16207; }
-.badge-rtl     { background: var(--bad-bg); color: var(--bad); }
-.badge-tx      { background: var(--info-bg); color: var(--info); }
-.badge-dv      { background: rgba(126, 34, 206, 0.08); color: #7e22ce; }
-@media (prefers-color-scheme: dark) {
-  .badge-fixed   { background: var(--ok-bg); color: var(--ok); }
-  .badge-pending { background: rgba(253, 224, 71, 0.12); color: #fde047; }
-  .badge-rtl     { background: var(--bad-bg); color: var(--bad); }
-  .badge-tx      { background: var(--info-bg); color: var(--info); }
-  .badge-dv      { background: rgba(216, 180, 254, 0.12); color: #d8b4fe; }
-}
-</style>
-  <script src="./search.js" defer></script>
   <link rel="stylesheet" href="./fx.css?v=11">
+  <link rel="stylesheet" href="./css/style.css?v=20261224b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">SYN_FLOW_GUIDE</a>
-      <div class="navbar-links" id="navbar-links"></div>
+<body data-page="pt-intro">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航">
+    <div class="shell navbar-inner">
+      <a class="brand" href="./index.html" aria-label="HV2M23 综合与集成签核首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20h5V10h6v12h6V12h5"/></svg>
+        HV2M23 <span>Signoff</span>
+      </a>
+      <div class="navbar-links" id="nav-links">
+        <a href="./index.html" class="home-link">首页</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="find search-btn" aria-keyshortcuts="/ Control+k Meta+k" aria-haspopup="dialog" aria-label="搜索全站">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+          <span>搜索全站</span><kbd>/</kbd>
+        </button>
+        <button type="button" id="motionToggle" class="navbar-motion" aria-pressed="true" aria-label="页面动效" title="切换动效与静态模式">动效</button>
+        <button type="button" class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="章节导航"><span></span></button>
+      </div>
     </div>
   </nav>
-
-  <div class="container with-toc"><aside class="toc-wrapper"><nav class="toc" id="toc"></nav></aside><div class="content">
-    <article class="article" id="article">
-      
-    </article>
-    <div class="page-nav"><a href="./signoff-timing.html"><span class="label">上一篇</span><span class="title">APR SIGNOFF</span></a>
-<a class="next" href="./memory-power.html"><span class="label">下一篇</span><span class="title">Memory 与功耗</span></a></div>
-    <div class="footer">Shared from team knowledge base</div>
-  </div></div>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
+    <div class="content">
+      <div id="chapter-label" class="kicker"></div>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" aria-label="相邻章节"></nav>
+    </div>
+  </main>
 
   <script type="text/template" id="md">
-# 六、POSTPT：PrimeTime 时序分析方法论
+# POSTPT：PrimeTime 时序分析方法论
 
-&gt; 本篇覆盖 prePT / postPT 的**运行与配置**（什么时候做、怎么跑、产物给谁用），以及一次 PT（PrimeTime）培训会议整理的 **postPT 时序方法论**（STA 基础、环境与脚本、约束管理、skew 修调、报告解读、签核准则与常见坑）。人名与项目信息已泛化，所有数值与规则按原始记录保留。
-&gt;
-&gt; 章节分工：§1~§5 讲 prePT / postPT 的定位、跑法与产物（含 notimingcheck、SDF 生成）；§6 起为 postPT 方法论。signoff 检查与交付见 <a href="./signoff-timing.html" target="_blank">「APR SIGNOFF」</a>章。
+本篇覆盖 prePT / postPT 的**运行与配置**（什么时候做、怎么跑、产物给谁用），以及一次 PT（PrimeTime）培训会议整理的 **postPT 时序方法论**（STA 基础、环境与脚本、约束管理、skew 修调、报告解读、签核准则与常见坑）。人名与项目信息已泛化，所有数值与规则按原始记录保留。
+
+章节分工：§1~§5 讲 prePT / postPT 的定位、跑法与产物（含 notimingcheck、SDF 生成）；§6 起为 postPT 方法论。signoff 检查与交付见 <a href="./signoff-timing.html" target="_blank">「APR SIGNOFF」</a>章。
 
 ## 1. prePT / postPT 在流程中的位置
 
@@ -568,7 +194,7 @@ run_pt
 
 每个 corner 目录下各有一份入口脚本 <a href="./script-dict.html#run_pt_post" target="_blank">run_pt</a>（只跑当前 corner）。
 
-NOTE: 每个 corner 下的报告目录已拆为 `latest_1p`（1P 模式）与 `latest_2p`（2P 模式）两份（详见附录 §9.4）。两种模式用 `set_case_analysis` 固定 `DPSEL_I` 切换，各跑一轮 postPT；报告路径、`run_summary` 取数、后仿 SDF 引用都按模式区分。
+NOTE: 每个 corner 下的报告目录已拆为 `latest_1p`（1P 模式）与 `latest_2p`（2P 模式）两份（详见[附录 §14.4](#sec-51)）。两种模式用 `set_case_analysis` 固定 `DPSEL_I` 切换，各跑一轮 postPT；报告路径、`run_summary` 取数、后仿 SDF 引用都按模式区分。
 
 需修改：
 - <a href="./script-dict.html#corner_set_tcl" target="_blank">corner_set.tcl</a>：每个 corner 下各有一份；corner 配置基本不动，换库时需照 foundry 提供的 PVT 文档（含 OCV）逐项更换。当前 <a href="./script-dict.html#run_summary" target="_blank">run_summary</a> 实际跑 10 个 corner：`wc_cworst_125` / `wc_cbest_125` / `wc_typical_125` / `lt_cworst_m40` / `lt_cbest_m40` / `lt_typical_m40` / `ml_cbest_125` / `tt_cworst_25` / `tt_cbest_25` / `tt_typical_25`——无 wcl（脚本中已整段注释掉）、无 bc（bc 是旧命名，只出现在旧版串行脚本 `run_all` 中）
@@ -661,9 +287,9 @@ case：`t_i2c_access_reg_wc` / `t_i2c_access_reg_bc`（I2C 前门访问寄存器
 
 ---
 
-## 1. STA 基础概念
+## 6. STA 基础概念
 
-### 1.1 corner 全量校验
+### 6.1 corner 全量校验
 
 当前工艺共 10 个 corner，corner 定义由 foundry 提供，不是项目自己建的。
 
@@ -672,7 +298,7 @@ case：`t_i2c_access_reg_wc` / `t_i2c_access_reg_bc`（I2C 前门访问寄存器
 
 WARNING: "按经验只跑最差的 corner" 在当前项目已不成立。skew 修调会打乱延迟分布，任何 corner 都可能冒出最差值，全量跑是唯一安全的做法。
 
-### 1.2 uncertainty 与放宽纪律
+### 6.2 uncertainty 与放宽纪律
 
 uncertainty 来源于历史经验值：hold uncertainty 全表统一 150 ps；setup uncertainty 按时钟不同为 0.4 ~ 2 ns 不等，只有高速 lane 时钟是 400 ps（脚本包 sdc_pr 展开产物实证）。
 
@@ -697,7 +323,7 @@ uncertainty 来源于历史经验值：hold uncertainty 全表统一 150 ps；se
 
 WARNING: <span class="badge badge-tx">必须</span> uncertainty 放宽是"最后手段"纪律——必须有高层签字；放宽值不跨项目继承，每个新项目从公版值重新卡。
 
-### 1.3 SI / noise 常开
+### 6.3 SI / noise 常开
 
 当前环境 SI check 默认全部打开。
 
@@ -705,7 +331,7 @@ WARNING: <span class="badge badge-tx">必须</span> uncertainty 放宽是"最后
 - 机理：SI 分析 noise；摆线太近 noise 很大；PT 会看走线的宽度和高度；SI 大时 cell delay 会非常大。
 - 有些工艺厂商文档写 SI 不用考虑，但团队不采信，仍以最保守方式执行。
 
-### 1.4 占空比与 min_pulse_width
+### 6.4 占空比与 min_pulse_width
 
 当前项目输出 clock 占空比不是 50%。
 
@@ -717,11 +343,11 @@ WARNING: <span class="badge badge-tx">必须</span> uncertainty 放宽是"最后
 
 WARNING: <span class="badge badge-rtl">严禁</span> 把 PT 的 min_pulse_width 报告当占空比证据。占空比规格必须书面确认，并用后仿波形验证。
 
-### 1.5 准静态信号（quasi-static）
+### 6.5 准静态信号（quasi-static）
 
 一帧才变一次的信号、寄存器配出的控制信号属于准静态信号，不用 check，可设 false path。
 
-### 1.6 clock latency 判断经验
+### 6.6 clock latency 判断经验
 
 报表上半部分是原始 latency 数据（clock / data latency，未做运算）；下半部分是脚本算好的 skew。
 
@@ -732,9 +358,9 @@ WARNING: <span class="badge badge-rtl">严禁</span> 把 PT 的 min_pulse_width 
 
 ---
 
-## 2. PT 环境与自动化脚本
+## 7. PT 环境与自动化脚本
 
-### 2.1 批量跑 corner
+### 7.1 批量跑 corner
 
 痛点：以前每个 corner 开一个窗口，10 个 corner 开 10 个 terminal 逐个丢 job。
 
@@ -764,20 +390,20 @@ WARNING: <span class="badge badge-rtl">严禁</span> 把 PT 的 min_pulse_width 
   </div>
 </div>
 
-### 2.2 run summary 与结果汇总
+### 7.2 run summary 与结果汇总
 
 批量跑完执行 <a href="./script-dict.html#run_summary" target="_blank">run_summary</a>：summary 目录下放 latest，集中查看所有 corner 的最新结果。
 
 汇总 report 包含：transition、hold、setup、clock skew、data skew；skew report 由 `get_*.pl` 自动抓取、再由 <a href="./script-dict.html#merge_pl" target="_blank">merge_*.pl</a> 合并各 corner——实际产物是 CSV（如 `report_sd_busskew.csv`，行 = 72 个分组指标、列 = corner），再导入 Excel 查看。
 
-### 2.3 save session 策略
+### 7.3 save session 策略
 
 PT 的 save / restore session 可把某版存回来做版本间 compare。
 
 - 跑得快（&lt;1 小时）的项目无需存 session，仅做记录 / 对比即可。
 - 跑半天以上的大项目才有省时意义。
 
-### 2.4 环境目录结构
+### 7.4 环境目录结构
 
 | 目录 / 文件 | 作用 |
 |-------------|------|
@@ -791,7 +417,7 @@ PT 的 save / restore session 可把某版存回来做版本间 compare。
 - dump SDF 的 option 是给后仿用的，其他 option 基本不动。
 - 有一组直抛 clock path 的 Tcl（<a href="./script-dict.html#report_clock_path_tcl" target="_blank">report_clock_path.tcl</a>），每版项目刚开始都要改一次，位置固定在 Tcl 文件最下方。注意它不会被 `pt_setup.tcl` 自动 source，需要手工 / 单独调用。
 
-### 2.5 复用环境要改的 7 项
+### 7.5 复用环境要改的 7 项
 
 同一项目重新跑一版（重新综合迭代）：什么都不用改，直接 run，全自动。
 
@@ -807,16 +433,16 @@ PT 的 save / restore session 可把某版存回来做版本间 compare。
 
 分组层级经验（沿用上一项目脚本）：L/R → 1P/2P → A/B → clock/data 四层分类，落地到报告文件名即 `sd_{l,r}_{1p,2p_l0,2p_l1}_{clk_,}{a,b}` 共 24 组（2P 版报告脚本在包中缺失，perl 抓取层仍期待 `sd_*_2p_*` 文件）。
 
-### 2.6 环境搭建检查项
+### 7.6 环境搭建检查项
 
 - 第一版搭环境时，必须确保所有 log 和 report 目录下没有任何 error。
 - 环境通用，全组共用。
 
 ---
 
-## 3. 约束（constraint / SDC）管理
+## 8. 约束（constraint / SDC）管理
 
-### 3.1 dco → prePT → SDC 工作流（核心工作流）
+### 8.1 dco → prePT → SDC 工作流（核心工作流）
 
 false path / multicycle 等约束统一写在指定的 dco 文件里；**不直接改 SDC**（批量展开式修改很复杂）。
 
@@ -833,7 +459,7 @@ flowchart LR
 - 改 dco 前的验证习惯：先在 live PT（手工打开的交互式 session）里把路径直接指过去试一版，确认效果再正式写入。
 - 纪律：<span class="badge badge-rtl">严禁</span>直接修改 SDC 文件、提前乱写 false path，需确认路径为假后再配置。
 
-### 3.2 约束迭代闭环：看 summary 总表 → 定性 → 改 dco → 重跑
+### 8.2 约束迭代闭环：看 summary 总表 → 定性 → 改 dco → 重跑
 
 post PT 10 个 corner 全部跑完后，执行 <a href="./script-dict.html#run_summary" target="_blank">run_summary</a>，产物在 `SYNTHESIS/top/sta/post/pt/summary/latest_2p/`（2P）与 `latest_1p/`（1P）下：
 
@@ -953,9 +579,9 @@ report_timing \
 4. 确认两件事：被豁免的路径不再出现在报告里（false path 生效）；同组该 check 的真实路径还在（没误伤）；
 5. 验证 OK → 约束已写回 dco，走「重跑 prePT → database → 10 corner」正式循环；验证不对 → 在 session 里调整约束重新报，直到对了再落 dco。
 
-这套「live PT 先试、对了再写 dco」的习惯，对应的就是 §3.1 的纪律：不直接改 SDC、不提前乱写 false path。
+这套「live PT 先试、对了再写 dco」的习惯，对应的就是 [§8.1](#sec-26) 的纪律：不直接改 SDC、不提前乱写 false path。
 
-### 3.3 input / output delay 约束文件（ip_cons/input_delay.tcl）
+### 8.3 input / output delay 约束文件（ip_cons/input_delay.tcl）
 
 input delay 约束有专门文件，与 dco 同目录、随约束一起被 source（配套还有 `output_delay.tcl`）：
 
@@ -1009,7 +635,7 @@ set_output_delay -clock oscclkin 5 $output_without_exceptions
 
 实例：setup 报告中某条路径穿过 MUX 的 S（选择）口导致违例，最终修法是把该端口的 **output delay 放宽到 12 ns**——路径本身合法、只是 output delay 卡得太紧时，直接放宽 output delay 比给 S 口下路径约束更干净。
 
-### 3.3 false path / multicycle 设置经验
+### 8.4 false path / multicycle 设置经验
 
 - 无继承机制：每版综合后 cell 流水号（自动命名）全变，false path 要全部重新报、重新加；做法是不删旧的、往文件后面叠加（叠加式维护）。
 - 跨项目经验可继承：架构没有大改时按信号功能 / 类别识别，同一类信号成组设置。
@@ -1022,7 +648,7 @@ set_output_delay -clock oscclkin 5 $output_without_exceptions
 
 NOTE: "最严标准原则"——多个 mode 共用一个 check 点时按最严的规格卡。修起来条数多、辛苦，但漏报的代价比难修大得多。
 
-### 3.3 clock 定义与频率目标
+### 8.5 clock 定义与频率目标
 
 - create clock 周期在 `common/tcl_dir/common/clk_period.tcl` 中定义（`clk_period.tcl:1-5`），所有周期乘 `$MARGIN`：综合 `MARGIN=0.80`（给 DC 加严）、PT `MARGIN=1.00`。
 - **当前生效（HV2M23，接近 TO，1P 模式）**：`set_case_analysis 0 [get_ports DPSEL_I]` + `RX0_CLKP = 10.08ns`（1.7G SPEC：`1.7G×1.05/18 = 99.16M ≈ 10.08ns`）/ `RX1_CLKP = 17.1ns`（1G：`1G×1.05/18 = 58M ≈ 17.1ns`）。一组可选周期：`9.5 / 10.08 / 10.71 / 11.42 ns`（对应 1.8G/1.7G/1.6G 不同档位，注释保留）。
@@ -1050,7 +676,7 @@ NOTE: "最严标准原则"——多个 mode 共用一个 check 点时按最严�
   </div>
 </div>
 
-### 3.4 定制 lib（common_db）连环坑
+### 8.6 定制 lib（common_db）连环坑
 
 新加定制 lib 时在 common 下的 `common_db` 里加；可拿新 lib 与现有配置 diff 参考。
 
@@ -1060,7 +686,7 @@ NOTE: "最严标准原则"——多个 mode 共用一个 check 点时按最严�
 - 后仿对应位置没加 lib 会编译出错；
 - `.v` 和 `.lib` 都要给到对应位置，否则报 lib 找不到。
 
-### 3.5 pin 名称的坑（通配符穷举法）
+### 8.7 pin 名称的坑（通配符穷举法）
 
 某输出 cell 有 I0 / I1 / O 三个 pin：直接写 `O` 设约束设不上（live PT 里 `get_pins` 能找到，但写进 constraint 跑 prePT 报找不到）；三个 pin 名都写上也不行。
 
@@ -1070,9 +696,9 @@ WARNING: live PT 里能 `get_pins` 到的名字，不代表 prePT 展开约束�
 
 ---
 
-## 4. Skew 修调方法（技术核心）
+## 9. Skew 修调方法（技术核心）
 
-### 4.1 规格与目标推导
+### 9.1 规格与目标推导
 
 skew 规格来自规格方 / 模拟方：目标 ±3.5 ns。
 
@@ -1107,7 +733,7 @@ skew 规格来自规格方 / 模拟方：目标 ±3.5 ns。
 
 ![SD BUS SKEW 时序规格推导](./image/15_sd_bus_skew_spec.jpg)
 
-### 4.2 修调策略：先 data 后 clock，推 clock 为主
+### 9.2 修调策略：先 data 后 clock，推 clock 为主
 
 理想步骤：
 
@@ -1119,13 +745,13 @@ skew 规格来自规格方 / 模拟方：目标 ±3.5 ns。
 - 方向性：往后推（垫 delay）容易，往前拉（拆 delay）难；风险是垫太多绕线绕不过去，需提前预留绕线余量。
 - data skew 都是针对 clock 去设的，不单独要求 data 间 skew；clock 间因 clock tree 不会差很多，data 间差很多正常。
 
-### 4.3 修调分工与 Excel 交接
+### 9.3 修调分工与 Excel 交接
 
 - skew 修调由 APR 工程师全权负责；他自行搭建 PT 环境（link 到 PT 环境 owner 的目录），自己跑 PT、按 Excel 报表自行修调，遇修不下去的（如 setup 互卡）主动反馈。
 - 交接物：自动化环境 + Excel 报表。
 - 修不下去时先看组分得够不够细（按 lane / mode 细化 check 分组）；分到最细还修不下去，说明 skew 标准本身需要谈判。
 
-### 4.4 check 路径取舍（trace 教学）
+### 9.4 check 路径取舍（trace 教学）
 
 check 对象：所有 data bus、全部 clock、以及指定的输入信号。
 
@@ -1135,7 +761,7 @@ trace 方法：从输出端往里走，逐级看每个控制信号要不要 chec
 - 历史案例：某条一帧变一次的 CK 路径连续三四个项目都修不下去，后来干脆不加进 check 列表（多打一条 path 没坏处，但明知修不下去的不加）。
 - 两路来源的路径中，一路和其他路长度差很多的，加进来必修不下去，宁可不 check。
 
-### 4.5 skew 报告脚本实例（report_timing_skew_sd.tcl）
+### 9.5 skew 报告脚本实例（report_timing_skew_sd.tcl）
 
 修 skew 用的批量报告脚本，完整路径与文件名（与 `pt_setup.tcl`、`get_*.pl` / `merge_*.pl` 抓取合并层同目录，脚本条目见 <a href="./script-dict.html#skew_sd" target="_blank">脚本字典</a>）：
 
@@ -1163,9 +789,9 @@ KEY: <span class="badge badge-rtl">强调</span> `-slack_lesser_than` 加不加�
 
 ---
 
-## 5. 报告解读与报表生成
+## 10. 报告解读与报表生成
 
-### 5.1 report_timing 实战
+### 10.1 report_timing 实战
 
 基本报法：from DFF 的 Q 端，to 输出 port。
 
@@ -1174,14 +800,14 @@ KEY: <span class="badge badge-rtl">强调</span> `-slack_lesser_than` 加不加�
 - 每条 path 报 1000 条；工具上限报不了 1 万条。主 report 定义集中在 `report_timing_prj.tcl`：`report_timing -pba_mode path -delay_type max -path_type full_clock_expanded -crosstalk_delta -derate -slack_lesser_than 0.5 -max_paths 1000`（每个 clock 单独一份时 slack 阈值收紧到 0.2）。
 - 规模：10 corner × L/R × A/B × 每组 6 条 × 每条 1000 ≈ 10 万条级 report，全靠脚本处理。
 
-### 5.2 假路径识别（肉眼判断要点）
+### 10.2 假路径识别（肉眼判断要点）
 
 典型特征：路径中经过不该经过的寄存器 / 准静态 mux（"经过寄存器就觉得不妙"）。
 
 - 起点选错后果：报出的点 latency 异常大（别人 3 点多它 10 点多，没做 balance），merge 进 Excel 后修不动。
 - 处理：换起点——从最前面的点报，不要从夹带准静态寄存器的 DFF 报。
 
-### 5.3 自动化抓取与 Excel 报表
+### 10.3 自动化抓取与 Excel 报表
 
 流程：PT report 按设计好的 from/to 点批量报 → 脚本按 keyword 抓数打印 → merge 脚本合成 CSV / Excel。
 
@@ -1195,7 +821,7 @@ merge 脚本是手写分组对应关系，照猫画虎改，一定要一一对�
 
 NOTE: 选点必须人工——看代码、看波形或问设计方，AI 做不了。
 
-### 5.4 当前项目时序现状
+### 10.4 当前项目时序现状
 
 - 第一版综合后 setup 违例极少：最大仅 0.1 ~ 0.2 ns（周期富裕）。
 - 核心矛盾在 clock skew 收敛：clock 路径最快最慢差值曾达 7，接近余量上限；报表中 10 以上的异常值均为假路径，已清完。
@@ -1203,7 +829,7 @@ NOTE: 选点必须人工——看代码、看波形或问设计方，AI 做不�
 
 ---
 
-## 6. 签核准则与仿真关系
+## 11. 签核准则与仿真关系
 
 - 数字签核（signoff）以 PT 结果为准，不以 co-sim 为准——PT 覆盖率远高于仿真（PT 是所有检查）。
 - 跑 co-sim 的两个目的：
@@ -1212,7 +838,7 @@ NOTE: 选点必须人工——看代码、看波形或问设计方，AI 做不�
 
 ---
 
-## 7. AI 辅助的边界与使用原则
+## 12. AI 辅助的边界与使用原则
 
 当前 AI 无法做到：
 
@@ -1233,7 +859,7 @@ WARNING: 真假路径判定不能交给 AI。constraint 漏报的代价是硅后
 
 ---
 
-## 8. 常见问题与经验清单
+## 13. 常见问题与经验清单
 
 1. 流水号坑：每版综合后 cell 自动命名全变，针对具体 cell 名的约束每版要重加（叠加式，不删旧）。可在关键路径预埋 buffer，或用 DC / PT 脚本做 ECO 塞 buffer。
 2. 路径抓取节点选择错误会产生大量无效报表数据——严格按规范选节点，从最前端节点开始抓，避开准静态寄存器。
@@ -1246,11 +872,11 @@ WARNING: 真假路径判定不能交给 AI。constraint 漏报的代价是硅后
 
 ---
 
-## 9. 附录：目录结构与脚本的便捷改造（新增）
+## 14. 附录：目录结构与脚本的便捷改造（新增）
 
 > 本节是对 postPT 环境的一次**便捷性改造**，**不改动原有 PT 分析逻辑**——原始流程（corner_set.tcl 配置、pt_setup.tcl 分析、report 生成、SDF 反标）全部保持原样，只是把「多次运行堆积的产物」整理归类、并补了几个一键脚本，减少手改配置与手动改回开关的重复劳动。已有章节描述的所有步骤照常适用，本节仅作补充。
 
-### 9.1 目录结构收敛：`history/` + `latest`
+### 14.1 目录结构收敛：`history/` + `latest`
 
 **改了什么**：原来每次 PT 运行会把 `log_*` / `rpt_*` / `whole_session_*` 平铺在 corner 目录下，多次运行后目录越堆越乱；现在所有产物收敛到 `corner/history/<run_id>/`（`run_id` 形如 `YYYYMMDD_N`，自动递增唯一），corner 下只保留一个 `latest` 软链指向最新一份。`summary/` 目录同理：改为 `summary/history/<date>_<n>/` + `latest`。
 
@@ -1260,13 +886,13 @@ WARNING: 真假路径判定不能交给 AI。constraint 漏报的代价是硅后
 - `latest` 永远指向最新一次结果，`run_summary` / 后仿取数路径稳定，不因历史堆积而混乱；
 - 历史结果完整保留、可追溯，需要复查旧版直接进 `history/` 对应 `run_id` 目录即可。
 
-### 9.2 一键归档脚本 `archive_pt_history.py`
+### 14.2 一键归档脚本 `archive_pt_history.py`
 
 **改了什么**：新增一键归档脚本，把 corner 和 `summary/` 下已存在的平铺产物按 `run_id` 归入 `history/`，并重建 `latest` 链接；支持 `--apply`（实际执行）与 dry-run（默认只打印计划、不移动）两种模式。
 
 **好处**：老环境迁移零手工；脚本幂等、可重复执行，不会误删或重复移动已归档内容。
 
-### 9.3 SDF 生成并行化 `run_pt_sdf.py` + `DUMP_SDF` 环境变量化
+### 14.3 SDF 生成并行化 `run_pt_sdf.py` + `DUMP_SDF` 环境变量化
 
 **改了什么**：
 
@@ -1283,7 +909,7 @@ WARNING: 真假路径判定不能交给 AI。constraint 漏报的代价是硅后
 - 参数解析修复：`--help` / `-h` / 无法识别的参数只打印用法即退出，**不再误触发完整 PT 运行**；新增 `--check`（dry run）——只打印版本号、corner 计划与 SDF 输出路径，不提交任务；
 - 每 corner 生成后自动诊断：PT 退出码非 0 → `[skip]` 标记该 corner 失败；PT 正常结束但 `write_sdf` 没有产出文件 → `[warn]` 提示去查 pt.log（防「rc=0 但静默产出空 SDF」）；结尾汇总 `Finished: N/3 corners generated SDF`，一眼确认三个 corner 是否齐全。
 
-### 9.4 latest 拆分：`latest_1p` / `latest_2p`（1P / 2P 模式报告分开保留）
+### 14.4 latest 拆分：`latest_1p` / `latest_2p`（1P / 2P 模式报告分开保留）
 
 **改了什么**：本项目存在 **1P（单 lane）与 2P（双 lane）两种时序模式**，约束用 `set_case_analysis` 固定 `DPSEL_I` 切换（`DPSEL_I=1` 为 2P）。两种模式各跑一轮 postPT 后，报告内容不同但都指向同一个 `latest`，会互相顶掉。现在拆成：
 
@@ -1298,7 +924,7 @@ post/pt/<corner>/
 
 **好处**：1P / 2P 两组报告并存，互不覆盖，随时可分别查阅/对比，`run_summary` 与后仿取数路径按模式区分。
 
-### 9.5 通用打包脚本 `pack_tar.py`
+### 14.5 通用打包脚本 `pack_tar.py`
 
 **改了什么**：新增通用打包脚本，把任意目录打包成带日期 + 版本号迭代的 tarball（取代之前手动 `cp` + 删大文件/历史报告）：
 
@@ -1311,7 +937,7 @@ python pack_tar.py SYNTHESIS hdl DV_TCON_C   # 多目录一起打包
 - 自动排除 >10M 的**非 `.rpt`** 文件（重要 rpt 即使 >10M 也保留）；
 - 自动排除 `history/` 历史版本，只打包最新一份（`latest` 解引用为真实目录，跨机器 / Windows 解压不依赖软链）。
 
-### 9.6 LVT → SVT 换库（接近 TO）
+### 14.6 LVT → SVT 换库（接近 TO）
 
 **改了什么**：本项目已完成 **LVT → SVT 换库**，`report_vt_cell_usage` 报告显示 **`SVT 100%`**：
 
@@ -1328,230 +954,17 @@ python pack_tar.py SYNTHESIS hdl DV_TCON_C   # 多目录一起打包
 
 </script>
 
-  <script>
-
-const chapters = [
-  ['index', '首页'],
-  ['environment', '环境'],
-  ['rtl-check', 'RTL 检查'],
-  ['synthesis-upf', '综合'],
-  ['lec', 'LEC 验证'],
-  ['signoff-timing', 'APR SIGNOFF'],
-  ['pt-intro', 'POSTPT'],
-  ['memory-power', 'Memory 与功耗'],
-  ['powerpro', 'PowerPro'],
-  ['to-signoff', 'TO SIGNOFF'],
-];
-const currentPath = location.pathname.split('/').pop() || 'index.html';
-const linksContainer = document.getElementById('navbar-links');
-chapters.forEach(([slug, label]) => {
-  const href = slug === 'index' ? './' : `./${slug}.html`;
-  const filename = slug === 'index' ? 'index.html' : `${slug}.html`;
-  const a = document.createElement('a');
-  a.href = href;
-  a.textContent = label;
-  if (currentPath === filename || currentPath.endsWith('/' + filename) || (currentPath === '' && slug === 'index')) {
-    a.classList.add('active');
-  }
-  linksContainer.appendChild(a);
-});
-
-  </script>
-
-  <div class="lightbox" id="lightbox">
-    <span class="close" id="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-    <div class="hint">滚轮缩放 · 拖拽移动 · Esc 或点击空白处关闭</div>
-  </div>
-
-  <script>
-
-const lightbox = document.getElementById('lightbox');
-const lbImg = document.getElementById('lightbox-img');
-const lbClose = document.getElementById('lightbox-close');
-let scale = 1, baseW = 0, baseH = 0;
-let isDragging = false;
-let startX = 0, startY = 0, translateX = 0, translateY = 0;
-
-function openLightbox(src) {
-  lbImg.src = src;
-  scale = 1;
-  translateX = 0;
-  translateY = 0;
-  baseW = 0;
-  baseH = 0;
-  updateTransform();
-  lightbox.classList.add('active');
-}
-
-function closeLightbox() {
-  lightbox.classList.remove('active');
-}
-
-/* v4.3 清晰缩放：放大用真实布局尺寸（width/height = base×scale），transform 只做平移。
-   Chromium 按"布局尺寸×DPR"重栅格化 SVG；transform:scale 在高 DPR 屏会走纹理拉伸导致模糊。 */
-function updateTransform() {
-  if (scale === 1) { lbImg.style.width = ''; lbImg.style.height = ''; }
-  else {
-    if (!baseW) { baseW = lbImg.clientWidth || lbImg.naturalWidth; baseH = lbImg.clientHeight || lbImg.naturalHeight; }
-    if (baseW) { lbImg.style.width = baseW * scale + 'px'; lbImg.style.height = baseH * scale + 'px'; }
-  }
-  lbImg.style.transform = `translate(${translateX}px, ${translateY}px)`;
-}
-
-document.addEventListener('click', (e) => {
-  const img = e.target.closest('img');
-  if (!img || img.id === 'lightbox-img' || !img.closest('.article')) return;
-  openLightbox(img.src);
-});
-
-lbClose.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-
-lightbox.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  const delta = e.deltaY > 0 ? -0.1 : 0.1;
-  scale = Math.min(Math.max(0.5, scale + delta), 4);
-  updateTransform();
-});
-
-lbImg.addEventListener('mousedown', (e) => {
-  isDragging = true;
-  startX = e.clientX - translateX;
-  startY = e.clientY - translateY;
-  lbImg.classList.add('grabbing');
-  e.preventDefault();
-});
-
-document.addEventListener('mousemove', (e) => {
-  if (!isDragging) return;
-  translateX = e.clientX - startX;
-  translateY = e.clientY - startY;
-  updateTransform();
-});
-
-document.addEventListener('mouseup', () => {
-  isDragging = false;
-  lbImg.classList.remove('grabbing');
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
-});
-
-  </script>
-
-  <script>
-const article = document.getElementById('article');
-article.innerHTML = marked.parse(document.getElementById('md').textContent, {gfm:true, breaks:false});
-applyGlossary(article);
-
-// Render mermaid diagrams (applyGlossary skips pre/code, so sources stay intact)
-(function () {
-  const blocks = article.querySelectorAll('pre > code.language-mermaid');
-  if (!blocks.length || typeof mermaid === 'undefined') return;
-  blocks.forEach(code => {
-    const div = document.createElement('div');
-    div.className = 'mermaid';
-    div.textContent = code.textContent;
-    code.parentElement.replaceWith(div);
-  });
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default'
-  });
-  mermaid.run({ nodes: article.querySelectorAll('.mermaid') });
-})();
-const toc = document.getElementById('toc');
-const h1 = article.querySelector('h1');
-const headings = article.querySelectorAll('h2, h3');
-headings.forEach((h, i) => { h.id = 'sec-' + i; });
-
-// 标题统一自动编号：h2 = "N."，h3 = "N.M"；先剥离手写编号再重排，只改首个文本节点以保留标题内链接
-let h2No = 0, h3No = 0;
-headings.forEach(h => {
-  if (h.firstChild && h.firstChild.nodeType === 3) {
-    h.firstChild.nodeValue = h.firstChild.nodeValue.replace(/^\s*\d+(\.\d+)*[.、]?\s+/, '');
-  }
-  if (h.tagName === 'H2') {
-    h2No++; h3No = 0;
-    h.prepend(document.createTextNode(h2No + '. '));
-  } else {
-    h3No++;
-    h.prepend(document.createTextNode(h2No + '.' + h3No + ' '));
-  }
-});
-
-let tocHtml = '';
-if (h1) {
-  tocHtml += `<a class="toc-h1" href="#">${h1.textContent}</a>`;
-}
-tocHtml += '<ul style="list-style:none;padding:0;margin:0;">';
-const h3ToH2 = {};
-for (let i = 0; i < headings.length; i++) {
-  const h = headings[i];
-  if (h.tagName !== 'H2') continue;
-  const children = [];
-  let j = i + 1;
-  while (j < headings.length && headings[j].tagName === 'H3') {
-    children.push(headings[j]);
-    h3ToH2[headings[j].id] = h.id;
-    j++;
-  }
-  const arrow = children.length > 0
-    ? `<span class="toc-arrow open" data-target="${h.id}">▸</span>`
-    : '<span class="toc-arrow-spacer"></span>';
-  tocHtml += `<li class="toc-h2-item">${arrow}<a href="#${h.id}">${h.textContent}</a></li>`;
-  if (children.length > 0) {
-    tocHtml += `<li class="toc-h3-group" data-group="${h.id}"><ul style="list-style:none;padding:0;margin:0;">`;
-    children.forEach(c => {
-      tocHtml += `<li><a class="toc-h3" href="#${c.id}">${c.textContent}</a></li>`;
-    });
-    tocHtml += '</ul></li>';
-  }
-}
-tocHtml += '</ul>';
-toc.innerHTML = tocHtml;
-
-toc.querySelectorAll('.toc-arrow').forEach(arrow => {
-  arrow.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const group = toc.querySelector('.toc-h3-group[data-group="' + arrow.dataset.target + '"]');
-    const collapsed = group.classList.toggle('collapsed');
-    arrow.classList.toggle('open', !collapsed);
-    if (collapsed) {
-      const activeInGroup = group.querySelector('a.active');
-      if (activeInGroup) {
-        activeInGroup.classList.remove('active');
-        const parentLink = toc.querySelector('a[href="#' + arrow.dataset.target + '"]');
-        if (parentLink) parentLink.classList.add('active');
-      }
-    }
-  });
-});
-
-const tocLinks = toc.querySelectorAll('a[href^="#"]');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      tocLinks.forEach(a => a.classList.remove('active'));
-      let targetId = entry.target.id;
-      if (h3ToH2[targetId]) {
-        const group = toc.querySelector('.toc-h3-group[data-group="' + h3ToH2[targetId] + '"]');
-        if (group && group.classList.contains('collapsed')) {
-          targetId = h3ToH2[targetId];
-        }
-      }
-      const active = toc.querySelector('a[href="#' + targetId + '"]');
-      if (active) active.classList.add('active');
-    }
-  });
-}, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
-headings.forEach(h => observer.observe(h));
-</script>
+  <footer class="shell footer">
+    <span>HV2M23 · 综合与集成签核 · ymzhuuuu</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
+  <script src="./js/marked.min.js"></script>
+  <script src="./glossary.js"></script>
+  <script src="./js/mermaid.min.js"></script>
+  <script src="./js/site.js?v=20261224b"></script>
+  <script src="./js/lightbox.js?v=20261224b"></script>
+  <script src="./search.js?v=20261224b"></script>
   <script src="./fx.js?v=13"></script>
 </body>
 </html>
-
-<!-- ymzhu 2026-12-15 17:09 -->
+<!-- ymzhu 2026-12-24 20:21 -->

@@ -1,402 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HV2M23 · 脚本字典。按任务查找文件、命令和变量。">
+  <title>脚本字典 · 综合与集成签核流程手册</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <title>脚本字典 · 综合与集成签核流程手册</title>
-  <script src="./js/marked.min.js"></script>
-  <script src="./glossary.js"></script>
-  <script src="./js/mermaid.min.js"></script>
-  <style>
-
-:root {
-  --bg: #f4f1ea;
-  --surface: #fffdf7;
-  --text: #1c2534;
-  --muted: #667180;
-  --accent: #b45309;
-  --accent-strong: #92400e;
-  --accent-soft: #f7e8d4;
-  --line: #ddd6c8;
-  --chip: #efe9db;
-  --ink: #0d1526;
-  --ink-2: #131f38;
-  --shadow: 0 12px 32px rgba(28, 37, 52, 0.10);
-  --ok: #047857;
-  --ok-bg: rgba(4, 120, 87, 0.08);
-  --bad: #b91c1c;
-  --bad-bg: rgba(185, 28, 28, 0.08);
-  --warn: #b45309;
-  --warn-bg: rgba(180, 83, 9, 0.10);
-  --info: #1d4ed8;
-  --info-bg: rgba(29, 78, 216, 0.08);
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --font-serif: "Noto Serif SC", "Songti SC", serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1420;
-    --surface: #161f31;
-    --text: #e9e5d9;
-    --muted: #9aa4b5;
-    --accent: #f0a137;
-    --accent-strong: #f6b95c;
-    --accent-soft: #3a2f1a;
-    --line: #2b3852;
-    --chip: #1e2a44;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    --ok: #34d399;
-    --ok-bg: rgba(52, 211, 153, 0.10);
-    --bad: #f87171;
-    --bad-bg: rgba(248, 113, 113, 0.10);
-    --warn: #f0a137;
-    --warn-bg: rgba(240, 161, 55, 0.12);
-    --info: #93c5fd;
-    --info-bg: rgba(147, 197, 253, 0.10);
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 16px;
-  line-height: 1.75;
-}
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-}
-.navbar-inner {
-  max-width: 1288px;
-  margin: 0 auto;
-  padding: 10px 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-      flex-wrap: wrap;
-      row-gap: 4px;
-}
-.navbar-brand {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  white-space: nowrap;
-  font-size: 15px;
-  text-decoration: none;
-}
-.navbar-brand:hover { text-decoration: none; }
-.navbar-links {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  flex-wrap: wrap;
-  flex: 1;
-  scrollbar-width: none;
-}
-.navbar-links::-webkit-scrollbar { display: none; }
-.navbar-links a {
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 13px;
-  color: var(--text);
-  white-space: nowrap;
-  transition: background 0.15s;
-  text-decoration: none;
-}
-.navbar-links a:hover { background: var(--chip); text-decoration: none; }
-.navbar-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
-@media (max-width: 640px) {
-  .navbar-inner { padding: 10px 16px; gap: 10px; }
-  .navbar-brand { font-size: 14px; }
-  .navbar-links a { font-size: 13px; padding: 5px 8px; }
-}
-.container { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
-.container.with-toc { display: flex; gap: 32px; align-items: stretch; }
-.toc-wrapper { width: 260px; flex-shrink: 0; align-self: stretch; }
-.toc {
-  position: sticky;
-  top: 64px;
-  max-height: calc(100vh - 88px);
-  overflow-y: auto;
-  padding: 16px;
-  background: var(--surface);
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  font-size: 14px;
-  box-shadow: var(--shadow);
-}
-.toc a { display: block; padding: 6px 8px; border-radius: 6px; color: var(--muted); margin: 2px 0; transition: background 0.15s, color 0.15s; text-decoration: none; }
-.toc a:hover { background: var(--chip); color: var(--accent); text-decoration: none; }
-.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.toc a.toc-h1 { font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 8px; cursor: default; }
-.toc a.toc-h3 { padding-left: 18px; font-size: 13px; }
-.toc li.toc-h2-item { display: flex; align-items: center; gap: 2px; }
-.toc li.toc-h2-item > a { flex: 1; min-width: 0; }
-.toc .toc-arrow { flex-shrink: 0; width: 16px; text-align: center; cursor: pointer; color: var(--muted); font-size: 12px; user-select: none; transition: transform 0.2s ease, color 0.15s ease; }
-.toc .toc-arrow:hover { color: var(--accent); }
-.toc .toc-arrow.open { transform: rotate(90deg); }
-.toc .toc-arrow-spacer { flex-shrink: 0; width: 16px; }
-.toc .toc-h3-group.collapsed { display: none; }
-.toc .toc-h3-group a.toc-h3 { padding-left: 34px; }
-h2, h3 { scroll-margin-top: 72px; }
-.content { flex: 1; min-width: 0; }
-.article {
-  background: var(--surface);
-  border-radius: 20px;
-  padding: 56px 64px;
-  box-shadow: var(--shadow);
-}
-@media (max-width: 640px) {
-  .container { padding: 24px 16px; }
-  .article { padding: 32px 24px; border-radius: 16px; }
-  .toc-wrapper { display: none; }
-  .container.with-toc { display: block; }
-}
-h1 { font-family: var(--font-serif); font-size: 34px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01em; margin: 0 0 22px; color: var(--text); }
-h2 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; margin: 48px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--text); }
-h3 { font-size: 20px; margin: 32px 0 14px; color: var(--text); font-weight: 600; }
-p { margin: 14px 0; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; display: block; margin: 28px auto; }
-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.5px; }
-td, th { overflow-wrap: anywhere; }
-td code { word-break: break-all; }
-th, td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; }
-th { background: var(--accent-soft); font-weight: 600; }
-tr:nth-child(even) { background: rgba(0,0,0,0.02); }
-code { background: var(--chip); padding: 2px 7px; border-radius: 5px; font-family: var(--font-mono); font-size: 13.5px; color: var(--accent-strong); }
-pre { background: linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%); border: 1px solid var(--ink); padding: 18px 20px; border-radius: 10px; overflow-x: auto; box-shadow: var(--shadow); }
-pre code { padding: 0; background: transparent; color: #e9e5d9; font-size: 13.5px; line-height: 1.7; }
-blockquote { border-left: 4px solid var(--accent); margin: 20px 0; padding: 14px 20px; background: var(--accent-soft); border-radius: 0 10px 10px 0; }
-ul, ol { padding-left: 28px; }
-li { margin: 8px 0; }
-hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
-.footer { text-align: center; color: var(--muted); margin-top: 48px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; }
-.page-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
-.page-nav a { display: block; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); transition: border-color 0.2s, box-shadow 0.2s; text-decoration: none; }
-.page-nav a:hover { border-color: var(--accent); box-shadow: var(--shadow); text-decoration: none; }
-.page-nav a.next { text-align: right; margin-left: auto; }
-.page-nav .label { display: block; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-.page-nav .title { font-weight: 600; color: var(--accent); }
-@media (max-width: 640px) { .page-nav { grid-template-columns: 1fr; } .page-nav a.next { text-align: left; margin-left: 0; } }
-.hero { text-align: center; margin-bottom: 40px; }
-.hero h1 { margin-bottom: 12px; }
-.hero .author { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-.hero .lead { font-size: 17px; max-width: 720px; margin: 0 auto; }
-.section-title { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 40px 0 16px; }
-.chapter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.chapter-card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; color: var(--text); transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s; text-decoration: none; }
-.chapter-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
-.chapter-card .num { display: inline-block; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 10px; }
-.chapter-card .title { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
-.chapter-card .desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
-
-/* Image lightbox */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.92);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
-  cursor: grab;
-}
-.lightbox.active {
-  opacity: 1;
-  visibility: visible;
-}
-.lightbox img {
-  max-width: none;
-  max-height: none;
-  border: none;
-  border-radius: 4px;
-  cursor: grab;
-  transform-origin: center center;
-  transition: none;
-  margin: 0;
-}
-.lightbox img.grabbing { cursor: grabbing; }
-.lightbox .hint {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: rgba(255,255,255,0.7);
-  font-size: 13px;
-  pointer-events: none;
-  user-select: none;
-  background: rgba(0,0,0,0.4);
-  padding: 6px 14px;
-  border-radius: 20px;
-}
-.lightbox .close {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  color: rgba(255,255,255,0.8);
-  font-size: 32px;
-  line-height: 1;
-  cursor: pointer;
-  user-select: none;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: background 0.2s;
-}
-.lightbox .close:hover { background: rgba(255,255,255,0.15); color: #fff; }
-
-/* Hover glossary tooltip */
-.term {
-  position: relative;
-  border-bottom: 1px dashed var(--accent);
-  cursor: help;
-  color: var(--accent);
-  transition: background 0.15s ease, border-bottom-style 0.15s ease;
-}
-.term:hover {
-  background: var(--accent-soft);
-  border-bottom-style: solid;
-  border-radius: 4px;
-}
-.term-tooltip {
-  position: fixed;
-  max-width: 320px;
-  padding: 14px 18px;
-  --tooltip-bg-rgb: 247, 232, 212;
-  background: rgba(var(--tooltip-bg-rgb), 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  font-size: 14px;
-  line-height: 1.7;
-  z-index: 1000;
-  opacity: 0;
-  transform: translateY(8px) scale(0.98);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  pointer-events: none;
-}
-.term-tooltip.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-.term-tooltip::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  transform: translateX(-50%);
-}
-.term-tooltip.arrow-bottom::after {
-  bottom: -10px;
-  border-width: 10px 8px 0 8px;
-  border-color: var(--line) transparent transparent transparent;
-}
-.term-tooltip.arrow-bottom::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -8px;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 8px 7px 0 7px;
-  border-color: rgba(var(--tooltip-bg-rgb), 0.88) transparent transparent transparent;
-  transform: translateX(-50%);
-}
-.term-tooltip.arrow-top::after {
-  top: -10px;
-  border-width: 0 8px 10px 8px;
-  border-color: transparent transparent var(--line) transparent;
-}
-.term-tooltip.arrow-top::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -8px;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 0 7px 8px 7px;
-  border-color: transparent transparent rgba(var(--tooltip-bg-rgb), 0.88) transparent;
-  transform: translateX(-50%);
-}
-
-  
-@media (prefers-color-scheme: dark) {
-  .term-tooltip {
-    --tooltip-bg-rgb: 58, 47, 26;
-  }
-}
-
-/* Mermaid diagrams */
-.mermaid { margin: 28px 0; text-align: center; }
-.mermaid svg { max-width: 100%; }
-
-/* ===== team-share 组件库：状态徽章 badge ===== */
-.badge { display: inline-block; padding: 2px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1.7; white-space: nowrap; }
-.badge-fixed   { background: var(--ok-bg); color: var(--ok); }
-.badge-pending { background: rgba(202, 138, 4, 0.12); color: #a16207; }
-.badge-rtl     { background: var(--bad-bg); color: var(--bad); }
-.badge-tx      { background: var(--info-bg); color: var(--info); }
-.badge-dv      { background: rgba(126, 34, 206, 0.08); color: #7e22ce; }
-@media (prefers-color-scheme: dark) {
-  .badge-fixed   { background: var(--ok-bg); color: var(--ok); }
-  .badge-pending { background: rgba(253, 224, 71, 0.12); color: #fde047; }
-  .badge-rtl     { background: var(--bad-bg); color: var(--bad); }
-  .badge-tx      { background: var(--info-bg); color: var(--info); }
-  .badge-dv      { background: rgba(216, 180, 254, 0.12); color: #d8b4fe; }
-}
-</style>
-  <script src="./search.js" defer></script>
   <link rel="stylesheet" href="./fx.css?v=11">
+  <link rel="stylesheet" href="./css/style.css?v=20261224b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">SYN_FLOW_GUIDE</a>
-      <div class="navbar-links" id="navbar-links"></div>
+<body data-page="script-dict">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航">
+    <div class="shell navbar-inner">
+      <a class="brand" href="./index.html" aria-label="HV2M23 综合与集成签核首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20h5V10h6v12h6V12h5"/></svg>
+        HV2M23 <span>Signoff</span>
+      </a>
+      <div class="navbar-links" id="nav-links">
+        <a href="./index.html" class="home-link">首页</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="find search-btn" aria-keyshortcuts="/ Control+k Meta+k" aria-haspopup="dialog" aria-label="搜索全站">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+          <span>搜索全站</span><kbd>/</kbd>
+        </button>
+        <button type="button" id="motionToggle" class="navbar-motion" aria-pressed="true" aria-label="页面动效" title="切换动效与静态模式">动效</button>
+        <button type="button" class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="章节导航"><span></span></button>
+      </div>
     </div>
   </nav>
-
-  <div class="container with-toc"><aside class="toc-wrapper"><nav class="toc" id="toc"></nav></aside><div class="content">
-    <article class="article" id="article">
-      
-    </article>
-    <div class="page-nav"><a href="./learning-path.html"><span class="label">上一篇</span><span class="title">学习路径</span></a></div>
-    <div class="footer">Shared from team knowledge base</div>
-  </div></div>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
+    <div class="content">
+      <div id="chapter-label" class="kicker"></div>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" aria-label="相邻章节"></nav>
+    </div>
+  </main>
 
   <script type="text/template" id="md">
-# 十二、脚本字典
+# 脚本字典
 
-> 本页是后端流程脚本的对照字典，按脚本包 ground truth（对解压后的原始脚本逐一阅读）整理。脚本原始包不入库，本页只保留脱敏后的用法；其他页面中的脚本名可点击跳转到本页对应条目。项目名统一泛化为 `<TOP_NAME>` 或「某项目」，人名路径泛化为「环境 owner」「APR 工程师」等角色；脚本名、变量名、文件名、目录结构保持真实。
+本页是后端流程脚本的对照字典，按脚本包 ground truth（对解压后的原始脚本逐一阅读）整理。脚本原始包不入库，本页只保留脱敏后的用法；其他页面中的脚本名可点击跳转到本页对应条目。项目名统一泛化为 `<TOP_NAME>` 或「某项目」，人名路径泛化为「环境 owner」「APR 工程师」等角色；脚本名、变量名、文件名、目录结构保持真实。
 
 - 每个条目前的锚点 id 供跨页跳转使用（如 `./script-dict.html#run_dc`）。
 - 查找脚本可用右侧 TOC 或浏览器页内搜索。
@@ -827,230 +479,16 @@ readme 提到的 `reg_merge.pl` 实际文件名是 `reg_change.pl`；`reg_change
 
 </script>
 
-  <script>
-
-const chapters = [
-  ['index', '首页'],
-  ['environment', '环境'],
-  ['rtl-check', 'RTL 检查'],
-  ['synthesis-upf', '综合'],
-  ['lec', 'LEC 验证'],
-  ['signoff-timing', 'APR SIGNOFF'],
-  ['pt-intro', 'POSTPT'],
-  ['memory-power', 'Memory 与功耗'],
-  ['powerpro', 'PowerPro'],
-  ['to-signoff', 'TO SIGNOFF'],
-];
-const currentPath = location.pathname.split('/').pop() || 'index.html';
-const linksContainer = document.getElementById('navbar-links');
-chapters.forEach(([slug, label]) => {
-  const href = slug === 'index' ? './' : `./${slug}.html`;
-  const filename = slug === 'index' ? 'index.html' : `${slug}.html`;
-  const a = document.createElement('a');
-  a.href = href;
-  a.textContent = label;
-  if (currentPath === filename || currentPath.endsWith('/' + filename) || (currentPath === '' && slug === 'index')) {
-    a.classList.add('active');
-  }
-  linksContainer.appendChild(a);
-});
-
-  </script>
-
-  <div class="lightbox" id="lightbox">
-    <span class="close" id="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-    <div class="hint">滚轮缩放 · 拖拽移动 · Esc 或点击空白处关闭</div>
-  </div>
-
-  <script>
-
-const lightbox = document.getElementById('lightbox');
-const lbImg = document.getElementById('lightbox-img');
-const lbClose = document.getElementById('lightbox-close');
-let scale = 1, baseW = 0, baseH = 0;
-let isDragging = false;
-let startX = 0, startY = 0, translateX = 0, translateY = 0;
-
-function openLightbox(src) {
-  lbImg.src = src;
-  scale = 1;
-  translateX = 0;
-  translateY = 0;
-  baseW = 0;
-  baseH = 0;
-  updateTransform();
-  lightbox.classList.add('active');
-}
-
-function closeLightbox() {
-  lightbox.classList.remove('active');
-}
-
-/* v4.3 清晰缩放：放大用真实布局尺寸（width/height = base×scale），transform 只做平移。
-   Chromium 按"布局尺寸×DPR"重栅格化 SVG；transform:scale 在高 DPR 屏会走纹理拉伸导致模糊。 */
-function updateTransform() {
-  if (scale === 1) { lbImg.style.width = ''; lbImg.style.height = ''; }
-  else {
-    if (!baseW) { baseW = lbImg.clientWidth || lbImg.naturalWidth; baseH = lbImg.clientHeight || lbImg.naturalHeight; }
-    if (baseW) { lbImg.style.width = baseW * scale + 'px'; lbImg.style.height = baseH * scale + 'px'; }
-  }
-  lbImg.style.transform = `translate(${translateX}px, ${translateY}px)`;
-}
-
-document.addEventListener('click', (e) => {
-  const img = e.target.closest('img');
-  if (!img || img.id === 'lightbox-img' || !img.closest('.article')) return;
-  openLightbox(img.src);
-});
-
-lbClose.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-
-lightbox.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  const delta = e.deltaY > 0 ? -0.1 : 0.1;
-  scale = Math.min(Math.max(0.5, scale + delta), 4);
-  updateTransform();
-});
-
-lbImg.addEventListener('mousedown', (e) => {
-  isDragging = true;
-  startX = e.clientX - translateX;
-  startY = e.clientY - translateY;
-  lbImg.classList.add('grabbing');
-  e.preventDefault();
-});
-
-document.addEventListener('mousemove', (e) => {
-  if (!isDragging) return;
-  translateX = e.clientX - startX;
-  translateY = e.clientY - startY;
-  updateTransform();
-});
-
-document.addEventListener('mouseup', () => {
-  isDragging = false;
-  lbImg.classList.remove('grabbing');
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
-});
-
-  </script>
-
-  <script>
-const article = document.getElementById('article');
-article.innerHTML = marked.parse(document.getElementById('md').textContent, {gfm:true, breaks:false});
-applyGlossary(article);
-
-// Render mermaid diagrams (applyGlossary skips pre/code, so sources stay intact)
-(function () {
-  const blocks = article.querySelectorAll('pre > code.language-mermaid');
-  if (!blocks.length || typeof mermaid === 'undefined') return;
-  blocks.forEach(code => {
-    const div = document.createElement('div');
-    div.className = 'mermaid';
-    div.textContent = code.textContent;
-    code.parentElement.replaceWith(div);
-  });
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default'
-  });
-  mermaid.run({ nodes: article.querySelectorAll('.mermaid') });
-})();
-const toc = document.getElementById('toc');
-const h1 = article.querySelector('h1');
-const headings = article.querySelectorAll('h2, h3');
-headings.forEach((h, i) => { h.id = 'sec-' + i; });
-
-// 标题统一自动编号：h2 = "N."，h3 = "N.M"；先剥离手写编号再重排，只改首个文本节点以保留标题内链接
-let h2No = 0, h3No = 0;
-headings.forEach(h => {
-  if (h.firstChild && h.firstChild.nodeType === 3) {
-    h.firstChild.nodeValue = h.firstChild.nodeValue.replace(/^\s*\d+(\.\d+)*[.、]?\s+/, '');
-  }
-  if (h.tagName === 'H2') {
-    h2No++; h3No = 0;
-    h.prepend(document.createTextNode(h2No + '. '));
-  } else {
-    h3No++;
-    h.prepend(document.createTextNode(h2No + '.' + h3No + ' '));
-  }
-});
-
-let tocHtml = '';
-if (h1) {
-  tocHtml += `<a class="toc-h1" href="#">${h1.textContent}</a>`;
-}
-tocHtml += '<ul style="list-style:none;padding:0;margin:0;">';
-const h3ToH2 = {};
-for (let i = 0; i < headings.length; i++) {
-  const h = headings[i];
-  if (h.tagName !== 'H2') continue;
-  const children = [];
-  let j = i + 1;
-  while (j < headings.length && headings[j].tagName === 'H3') {
-    children.push(headings[j]);
-    h3ToH2[headings[j].id] = h.id;
-    j++;
-  }
-  const arrow = children.length > 0
-    ? `<span class="toc-arrow open" data-target="${h.id}">▸</span>`
-    : '<span class="toc-arrow-spacer"></span>';
-  tocHtml += `<li class="toc-h2-item">${arrow}<a href="#${h.id}">${h.textContent}</a></li>`;
-  if (children.length > 0) {
-    tocHtml += `<li class="toc-h3-group" data-group="${h.id}"><ul style="list-style:none;padding:0;margin:0;">`;
-    children.forEach(c => {
-      tocHtml += `<li><a class="toc-h3" href="#${c.id}">${c.textContent}</a></li>`;
-    });
-    tocHtml += '</ul></li>';
-  }
-}
-tocHtml += '</ul>';
-toc.innerHTML = tocHtml;
-
-toc.querySelectorAll('.toc-arrow').forEach(arrow => {
-  arrow.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const group = toc.querySelector('.toc-h3-group[data-group="' + arrow.dataset.target + '"]');
-    const collapsed = group.classList.toggle('collapsed');
-    arrow.classList.toggle('open', !collapsed);
-    if (collapsed) {
-      const activeInGroup = group.querySelector('a.active');
-      if (activeInGroup) {
-        activeInGroup.classList.remove('active');
-        const parentLink = toc.querySelector('a[href="#' + arrow.dataset.target + '"]');
-        if (parentLink) parentLink.classList.add('active');
-      }
-    }
-  });
-});
-
-const tocLinks = toc.querySelectorAll('a[href^="#"]');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      tocLinks.forEach(a => a.classList.remove('active'));
-      let targetId = entry.target.id;
-      if (h3ToH2[targetId]) {
-        const group = toc.querySelector('.toc-h3-group[data-group="' + h3ToH2[targetId] + '"]');
-        if (group && group.classList.contains('collapsed')) {
-          targetId = h3ToH2[targetId];
-        }
-      }
-      const active = toc.querySelector('a[href="#' + targetId + '"]');
-      if (active) active.classList.add('active');
-    }
-  });
-}, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
-headings.forEach(h => observer.observe(h));
-</script>
+  <footer class="shell footer">
+    <span>HV2M23 · 综合与集成签核 · ymzhuuuu</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
+  <script src="./js/marked.min.js"></script>
+  <script src="./glossary.js"></script>
+  <script src="./js/site.js?v=20261224b"></script>
+  <script src="./js/lightbox.js?v=20261224b"></script>
+  <script src="./search.js?v=20261224b"></script>
   <script src="./fx.js?v=13"></script>
 </body>
 </html>
-
-<!-- ymzhu 2026-12-15 17:09 -->
+<!-- ymzhu 2026-12-24 20:21 -->
