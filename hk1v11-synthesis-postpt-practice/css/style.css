@@ -945,3 +945,246 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 }
 
 /* ymzhu 2026-10-26 19:00 */
+
+/* ============================================================
+   1224 全站视觉升级 · 参考 420b architecture
+   单行分组导航 / 品牌工具区 / 默认折叠图注与历史说明
+   ============================================================ */
+.navbar {
+  background: color-mix(in srgb, var(--surface) 94%, var(--bg));
+  box-shadow: inset 0 -1px var(--line), 0 8px 24px rgba(13, 21, 38, .035);
+}
+.navbar-inner {
+  width: min(1180px, 100% - 40px);
+  max-width: none;
+  min-height: 66px;
+  padding: 0;
+  gap: clamp(24px, 4vw, 58px);
+}
+.navbar-brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  letter-spacing: .025em;
+  color: var(--accent);
+}
+.navbar-brand::before {
+  content: "⌁";
+  display: inline-grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 7px;
+  color: var(--accent);
+  background: var(--ink);
+  font: 700 20px/1 var(--font-mono);
+  box-shadow: inset 0 0 0 1px rgba(240, 161, 55, .2);
+}
+.navbar-links {
+  min-width: 0;
+  height: 66px;
+  flex: 1;
+  flex-direction: row;
+  align-items: stretch;
+  gap: clamp(13px, 1.7vw, 25px);
+  overflow: visible;
+  font-size: 13px;
+  font-weight: 500;
+}
+.navbar-links > a,
+.navbar-links > .nav-drop {
+  position: relative;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.navbar-links > a,
+.nav-drop-btn {
+  padding: 0;
+  border-radius: 0;
+  color: var(--muted);
+}
+.navbar-links > a:hover,
+.nav-drop:hover > .nav-drop-btn,
+.nav-drop:focus-within > .nav-drop-btn,
+.nav-drop.open > .nav-drop-btn,
+.navbar-links > a.active,
+.nav-drop.active-parent > .nav-drop-btn {
+  background: transparent;
+  color: var(--accent);
+}
+.navbar-links > a.active::after,
+.nav-drop.active-parent > .nav-drop-btn::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--accent);
+}
+.nav-drop-btn .caret {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 10px;
+  overflow: hidden;
+  color: currentColor;
+  font-size: 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform var(--t-med) ease;
+}
+.nav-drop:hover .caret,
+.nav-drop:focus-within .caret,
+.nav-drop.open .caret { transform: translateY(3px) rotate(225deg); }
+.nav-drop-menu {
+  top: calc(100% - 2px);
+  left: -18px;
+  min-width: 215px;
+  padding: 6px;
+  border-radius: 10px;
+}
+.nav-drop-menu a {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.nav-tools .search-btn {
+  margin-left: 0;
+  min-height: 35px;
+  padding: 0 10px 0 12px;
+  border-radius: 7px;
+  background: transparent;
+}
+.navbar-motion {
+  flex-shrink: 0;
+}
+.nav-burger { margin-left: 0; }
+
+/* 全站文章细节块：图注/历史说明默认收起，展开时仍保持清晰的层级 */
+.article details.editorial-note,
+.article details:not(.signoff-figure-note) {
+  margin: 20px 0;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  box-shadow: 0 5px 16px rgba(28, 37, 52, .045);
+}
+.article details.editorial-note > summary,
+.article details:not(.signoff-figure-note) > summary {
+  position: relative;
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  list-style: none;
+}
+.article details.editorial-note > summary::-webkit-details-marker,
+.article details:not(.signoff-figure-note) > summary::-webkit-details-marker { display: none; }
+.article details.editorial-note > summary::before,
+.article details:not(.signoff-figure-note) > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 18px;
+  color: var(--accent);
+  transition: transform var(--t-fast) ease;
+}
+.article details.editorial-note[open] > summary::before,
+.article details:not(.signoff-figure-note)[open] > summary::before { content: "▾"; }
+.article details.editorial-note[open] > summary,
+.article details:not(.signoff-figure-note)[open] > summary {
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+.article details.editorial-note > blockquote,
+.article details.editorial-note > p,
+.article details:not(.signoff-figure-note) > blockquote,
+.article details:not(.signoff-figure-note) > p {
+  margin: 0;
+  padding: 12px 0 14px;
+}
+
+@media (max-width: 1040px) {
+  .navbar-inner { gap: 18px; }
+  .navbar-links { gap: 13px; font-size: 12px; }
+  .navbar-brand { font-size: 15px; }
+  .navbar-brand::before { width: 29px; height: 29px; }
+}
+@media (max-width: 768px) {
+  .navbar-inner {
+    width: 100%;
+    min-height: 60px;
+    padding: 0 14px;
+    gap: 12px;
+  }
+  .navbar-brand { font-size: 14px; }
+  .navbar-brand::before { width: 28px; height: 28px; font-size: 18px; }
+  .nav-tools { gap: 8px; }
+  .nav-tools .search-btn { display: none; }
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    height: auto;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    padding: 12px 16px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+  body.nav-open .navbar-links { display: flex; }
+  .navbar-links > a,
+  .navbar-links > .nav-drop { height: auto; min-height: 42px; display: flex; align-items: center; }
+  .navbar-links > a,
+  .nav-drop-btn { padding: 10px 12px; border-radius: 7px; }
+  .navbar-links > a.active::after,
+  .nav-drop.active-parent > .nav-drop-btn::after { display: none; }
+  .navbar-links > a:hover,
+  .nav-drop:hover > .nav-drop-btn,
+  .nav-drop:focus-within > .nav-drop-btn,
+  .nav-drop.open > .nav-drop-btn,
+  .navbar-links > a.active,
+  .nav-drop.active-parent > .nav-drop-btn { background: var(--accent-soft); }
+  .nav-drop { flex-direction: column; align-items: stretch; }
+  .nav-drop-btn { justify-content: space-between; }
+  .nav-drop-menu {
+    position: static;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    min-width: 0;
+    margin: 0 0 4px 14px;
+    padding: 2px 0 4px 8px;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .nav-drop.open .nav-drop-menu { display: block; }
+  .nav-drop-menu a { padding: 8px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-brand::before { transition: none; }
+}
+
+/* ymzhu 2026-12-24 19:24 */

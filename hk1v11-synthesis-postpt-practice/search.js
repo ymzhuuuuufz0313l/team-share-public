@@ -109,7 +109,7 @@
     style.textContent = css;
     document.head.appendChild(style);
 
-    var host = document.querySelector('.nav-row-main') || document.querySelector('.navbar-inner');
+    var host = document.querySelector('.nav-tools') || document.querySelector('.nav-row-main') || document.querySelector('.navbar-inner');
     if (!host) return;
 
     var btn = document.createElement('button');
@@ -455,4 +455,4 @@
     inject();
   }
 })();
-// ymzhu 2026-10-19 17:52
+// ymzhu 2026-12-24 19:24

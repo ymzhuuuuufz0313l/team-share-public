@@ -399,7 +399,7 @@
       <div class="meta">
         <span>AUTHOR <b>ymzhuuuu</b></span>
         <span>PROJECT <b>HK1V11</b></span>
-        <span>SPAN <b>0916~1223</b></span>
+        <span>SPAN <b>0916~1224</b></span>
       </div>
       <div class="hero-hint">
         <span>⭐</span>
@@ -407,7 +407,7 @@
       </div>
       <div class="reg">
         CURRENT
-        <span class="ver">1223</span>
+        <span class="ver">1224V0</span>
         REV 2026-12-24
       </div>
     </div>
@@ -418,18 +418,21 @@
       <!-- LATEST 卡维护规则：时间线每条只写一句话（标题+一句话结论+详情页链接）；完整证据链/commit/判据写入页面底部「状态跟踪总账」对应 details 块（新增主题加块，勿回填时间线） -->
       <div class="badge">
         <span class="tag">LATEST</span>
-        <span class="num">1223</span>
+        <span class="num">1224V0</span>
       </div>
       <div class="body">
-        <div class="t">1223 TOSIGNOFF · PT 1223 实测与功耗收益收官 · 1028 skew 探针更正</div>
+        <div class="t">1224V0 TOSIGNOFF · 约束补强已进 PT，hold 与 SD skew 仍有边界项</div>
         <ul>
-          <li><b>1223 TOSIGNOFF PT run</b>——10 corner：PBA setup 400 条（全在 WC 三角，worst −0.389980）/ hold 0 条（最薄 +0.000563 ns）/ DRV cap 10 + trans 12；GBA 并存 setup 518 / hold 6；无正式放行（<a href="./ch09-to-signoff.html">ch09 最新实测</a> · <a href="./tosignoff-1223.html">TOSIGNOFF 1223 一页汇总</a>）</li>
+          <li><b>约束对照</b>——RX_CLK 3.81 → 4.23 ns，setup uncertainty 0.40 → 0.20 ns；27 / 29 generated clock 有 setup / hold uncertainty（<a href="./ch09-to-signoff.html#1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0">TO SIGNOFF 1224V0 实测图集</a>）</li>
+          <li><b>PT summary</b>——PBA setup summary 1 条、worst −0.009573 ns；hold 3 条、worst −0.007006 ns；cap 10、transition 12</li>
+          <li><b>skew 窗口</b>——SD margin 160 点中 1 点越窗，+4.130337 ns 超 +4.1 ns 上限 30.337 ps；PHY 最小 slack 0.408777 ns</li>
+          <li><b>签核口径</b>——约束同时改变了周期与 uncertainty，setup 收敛不能单独归因于 RTL 改善；本轮报告没有签核放行依据</li>
           <li><b>1223 代功耗</b>——PowerPro / PTPX Run 代 1223；TOSIGNOFF 长短编码 × 测试图案 24 档与 1V11 vs 1V22 对比图已更新（<a href="./ch07-memory-power.html">ch07</a> · <a href="./ch08-powerpro.html">ch08</a>）</li>
           <li><b>违例现状</b>——1223 逐路径违例归属与红线见 <a href="./ch14-violation-disposition.html">ch14 §6</a>；PBA hold=0 不等于全口径清零（GBA hold 6）</li>
           <li><b>1028 skew 探针审计更正</b>——DPLC CLKB「真违例 −6.42」撤回：探针少写一层 → UITE-416 → 数据路径冒充时钟，真值全角在窗（<a href="./ch21-skew-probe-audit.html">ch21 定案全文</a> · ch18/ch19 更正）</li>
         </ul>
       </div>
-      <a class="more" href="./tosignoff-1223.html">TOSIGNOFF 1223 运行现状 →</a>
+      <a class="more" href="./ch09-to-signoff.html#1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0">TO SIGNOFF 1224V0 运行复盘 →</a>
     </div>
 
     <div class="stats">
@@ -523,10 +526,15 @@
         <div class="title">RTL 1006 整树同步·符合性终判<span class="date-pill">1006</span></div>
         <div class="desc">四路实证包≡1003 编译版后整树替换：97.1% 覆盖率、541 基名零孤儿、三项仲裁推翻</div>
       </a>
+      <a class="chapter-card study" href="./ch09-to-signoff.html#1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0">
+        <div class="tag-study">实</div>
+        <div class="title">TO SIGNOFF 1224V0<span class="date-pill">1224</span></div>
+        <div class="desc">约束代际对照、PT summary 五张图、generated-clock uncertainty、PHY / SD skew 窗口复盘</div>
+      </a>
       <a class="chapter-card study" href="./tosignoff-1223.html">
         <div class="tag-study">实</div>
-        <div class="title">TOSIGNOFF 1223<span class="date-pill">1223</span></div>
-        <div class="desc">TOSIGNOFF 1223 运行现状汇总：PBA/GBA 双口径时序、25 case 功耗收益与签核红线</div>
+        <div class="title">TOSIGNOFF 1223（历史）<span class="date-pill">1223</span></div>
+        <div class="desc">历史运行现状：PBA/GBA 双口径时序、25 case 功耗收益与签核红线</div>
       </a>
 
       <div class="grid-sep">个人学习资料 · 非正式章节（无时效）</div>
@@ -599,30 +607,30 @@
       .st-details .st-date{color:#8aa0b8;font-weight:400;font-size:12px;}
     </style>
     <div class="st-details">
-    <details open>
+    <details>
       <summary>✅ <span class="st-date">1223</span> — TOSIGNOFF 1223：PT 实测、功耗收益与签核红线</summary>
       <div class="st-body"><b>1223 TOSIGNOFF</b>：PACK_TAR_1223V3（服务器 2026-12-23，10 corner，包内无 RUN_ID，不猜）。PBA 逐路径 setup 400 条全在 WC 三角（worst −0.389980 RX_CLK @wc_cworst_125）、hold 0 条（最小正余量 +0.000563 ns @lt_typical_m40）、DRV cap 10 + trans 12；GBA 原生 setup 518 / hold 6。上一轮 20261218_0 的 PBA 375/72 仅作对比基线，非当前值。全包无正式 TO 放行 / waiver，不构成放行结论。详见 <a href="./ch09-to-signoff.html">ch09 最新实测</a> · <a href="./ch14-violation-disposition.html">ch14 §6</a> · <a href="./tosignoff-1223.html">TOSIGNOFF 1223</a>。</div>
     </details>
 
 
-    <details open>
+    <details>
       <summary>⚠️ <span class="st-date">1028</span> — skew 探针审计更正：DPLC CLKB 假出窗（探针污染），10-09 核验 −6.42 撤回</summary>
       <div class="st-body"><b>skew 探针污染定案</b>：`report_timing_skew_sd.tcl:157` dplc clk_b 探针少写 <code>CLKMUX2X2/</code> 层 → UITE-416 → catch-all，56 条 WCLK1 数据路径冒充时钟到达；1028 真值 margin_b 全角在窗（l −0.744 / r −0.817，r 余 0.083）；1008 真值 l −1.762/r −0.978 确真出窗、1028 已修复；margin_a「出窗」= 窗口标签口径（a 侧适用性无规格依据）；rx0_00 max/min = 两类路径最差 slack 非 skew；io 行缺失 = SDA_OE 无 output delay。审计文档 HK1V11 仓库 <code>docs/HK1V11_skew_probe_audit_20261028.md</code>，四面板动画图已入 ch19。</div>
     </details>
 
-    <details open>
+    <details>
       <summary>🟢 <span class="st-date">1008~1013</span> — 1008 签核收敛：约束三笔 V3 实证 + skew 链路修复 + set_sense 记录 + BKDU 决策</summary>
       <div class="st-body"><b>1008 签核收敛</b>：约束三笔（FLAG_1H mc / K1 latch/E / WCLK1_A_I2C async）V3 run 实证 setup 119→87、hold 7563→242；skew 探针修复 + 新窗 ±3.5/−0.9~+4.1；<code>set_sense -stop_propagation -type clock</code> 实测闭环；BKDU bkdu_sync 拍板不实施、移交 owner。详见 <a href="./ch14-violation-disposition.html">ch14 §5.3/§5.4</a> / <a href="./ch18-skew.html">ch18</a>。</div>
     </details>
-    <details open>
+    <details>
       <summary>🟢 <span class="st-date">1006</span> — 1006V0 RTL 整树同步：包≡1003 编译版（四路 97.1% 零孤儿），整树替换完成</summary>
       <div class="st-body"><b>1006V0 RTL 整树同步</b>：四路交叉 + K3 终审判定包≡1003 编译版（81/81 清单 + 541 基名零孤儿 + 97.1% 覆盖率），整树替换 commit `7dad5525`（38 文件），452→11 结论直接继承；遗留 5 项。详见 <a href="./ch17-rtl-1006-sync.html">ch17 · RTL 1006 整树同步</a>。</div>
     </details>
-    <details open>
+    <details>
       <summary>🟢 <span class="st-date">1004</span> — 1004V0 DC 复核（rep_dir_1003）：违例 452→11，六判据 4✅ 2⚠️</summary>
       <div class="st-body"><b>1004V0 DC 复核</b>：1003 run vs 基线全量比对——<b>setup 违例 452→11（−97.6%）、worst −1.45→−0.01</b>；六判据 4✅ 2⚠️（G13 清零/cpuwr 全消/DPLC/SEL-004/总量过，BKDU 口径与 BOE 域迁移待裁决）；残留 11 条全为 −0.01 量级。详见 <a href="./ch16-dc1004-review.html">ch16 · 1004 DC 复核</a>。</div>
     </details>
-    <details open>
+    <details>
       <summary>🔄 <span class="st-date">0929-30</span> — G13 打一拍（SHORT+LONG）终版落地 + 放量回归</summary>
       <div class="st-body"><b>G13 打一拍两分支终版落地 + 服务器回归闭环</b>：SHORT 59/60 基线转绿、LONG v4.1 52/52 + 放量 369/382 后波形暴露装载拍回归，<b>v4.2 `3d51348b` 终态收口</b>（差分 TB +1 等价、对抗评审 PASS）；剩 upsize X4 与下次 DC run 56 条清零验收。全档详见 <a href="./ch15-memory-jogger.html">ch15《记忆唤醒》</a></div>
     </details>
@@ -667,4 +675,4 @@
   <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 15:12 -->
+<!-- ymzhu 2026-12-24 19:29 -->

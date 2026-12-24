@@ -12,31 +12,35 @@
   /* 顶部导航：平铺项 + 两个 hover 下拉组（排障/复盘/学习子章收进下拉，不占顶部）
      item 形态：['file.html', '标签'] 平铺；{ label, href, children: [[file, 标签], ...] } 下拉组 */
   var NAV = [
-    ['index.html',            '首页'],
-    ['ch01-env.html',         '环境与配置'],
-    ['ch02-rtl-check.html',   'RTL 检查'],
-    ['ch03-synthesis.html',   '综合'],
-    ['ch04-lec.html',         'LEC 验证'],
-    ['ch05-apr-signoff.html', 'APR SIGNOFF'],
-    ['ch06-postpt.html',      'POSTPT'],
-    ['ch07-memory-power.html','Memory 与功耗'],
-    ['ch08-powerpro.html',    'PowerPro'],
-    ['ch09-to-signoff.html',  'TO SIGNOFF'],
+    ['index.html', '首页'],
+    { label: '流程骨架', href: 'ch06-postpt.html', children: [
+      ['ch01-env.html', '环境与配置'],
+      ['ch02-rtl-check.html', 'RTL 检查'],
+      ['ch03-synthesis.html', '综合'],
+      ['ch04-lec.html', 'LEC 验证'],
+      ['ch05-apr-signoff.html', 'APR SIGNOFF'],
+      ['ch06-postpt.html', 'POSTPT']
+    ]},
+    { label: '签核与功耗', href: 'ch09-to-signoff.html', children: [
+      ['ch07-memory-power.html', 'Memory 与功耗'],
+      ['ch08-powerpro.html', 'PowerPro'],
+      ['ch09-to-signoff.html', 'TO SIGNOFF']
+    ]},
     { label: '实战与复盘', href: 'cases.html', children: [
-      ['ch10-warstories.html',          '排障实录'],
-      ['ch11-violation-atlas.html',     '违例归因'],
-      ['ch14-violation-disposition.html','违例处置'],
-      ['ch15-memory-jogger.html',       '记忆唤醒'],
-      ['ch16-dc1004-review.html',       '1004复核'],
-      ['ch17-rtl-1006-sync.html',       '1006同步'],
-      ['ch18-skew.html',                'Skew'],
-      ['ch19-skew-audit.html',          '10-15 审计'],
+      ['ch10-warstories.html', '排障实录'],
+      ['ch11-violation-atlas.html', '违例归因'],
+      ['ch14-violation-disposition.html', '违例处置'],
+      ['ch15-memory-jogger.html', '记忆唤醒'],
+      ['ch16-dc1004-review.html', '1004复核'],
+      ['ch17-rtl-1006-sync.html', '1006同步'],
+      ['ch18-skew.html', 'Skew'],
+      ['ch19-skew-audit.html', '10-15 审计'],
       ['ch20-half-cycle-mutual-blocking.html', 'Setup-Hold互卡'],
       ['ch21-skew-probe-audit.html', '10-28 定案']
     ]},
     { label: '学习路径', href: 'learning-path.html', children: [
       ['ch12-constraint-tutorial.html', '约束教学'],
-      ['ch13-toolchain-map.html',       '工具链']
+      ['ch13-toolchain-map.html', '工具链']
     ]}
   ];
   /* 平铺序列表（prev/next 导航用）：下拉组按 父项 → 子章 顺序展开 */
@@ -53,17 +57,13 @@
     return location.pathname.split('/').pop() || 'index.html';
   }
 
-  /* ---------- navbar（两行：一行=平铺章节+搜索，二行=下拉组）
-     下拉交互：hover 展开（CSS）+ 点 ▾ 钉开/关（JS，触屏可用），点外部 / Esc 关闭 */
+  /* ---------- navbar：单行分组导航（参考 420b architecture） ---------- */
   var navBox = document.getElementById('navbar-links');
   if (navBox) {
+    var navInner = document.querySelector('.navbar-inner');
     var cur = currentPage();
-    var rowMain = document.createElement('div');
-    rowMain.className = 'nav-row nav-row-main';
-    var rowSub = document.createElement('div');
-    rowSub.className = 'nav-row nav-row-sub';
-    navBox.appendChild(rowMain);
-    navBox.appendChild(rowSub);
+    navBox.innerHTML = '';
+    navBox.setAttribute('aria-label', '章节导航');
 
     function closeDrops(root) {
       root.querySelectorAll('.nav-drop.open').forEach(function (w) {
@@ -74,84 +74,110 @@
     }
 
     NAV.forEach(function (item) {
-      if (typeof item[0] === 'string') { /* 平铺链接 → 第一行 */
+      if (typeof item[0] === 'string') {
         var a = document.createElement('a');
         a.href = item[0] === 'index.html' ? './' : './' + item[0];
         a.textContent = item[1];
-        if (cur === item[0]) a.classList.add('active');
-        rowMain.appendChild(a);
+        a.className = item[0] === 'index.html' ? 'home-link' : '';
+        if (cur === item[0]) {
+          a.classList.add('active');
+          a.setAttribute('aria-current', 'page');
+        }
+        navBox.appendChild(a);
         return;
       }
-      /* 下拉组 → 第二行：点父项标签进 hub 页；点 ▾ 钉开/关 */
+
       var wrap = document.createElement('div');
       wrap.className = 'nav-drop';
       var pa = document.createElement('a');
       pa.className = 'nav-drop-btn';
       pa.href = './' + item.href;
       pa.textContent = item.label;
+      pa.setAttribute('aria-expanded', 'false');
       var caret = document.createElement('span');
       caret.className = 'caret';
       caret.textContent = '▾';
-      caret.title = '展开 / 收起';
+      caret.setAttribute('aria-hidden', 'true');
       pa.appendChild(caret);
       var childActive = cur === item.href;
       item.children.forEach(function (c) { if (cur === c[0]) childActive = true; });
-      if (childActive) wrap.classList.add('active-parent');
+      if (childActive) {
+        wrap.classList.add('active-parent');
+        pa.setAttribute('aria-current', 'page');
+      }
       var menu = document.createElement('div');
       menu.className = 'nav-drop-menu';
       item.children.forEach(function (c) {
         var a2 = document.createElement('a');
         a2.href = './' + c[0];
         a2.textContent = c[1];
-        if (cur === c[0]) a2.classList.add('active');
+        if (cur === c[0]) {
+          a2.classList.add('active');
+          a2.setAttribute('aria-current', 'page');
+        }
         menu.appendChild(a2);
       });
       wrap.appendChild(pa);
       wrap.appendChild(menu);
-      rowSub.appendChild(wrap);
-      pa.setAttribute('aria-expanded', 'false');
+      navBox.appendChild(wrap);
+
       caret.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
         var open = wrap.classList.toggle('open');
         pa.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-      menu.addEventListener('click', function () { closeDrops(navBox); }); /* 子项跳走后收起钉开的菜单 */
+      menu.addEventListener('click', function () { closeDrops(navBox); });
     });
 
-    document.addEventListener('click', function (e) {
-      if (!navBox.contains(e.target)) closeDrops(navBox);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeDrops(navBox);
-    });
+    var toolsBox = navInner && navInner.querySelector('.nav-tools');
+    if (!toolsBox && navInner) {
+      toolsBox = document.createElement('div');
+      toolsBox.className = 'nav-tools';
+      navInner.appendChild(toolsBox);
+    }
+    if (toolsBox && !document.getElementById('motionToggle')) {
+      var motion = document.createElement('button');
+      motion.type = 'button';
+      motion.id = 'motionToggle';
+      motion.className = 'navbar-motion';
+      motion.setAttribute('aria-pressed', 'true');
+      motion.setAttribute('aria-label', '页面动效');
+      motion.title = '切换动效与静态模式';
+      motion.textContent = '动效';
+      toolsBox.appendChild(motion);
+    }
 
-    /* 移动端导航抽屉：≤768px hamburger（缓办项实施） */
     var burger = document.createElement('button');
     burger.className = 'nav-burger';
     burger.type = 'button';
-    burger.setAttribute('aria-label', '菜单');
+    burger.setAttribute('aria-label', '章节导航');
     burger.setAttribute('aria-expanded', 'false');
     burger.innerHTML = '<span></span><span></span><span></span>';
-    document.querySelector('.navbar-inner').appendChild(burger);
+    (toolsBox || navInner).appendChild(burger);
     burger.addEventListener('click', function () {
-      /* 与 TOC 抽屉互斥（复审 t75） */
       var tocW = document.querySelector('.toc-wrapper');
       if (tocW) tocW.classList.remove('open');
       var open = document.body.classList.toggle('nav-open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    navBox.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
-    });
-    /* 点导航区外任意处关闭抽屉（复审 t75） */
+
     document.addEventListener('click', function (e) {
-      if (!document.body.classList.contains('nav-open')) return;
-      var nav = document.querySelector('.navbar');
-      if (!nav.contains(e.target)) {
+      if (!navBox.contains(e.target)) closeDrops(navBox);
+      if (document.body.classList.contains('nav-open') && navInner && !navInner.contains(e.target)) {
         document.body.classList.remove('nav-open');
         burger.setAttribute('aria-expanded', 'false');
       }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeDrops(navBox);
+        document.body.classList.remove('nav-open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    navBox.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
     });
   }
 
@@ -163,6 +189,24 @@
     var NO_LEAD = { 'ch03-synthesis.html': 1, 'ch06-postpt.html': 1, 'ch08-powerpro.html': 1 };
     if (NO_LEAD[currentPage()]) art.classList.add('no-lead');
     art.innerHTML = marked.parse(mdEl.textContent);
+
+    /* 图注与历史说明默认折叠，保留关键结论在正文中可见。 */
+    (function collapseEditorialNotes(root) {
+      var candidates = Array.prototype.slice.call(root.querySelectorAll('blockquote, p'));
+      candidates.forEach(function (el) {
+        if (el.closest('details')) return;
+        var text = (el.textContent || '').trim().replace(/\s+/g, ' ');
+        if (!/^(?:图注|历史标记|历史存档说明|历史注|历史快照|历史基线)\s*[：:]/.test(text)) return;
+        var details = document.createElement('details');
+        details.className = 'editorial-note';
+        var summary = document.createElement('summary');
+        var label = text.split(/[：:]/)[0] || '图注';
+        summary.textContent = label + ' · 点击展开';
+        el.parentNode.insertBefore(details, el);
+        details.appendChild(summary);
+        details.appendChild(el);
+      });
+    })(art);
     art.classList.remove('loading');
 
     /* 表格增强：滚动容器 + 超长表(>40 行)内部滚动+sticky 表头 + 纯数字列右对齐（UI 审 t62） */
@@ -477,5 +521,4 @@
   ss.src = './search.js';
   document.head.appendChild(ss);
 })();
-
-// ymzhu 2026-10-26 16:50
+// ymzhu 2026-12-24 19:29
