@@ -1,628 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HK1V11 长编码验证手册，涵盖帧结构、用例矩阵、离线解码与 BOE 回放排障。">
   <title>HK1V11 420b 长编码验证体系</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./fx.css?v=10">
-  <style>
-    :root {
-      --bg: #f4f1ea;
-      --surface: #fffdf7;
-      --text: #1c2534;
-      --muted: #667180;
-      --accent: #b45309;
-      --accent-strong: #92400e;
-      --accent-soft: #f7e8d4;
-      --ink: #0d1526;
-      --ink-2: #131f38;
-      --line: #ddd6c8;
-      --chip: #efe9db;
-      --shadow: 0 12px 32px rgba(28, 37, 52, 0.10);
-      --ok: #047857;
-      --warn: #b45309;
-      --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "JetBrains Mono", monospace;
-      --font-serif: "Noto Serif SC", "Songti SC", serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e1420;
-        --surface: #161f31;
-        --text: #e9e5d9;
-        --muted: #9aa4b5;
-        --accent: #f0a137;
-        --accent-strong: #f6b95c;
-        --accent-soft: #3a2f1a;
-        --line: #2b3852;
-        --chip: #1e2a44;
-        --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        --ok: #34d399;
-        --warn: #f0a137;
-      }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.75;
-    }
-    .mono { font-family: var(--font-mono); }
-
-    /* ---------- navbar ---------- */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-    }
-    .navbar-inner {
-      max-width: 1170px;
-      margin: 0 auto;
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .navbar-brand {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      color: var(--accent);
-      white-space: nowrap;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-    }
-    .navbar-brand:hover { text-decoration: none; }
-    .navbar-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      flex: 1;
-      scrollbar-width: none;
-    }
-    .navbar-links::-webkit-scrollbar { display: none; }
-    .navbar-links a {
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      color: var(--text);
-      white-space: nowrap;
-      transition: background 0.15s, color 0.15s;
-      text-decoration: none;
-    }
-    .navbar-links a:hover { background: var(--chip); color: var(--text); text-decoration: none; }
-    .navbar-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
-    @media (max-width: 640px) {
-      .navbar-inner { padding: 8px 14px; gap: 10px; }
-      .navbar-brand { font-size: 13px; }
-      .navbar-links a { font-size: 12.5px; padding: 4px 8px; }
-    }
-
-    /* ---------- hero：墨蓝网格 + 琥珀点睛 ---------- */
-    .hero {
-      position: relative;
-      background:
-        radial-gradient(900px 320px at 85% -10%, rgba(240, 161, 55, 0.14), transparent 60%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 56px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 56px),
-        linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
-      color: #ece7d9;
-      overflow: hidden;
-    }
-    .hero-inner {
-      max-width: 1170px;
-      margin: 0 auto;
-      padding: 84px 24px 72px;
-      position: relative;
-    }
-    .hero .kicker {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      color: #f0a137;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .hero .kicker::before {
-      content: "";
-      display: inline-block;
-      width: 34px;
-      height: 2px;
-      background: #f0a137;
-    }
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: clamp(34px, 5.2vw, 56px);
-      line-height: 1.18;
-      margin: 0 0 18px;
-      letter-spacing: 0.01em;
-      color: #f7f3e8;
-    }
-    .hero h1 .thin { color: #f0a137; }
-    .hero .lead {
-      font-size: 17px;
-      color: rgba(236, 231, 217, 0.82);
-      max-width: 620px;
-      margin: 0 0 34px;
-    }
-    .hero .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 26px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: rgba(236, 231, 217, 0.55);
-      margin-bottom: 26px;
-    }
-    .hero .meta b { color: rgba(236, 231, 217, 0.9); font-weight: 500; }
-    .hero .hero-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 18px;
-      border: 1px solid rgba(240, 161, 55, 0.45);
-      border-radius: 10px;
-      background: rgba(240, 161, 55, 0.10);
-      font-size: 14px;
-      color: rgba(236, 231, 217, 0.88);
-    }
-    .hero .hero-hint a { color: #f0a137; text-decoration: none; font-weight: 600; }
-    .hero .hero-hint a:hover { text-decoration: underline; }
-    .hero .hero-hint .arrow { color: rgba(240, 161, 55, 0.7); }
-    .hero .reg {
-      position: absolute;
-      right: 24px;
-      top: 84px;
-      text-align: right;
-      font-family: var(--font-mono);
-      color: rgba(236, 231, 217, 0.35);
-      font-size: 12px;
-      line-height: 1.9;
-      user-select: none;
-    }
-    .hero .reg .ver {
-      display: block;
-      font-size: 44px;
-      font-weight: 600;
-      color: rgba(240, 161, 55, 0.85);
-      line-height: 1.1;
-    }
-    @media (max-width: 720px) {
-      .hero-inner { padding: 56px 20px 48px; }
-      .hero .reg { display: none; }
-    }
-
-    /* ---------- body layout ---------- */
-    .container { max-width: 1170px; margin: 0 auto; padding: 40px 24px 56px; }
-
-    /* latest strip */
-    .latest {
-      display: flex;
-      gap: 22px;
-      align-items: stretch;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      border-radius: 14px;
-      padding: 22px 26px;
-      box-shadow: var(--shadow);
-      margin-top: -58px;
-      position: relative;
-      z-index: 2;
-    }
-    .latest .badge {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-width: 108px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--chip);
-      font-family: var(--font-mono);
-    }
-    .latest .badge .tag { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
-    .latest .badge .num { font-size: 22px; font-weight: 600; color: var(--accent); }
-    .latest .body { flex: 1; min-width: 0; }
-    .latest .body .t { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
-    .latest .body ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
-    .latest .body li { margin: 3px 0; }
-    .latest .more {
-      flex-shrink: 0;
-      align-self: center;
-      font-size: 13.5px;
-      color: var(--accent);
-      text-decoration: none;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-    .latest .more:hover { text-decoration: underline; }
-    code {
-      background: var(--chip);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--accent-strong);
-    }
-    @media (max-width: 720px) {
-      .latest { flex-direction: column; gap: 12px; margin-top: -32px; }
-      .latest .badge { flex-direction: row; gap: 10px; min-width: 0; }
-      .latest .more { align-self: flex-start; }
-    }
-
-    /* stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin: 26px 0 8px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-    .stat .v {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .stat .v em { font-style: normal; font-size: 13px; color: var(--accent); margin-left: 2px; }
-    .stat .v.ok { color: var(--ok); }
-    .stat .v.warn { color: var(--warn); }
-    .stat .k { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-
-    /* section title + chapter grid */
-    .section-title {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin: 44px 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-    .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .chapter-card {
-      position: relative;
-      display: block;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 20px 18px;
-      color: var(--text);
-      text-decoration: none;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-    }
-    .chapter-card::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--accent);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .chapter-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-      border-color: var(--accent);
-    }
-    .chapter-card:hover::before { opacity: 1; }
-    .chapter-card .num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .chapter-card .title { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
-    .chapter-card .desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
-
-    /* overview images */
-    .overview-img {
-      max-width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      cursor: zoom-in;
-      display: block;
-      margin: 18px auto 28px;
-      box-shadow: var(--shadow);
-      background: var(--surface);
-    }
-
-    /* conclusion panel */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 18px 22px;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-    .panel b { color: var(--text); }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      margin-top: 56px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-
-    /* Image lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(13, 21, 38, 0.93);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-      cursor: grab;
-    }
-    .lightbox.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    .lightbox img {
-      max-width: none;
-      max-height: none;
-      border: none;
-      border-radius: 4px;
-      cursor: grab;
-      transform-origin: center center;
-      transition: none;
-      margin: 0;
-      box-shadow: 0 0 80px rgba(0, 0, 0, 0.6);
-    }
-    .lightbox img.grabbing { cursor: grabbing; }
-    .lightbox .hint {
-      position: absolute;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(233, 229, 217, 0.7);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      pointer-events: none;
-      user-select: none;
-      background: rgba(0, 0, 0, 0.5);
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(233, 229, 217, 0.18);
-    }
-    .lightbox .close {
-      position: absolute;
-      top: 18px;
-      right: 22px;
-      color: rgba(233, 229, 217, 0.85);
-      font-size: 34px;
-      line-height: 1;
-      cursor: pointer;
-      user-select: none;
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      transition: background 0.2s;
-      border: 1px solid transparent;
-    }
-    .lightbox .close:hover { background: rgba(255,255,255,0.12); color: #fff; }
-</style>
+  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
-<body>
-
-<nav class="navbar">
-  <div class="navbar-inner">
-    <a class="navbar-brand" href="./">HK1V11 420b</a>
-    <div class="navbar-links">
-      <a class="active" href="./">首页</a>
-      <a href="./architecture.html">架构</a>
-      <a href="./comparison.html">对比</a>
-      <a href="./frame.html">帧结构</a>
-      <a href="./phases.html">阶段</a>
-      <a href="./cases.html">Case</a>
-      <a href="./decoder.html">解码</a>
-      <a href="./encoding.html">编码</a>
-      <a href="./issues.html">问题</a>
-      <a href="./debug-log.html">排障</a>
+<body data-page="index">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航">
+    <div class="shell navbar-inner">
+      <a class="brand" href="./index.html" aria-label="HK1V11 420b 首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20h5V10h6v12h6V12h5"/></svg>
+        HK1V11 <span>420b</span>
+      </a>
+      <div class="navbar-links" id="nav-links">
+        <a href="./index.html" class="home-link" aria-current="page">首页</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="find" aria-haspopup="dialog" aria-label="搜索章节">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+          <span>搜索章节</span><kbd>/</kbd>
+        </button>
+        <button type="button" id="motionToggle" class="navbar-motion" aria-pressed="true" aria-label="页面动效" title="切换动效与静态模式">动效</button>
+        <button type="button" class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="章节导航"><span></span></button>
+      </div>
     </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-inner">
-    <div class="kicker">HK1V11 · 420B 长编码 · 验证体系</div>
-    <h1>HK1V11 420b<br>长编码<span class="thin">验证体系</span></h1>
-    <p class="lead">基于 DV_TCON_C 现有 8B/10B 结构重建的 420b 长编码验证环境：已从单 case 联调演进为 192-case 维度矩阵回归，并扩展 BCC 训练、BOE 回放与 MULTI_CHIP 体系。</p>
-    <div class="meta">
-      <span>AUTHOR <b>ymzhuuuu</b></span>
-      <span>ENV <b>DV_TCON_C / top / agents</b></span>
-      <span>MACRO <b>CHPI_MODE_420B</b></span>
-      <span>SPAN <b>2026-07-15 → 2026-11-05</b></span>
+  </nav>
+  <main id="main">
+    <header class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <div class="kicker">DV_TCON_C <span>/</span> a7130ba7 <span>/</span> <time datetime="2026-11-05">2026-11-05</time></div>
+          <h1><span class="thin">420b</span> 长编码验证体系</h1>
+          <p>用 Python 解码接收端的采样数据，逐区比对发送端的原始字节，定位长编码链路中的偏差。</p>
+          <div class="hero-actions">
+            <a class="start" href="./architecture.html">阅读整体架构 <span aria-hidden="true">→</span></a>
+            <a class="secondary" href="./debug-log.html">查看排障实录 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <a class="block-map" href="./encoding.html#toc-0" aria-label="完整编码块由 7 位头部和 59 组 7 位数据组成，查看编码规则">
+          <div class="bit-labels"><span>7b <small>头部</small></span><span>59 × 7b <small>数据组</small></span></div>
+          <div class="matrix" aria-hidden="true"></div>
+          <div class="dimension">420 bit <small>完整编码块</small></div>
+        </a>
+      </div>
+    </header>
+    <div class="shell">
+      <section class="metrics" aria-label="验证概况">
+        <a href="./cases.html#toc-1" class="metric">
+          <strong>192</strong><span>已入库用例<small>含 BOE 回放与 SCREN1</small></span>
+        </a>
+        <a href="./decoder.html#toc-4" class="metric">
+          <strong>5<i>/</i>5</strong><span>区域离线比对一致<small>LSP · CTRL_F · CTRL_L · VBK · Video</small></span>
+        </a>
+        <a href="./issues.html" class="metric">
+          <strong>7<i>/</i>10</strong><span>问题已解决或移交<small>另有 3 项待跟进</small></span>
+        </a>
+      </section>
+      <div class="home-grid">
+        <section id="chapters" aria-labelledby="chapters-title">
+          <h2 class="section-title" id="chapters-title">章节目录</h2>
+          <div id="directory"></div>
+        </section>
+        <aside class="home-aside">
+          <section class="gallery" aria-labelledby="gallery-title">
+            <h2 class="section-title" id="gallery-title">图解速览</h2>
+            <div class="plate">
+              <div role="tablist" aria-label="选择图解">
+                <button role="tab" aria-selected="true" id="tab-env" aria-controls="diagram-env">验证架构</button>
+                <button role="tab" aria-selected="false" id="tab-link" aria-controls="diagram-link" tabindex="-1">收发链路</button>
+                <button role="tab" aria-selected="false" id="tab-diff" aria-controls="diagram-diff" tabindex="-1">模式对比</button>
+              </div>
+              <figure id="diagram-env" role="tabpanel" aria-labelledby="tab-env">
+                <img src="./images/anim/longcode_verification_architecture.svg?v=20261106" alt="420b 长编码验证架构">
+              </figure>
+              <figure id="diagram-link" role="tabpanel" aria-labelledby="tab-link" hidden>
+                <img src="./images/anim/pydec_tx_rx_structure.svg?v=20261106" alt="收发链路与 Python 离线验证">
+              </figure>
+              <figure id="diagram-diff" role="tabpanel" aria-labelledby="tab-diff" hidden>
+                <img src="./images/anim/8b10b_vs_420b_architecture.svg?v=20261105" alt="8B/10B 与 420b 架构对比">
+              </figure>
+            </div>
+          </section>
+          <section class="updates" aria-labelledby="updates-title">
+            <h2 class="section-title" id="updates-title">验证进展</h2>
+            <ol>
+              <li><time datetime="2026-11-06">2026-11-06</time>
+                <a href="./kcode-debug.html#toc-19">BOE 回放恢复 K 码识别 <span aria-hidden="true">↗</span></a>
+                <p>修正 BIT_SWAP 后，训练序列已完整检出。训练后的异常仍待排查。</p></li>
+              <li><time datetime="2026-11-05">2026-11-05</time>
+                <a href="./debug-log.html#toc-12">块边界时序仍需确认 <span aria-hidden="true">↗</span></a>
+                <p>decode_ignore 已修复。tag_value 是否在块尾提前更新，还需核对波形。</p></li>
+            </ol>
+          </section>
+        </aside>
+      </div>
     </div>
-    <div class="hero-hint">
-      <span>⭐</span>
-      <span>推荐阅读：先 <a href="./architecture.html">整体架构</a> 看全貌 <span class="arrow">→</span> 再到 <a href="./debug-log.html">排障实录</a> 看三条证据链 <span class="arrow">→</span> 复用脚本看 <a href="./decoder.html">420b 解码</a></span>
-    </div>
-    <div class="reg">
-      CURRENT
-      <span class="ver">a7130ba7</span>
-      REV 2026-11-05
-    </div>
-  </div>
-</header>
+  </main>
 
-<div class="container">
-  <div class="latest">
-    <div class="badge">
-      <span class="tag">LATEST</span>
-      <span class="num">1105</span>
-    </div>
-    <div class="body">
-      <div class="t">2026-11-05 · 按当前 DV_TCON_C 环境（1028 包后）全量更新</div>
-      <ul>
-        <li>版本基线 0720v1/0722 → HEAD <code>a7130ba7</code>：0721v1→1028 七波服务器包变更全量入文（CONFIG_DATA 24-bit、ref model 三修入库、0924 帧结构再演进与 CTRL_F 恒不加扰、192-case 维度矩阵、BCC 训练 + BOE 回放）</li>
-        <li>RTL 联调问题复核：<b>decode_ignore 已修</b>（decoder_7b.v:353，6-bit 对 {0,63}）；<b>tag_value 块边界时序</b>加载逻辑同基线，待最新波形确认</li>
-      </ul>
-    </div>
-    <a class="more" href="./debug-log.html">全部排障演进 →</a>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><div class="v">a7130ba7</div><div class="k">当前 HEAD（1028 包后）</div></div>
-    <div class="stat"><div class="v">192</div><div class="k">实际 420b Case（0924 +189 · 1022 +2）</div></div>
-    <div class="stat"><div class="v ok">5<em>/</em>5</div><div class="k">线上数据区域全对</div></div>
-    <div class="stat"><div class="v warn">7<em>/</em>10</div><div class="k">联调问题已解决 / 移交</div></div>
-  </div>
-
-  <div class="section-title">整体框架</div>
-  <p style="font-size:12px;color:#5b6675;margin:2px 0 12px;">🎬 本页图均为纯 CSS 动画 SVG（在 <code>images/anim/</code> 目录，滚动到视口时重播；顶部导航可一键切换 动画/静态）；静态原版保留在同名路径作 fallback。</p>
-  <img class="overview-img" src="./images/anim/longcode_verification_architecture.svg?v=20261106" alt="longcode 验证架构">
-  <img class="overview-img" src="./images/anim/pydec_tx_rx_structure.svg?v=20261106" alt="收发结构框图：不看 RTL 的脚本离线验证">
-  <img class="overview-img" src="./images/anim/8b10b_vs_420b_architecture.svg?v=20261105" alt="8B/10B vs 420B 架构对比">
-
-  <div class="section-title">章节索引</div>
-  <div class="chapter-grid">
-    <a class="chapter-card" href="./architecture.html">
-      <div class="num">01</div>
-      <div class="title">整体架构</div>
-      <div class="desc">2026-11 现状环境组件：训练包 / BCC / BOE 回放 / MULTI_CHIP / 故障注入 / C-model 闭环 + 脚本离线验证链</div>
-    </a>
-    <a class="chapter-card" href="./comparison.html">
-      <div class="num">02</div>
-      <div class="title">8B/10B vs 420B 对比</div>
-      <div class="desc">8B/10B 与 420B 模式差异对照（含 K3 延 4 拍、DUT 编码 TX 通路）</div>
-    </a>
-    <a class="chapter-card" href="./frame.html">
-      <div class="num">03</div>
-      <div class="title">420b 帧结构</div>
-      <div class="desc">Config（首条 VFP 行承载）/ V blanking / Active / IDLE 帧格式</div>
-    </a>
-    <a class="chapter-card" href="./phases.html">
-      <div class="num">04</div>
-      <div class="title">验证执行阶段</div>
-      <div class="desc">从单 case 联调到 0924 维度矩阵落地与体系扩展的现实版阶段演进</div>
-    </a>
-    <a class="chapter-card" href="./cases.html">
-      <div class="num">05</div>
-      <div class="title">Case 命名规则</div>
-      <div class="desc">192 个实际 case 的命名族、维度矩阵与波次归属</div>
-    </a>
-    <a class="chapter-card" href="./decoder.html">
-      <div class="num">06</div>
-      <div class="title">420b 解码</div>
-      <div class="desc">Python 离线解码 golden · decode_ignore 已修 · tag_value 块边界待最新波形</div>
-    </a>
-    <a class="chapter-card" href="./encoding.html">
-      <div class="num">07</div>
-      <div class="title">编码规则要点</div>
-      <div class="desc">413b→420b 编码、加扰（CTRL_F 恒不加扰）、位序与联调现状</div>
-    </a>
-    <a class="chapter-card" href="./issues.html">
-      <div class="num">08</div>
-      <div class="title">关键待确认问题</div>
-      <div class="desc">decode_ignore 已修 · tag_value 待确认 · Spec 差异点</div>
-    </a>
-    <a class="chapter-card" href="./debug-log.html">
-      <div class="num">09</div>
-      <div class="title">排障实录</div>
-      <div class="desc">Python 离线解码证实线上数据全部正确；0722 根因定位 tag_value 块边界时序 + 基线后变更史</div>
-    </a>
-    <a class="chapter-card" href="./next.html">
-      <div class="num">10</div>
-      <div class="title">后续工作</div>
-      <div class="desc">已闭环项复核 + checker_420b 改造 / BOE Pat 扩展等后续任务</div>
-    </a>
-    <a class="chapter-card" href="./kcode-debug.html">
-      <div class="num">11</div>
-      <div class="title">KCODE 全找不到定案（BIT_SWAP 语法非法从未生效）</div>
-      <div class="desc">BOE 420b K1~K4 全找不到根因：driver BIT_SWAP 语法非法(tmp[0:9]) 从未生效 → 线上恒 LSB-first + CDR shift-down → 上半窗永不命中；模板本身正确(=bitrev40 文件) · 8 路盲测+仲裁+队长 v3 终局复核</div>
-    </a>
-  </div>
-
-  <div class="section-title">一句话结论</div>
-  <div class="panel">
-    线上 420b 数据经 Python 离线解码证实<b>全部正确</b>；RTL 侧 <b>decode_ignore 已修</b>，tag_value 块边界时序待最新波形确认。验证重心已转向 <b>192-case 维度矩阵回归 + BCC / BOE / MULTI_CHIP 体系扩展</b>。
-  </div>
-
-  <div class="footer">SHARED FROM TEAM KNOWLEDGE BASE</div>
-</div>
-
-  <div class="lightbox" id="lightbox">
-    <span class="close" id="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-    <div class="hint">滚轮缩放 · 拖拽移动 · 点击关闭</div>
-  </div>
-
-  <script>
-const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
-    let scale = 1, translateX = 0, translateY = 0, baseW = 0, baseH = 0;
-    let isDragging = false, startX = 0, startY = 0, initialTranslateX = 0, initialTranslateY = 0;
-    /* v4.3 清晰缩放：放大用真实布局尺寸（width/height = base×scale），transform 只做平移。
-       Chromium 按"布局尺寸×DPR"重栅格化 SVG；transform:scale 在高 DPR 屏会走纹理拉伸导致模糊。 */
-    function updateTransform() {
-      if (scale === 1) { lightboxImg.style.width = ''; lightboxImg.style.height = ''; }
-      else {
-        if (!baseW) { baseW = lightboxImg.clientWidth || lightboxImg.naturalWidth; baseH = lightboxImg.clientHeight || lightboxImg.naturalHeight; }
-        if (baseW) { lightboxImg.style.width = baseW * scale + 'px'; lightboxImg.style.height = baseH * scale + 'px'; }
-      }
-      lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px)`;
-    }
-    function resetTransform() { scale = 1; translateX = 0; translateY = 0; baseW = 0; baseH = 0; updateTransform(); }
-    function openLightbox(src) { lightboxImg.src = src; resetTransform(); lightbox.classList.add('active'); document.body.style.overflow = 'hidden'; }
-    function closeLightbox() { lightbox.classList.remove('active'); document.body.style.overflow = ''; setTimeout(() => { lightboxImg.src = ''; }, 250); }
-    document.querySelectorAll('.container img').forEach(img => img.addEventListener('click', () => openLightbox(img.src)));
-    lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-    lightbox.addEventListener('wheel', (e) => { e.preventDefault(); scale = Math.min(Math.max(0.5, scale + (e.deltaY > 0 ? -0.15 : 0.15)), 5); updateTransform(); }, { passive: false });
-    lightboxImg.addEventListener('mousedown', (e) => { e.preventDefault(); isDragging = true; lightboxImg.classList.add('grabbing'); startX = e.clientX; startY = e.clientY; initialTranslateX = translateX; initialTranslateY = translateY; });
-    window.addEventListener('mousemove', (e) => { if (!isDragging) return; translateX = initialTranslateX + (e.clientX - startX); translateY = initialTranslateY + (e.clientY - startY); updateTransform(); });
-    window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-  </script>
+  <footer class="shell footer">
+    <span>HK1V11 · DV_TCON_C · ymzhuuuu</span>
+    <a href="./debug-log.html#toc-17">环境快照 <b>a7130ba7</b> · 2026-11-05</a>
+  </footer>
+  <script src="./js/site.js?v=20261224"></script>
+  <script src="./js/lightbox.js?v=20261224"></script>
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-17 19:55 -->
+<!-- ymzhu 2026-12-24 18:57 -->

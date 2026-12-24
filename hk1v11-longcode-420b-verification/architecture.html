@@ -1,545 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DV_TCON_C/top/agents 复用 8B/10B 的验证结构，通过 CHPI_MODE_420B 隔离长编码路径。接收端独立解码，与发送端原始字节交叉核对。">
+  <title>整体架构 · HK1V11 420b 长编码验证体系</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <title>整体架构 · HK1V11 420b 长编码验证体系</title>
-  <script src="./vendor/marked.min.js"></script>
   <link rel="stylesheet" href="./fx.css?v=10">
-  <style>
-:root {
-      --bg: #f4f1ea;
-      --surface: #fffdf7;
-      --text: #1c2534;
-      --muted: #667180;
-      --accent: #b45309;
-      --accent-strong: #92400e;
-      --accent-soft: #f7e8d4;
-      --ink: #0d1526;
-      --ink-2: #131f38;
-      --line: #ddd6c8;
-      --chip: #efe9db;
-      --shadow: 0 12px 32px rgba(28, 37, 52, 0.10);
-      --ok: #047857;
-      --ok-bg: rgba(4, 120, 87, 0.08);
-      --bad: #b91c1c;
-      --bad-bg: rgba(185, 28, 28, 0.08);
-      --warn: #b45309;
-      --warn-bg: rgba(180, 83, 9, 0.10);
-      --info: #1d4ed8;
-      --info-bg: rgba(29, 78, 216, 0.08);
-      --purp: #7c3aed;
-      --purp-bg: rgba(124, 58, 237, 0.08);
-      --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "JetBrains Mono", monospace;
-      --font-serif: "Noto Serif SC", "Songti SC", serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e1420;
-        --surface: #161f31;
-        --text: #e9e5d9;
-        --muted: #9aa4b5;
-        --accent: #f0a137;
-        --accent-strong: #f6b95c;
-        --accent-soft: #3a2f1a;
-        --line: #2b3852;
-        --chip: #1e2a44;
-        --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        --ok: #34d399;
-        --ok-bg: rgba(52, 211, 153, 0.10);
-        --bad: #f87171;
-        --bad-bg: rgba(248, 113, 113, 0.10);
-        --warn: #f0a137;
-        --warn-bg: rgba(240, 161, 55, 0.12);
-        --info: #93c5fd;
-        --info-bg: rgba(147, 197, 253, 0.10);
-        --purp: #c4b5fd;
-        --purp-bg: rgba(196, 181, 253, 0.10);
-      }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.75;
-    }
-    .mono { font-family: var(--font-mono); }
-    .container {
-      max-width: 1170px;
-      margin: 0 auto;
-      padding: 48px 24px;
-    }
-    .article {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 52px 60px;
-      box-shadow: var(--shadow);
-    }
-    @media (max-width: 640px) {
-      .container { padding: 24px 16px; }
-      .article { padding: 30px 20px; border-radius: 12px; }
-    }
-    h1 { font-family: var(--font-serif); font-size: 34px; margin: 0 0 20px; color: var(--text); font-weight: 900; line-height: 1.28; letter-spacing: 0.01em; }
-    h2 { font-family: var(--font-serif); font-size: 24px; margin: 48px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 700; }
-    h3 { font-size: 19px; margin: 32px 0 14px; color: var(--text); font-weight: 700; }
-    h4 { font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 24px 0 10px; }
-    p { margin: 14px 0; }
-    strong { color: var(--accent-strong); }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    img {
-      max-width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      cursor: zoom-in;
-      display: block;
-      margin: 28px auto;
-      box-shadow: var(--shadow);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 14.5px;
-    }
-    th, td {
-      border: 1px solid var(--line);
-      padding: 10px 14px;
-      text-align: left;
-    }
-    th { background: var(--chip); font-weight: 700; color: var(--text); }
-    tr:nth-child(even) { background: rgba(0,0,0,0.02); }
-    tr:hover td { background: var(--accent-soft); }
-    @media (prefers-color-scheme: dark) {
-      tr:nth-child(even) { background: rgba(255,255,255,0.02); }
-    }
-    code {
-      background: var(--chip);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--accent-strong);
-    }
-    pre {
-      background: linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
-      border: 1px solid var(--ink);
-      padding: 18px 20px;
-      border-radius: 10px;
-      overflow-x: auto;
-      box-shadow: var(--shadow);
-    }
-    pre code { padding: 0; background: transparent; color: #e9e5d9; font-size: 13.5px; line-height: 1.7; }
-    blockquote {
-      border-left: 4px solid var(--accent);
-      margin: 20px 0;
-      padding: 14px 20px;
-      background: var(--accent-soft);
-      border-radius: 0 10px 10px 0;
-      color: var(--text);
-    }
-    ul, ol { padding-left: 28px; }
-    li { margin: 8px 0; }
-    li::marker { color: var(--accent); }
-    hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      margin-top: 48px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-
-    /* Top nav */
-    .top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 32px;
-      padding: 0 4px;
-    }
-    .top-nav a {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .top-nav .home { font-size: 15px; }
-
-    /* Page nav */
-    .page-nav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 40px;
-    }
-    .page-nav a {
-      display: block;
-      padding: 16px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--text);
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.16s ease;
-    }
-    .page-nav a:hover {
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-    .page-nav a.next { text-align: right; margin-left: auto; }
-    .page-nav .label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .page-nav .title { font-weight: 700; color: var(--accent); }
-    @media (max-width: 640px) {
-      .page-nav { grid-template-columns: 1fr; }
-      .page-nav a.next { text-align: left; margin-left: 0; }
-    }
-
-    /* Image lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(13, 21, 38, 0.93);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-      cursor: grab;
-    }
-    .lightbox.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    .lightbox img {
-      max-width: none;
-      max-height: none;
-      border: none;
-      border-radius: 4px;
-      cursor: grab;
-      transform-origin: center center;
-      transition: none;
-      margin: 0;
-      box-shadow: 0 0 80px rgba(0, 0, 0, 0.6);
-    }
-    .lightbox img.grabbing { cursor: grabbing; }
-    .lightbox .hint {
-      position: absolute;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(233, 229, 217, 0.7);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      pointer-events: none;
-      user-select: none;
-      background: rgba(0, 0, 0, 0.5);
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(233, 229, 217, 0.18);
-    }
-    .lightbox .close {
-      position: absolute;
-      top: 18px;
-      right: 22px;
-      color: rgba(233, 229, 217, 0.85);
-      font-size: 34px;
-      line-height: 1;
-      cursor: pointer;
-      user-select: none;
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      transition: background 0.2s;
-      border: 1px solid transparent;
-    }
-    .lightbox .close:hover { background: rgba(255,255,255,0.12); color: #fff; }
-
-    /* Landing page cards */
-    .hero { text-align: center; margin-bottom: 40px; }
-    .hero h1 { margin-bottom: 12px; }
-    .hero .meta { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-    .hero .lead { font-size: 17px; max-width: 720px; margin: 0 auto; color: var(--text); }
-
-    .section-title {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      margin: 44px 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-
-    .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .chapter-card {
-      position: relative;
-      display: block;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 20px 18px;
-      color: var(--text);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-    }
-    .chapter-card::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--accent);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .chapter-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-      text-decoration: none;
-    }
-    .chapter-card:hover::before { opacity: 1; }
-    .chapter-card .num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .chapter-card .title { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
-    .chapter-card .desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
-
-    .overview-img { margin: 28px 0; }
-  .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-    }
-    .navbar-inner {
-      max-width: 1170px;
-      margin: 0 auto;
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .navbar-brand {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      color: var(--accent);
-      white-space: nowrap;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-    }
-    .navbar-brand:hover { text-decoration: none; }
-    .navbar-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      flex: 1;
-      scrollbar-width: none;
-    }
-    .navbar-links::-webkit-scrollbar { display: none; }
-    .navbar-links a {
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      color: var(--text);
-      white-space: nowrap;
-      transition: background 0.15s, color 0.15s;
-    }
-    .navbar-links a:hover {
-      background: var(--chip);
-      color: var(--text);
-      text-decoration: none;
-    }
-    .navbar-links a.active {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-    @media (max-width: 640px) {
-      .navbar-inner { padding: 8px 14px; gap: 10px; }
-      .navbar-brand { font-size: 13px; }
-      .navbar-links a { font-size: 12.5px; padding: 4px 8px; }
-    }
-    .author { margin-top: 8px; font-size: 14px; color: var(--muted); }
-  .container.with-toc { display: flex; gap: 32px; align-items: flex-start; max-width: 1560px; }
-    .toc-wrapper { width: 260px; flex-shrink: 0; align-self: stretch; }
-    .toc {
-      position: sticky;
-      top: 64px;
-      max-height: calc(100vh - 88px);
-      overflow-y: auto;
-      padding: 16px;
-      background: var(--surface);
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      font-size: 13.5px;
-      box-shadow: var(--shadow);
-    }
-    .toc a {
-      display: block;
-      padding: 6px 10px;
-      border-radius: 6px;
-      color: var(--muted);
-      margin: 2px 0;
-      transition: background 0.15s, color 0.15s;
-    }
-    .toc a:hover {
-      background: var(--chip);
-      color: var(--text);
-      text-decoration: none;
-    }
-    .toc a.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .toc a.toc-h2 { position: relative; padding-left: 24px; } /* 所有 h2 预留箭头槽位 */
-    .toc a.toc-h3 { padding-left: 38px; font-size: 13px; }
-    .toc .toc-arrow {
-      position: absolute;
-      left: 6px;
-      top: 50%;
-      transform: translateY(-50%) rotate(90deg);
-      font-size: 11px;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-      padding: 2px 4px;
-      transition: transform .15s, color .15s;
-    }
-    .toc a.collapsed .toc-arrow { transform: translateY(-50%) rotate(0deg); }
-    .toc .toc-arrow:hover { color: var(--accent); }
-    .toc-h3-group.collapsed { display: none; }
-    h2, h3 { scroll-margin-top: 72px; }
-    .content { flex: 1; min-width: 0; }
-    @media (max-width: 1024px) {
-      .toc-wrapper { display: none; }
-      .container.with-toc { display: block; }
-    }
-  .toc-divider { height: 1px; background: var(--line); margin: 12px 0; }
-  .toc a.toc-h1 { font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; cursor: default; }
-
-  /* 状态/侧徽章：语义色保留，底色与暖纸协调 */
-  .badge { display: inline-block; padding: 2px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1.7; white-space: nowrap; }
-  .badge-fixed   { background: var(--ok-bg);   color: var(--ok);   border: 1px solid var(--ok); }
-  .badge-pending { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
-  .badge-rtl     { background: var(--bad-bg);  color: var(--bad);  border: 1px solid var(--bad); }
-  .badge-tx      { background: var(--info-bg); color: var(--info); border: 1px solid var(--info); }
-  .badge-dv      { background: var(--purp-bg); color: var(--purp); border: 1px solid var(--purp); }
-
-  /* 流程图 */
-  .flow { display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap; margin: 18px 0; }
-  .fbox { flex: 1; min-width: 210px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; background: var(--chip); font-size: 14.5px; transition: border-color 0.2s, box-shadow 0.2s; }
-  .fbox:hover { border-color: var(--accent); box-shadow: var(--shadow); }
-  .fbox b { color: var(--accent-strong); }
-  .fbox code { font-size: 12.5px; }
-  .farrow { align-self: center; font-family: var(--font-mono); font-size: 22px; color: var(--accent); font-weight: 600; }
-</style>
+  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
-<body>
-
-<nav class="navbar">
-  <div class="navbar-inner">
-    <a class="navbar-brand" href="./">HK1V11 420b</a>
-    <div class="navbar-links">
-      <a href="./">首页</a>
-      <a class="active" href="./architecture.html">架构</a>
-      <a href="./comparison.html">对比</a>
-      <a href="./frame.html">帧结构</a>
-      <a href="./phases.html">阶段</a>
-      <a href="./cases.html">Case</a>
-      <a href="./decoder.html">解码</a>
-      <a href="./encoding.html">编码</a>
-      <a href="./issues.html">问题</a>
-      <a href="./debug-log.html">排障</a>
-    </div>
-  </div>
-</nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper" id="toc-wrapper"><nav class="toc" id="toc"></nav></aside>
-    <div class="content">
-      <article class="article" id="article"></article>
-    <div class="page-nav">
-      <span></span>
-      <a class="next" href="./comparison.html">
-        <span class="label">下一篇</span>
-        <span class="title">8B/10B vs 420B 对比</span>
+<body data-page="architecture">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航">
+    <div class="shell navbar-inner">
+      <a class="brand" href="./index.html" aria-label="HK1V11 420b 首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20h5V10h6v12h6V12h5"/></svg>
+        HK1V11 <span>420b</span>
       </a>
+      <div class="navbar-links" id="nav-links">
+        <a href="./index.html" class="home-link">首页</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="find" aria-haspopup="dialog" aria-label="搜索章节">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+          <span>搜索章节</span><kbd>/</kbd>
+        </button>
+        <button type="button" id="motionToggle" class="navbar-motion" aria-pressed="true" aria-label="页面动效" title="切换动效与静态模式">动效</button>
+        <button type="button" class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="章节导航"><span></span></button>
+      </div>
     </div>
-
-    <div class="footer">Shared from team knowledge base</div>
+  </nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
+    <div class="content">
+      <div id="chapter-label" class="kicker"></div>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
-  <div class="lightbox" id="lightbox">
-    <span class="close" id="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-    <div class="hint">滚轮缩放 · 拖拽移动 · 点击关闭</div>
-  </div>
+  </main>
 
   <script type="text/template" id="md">
-# 一、整体架构
+# 整体架构
 
-> 当前环境：`DV_TCON_C/top/agents` 主干 + 0721v1→1028 五波服务器包覆盖（HEAD `a7130ba7`，2026-11-02）· 基于 `DV_TCON_C` 现有 8B/10B 结构重建 · `CHPI_MODE_420B` 宏隔离 · 2026-11-05 按当前环境全量更新
+`DV_TCON_C/top/agents` 复用 8B/10B 的验证结构，通过 `CHPI_MODE_420B` 隔离长编码路径。接收端独立解码，与发送端原始字节交叉核对。
 
 ## 1. 验证环境总览
-
-> 🎬 本页图均为纯 CSS 动画 SVG（在 `images/anim/` 目录，滚动到视口时重播；顶部导航可一键切换 动画/静态）；静态原版保留在同名路径作 fallback。
 
 ![longcode 验证架构](./images/anim/longcode_verification_architecture.svg?v=20261106)
 
 ![环境组件：基线 vs 现状对比](./images/anim/delta_env_components.svg?v=20261106)
 
-> **基线（07-13）→ 现状（a7130ba7）组件对比**：上图（现状架构图）画当前结构，本图补增量演进视角。灰色组件基线后零变更（含 77 行 display-only 的 `checker_420b.sv`）；琥珀色为已演进件（`isptx_sequence` 1456→1865 行、`isptx_driver` +222 行、ref model 0807 三修入库）；青色为新增件（CHPI 训练包、BCC monitor/scoreboard、BOE 回放、MULTI_CHIP/multi4、EOL/unlock 故障注入与 `send_recovery_image`、`auto_script` 生成链 + `cmodel/dplc.pl`）。中列 8 波次时间线（0721v1→1028）与底部 RTL 联动带标注每个增量落入的波次。
+> 相对 07-13 基线，青色为新增，琥珀色为调整，灰色为未改动（含 77 行 display-only 的 `checker_420b.sv`）。
 
-## 2. 收发结构框图：不看 RTL 的脚本离线验证（0717 新增）
+## 2. 收发链路与离线验证
 
 接收端验证**不再依赖 DUT 解码结果**：用 `bind` 在 K 码对齐点抓线上 20-bit 数据，Python 直接离线解码，与发送端原始字节逐区域比对。
 
-> **2026-11-05 复核**：三步链与四个脚本在 HEAD 全部存续；0807 起日志族由 lane0 扩展为 12-lane 全覆盖——sequence 侧 `long_seq_debug / long_rawbyte_seq / long_pkt20_seq / long_kcode_seq / long_kcode_drv / long_drv_debug`、RTL tap 侧 `long_rtl_rx / long_diag_debug`（均按 `_laneN` 落盘）；本节与 3.5 流程以 lane0 为例。
+0807 起日志覆盖 12 条 lane，以下以 lane0 为例。发送端记录 `long_seq_debug / long_rawbyte_seq / long_pkt20_seq / long_kcode_seq / long_kcode_drv / long_drv_debug`，RTL 采样端记录 `long_rtl_rx / long_diag_debug`，均带 `_laneN` 后缀。
 
 ![收发结构框图：脚本离线验证](./images/anim/pydec_tx_rx_structure.svg?v=20261106)
 
@@ -592,8 +115,8 @@
 - `G16(X)` 16-bit LFSR：`lfsr_key` / `lfsr_next_7bit()`；`final_lfsr_key` 仅按实际发送的 payload group 推进，截断的 dummy group 不影响后续加扰同步
 - `final_tail_bit`：保持跨 line / 跨 K-code 的加扰连续
 - `encoded_bits_70aligned()`：跨 lane 编码长度计算
-- 常量：K1~K4 40-bit / K5~K8 10-bit / SOT
-- <span class="badge badge-fixed">🔵 已修复 07/20</span> `decode_420b_to_413b()` 与 encode 语义已对齐（`tag = header[6:1]`、线上组先判定替换再全组统一解扰、自然位序），见「排障 3.7」
+- 常量：K1 至 K4 为 40-bit，K5 至 K8 为 10-bit / SOT
+- <span class="badge badge-fixed">已修复 07/20</span> `decode_420b_to_413b()` 与 encode 语义已对齐（`tag = header[6:1]`、线上组先判定替换再全组统一解扰、自然位序），见「排障 3.7」
 - 0720/0721 三处语义修正（LSP 字节序 `ED EC EB EA → EA EB EC ED`、无编码标记 tag∈{0,63}、`decode_420b_to_413b()` 重写）随 0807v1 服务器包正式入库 git；HEAD 语义与「排障 3.7/3.9」结论一致
 
 ### 3.3 Transaction / Driver：20-bit 包通路
@@ -605,7 +128,7 @@
 
 `checker_420b.sv`：收集 20-bit chunk → 组装 420-bit block → `decode_420b_to_413b()` 还原比对；检查编码规则、跨 lane 长度、K-code 窗口。<span class="badge badge-dv">display-only</span> 2026-11 复核：自建库（486f1365）以来零变更，仍 77 行；`check_all()` 硬编码 `scramble_en=1'b1` + 每 block LFSR 复位 0XFFFF，启用正式比对前需按 `env_cfg.SCREN` 与 region 边界改造（见「编码 5.3」）。
 
-### 3.5 离线验证链（0717 新增，0721~0722 扩展，0924 槽位迁移）
+### 3.5 离线验证链
 
 - **抓取**：`long_rtl_tap_debug.sv` 以 bind 注入（端口连接、零 RTL 修改）→ `long_rtl_rx / dec / grp / dap_lane0.md`
 - **解码**：`decode_dap.py` 区域分类 `LSP=K2→K3`、`LINE=K1→K2`、`CTRL_F=K4→K2`，IDLE 跳过；内容只看期望长度，多余尾部标 pad；roundtrip 500 块 × scren=0/1 全对
@@ -647,7 +170,7 @@
 |------|------|------|
 | `chpi_training_packet_sequence.sv` | 0924 新增 | CHPI 训练包序列（8B/10B 与 420b 双模式）；420b 模式：`send_420b_lsp → K4+CTRL_F(不加扰)+idle → K1+CTRL_L+line1(不加扰)+K3+key 复位 → K1+CTRL_L+line2(加扰)+K2`；服务 BCC 训练（`MULTI4_SHARED_BCC` case，当前为 8B/10B 模式） |
 | BCC 训练体系 | 1022 新增 | `bcc_monitor / bcc_scoreboard / bcc_sequence`：covergroup（command×response 交叉）、pending 请求队列、70us 响应超时、ID_ASSIGN / EQ_ID / TRAINING_RESULT 命令追踪 |
-| BOE 回放通路 | 1022 新增 | `BOE_420B_TEST` 宏：driver 锁定前 `drive_idle_ct()`（完整 CT 符号）→ LOCK 后从 `sim_data_BOE_opt/Pat01..12/0001|0002/chpi_tx.txt` 逐 10-bit 符号回放（12 Pat × 2 doc，PARTNUM/DOCNUM 选图案） |
+| BOE 回放通路 | 1022 新增 | `BOE_420B_TEST` 宏：driver 锁定前 `drive_idle_ct()`（完整 CT 符号）→ LOCK 后从 `sim_data_BOE_opt/Pat01..12/0001\|0002/chpi_tx.txt` 逐 10-bit 符号回放（12 Pat × 2 doc，PARTNUM/DOCNUM 选图案） |
 | MULTI_CHIP / multi4 | 0924 骨架，1010 落地 | PPM 严格 P3 ASCII 校验 + 按 chip id 切片 + fork 隔离防跨芯片 cancel；CH_SEL→subpix_cnt 表（966/960/726/720/864）；`lane_delay_reverse` 装配模块；env `config_db` 改相对路径（多芯片各 env 独立） |
 | EOL / unlock 故障注入与恢复 | 0924 / 1010 | `eol_missing_test` 顶替 K2/K3 与行尾 K4+CTRL_F 槽位（行时长不变）；`unlock_recovery_mode` 故障序列优雅停止 + `send_recovery_image()`；`drive_post_bcc_training` 等新鲜 LOCK 高稳定 4us 后才交回图像 |
 | `auto_script/` 生成链 + `cmodel/dplc.pl` | 0807 起 | `gen_cfg_frame / gen_i2c_reg / gen_cfg_check / run_all` 等寄存器配置帧自动生成；DPLC c-model（`--ave_rgbw --ave_last --dplc_group`）入库，并经 `send_ppm_420b` 每帧 `process_line + exec_c` 接入 420b 主流程 C-model golden 闭环 |
@@ -655,7 +178,7 @@
 
 ## 5. 0717~0722 关键修改摘要
 
-> 本节为历史摘要（截至 0722）；0721v1→1028 基线后组件级变更见 §4，逐波次详情见「排障」页 §6 变更史。
+> 此表截至 0722。后续组件见 [第 4 节](#toc-9)，各波次变更见[排障实录](./debug-log.html#toc-17)。
 
 | 修改项 | 说明 | 侧 |
 |--------|------|----|
@@ -669,139 +192,16 @@
 | 无编码标记更正 | 按发送顺序读 = tag∈{0,63}；encode 头部二选一、tag 搜索跳过保留值 | <span class="badge badge-dv">DV 侧</span> |
 | **离线验证工具链扩展** | 新增 `check_rtl_tag.py`（替换点判定）、`decode_max.py`（层级分离）、`compare_pkt20.py`（收发对比） | <span class="badge badge-dv">DV 侧</span> |
 | **新增 tap / 日志** | `long_rtl_tag_debug.sv`（bind `decoder_7b`）→ `long_rtl_tag_lane0.md`（替换判定）+ `long_rtl_max_lane0.md`（max dump） | <span class="badge badge-dv">DV 侧</span> |
-
----
   </script>
 
-  <script>
-    /* 离线兜底（F01）：marked 走本地 vendor；若仍不可用（文件缺失/被拦），
-       退化为 <pre> 纯文本视图，保证断网/CDN 屏蔽时页面仍可读。 */
-    (function renderMarkdown() {
-      const mdEl = document.getElementById('md');
-      const artEl = document.getElementById('article');
-      if (!mdEl || !artEl) return;
-      const src = mdEl.textContent.trim();
-      if (typeof marked !== 'undefined' && marked && typeof marked.parse === 'function') {
-        artEl.innerHTML = marked.parse(src);
-        return;
-      }
-      artEl.innerHTML = '';
-      const tip = document.createElement('p');
-      tip.className = 'md-offline-tip';
-      tip.textContent = '[离线提示] Markdown 渲染器（vendor/marked.min.js）未加载，已退化为纯文本视图。';
-      const pre = document.createElement('pre');
-      pre.className = 'md-offline-fallback';
-      pre.textContent = src;
-      artEl.appendChild(tip);
-      artEl.appendChild(pre);
-    })();
-const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
-    let scale = 1, translateX = 0, translateY = 0, baseW = 0, baseH = 0;
-    let isDragging = false, startX = 0, startY = 0, initialTranslateX = 0, initialTranslateY = 0;
-    /* v4.3 清晰缩放：放大用真实布局尺寸（width/height = base×scale），transform 只做平移。
-       Chromium 按"布局尺寸×DPR"重栅格化 SVG；transform:scale 在高 DPR 屏会走纹理拉伸导致模糊。 */
-    function updateTransform() {
-      if (scale === 1) { lightboxImg.style.width = ''; lightboxImg.style.height = ''; }
-      else {
-        if (!baseW) { baseW = lightboxImg.clientWidth || lightboxImg.naturalWidth; baseH = lightboxImg.clientHeight || lightboxImg.naturalHeight; }
-        if (baseW) { lightboxImg.style.width = baseW * scale + 'px'; lightboxImg.style.height = baseH * scale + 'px'; }
-      }
-      lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px)`;
-    }
-    function resetTransform() { scale = 1; translateX = 0; translateY = 0; baseW = 0; baseH = 0; updateTransform(); }
-    function openLightbox(src) { lightboxImg.src = src; resetTransform(); lightbox.classList.add('active'); document.body.style.overflow = 'hidden'; }
-    function closeLightbox() { lightbox.classList.remove('active'); document.body.style.overflow = ''; setTimeout(() => { lightboxImg.src = ''; }, 250); }
-    document.querySelectorAll('.article img').forEach(img => img.addEventListener('click', () => openLightbox(img.src)));
-    lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-    lightbox.addEventListener('wheel', (e) => { e.preventDefault(); scale = Math.min(Math.max(0.5, scale + (e.deltaY > 0 ? -0.15 : 0.15)), 5); updateTransform(); }, { passive: false });
-    lightboxImg.addEventListener('mousedown', (e) => { e.preventDefault(); isDragging = true; lightboxImg.classList.add('grabbing'); startX = e.clientX; startY = e.clientY; initialTranslateX = translateX; initialTranslateY = translateY; });
-    window.addEventListener('mousemove', (e) => { if (!isDragging) return; translateX = initialTranslateX + (e.clientX - startX); translateY = initialTranslateY + (e.clientY - startY); updateTransform(); });
-    window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-  // Left-side TOC: current page title + in-page headings only
-    const article = document.getElementById('article');
-    const toc = document.getElementById('toc');
-
-    // Current page title (h1)
-    const h1 = article.querySelector('h1');
-    if (h1) {
-      const a = document.createElement('a');
-      a.href = '#';
-      a.textContent = h1.textContent;
-      a.className = 'toc-h1';
-      toc.appendChild(a);
-    }
-
-    // In-page headings: h2 entry + its h3 group (arrow fold, default expanded)
-    const headings = article.querySelectorAll('h2, h3');
-    headings.forEach((h, i) => { h.id = 'toc-' + i; });
-    const h3ToH2 = {};
-    headings.forEach((h, i) => {
-      if (h.tagName !== 'H2') return;
-      const children = [];
-      let j = i + 1;
-      while (j < headings.length && headings[j].tagName === 'H3') { children.push(headings[j]); j++; }
-      const a = document.createElement('a');
-      a.href = '#' + h.id;
-      a.textContent = h.textContent;
-      a.className = 'toc-h2' + (children.length > 0 ? ' toc-parent' : '');
-      toc.appendChild(a);
-      if (children.length === 0) return;
-      const group = document.createElement('div');
-      group.className = 'toc-h3-group';
-      group.setAttribute('data-parent', h.id);
-      children.forEach(c => {
-        h3ToH2[c.id] = h.id;
-        const link = document.createElement('a');
-        link.href = '#' + c.id;
-        link.textContent = c.textContent;
-        link.className = 'toc-h3';
-        group.appendChild(link);
-      });
-      toc.appendChild(group);
-      const arrow = document.createElement('span');
-      arrow.className = 'toc-arrow';
-      arrow.textContent = '▸';
-      a.insertBefore(arrow, a.firstChild);
-      arrow.addEventListener('click', (e) => {
-        e.preventDefault(); // arrow = fold/unfold only, no jump
-        const collapsed = a.classList.toggle('collapsed');
-        group.classList.toggle('collapsed', collapsed);
-        if (collapsed) { // folded group: highlight falls back to parent h2
-          const activeInGroup = group.querySelector('a.active');
-          if (activeInGroup) {
-            activeInGroup.classList.remove('active');
-            a.classList.add('active');
-          }
-        }
-      });
-    });
-
-    // Scroll spy (heading inside a folded group lights the parent h2)
-    const tocLinks = Array.from(toc.querySelectorAll('a'));
-    function updateTocActive() {
-      let current = '';
-      headings.forEach(h => {
-        if (h.getBoundingClientRect().top < 100) current = h.id;
-      });
-      const parentId = h3ToH2[current];
-      if (parentId) {
-        const group = toc.querySelector('.toc-h3-group[data-parent="' + parentId + '"]');
-        if (group && group.classList.contains('collapsed')) current = parentId;
-      }
-      tocLinks.forEach(a => a.classList.remove('active'));
-      if (current) {
-        const active = tocLinks.find(a => a.getAttribute('href') === '#' + current);
-        if (active) active.classList.add('active');
-      }
-    }
-    window.addEventListener('scroll', updateTocActive);
-    updateTocActive();
-  </script>
+  <footer class="shell footer">
+    <span>HK1V11 · DV_TCON_C · ymzhuuuu</span>
+    <a href="./debug-log.html#toc-17">环境快照 <b>a7130ba7</b> · 2026-11-05</a>
+  </footer>
+  <script src="./vendor/marked.min.js"></script>
+  <script src="./js/site.js?v=20261224"></script>
+  <script src="./js/lightbox.js?v=20261224"></script>
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-17 19:55 -->
+<!-- ymzhu 2026-12-24 18:51 -->

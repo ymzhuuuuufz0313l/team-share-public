@@ -1,524 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="0924 起，第一条 VFP 行承载下一帧的配置，帧长不变。Active 行仍以 K2 结束。">
+  <title>420b 帧结构 · HK1V11 420b 长编码验证体系</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <title>420b 帧结构 · HK1V11 420b 长编码验证体系</title>
-  <script src="./vendor/marked.min.js"></script>
   <link rel="stylesheet" href="./fx.css?v=10">
-  <style>
-:root {
-      --bg: #f4f1ea;
-      --surface: #fffdf7;
-      --text: #1c2534;
-      --muted: #667180;
-      --accent: #b45309;
-      --accent-strong: #92400e;
-      --accent-soft: #f7e8d4;
-      --ink: #0d1526;
-      --ink-2: #131f38;
-      --line: #ddd6c8;
-      --chip: #efe9db;
-      --shadow: 0 12px 32px rgba(28, 37, 52, 0.10);
-      --ok: #047857;
-      --ok-bg: rgba(4, 120, 87, 0.08);
-      --bad: #b91c1c;
-      --bad-bg: rgba(185, 28, 28, 0.08);
-      --warn: #b45309;
-      --warn-bg: rgba(180, 83, 9, 0.10);
-      --info: #1d4ed8;
-      --info-bg: rgba(29, 78, 216, 0.08);
-      --purp: #7c3aed;
-      --purp-bg: rgba(124, 58, 237, 0.08);
-      --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "JetBrains Mono", monospace;
-      --font-serif: "Noto Serif SC", "Songti SC", serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e1420;
-        --surface: #161f31;
-        --text: #e9e5d9;
-        --muted: #9aa4b5;
-        --accent: #f0a137;
-        --accent-strong: #f6b95c;
-        --accent-soft: #3a2f1a;
-        --line: #2b3852;
-        --chip: #1e2a44;
-        --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        --ok: #34d399;
-        --ok-bg: rgba(52, 211, 153, 0.10);
-        --bad: #f87171;
-        --bad-bg: rgba(248, 113, 113, 0.10);
-        --warn: #f0a137;
-        --warn-bg: rgba(240, 161, 55, 0.12);
-        --info: #93c5fd;
-        --info-bg: rgba(147, 197, 253, 0.10);
-        --purp: #c4b5fd;
-        --purp-bg: rgba(196, 181, 253, 0.10);
-      }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.75;
-    }
-    .mono { font-family: var(--font-mono); }
-    .container {
-      max-width: 1170px;
-      margin: 0 auto;
-      padding: 48px 24px;
-    }
-    .article {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 52px 60px;
-      box-shadow: var(--shadow);
-    }
-    @media (max-width: 640px) {
-      .container { padding: 24px 16px; }
-      .article { padding: 30px 20px; border-radius: 12px; }
-    }
-    h1 { font-family: var(--font-serif); font-size: 34px; margin: 0 0 20px; color: var(--text); font-weight: 900; line-height: 1.28; letter-spacing: 0.01em; }
-    h2 { font-family: var(--font-serif); font-size: 24px; margin: 48px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 700; }
-    h3 { font-size: 19px; margin: 32px 0 14px; color: var(--text); font-weight: 700; }
-    h4 { font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 24px 0 10px; }
-    p { margin: 14px 0; }
-    strong { color: var(--accent-strong); }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    img {
-      max-width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      cursor: zoom-in;
-      display: block;
-      margin: 28px auto;
-      box-shadow: var(--shadow);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 14.5px;
-    }
-    th, td {
-      border: 1px solid var(--line);
-      padding: 10px 14px;
-      text-align: left;
-    }
-    th { background: var(--chip); font-weight: 700; color: var(--text); }
-    tr:nth-child(even) { background: rgba(0,0,0,0.02); }
-    tr:hover td { background: var(--accent-soft); }
-    @media (prefers-color-scheme: dark) {
-      tr:nth-child(even) { background: rgba(255,255,255,0.02); }
-    }
-    code {
-      background: var(--chip);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--accent-strong);
-    }
-    pre {
-      background: linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
-      border: 1px solid var(--ink);
-      padding: 18px 20px;
-      border-radius: 10px;
-      overflow-x: auto;
-      box-shadow: var(--shadow);
-    }
-    pre code { padding: 0; background: transparent; color: #e9e5d9; font-size: 13.5px; line-height: 1.7; }
-    blockquote {
-      border-left: 4px solid var(--accent);
-      margin: 20px 0;
-      padding: 14px 20px;
-      background: var(--accent-soft);
-      border-radius: 0 10px 10px 0;
-      color: var(--text);
-    }
-    ul, ol { padding-left: 28px; }
-    li { margin: 8px 0; }
-    li::marker { color: var(--accent); }
-    hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      margin-top: 48px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-
-    /* Top nav */
-    .top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 32px;
-      padding: 0 4px;
-    }
-    .top-nav a {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .top-nav .home { font-size: 15px; }
-
-    /* Page nav */
-    .page-nav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 40px;
-    }
-    .page-nav a {
-      display: block;
-      padding: 16px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--text);
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.16s ease;
-    }
-    .page-nav a:hover {
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-    .page-nav a.next { text-align: right; margin-left: auto; }
-    .page-nav .label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .page-nav .title { font-weight: 700; color: var(--accent); }
-    @media (max-width: 640px) {
-      .page-nav { grid-template-columns: 1fr; }
-      .page-nav a.next { text-align: left; margin-left: 0; }
-    }
-
-    /* Image lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(13, 21, 38, 0.93);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-      cursor: grab;
-    }
-    .lightbox.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    .lightbox img {
-      max-width: none;
-      max-height: none;
-      border: none;
-      border-radius: 4px;
-      cursor: grab;
-      transform-origin: center center;
-      transition: none;
-      margin: 0;
-      box-shadow: 0 0 80px rgba(0, 0, 0, 0.6);
-    }
-    .lightbox img.grabbing { cursor: grabbing; }
-    .lightbox .hint {
-      position: absolute;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(233, 229, 217, 0.7);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      pointer-events: none;
-      user-select: none;
-      background: rgba(0, 0, 0, 0.5);
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(233, 229, 217, 0.18);
-    }
-    .lightbox .close {
-      position: absolute;
-      top: 18px;
-      right: 22px;
-      color: rgba(233, 229, 217, 0.85);
-      font-size: 34px;
-      line-height: 1;
-      cursor: pointer;
-      user-select: none;
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      transition: background 0.2s;
-      border: 1px solid transparent;
-    }
-    .lightbox .close:hover { background: rgba(255,255,255,0.12); color: #fff; }
-
-    /* Landing page cards */
-    .hero { text-align: center; margin-bottom: 40px; }
-    .hero h1 { margin-bottom: 12px; }
-    .hero .meta { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-    .hero .lead { font-size: 17px; max-width: 720px; margin: 0 auto; color: var(--text); }
-
-    .section-title {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      margin: 44px 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-
-    .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .chapter-card {
-      position: relative;
-      display: block;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 20px 18px;
-      color: var(--text);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-    }
-    .chapter-card::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--accent);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .chapter-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-      text-decoration: none;
-    }
-    .chapter-card:hover::before { opacity: 1; }
-    .chapter-card .num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .chapter-card .title { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
-    .chapter-card .desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
-
-    .overview-img { margin: 28px 0; }
-  .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-    }
-    .navbar-inner {
-      max-width: 1170px;
-      margin: 0 auto;
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .navbar-brand {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      color: var(--accent);
-      white-space: nowrap;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-    }
-    .navbar-brand:hover { text-decoration: none; }
-    .navbar-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      flex: 1;
-      scrollbar-width: none;
-    }
-    .navbar-links::-webkit-scrollbar { display: none; }
-    .navbar-links a {
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      color: var(--text);
-      white-space: nowrap;
-      transition: background 0.15s, color 0.15s;
-    }
-    .navbar-links a:hover {
-      background: var(--chip);
-      color: var(--text);
-      text-decoration: none;
-    }
-    .navbar-links a.active {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-    @media (max-width: 640px) {
-      .navbar-inner { padding: 8px 14px; gap: 10px; }
-      .navbar-brand { font-size: 13px; }
-      .navbar-links a { font-size: 12.5px; padding: 4px 8px; }
-    }
-    .author { margin-top: 8px; font-size: 14px; color: var(--muted); }
-  .container.with-toc { display: flex; gap: 32px; align-items: flex-start; max-width: 1560px; }
-    .toc-wrapper { width: 260px; flex-shrink: 0; align-self: stretch; }
-    .toc {
-      position: sticky;
-      top: 64px;
-      max-height: calc(100vh - 88px);
-      overflow-y: auto;
-      padding: 16px;
-      background: var(--surface);
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      font-size: 13.5px;
-      box-shadow: var(--shadow);
-    }
-    .toc a {
-      display: block;
-      padding: 6px 10px;
-      border-radius: 6px;
-      color: var(--muted);
-      margin: 2px 0;
-      transition: background 0.15s, color 0.15s;
-    }
-    .toc a:hover {
-      background: var(--chip);
-      color: var(--text);
-      text-decoration: none;
-    }
-    .toc a.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .toc a.toc-h2 { position: relative; padding-left: 24px; } /* 所有 h2 预留箭头槽位 */
-    .toc a.toc-h3 { padding-left: 38px; font-size: 13px; }
-    .toc .toc-arrow {
-      position: absolute;
-      left: 6px;
-      top: 50%;
-      transform: translateY(-50%) rotate(90deg);
-      font-size: 11px;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-      padding: 2px 4px;
-      transition: transform .15s, color .15s;
-    }
-    .toc a.collapsed .toc-arrow { transform: translateY(-50%) rotate(0deg); }
-    .toc .toc-arrow:hover { color: var(--accent); }
-    .toc-h3-group.collapsed { display: none; }
-    h2, h3 { scroll-margin-top: 72px; }
-    .content { flex: 1; min-width: 0; }
-    @media (max-width: 1024px) {
-      .toc-wrapper { display: none; }
-      .container.with-toc { display: block; }
-    }
-  .toc-divider { height: 1px; background: var(--line); margin: 12px 0; }
-  .toc a.toc-h1 { font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; cursor: default; }
-</style>
+  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
-<body>
-
-<nav class="navbar">
-  <div class="navbar-inner">
-    <a class="navbar-brand" href="./">HK1V11 420b</a>
-    <div class="navbar-links">
-      <a href="./">首页</a>
-      <a href="./architecture.html">架构</a>
-      <a href="./comparison.html">对比</a>
-      <a class="active" href="./frame.html">帧结构</a>
-      <a href="./phases.html">阶段</a>
-      <a href="./cases.html">Case</a>
-      <a href="./decoder.html">解码</a>
-      <a href="./encoding.html">编码</a>
-      <a href="./issues.html">问题</a>
-      <a href="./debug-log.html">排障</a>
+<body data-page="frame">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航">
+    <div class="shell navbar-inner">
+      <a class="brand" href="./index.html" aria-label="HK1V11 420b 首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20h5V10h6v12h6V12h5"/></svg>
+        HK1V11 <span>420b</span>
+      </a>
+      <div class="navbar-links" id="nav-links">
+        <a href="./index.html" class="home-link">首页</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="find" aria-haspopup="dialog" aria-label="搜索章节">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+          <span>搜索章节</span><kbd>/</kbd>
+        </button>
+        <button type="button" id="motionToggle" class="navbar-motion" aria-pressed="true" aria-label="页面动效" title="切换动效与静态模式">动效</button>
+        <button type="button" class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="章节导航"><span></span></button>
+      </div>
     </div>
-  </div>
-</nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper" id="toc-wrapper"><nav class="toc" id="toc"></nav></aside>
+  </nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
+      <div id="chapter-label" class="kicker"></div>
       <article class="article" id="article"></article>
-    <div class="page-nav">
-      <a href="./comparison.html">
-        <span class="label">上一篇</span>
-        <span class="title">8B/10B vs 420B 对比</span>
-      </a>
-      <a class="next" href="./phases.html">
-        <span class="label">下一篇</span>
-        <span class="title">验证执行阶段</span>
-      </a>
+      <nav class="page-nav" aria-label="相邻章节"></nav>
     </div>
-
-    <div class="footer">Shared from team knowledge base</div>
-    </div>
-  </div>
-  <div class="lightbox" id="lightbox">
-    <span class="close" id="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-    <div class="hint">滚轮缩放 · 拖拽移动 · 点击关闭</div>
-  </div>
+  </main>
 
   <script type="text/template" id="md">
-# 三、420b 帧结构
+# 420b 帧结构
+
+0924 起，第一条 VFP 行承载下一帧的配置，帧长不变。Active 行仍以 K2 结束。
 
 ## 1. 帧格式概览
-
-> 🎬 本页图均为纯 CSS 动画 SVG（在 `images/anim/` 目录，滚动到视口时重播；顶部导航可一键切换 动画/静态）；静态原版保留在同名路径作 fallback。
 
 ![420b 帧数据流](./images/anim/spec_frame_flow.svg?v=20261105)
 
 ![帧结构：基线 vs 现状对比](./images/anim/delta_frame_structure.svg?v=20261106)
 
-> **帧结构演进 before → after**：① Config Line 由 0717v1 的「VACT 后单独成行」改为 0924 的「第一条 VFP 行承载」（帧内不再额外加行，帧时长不变）；② Config 行尾由 K2 改为 **K3(SCREN=1)|K2**——SCREN=1 时以 K3 结束，接收端锁存 SCREN 并将共享加扰 key 复位 0XFFFF；③ CTRL_F 由「随域加扰」改为**恒不加扰、不推进 SCR_KEY**。Active 统一 K2 结束、LSP/IDLE 不加扰等基线语义未变。
+> 配置行尾由 `SCREN` 决定。值为 1 时发 K3 并复位共享密钥，为 0 时发 K2。`CTRL_F` 始终不加扰，也不推进 `SCR_KEY`。
 
 ```text
 Frame c（HEAD a7130ba7 语义，0924 起）:
@@ -528,11 +66,10 @@ Frame c（HEAD a7130ba7 语义，0924 起）:
 └─ 其余 VFP 行 (K1 + CTRL_L + VBK + K2 + IDLE)              ← 帧内不加行，帧时长不变
 ```
 
-> **帧结构演进链**：
-> 1. **0717v1**（基线画法，按 PDF spec 截图确认）：Config Line 在 VACT 结束后单独成行（`K4 + CTRL_F(ENC) + Dmy + K2`，位置对齐 8B/10B 的 `send_CTRLF_seq(c+1)`）；所有 Active Line 统一以 K2 结束。
-> 2. **0924（现行语义）**：Config Line 改为**第一条 VFP 行承载**（帧内不再额外加行，帧时长不变）；行尾 K2 → **K3(SCREN=1)|K2**——SCREN=1 时以 K3 结束（接收端锁存 SCREN、共享加扰 key 复位 0XFFFF，TX 侧同步 `lfsr_key_420b = 16'hFFFF`），SCREN=0 时 K2。
-> 3. **Active Line 结束标记**：所有 Active Line 统一以 K2 结束（spec 允许 K2 或 K3；现行实现 Active 恒 K2，首行 FSYNC=1）。
-> 4. **Dmy**：内嵌于 413b/420b 编码对齐（64B CTRL_F → 560 encoded bits，含 Dmy）；0825 起 CTRL_F 行 Dmy 补齐到整行 raw 长度（`pad_bit_stream(bit_stream, max_lane_raw_bits(hact*3, 6))`）。
+- **位置**　0717v1 在 VACT 后单独发送 `K4 + CTRL_F(ENC) + Dmy + K2`，对应 8B/10B 的 `send_CTRLF_seq(c+1)`。0924 起改用首条 VFP 行。
+- **密钥复位**　收到 K3 后接收端锁存 SCREN，将共享密钥复位至 `0XFFFF`。TX 同步置 `lfsr_key_420b = 16'hFFFF`。
+- **Active 行**　规格允许 K2 或 K3，当前实现固定为 K2，首行 `FSYNC=1`。
+- **Dmy**　64B CTRL_F 编码对齐后为 560 bit，含 Dmy。0825 起再用 `pad_bit_stream(bit_stream, max_lane_raw_bits(hact*3, 6))` 补至整行 raw 长度。
 
 ## 2. 关键字段
 
@@ -563,139 +100,16 @@ V blanking 数据；payload，随 SCREN 门控加扰。
 K5/K6/K7/K8 pattern；**不加扰**；为优化 EMI，不同 lane 采用不同发送顺序。
 
 ![H/V blanking 与 IDLE](./images/anim/spec_blanking_idle.svg?v=20261105)
-
----
   </script>
 
-  <script>
-    /* 离线兜底（F01）：marked 走本地 vendor；若仍不可用（文件缺失/被拦），
-       退化为 <pre> 纯文本视图，保证断网/CDN 屏蔽时页面仍可读。 */
-    (function renderMarkdown() {
-      const mdEl = document.getElementById('md');
-      const artEl = document.getElementById('article');
-      if (!mdEl || !artEl) return;
-      const src = mdEl.textContent.trim();
-      if (typeof marked !== 'undefined' && marked && typeof marked.parse === 'function') {
-        artEl.innerHTML = marked.parse(src);
-        return;
-      }
-      artEl.innerHTML = '';
-      const tip = document.createElement('p');
-      tip.className = 'md-offline-tip';
-      tip.textContent = '[离线提示] Markdown 渲染器（vendor/marked.min.js）未加载，已退化为纯文本视图。';
-      const pre = document.createElement('pre');
-      pre.className = 'md-offline-fallback';
-      pre.textContent = src;
-      artEl.appendChild(tip);
-      artEl.appendChild(pre);
-    })();
-const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
-    let scale = 1, translateX = 0, translateY = 0, baseW = 0, baseH = 0;
-    let isDragging = false, startX = 0, startY = 0, initialTranslateX = 0, initialTranslateY = 0;
-    /* v4.3 清晰缩放：放大用真实布局尺寸（width/height = base×scale），transform 只做平移。
-       Chromium 按"布局尺寸×DPR"重栅格化 SVG；transform:scale 在高 DPR 屏会走纹理拉伸导致模糊。 */
-    function updateTransform() {
-      if (scale === 1) { lightboxImg.style.width = ''; lightboxImg.style.height = ''; }
-      else {
-        if (!baseW) { baseW = lightboxImg.clientWidth || lightboxImg.naturalWidth; baseH = lightboxImg.clientHeight || lightboxImg.naturalHeight; }
-        if (baseW) { lightboxImg.style.width = baseW * scale + 'px'; lightboxImg.style.height = baseH * scale + 'px'; }
-      }
-      lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px)`;
-    }
-    function resetTransform() { scale = 1; translateX = 0; translateY = 0; baseW = 0; baseH = 0; updateTransform(); }
-    function openLightbox(src) { lightboxImg.src = src; resetTransform(); lightbox.classList.add('active'); document.body.style.overflow = 'hidden'; }
-    function closeLightbox() { lightbox.classList.remove('active'); document.body.style.overflow = ''; setTimeout(() => { lightboxImg.src = ''; }, 250); }
-    document.querySelectorAll('.article img').forEach(img => img.addEventListener('click', () => openLightbox(img.src)));
-    lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-    lightbox.addEventListener('wheel', (e) => { e.preventDefault(); scale = Math.min(Math.max(0.5, scale + (e.deltaY > 0 ? -0.15 : 0.15)), 5); updateTransform(); }, { passive: false });
-    lightboxImg.addEventListener('mousedown', (e) => { e.preventDefault(); isDragging = true; lightboxImg.classList.add('grabbing'); startX = e.clientX; startY = e.clientY; initialTranslateX = translateX; initialTranslateY = translateY; });
-    window.addEventListener('mousemove', (e) => { if (!isDragging) return; translateX = initialTranslateX + (e.clientX - startX); translateY = initialTranslateY + (e.clientY - startY); updateTransform(); });
-    window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-  // Left-side TOC: current page title + in-page headings only
-    const article = document.getElementById('article');
-    const toc = document.getElementById('toc');
-
-    // Current page title (h1)
-    const h1 = article.querySelector('h1');
-    if (h1) {
-      const a = document.createElement('a');
-      a.href = '#';
-      a.textContent = h1.textContent;
-      a.className = 'toc-h1';
-      toc.appendChild(a);
-    }
-
-    // In-page headings: h2 entry + its h3 group (arrow fold, default expanded)
-    const headings = article.querySelectorAll('h2, h3');
-    headings.forEach((h, i) => { h.id = 'toc-' + i; });
-    const h3ToH2 = {};
-    headings.forEach((h, i) => {
-      if (h.tagName !== 'H2') return;
-      const children = [];
-      let j = i + 1;
-      while (j < headings.length && headings[j].tagName === 'H3') { children.push(headings[j]); j++; }
-      const a = document.createElement('a');
-      a.href = '#' + h.id;
-      a.textContent = h.textContent;
-      a.className = 'toc-h2' + (children.length > 0 ? ' toc-parent' : '');
-      toc.appendChild(a);
-      if (children.length === 0) return;
-      const group = document.createElement('div');
-      group.className = 'toc-h3-group';
-      group.setAttribute('data-parent', h.id);
-      children.forEach(c => {
-        h3ToH2[c.id] = h.id;
-        const link = document.createElement('a');
-        link.href = '#' + c.id;
-        link.textContent = c.textContent;
-        link.className = 'toc-h3';
-        group.appendChild(link);
-      });
-      toc.appendChild(group);
-      const arrow = document.createElement('span');
-      arrow.className = 'toc-arrow';
-      arrow.textContent = '▸';
-      a.insertBefore(arrow, a.firstChild);
-      arrow.addEventListener('click', (e) => {
-        e.preventDefault(); // arrow = fold/unfold only, no jump
-        const collapsed = a.classList.toggle('collapsed');
-        group.classList.toggle('collapsed', collapsed);
-        if (collapsed) { // folded group: highlight falls back to parent h2
-          const activeInGroup = group.querySelector('a.active');
-          if (activeInGroup) {
-            activeInGroup.classList.remove('active');
-            a.classList.add('active');
-          }
-        }
-      });
-    });
-
-    // Scroll spy (heading inside a folded group lights the parent h2)
-    const tocLinks = Array.from(toc.querySelectorAll('a'));
-    function updateTocActive() {
-      let current = '';
-      headings.forEach(h => {
-        if (h.getBoundingClientRect().top < 100) current = h.id;
-      });
-      const parentId = h3ToH2[current];
-      if (parentId) {
-        const group = toc.querySelector('.toc-h3-group[data-parent="' + parentId + '"]');
-        if (group && group.classList.contains('collapsed')) current = parentId;
-      }
-      tocLinks.forEach(a => a.classList.remove('active'));
-      if (current) {
-        const active = tocLinks.find(a => a.getAttribute('href') === '#' + current);
-        if (active) active.classList.add('active');
-      }
-    }
-    window.addEventListener('scroll', updateTocActive);
-    updateTocActive();
-  </script>
+  <footer class="shell footer">
+    <span>HK1V11 · DV_TCON_C · ymzhuuuu</span>
+    <a href="./debug-log.html#toc-17">环境快照 <b>a7130ba7</b> · 2026-11-05</a>
+  </footer>
+  <script src="./vendor/marked.min.js"></script>
+  <script src="./js/site.js?v=20261224"></script>
+  <script src="./js/lightbox.js?v=20261224"></script>
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-17 19:55 -->
+<!-- ymzhu 2026-12-24 18:34 -->
