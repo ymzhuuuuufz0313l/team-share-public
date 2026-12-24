@@ -822,6 +822,8 @@
 
 按 12 月 16 日寄存器工作簿同步：`VBK_EN @ 0X1F[1]` 与 `VBK_EN_SEL1 @ 0X28[6]` 列为 unlock reset 例外并归入 RSTN，`VSYNC_SEL @ 0X06[0]` 列入 checksum 保护并保持普通 unlock-reset 域。RTL 与主表、CHIP_SEL 描述页一致。工作簿例外清单第 18 项把 VBK_EN_SEL1 地址写成 `0X2C`，按用户确认，站点采用 `0X28[6]` 并明确保留该冲突。详见[寄存器映射](./regmap.html)与[复位规格](./reset-spec.html)。
 
+![1216v1 寄存器表更新与位段核对](./images/anim/register_update_1216v1.svg?v=20261224r3)
+
   </script>
   <script>
     (function renderMarkdown() {

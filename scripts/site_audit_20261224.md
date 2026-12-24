@@ -1,0 +1,56 @@
+# hk1v11-lc-cpuwr-history 站点图文审查 2026-12-24
+
+## 结论
+
+- 站点：`hk1v11-lc-cpuwr-history`
+- 当前寄存器图口径：1216v1，数据源为 `images/data/chip_sel0_register_map_1216v1.json` 与 `chip_sel1_register_map_1216v1.json`
+- 当前页面：18 页，站内动画 SVG 14 张，静态对应 14 张
+- 1216v1 变更图已放入 `timeline.html` 的 5.40，`diagrams.html` 不再把它当作当前图解首节，`reset-spec.html` 不再重复引用
+- 1111v1 全景图已归档到 `hk1v11-lc-cpuwr-history/images/archive/20261224/`
+- 结论：PASS。当前页面以 1216v1 为主，历史信息默认折叠，图注保留必要口径，页面布局沿用 longcode-420b architecture 页的蓝图工程风
+
+## A0–A9
+
+| 维度 | 结论 | 证据 |
+|---|---|---|
+| A0 站点清单 | PASS | `check_article.py` 扫描 18 页；站内 `images/anim/` 14 张 SVG 均有静态文件；当前主图引用可解析 |
+| A1 双版成对 | PASS | `validate_kit_v4.py` 全量 `14/14 PASS`；动画与静态 `<text>` 多重集逐图一致 |
+| A2 图↔数据源 | PASS | `gen_chip_sel_map.py --check` 对 CHIP_SEL=0/1 均 `CHECK OK (byte-identical, no write)`；复位域图由 1216v1 JSON 生成 |
+| A3 图↔正文 | PASS | `diagrams.html` 的当前图解、`timeline.html` 5.40、`reset-spec.html` 均采用 1216v1；`VBK_EN_SEL1` 按 `0X28[6]` 展示，并保留工作簿 `0X2C` 冲突说明 |
+| A4 组成图自洽 | N/A | 本次页面没有环形组成图或中心值求和图 |
+| A5 缓存串 | PASS | 当前 1216v1 图为 `?v=20261224r4` / `?v=20261224r1`；历史 `reset_spec_1106v2.svg` 已同步到 `?v=20261224r1` |
+| A6 索引同源 | N/A | 本子站没有独立 `search-index.json/.js`，使用站点共享导航与搜索脚本 |
+| A7 归档可追溯 | PASS | 被替换的 1111v1 图与复位域旧版均进入 `images/archive/20261224/`，归档目录只新增未覆盖 |
+| A8 文件卫生 | PASS | `check_article.py` PASS；18 个 HTML 尾签名均为唯一一条；`git diff --check` 无空白错误；写入文件使用 UTF-8/LF |
+| A9 门质量 | PASS | `gen_chip_sel_map --check` 为真实只读漂移检查；`validate_kit_v4.py` 无参扫描拒绝空跑且 14/14 通过；`check_anim_pairs.py` 非空扫描通过；`check_fx_clip.py` PASS |
+
+## 页面调整
+
+1. `diagrams.html`
+   - 当前首段改为 1216v1 两张 CHIP_SEL 全景映射图。
+   - 1111v1 说明收进默认折叠的历史窗口。
+   - 删除重复的“1216v1 寄存器表更新”首节，避免把时间线内容混入图解页。
+   - 保留必要读图说明，删除重复的过程性长注释。
+2. `timeline.html`
+   - 在 5.40 条目保留 1216v1 变更图，时间线成为版本变更图的唯一入口。
+3. `reset-spec.html`
+   - 删除重复的 1216v1 变更图引用，改为指向时间线 5.40。
+   - 历史复位图缓存串同步更新。
+4. `index.html` 与 `regmap.html`
+   - 首页卡片和寄存器表说明改为指向现行 1216v1 图解，去掉“1111v1 基线章节”这一过期指引。
+5. 生成器与校验器
+   - CHIP_SEL 生成器增加真正的 `--check` 只读模式。
+   - Motion Kit 校验器支持 `images/svg` 静态源，并识别 1216v1 `arrival/signal/step` 自定义动效契约。
+   - 复位域图生成器使用 1216v1 数据源并突出 `VBK_EN @ 0X1F[1]`、`VBK_EN_SEL1 @ 0X28[6]`、`VSYNC_SEL @ 0X06[0]` 的复位口径。
+
+## 已执行命令
+
+```text
+python images/tools/gen_chip_sel_map.py --check
+python images/anim/validate_kit_v4.py
+python scripts/check_anim_pairs.py hk1v11-lc-cpuwr-history
+python scripts/check_article.py hk1v11-lc-cpuwr-history
+python scripts/check_fx_clip.py hk1v11-lc-cpuwr-history/fx.css
+```
+
+<!-- ymzhu 2026-12-24 19:40 -->

@@ -6,7 +6,7 @@
 
 ## 1. 复位规格图（四维度）
 
-![复位规格 · 20261106（1106v2→v4 终版）](./images/anim/reset_spec_1106v2.svg?v=20261110r3)
+![复位规格 · 20261106（1106v2→v4 终版）](./images/anim/reset_spec_1106v2.svg?v=20261224r1)
 
 > 四复位规格维度：unlock reset 例外清单 / I2C_EN=1 全免 / PORSD 不受 password&checksum 保护 / password error reset 例外地址段。
 
@@ -48,3 +48,5 @@
 - `xverify_glm.md` §三 复位专节
 - `CHANGES.md` 1106v2 (5) 条
 - 每日记录_1109 §四
+
+<!-- ymzhu 2026-12-24 19:35 -->

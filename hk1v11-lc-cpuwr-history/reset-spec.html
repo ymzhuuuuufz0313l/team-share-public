@@ -292,13 +292,12 @@
   <script type="text/template" id="md">
 # 十二、复位规格与当前例外 · 1216v1
 
-> 当前基线为 1216v1（2026-12-16）。新增复位例外与 checksum 更新见下图及清单，旧版记录保留在后文。
+> 当前基线为 1216v1（2026-12-16）。新增复位例外与 checksum 更新见清单，1216v1 变更图已移到[时间线 5.40](./timeline.html)。
 
 ## 1. 1216v1 当前复位与校验更新
 
-三项字段的地址与属性见下图。
+三项字段的地址与属性见第 3 节清单，图版追溯入口见[时间线 5.40](./timeline.html)。
 
-![1216v1 寄存器表更新与位段核对](./images/anim/register_update_1216v1.svg?v=20261224r3)
 
 <details>
 <summary>1106v4 PORSD 写门控修复历史细节</summary>
@@ -309,7 +308,7 @@
 
 ## 2. 1106v2→v4 复位规格历史图
 
-![复位规格 · 20261106（1106v2→v4 终版）](./images/anim/reset_spec_1106v2.svg?v=20261110r3)
+![复位规格 · 20261106（1106v2→v4 终版）](./images/anim/reset_spec_1106v2.svg?v=20261224r1)
 
 > 四复位规格维度：unlock reset 例外清单 / I2C_EN=1 全免 / PORSD 不受 password&checksum 保护 / password error reset 例外地址段。
 
@@ -566,4 +565,4 @@ const article = document.getElementById('article');
 </body>
 </html>
 
-<!-- ymzhu 2026-12-24 18:47 -->
+<!-- ymzhu 2026-12-24 19:35 -->

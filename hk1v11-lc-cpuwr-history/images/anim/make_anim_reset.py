@@ -81,7 +81,7 @@ LABEL_X = "158"        # 行标签列 x
 ROW_STEP = 0.03        # 入场递进（51 行）
 ROW_PULSES = {"0x30": ("pulse-t", "-2.1s"), "0x39": ("pulse-b", "-1.4s")}  # v4.1：+reg_eol 行（1106 表移址 0x39[6]）
 CELL_PULSES = {"0x1D": ("khead_20b_sel[2:0]", "pulse", "-0.7s")}
-DASHGROW_BANDS = {"0x0B"}                          # v4.1：Reserved 带行虚线框
+DASHGROW_BANDS = {"0x09"}                          # v4.1：Reserved 带行虚线框
 BAND_GROW = ("3.0s", "-1.2s")
 
 
@@ -269,4 +269,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-11-19 01:30
+# ymzhu 2026-12-24 19:24

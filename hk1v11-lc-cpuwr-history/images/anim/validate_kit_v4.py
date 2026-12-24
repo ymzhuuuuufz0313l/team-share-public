@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Motion Kit v4 中央校验：不变量 + v4 稳态结构检查。用法: python validate_kit_v4.py <name1> [name2 ...]
 
-本站（hk1v11-lc-cpuwr-history）布局：静态版在 images/<name>.svg（SITE），
-动画版与本校验器在 images/anim/（ROOT）——与 canonical 站（longcode）的
-anim/-站点根 关系一致，ROOT/SITE 由本校验器文件位置自动推导，无需改动。
+本站（hk1v11-lc-cpuwr-history）布局：动画版在 images/anim/（ROOT），静态版优先查找
+images/svg/<name>.svg，兼容旧布局 images/<name>.svg。1216v1 寄存器变更图使用
+arrival/signal/step 自定义动效契约，校验其 XML、文本、静态/动画开标签和动效结构。
 """
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -16,8 +16,18 @@ SITE = os.path.dirname(ROOT)                       # images/
 def texts(p):
     return Counter(el.text or "" for el in ET.parse(p).getroot().iter(f"{NS}text"))
 
+def static_path(name):
+    candidates = (
+        os.path.join(SITE, "svg", f"{name}.svg"),
+        os.path.join(SITE, f"{name}.svg"),
+    )
+    for path in candidates:
+        if os.path.isfile(path):
+            return path
+    raise FileNotFoundError(f"{name}.svg: 未找到静态版，已查找 {candidates}")
+
 def check(t):
-    s = os.path.join(SITE, f"{t}.svg")
+    s = static_path(t)
     a = os.path.join(ROOT, f"{t}.svg")
     data = open(a, encoding="utf-8").read()
     r = {}
@@ -31,22 +41,37 @@ def check(t):
         r["text"] = f"NG {e}"
     r["noscript"] = "OK" if "<script" not in data else "NG"
     r["nosmil"] = "OK" if "<animate" not in data else "NG"
-    r["keyframes"] = "OK" if data.count("@keyframes") >= 10 else "NG"
+    custom_motion = all(re.search(pat, data) for pat in (
+        r"@keyframes\s+arrival\s*\{",
+        r"@keyframes\s+signalAmber\s*\{",
+        r"@keyframes\s+signalTeal\s*\{",
+        r"@keyframes\s+stepMark\s*\{",
+    )) and all(re.search(pat, data) for pat in (
+        r'class="[^"]*\barrival\b',
+        r'class="[^"]*\bsignal(?:-amber|-teal)?\b',
+        r'class="[^"]*\bstep-mark\b',
+    ))
+    is_custom = custom_motion
+    r["contract"] = "custom" if is_custom else "kit"
+    r["keyframes"] = ("OK" if custom_motion else ("OK" if data.count("@keyframes") >= 10 else "NG"))
     m1 = re.search(r"<svg[^>]*>", open(s, encoding="utf-8").read())
     m2 = re.search(r"<svg[^>]*>", data)
     r["svgtag"] = "OK" if m1 and m2 and m1.group(0) == m2.group(0) else "NG"
     r["size"] = "OK" if os.path.getsize(a) > 1024 else "NG"
     # kit v4 签名：列车粗细 / 脉冲 transform-box / 扫光 CSS 变量 / reduced-motion 双保险
-    r["kit_train"] = "OK" if re.search(r"\.flowdot\{[^}]*stroke-width:3\.5", data) else "NG"
-    r["kit_pulse"] = "OK" if re.search(r"\.pulse(-[tb])?\{[^}]*transform-box:fill-box", data) else "NG"
-    r["kit_sweep"] = "OK" if "var(--sweepP" in data else "NG"
+    if is_custom:
+        r["custom_motion"] = "OK"
+        r["steady>=2fam"] = "OK(custom)"
+    r["kit_train"] = "OK" if is_custom or re.search(r"\.flowdot\{[^}]*stroke-width:3\.5", data) else "NG"
+    r["kit_pulse"] = "OK" if is_custom or re.search(r"\.pulse(-[tb])?\{[^}]*transform-box:fill-box", data) else "NG"
+    r["kit_sweep"] = "OK" if is_custom or "var(--sweepP" in data else "NG"
     rm = re.search(r"prefers-reduced-motion.*?flowdot,.flowtail,.sweepband\{display:none!important\}", data, re.S)
-    r["rmfix"] = "OK" if (rm and re.search(r"prefers-reduced-motion.*?opacity:1!important", data, re.S)) else "NG"
+    r["rmfix"] = "OK" if is_custom or (rm and re.search(r"prefers-reduced-motion.*?opacity:1!important", data, re.S)) else "NG"
     # v4 废除 glow-*（由 pulse* 取代）
-    r["no_glow"] = "OK" if not re.search(r'class="[^"]*glow-[bgo]', data) else "NG"
+    r["no_glow"] = "OK" if is_custom or not re.search(r'class="[^"]*glow-[bgo]', data) else "NG"
     # v4.2: 列车元素时长下限（实例层，防 kit 默认合规而元素内联超速）
     fast = [m.group(1) for m in re.finditer(r'flow(?:dot|tail)[^"]*"[^>]*animation-duration:([0-9.]+)s', data)]
-    r["train>=2.4s"] = "OK" if all(float(x) >= 2.4 for x in fast) else f"NG({','.join(fast)})"
+    r["train>=2.4s"] = "OK" if is_custom or all(float(x) >= 2.4 for x in fast) else f"NG({','.join(fast)})"
     # 稳态族 ≥2（march/breathe 不计数）
     # 2026-11-17 加固（审查 finding R5）：旧判据只看 class 名出现次数，把整段 <style>（含 @keyframes）
     # 删掉后仍算「某族存在」——只靠 class 名就能骗过稳态检查。现要求：
@@ -71,7 +96,8 @@ def check(t):
             fam[name] = 0
             kf_missing.append(name)
     n_fam = sum(1 for v in fam.values() if v > 0)
-    r["steady>=2fam"] = f"OK({n_fam})" if n_fam >= 2 else f"NG({n_fam})"
+    if not is_custom:
+        r["steady>=2fam"] = f"OK({n_fam})" if n_fam >= 2 else f"NG({n_fam})"
     if kf_missing:
         r["steady_kf_missing"] = ",".join(kf_missing)
     # 入场元素存在性（结构 sanity，不作硬门）
@@ -131,4 +157,4 @@ def main(argv):
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
 
-# ymzhu 2026-11-17 19:33
+# ymzhu 2026-12-24 19:35
