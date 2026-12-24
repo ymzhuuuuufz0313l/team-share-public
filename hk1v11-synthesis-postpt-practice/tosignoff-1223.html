@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>TOSIGNOFF 1223 运行现状 · HK1V11 综合/签核流程实践</title>
-  <meta name="description" content="TOSIGNOFF 1223（PACK_TAR_1223V3）运行现状一页汇总：Area 327916 与 PowerPro 25 case 优化收益、PTPX 对照、1223 PT 时序图集（Setup/Hold/DRV/Bus Skew）、PBA/GBA 双口径时序、功能验证快照、签核红线与待办，以及签核前重点 check：generated clock uncertainty 覆盖（HV2M23 复核 + HK1V11 自查）。">
+  <meta name="description" content="TOSIGNOFF 1223（PACK_TAR_1223V3）运行现状一页汇总：Area 327916 与 PowerPro 25 case 优化收益、PTPX 对照、1223 PT 时序图集（Setup/Hold/DRV/Bus Skew）、PBA/GBA 双口径时序、功能验证快照、签核红线与待办。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
@@ -110,8 +110,6 @@
   <script type="text/template" id="md">
 
 > **本页定位**：TOSIGNOFF（对外代号 **1223**）专题汇总页，只引用站内 1223 实测与回传包原始读数。逐项证据链在 [ch08 §4.8](./ch08-powerpro.html#48-TOSIGNOFF1223门级-PowerPro-与优化收益)、[ch09 最新实测](./ch09-to-signoff.html#最新实测--2026-12-23-TOSIGNOFF-PT-run1223)、[ch14 §6](./ch14-violation-disposition.html#6-当前违例快照--2026-12-23-TOSIGNOFF-PT-run1223)、[ch07 §3](./ch07-memory-power.html#3-PTPX-实测1223-TOSIGNOFF25-例)。
-
-> **签核前重点 check（2026-12-24 追加）**：**generated clock 的 uncertainty 不会从 master clock 自动继承**。HV2M23 复核发现 11 个 generated clock 中 10 个没有 `set_clock_uncertainty`，PT 对这些 clock 按默认 uncertainty = 0 检查；HK1V11 本地 pre-PT SDC 同样有 29 个 active generated clock 全部未单独设置。签核前必须逐时钟核对，详见 §5.1。
 
 ## 1. PPA：面积与功耗
 
@@ -227,41 +225,10 @@ PTPX 25 例实测全表见 [ch07 §3](./ch07-memory-power.html#3-PTPX-实测1223
 
 **现状要点**：两套口径下都还有未清零项；PBA hold=0 只说明逐路径口径下 hold 违例计数为 0，不构成放行依据（数值见 ch09 最新实测）。
 
-### 5.1 重点 check：generated clock uncertainty 覆盖（HV2M23 复核）
-
-**结论：问题真实存在，是签核前必须逐 clock 核对的项目。** `set_clock_uncertainty` 按 clock object 生效；直接写 `create_generated_clock` 不会自动继承 master clock 的 uncertainty，未显式设置的 generated clock 在 PT 中按默认 uncertainty = 0 做 setup / hold 检查。凡未被 false path / clock_groups 完全隔离的计时路径，约束会偏乐观；是否改变违例读数取决于该 clock 是否实际参与计时，需补约束后重跑 PT 对比。
-
-**HV2M23：用本地文件复核的结论**
-
-- **约束源头** `SYNTHESIS/common/ip_cons/HV2M23_digital_top.tcl`：10 个主时钟走 `kv_clock`（helper 内自动写 setup / hold uncertainty）；generated clock 里只有 `RX0_CLK_DIV1P5_1P` 走 `kv_genclock`（helper 内自动写），其余 10 个是手写 `create_generated_clock`，后面没有 `set_clock_uncertainty`。
-- **规则文件** `SYNTHESIS/common/tcl_dir/common/kv_clkio.tcl`：默认 `setup_uncty 0.400`、`hold_uncty 0.150`；`kv_clock`（约 88–103 行）与 `kv_genclock`（约 230–242 行）都会写 `set_clock_uncertainty -setup ...` 和 `-hold ...`；直接 `create_generated_clock` 不经过 helper，不会得到命令。
-- **PT 导出的 SDC** `SYNTHESIS/top/sta/pre/sdc_pr/HV2M23_digital_top.tcl` 与 `SYNTHESIS/top/sta/fc_pre/sdc_pr/HV2M23_digital_top.tcl` 在时钟 / uncertainty 段一致：`create_clock` 10 个、`create_generated_clock` 11 个、`set_clock_uncertainty` 22 条（11 个 clock × setup/hold）。10 个 root 全部有 setup/hold；11 个 generated clock 中只有 `RX0_CLK_DIV1P5_1P` 有（本地 1P 快照为 setup 1.008 / hold 0.15），其余 10 个一条都没有。
-- **PT 实际加载** 本地 `SYNTHESIS/top/sta/post/pt/tt_typical_25/latest_1p/pt.log` 第 1287 行 `source .../HV2M23_digital_top_to_APR/latest/HV2M23_digital_top_postcts.sdc`；`log/read_cons.log` 第 461–549 行回显的 22 条 `set_clock_uncertainty` 只覆盖 10 个 root + `RX0_CLK_DIV1P5_1P`，与 SDC 一致。
-- `CLKA_*` / `CLKB_*` 在源头已被注释，导出 SDC 中也没有对应 clock 对象，不属于缺失项。
-
-| 缺少 uncertainty 的 generated clock（HV2M23，10 个） |
-|---|
-| `RX1_OD_CLK_DIV2`、`CLK_L0_DTCTL_OD_DIV1P5`、`CLK_L1_DTCTL_OD_DIV1P5`、`WCLK1_A_I2C`、`RX0_OD_CLK_DIV2`、`CLK_L1_ADJ_DTCTL_OD_DIV1P5`、`RX1_CLK_DIV1P5_ADJ`、`RX0_CLK_DIV1P5`、`RX1_CLK_DIV1P5`、`WCLK1_A_DCLK` |
-
-> **数值口径说明**：本地 HV2M23 检出是 1P 快照（`RX0_CLK` 10.08 ns → setup 0.504；`RX0_CLK_DIV1P5_1P` = 10.08 × 2 × 5% = 1.008）。复核对象所引的新版读数（`RX0_CLK` / `RX1_CLK` 均 0.855，`RX0_CLK_DIV1P5_1P` = 17.1 × 2 × 5% = 1.71）与 2P 配置（两个 root 均 17.1 ns）自洽；服务器新 run 与日志行号（3519–4804 / 3544–3587）不在本地，未能独立核到行。**两版共同的、本地可证的是：10 个 root 全覆盖；11 个 generated clock 只有 `RX0_CLK_DIV1P5_1P` 有；缺命令的 10 个名单与根因一致。**
-
-**HK1V11 自查（本地 pre-PT SDC，2026-12-24）**
-
-- `SYNTHESIS/top/sta/pre/sdc_pr/HK1V11_digital_top.tcl`：3 个 root 有 uncertainty（`RX_CLK` 0.40/0.15、`OSC_CLK` 1.00/0.15、`I2C_CLK` 2.00/0.15，第 23–31 行共 6 条）；随后 29 个 active `create_generated_clock` 没有各自的 `set_clock_uncertainty`。
-- 源头 `SYNTHESIS/common/ip_cons/HK1V11_digital_top.tcl` 为手写 `create_generated_clock`；`SYNTHESIS/common/tcl_dir/common/kv_clkio.tcl` 的 `kv_genclock*` helper 虽有 uncertainty 代码，但全仓无活动调用点。与 HV2M23 同一模式。
-- **旁证与边界**：本地旧轮次 post-CTS 日志（如 `SYNTHESIS/top/sta/post/pt/lt_typical_m40/history/20261112_0/log/read_cons.log` 第 423–437 行）也只见 3 个 root 的 6 条 uncertainty，缺口同型。但 1223 TOSIGNOFF 的 final post-CTS SDC / `read_cons.log` 在服务器上、未落本地，本轮未逐行核；**必须在 1223 final post-CTS SDC 或 PT `read_cons.log` 上复核 29 个 generated clock 的覆盖**。
-
-**签核前检查方法（必做）**
-
-1. **取全集**：从 final post-CTS SDC 或 PT `read_cons.log` 提取全部 `create_generated_clock` 名称，再提取全部 `set_clock_uncertainty` 的目标 clock，逐个 generated clock 做匹配；setup、hold 两项都必须有值。
-2. **回源头修**：在 `ip_cons` / helper 层让每个 generated clock 按自身周期（含分频 / 倍频）显式得到 setup 与 hold uncertainty；不要只手改 `write_sdc` 产物，否则重生成一次就丢。
-3. **重跑复核**：补约束后重跑 PT，对比 setup / hold / DRV 读数变化。当前 PBA hold 最薄仅 +0.000563 ns，补 uncertainty 会直接改变余量，必须重新评估。
-
 **待办**
 
-1. **generated clock uncertainty 覆盖（最高优先级，见 §5.1）**：HK1V11 本地 pre-PT SDC 的 29 个 generated clock 全部未单独设 uncertainty；需在 1223 final post-CTS SDC / PT 加载日志逐 clock 复核，回源头补齐后重跑 PT。
-2. **waive / 口径决策**：是否 waive、采用 PBA 还是 GBA 作为签核口径、功耗采用优化前还是最终口径，均由负责人定。
-3. **1223 原始报告归档**：原包 native GBA 的 `report_global_timing.rpt` / `*.sum.rpt` 目前只在原包、未入库；1223 原始报告需归档，归档后方可逐文件复核。
+1. **waive / 口径决策**：是否 waive、采用 PBA 还是 GBA 作为签核口径、功耗采用优化前还是最终口径，均由负责人定。
+2. **1223 原始报告归档**：原包 native GBA 的 `report_global_timing.rpt` / `*.sum.rpt` 目前只在原包、未入库；1223 原始报告需归档，归档后方可逐文件复核。
 
 ## 6. 深链
 
