@@ -145,6 +145,14 @@ capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮�
 
 16 行 × 10 corners 共 160 个 margin 读数。窗口取自 CSV 行标签：1P 族为 [−3.5, +3.5] ns，DPLC 族为 [−0.9, +4.1] ns。**159 / 160 在窗内，1 个越窗**。越窗项为 `sd_r_dplc_margin_b_max @ wc_cworst_125 = +4.130337 ns`，超过上限 +4.1 ns **0.030337 ns（30.337 ps）**。1223 为 0 / 160 越窗。
 
+#### 1.4.3 RX_CLK 采样时钟偏移容限
+
+![1224V0 RX_CLK sampling edge shift window，10 corners](./images/anim/76_signoff_shift_window_1224.svg?v=20261224V0r1)
+
+按本轮 SDC 的 `dout_lane` 输入延迟与 RX_CLK uncertainty，逐角换算 RX_CLK input port → FF 的采样时钟偏移窗口。左移容限为 `rx0_00_max + 0.30 ns + 0.20 ns`，右移容限为 `rx0_00_min − (−0.30 ns) + 0.15 ns`。10 角中最先碰 setup 边界的是 `lt_typical_m40`，左移 **1.116472 ns**；最先碰 hold 边界的是 `wc_cworst_125`，右移 **0.858777 ns**。因此当前共同窗口为 **−1.116472 ns 至 +0.858777 ns**，以名义采样沿为 0。
+
+图内数据窗只作位置示意。这个窗口是由 RX_CLK 端口到触发器路径及 SDC 预算换算的相位容限，补充展示 PHY / SD skew 数值，不代表 PHY bus skew 或 SD margin 的规格通过结论。
+
 ### 1.5 结果解释与待办
 
 | 观察 | 证据 | 判读 |
@@ -284,4 +292,4 @@ flowchart LR
   <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:46 -->
+<!-- ymzhu 2026-12-24 18:59 -->
