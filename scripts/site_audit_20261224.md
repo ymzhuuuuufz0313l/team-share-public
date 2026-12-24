@@ -61,4 +61,11 @@ python scripts/check_fx_clip.py hk1v11-lc-cpuwr-history/fx.css
 - 
 ode --check fx.js、check_article.py（18 页）、alidate_kit_v4.py（14/14）、check_anim_pairs.py、check_fx_clip.py 和 gen_chip_sel_map.py --check 均通过。
 
-<!-- ymzhu 2026-12-24 19:58 -->
+## 420b 风格迁移复核
+
+- 章节页继续采用 420b 的暖纸色背景、轻网格、悬浮目录和克制边界。
+- 章节正文面改为半透明暖纸面、轻边框和较轻阴影，标题改用中文衬线字体，保持寄存器内容不变。
+- 本地浏览器复核 egister-research.html，目录、正文、表格和导航均正常显示。
+- 站点检查继续保持 18 页 PASS、图形 14/14 PASS、动静图配对 PASS。
+
+<!-- ymzhu 2026-12-24 20:09 -->

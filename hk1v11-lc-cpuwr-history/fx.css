@@ -410,4 +410,40 @@ html.fx-on .flow.fx-r.fx-in .farrow {
   .nav-tools .navbar-motion::after { content: "动效"; }
 }
 
-/* ymzhu 2026-12-24 19:56 */
+/* ===== 20. 420b 纸面阅读层（章节页） ===== */
+.container.with-toc { gap: clamp(24px, 4vw, 48px); padding-top: 42px; }
+.container.with-toc .toc {
+  background: rgba(255, 253, 247, .68);
+  border-color: rgba(221, 214, 200, .78);
+  box-shadow: 0 8px 24px rgba(28, 37, 52, .06);
+  backdrop-filter: blur(4px);
+}
+.container.with-toc .article {
+  background: rgba(255, 253, 247, .86);
+  border: 1px solid rgba(221, 214, 200, .78);
+  border-radius: 16px;
+  padding: clamp(42px, 5vw, 58px) clamp(28px, 5vw, 64px);
+  box-shadow: 0 12px 32px rgba(28, 37, 52, .08);
+  backdrop-filter: blur(4px);
+}
+.container.with-toc .article h1 {
+  color: var(--text, #1c2534);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 900;
+  letter-spacing: -.035em;
+}
+.container.with-toc .article h2 {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+@media (prefers-color-scheme: dark) {
+  .container.with-toc .toc { background: rgba(22, 31, 49, .72); border-color: rgba(43, 56, 82, .86); }
+  .container.with-toc .article { background: rgba(22, 31, 49, .86); border-color: rgba(43, 56, 82, .86); }
+}
+@media (max-width: 640px) {
+  .container.with-toc { padding-top: 24px; }
+  .container.with-toc .article { padding: 32px 24px; border-radius: 14px; }
+}
+
+/* ymzhu 2026-12-24 20:07 */
