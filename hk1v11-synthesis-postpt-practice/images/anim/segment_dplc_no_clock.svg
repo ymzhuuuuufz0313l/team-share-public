@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="620" viewBox="0 0 1680 620" role="img" aria-labelledby="title desc">
+<title id="title">HK1V11 / DCLK_DATA_DPLC / PT no_clock</title>
+<desc id="desc">RTL ICG output reaches U_DPLC_DATA_GEN.PIX_CLK; PT reports 259 CK pins without a clock.</desc>
+<style>@keyframes trace{0%,100%{stroke-opacity:1}45%{stroke-opacity:.35}}
+@keyframes mark{0%,100%{fill-opacity:1}45%{fill-opacity:.55}}
+.trace{animation:trace 2.7s ease-in-out 2}
+.mark{animation:mark 2.7s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.trace,.mark{animation:none}}</style>
+<rect x="0" y="0" width="1680" height="620" fill="#FFFFFF"/>
+<text x="42" y="44" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="31" font-weight="700" dominant-baseline="central" text-anchor="start">HK1V11 / DCLK_DATA_DPLC / PT 漏钟检查</text>
+<text x="1638" y="44" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="end">RTL gate exists · PT 259 pins no_clock · 2026-12-24</text>
+<rect x="28" y="82" width="1624" height="49" fill="#F1F6F9"/>
+<rect x="28" y="82" width="55" height="49" fill="#02665F"/>
+<text x="55" y="106" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">05</text>
+<text x="101" y="106" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="start">DCLK_DATA_DPLC 信号路径</text>
+<text x="1634" y="106" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="400" dominant-baseline="central" text-anchor="end">独立漏钟风险，不计入 uncertainty 缺项</text>
+<rect x="62" y="253.0" width="254" height="64" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="189.0" y="285" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">DCLK_DATA</text>
+<polyline points="316.00,285.00 430.00,285.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="430" y="251.0" width="118" height="68" fill="#E5F5F0" stroke="#02665F" stroke-width="1.8"/>
+<text x="489.0" y="285" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">ICG</text>
+<text x="489" y="340" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" dominant-baseline="central" text-anchor="middle">u_gate_ICG_DCLK_DATA_DPLC</text>
+<polyline points="548.00,285.00 675.00,285.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="675" y="253.0" width="278" height="64" fill="#FFF2D9" stroke="#914607" stroke-width="1.8"/>
+<text x="814.0" y="285" fill="#914607" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">DCLK_DATA_DPLC</text>
+<polyline points="953.00,285.00 1086.00,285.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1086" y="253.0" width="360" height="64" fill="#FFF2D9" stroke="#914607" stroke-width="1.8"/>
+<text x="1266.0" y="285" fill="#914607" font-family="Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" dominant-baseline="central" text-anchor="middle">U_DPLC_DATA_GEN.PIX_CLK</text>
+<rect x="1086" y="364" width="360" height="54" fill="#914607"/>
+<text x="1266" y="391" fill="#FFFFFF" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="700" dominant-baseline="central" text-anchor="middle">PT · 259 CK pins · no_clock</text>
+<text x="62" y="432" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" dominant-baseline="central" text-anchor="start">CLKGEN.v:133-137  DCLK_DATA → ICG → DCLK_DATA_DPLC</text>
+<text x="62" y="462" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" dominant-baseline="central" text-anchor="start">CENTER1.v:299,308 · DTCTL.v:587-588  → U_DPLC_DATA_GEN.PIX_CLK</text>
+<text x="62" y="526" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" dominant-baseline="central" text-anchor="start">PT timing report: SYNTHESIS/top/sta/post/pt/wc_typical_125/latest/rpt/summary/HK1V11_digital_top_timing.rpt:668-978</text>
+<text x="62" y="562" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="400" dominant-baseline="central" text-anchor="start">时钟连接来自现役 RTL；PT 未建立对应 generated clock。本图未把它标成 0 ns uncertainty。</text>
+</svg>
+<!-- ymzhu 2026-12-24 19:15 -->

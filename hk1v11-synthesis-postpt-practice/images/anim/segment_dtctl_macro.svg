@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1420" viewBox="0 0 2600 1420" role="img" aria-labelledby="title desc">
+<title id="title">HK1V11 / DTCTL 输出树 / macro pins</title>
+<desc id="desc">PT generated-clock objects feed DTCTL ICG and mux logic, then FYS outputs connect to four macro pins.</desc>
+<style>@keyframes trace{0%,100%{stroke-opacity:1}45%{stroke-opacity:.35}}
+@keyframes mark{0%,100%{fill-opacity:1}45%{fill-opacity:.55}}
+.trace{animation:trace 2.7s ease-in-out 2}
+.mark{animation:mark 2.7s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.trace,.mark{animation:none}}</style>
+<rect x="0" y="0" width="2600" height="1420" fill="#FFFFFF"/>
+<text x="42" y="44" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="31" font-weight="700" dominant-baseline="central" text-anchor="start">HK1V11 / DTCTL 输出树 / 到 MACRO_TOP_1V11</text>
+<text x="2558" y="44" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="end">RTL leaf logic · source PT clocks covered · 2026-12-24</text>
+<rect x="28" y="82" width="2544" height="49" fill="#F1F6F9"/>
+<rect x="28" y="82" width="55" height="49" fill="#02665F"/>
+<text x="55" y="106" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">06</text>
+<text x="101" y="106" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="start">DTCTL 叶子门控、选择与宏输出</text>
+<text x="2554" y="106" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="400" dominant-baseline="central" text-anchor="end">FYS 选择来自 SHL 条件赋值，画作逻辑 MUX</text>
+<rect x="65" y="180" width="570" height="58" fill="#EAF2FF" stroke="#1C549B" stroke-width="2"/>
+<rect x="65" y="180" width="42" height="58" fill="#1C549B"/>
+<text x="86" y="209.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">G</text>
+<text x="123" y="209.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" dominant-baseline="central" text-anchor="start">SD_CLK_INV {SHORT,LONG}</text>
+<text x="66" y="250" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="15" font-weight="400" dominant-baseline="central" text-anchor="start">PT: 两个 clock object · setup 0.20 / hold 0.15 ns</text>
+<rect x="65" y="292" width="570" height="58" fill="#EAF2FF" stroke="#1C549B" stroke-width="2"/>
+<rect x="65" y="292" width="42" height="58" fill="#1C549B"/>
+<text x="86" y="321.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">G</text>
+<text x="123" y="321.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" dominant-baseline="central" text-anchor="start">DPLC_CLK {SHORT,LONG}</text>
+<text x="66" y="362" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="15" font-weight="400" dominant-baseline="central" text-anchor="start">PT: 两个 clock object · setup 0.20 / hold 0.15 ns</text>
+<rect x="28" y="418" width="2544" height="49" fill="#F1F6F9"/>
+<rect x="28" y="418" width="55" height="49" fill="#02665F"/>
+<text x="55" y="442" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">07</text>
+<text x="101" y="442" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="start">DTCTL ICG 与 CLKB 时钟选择</text>
+<text x="2554" y="442" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="400" dominant-baseline="central" text-anchor="end">实际 ICG/MUX 来自 DTCTL.v:865-926</text>
+<text x="62" y="535" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="start">SD_CLK_INV</text>
+<polyline points="255.00,535.00 390.00,535.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="390" y="506.0" width="96" height="58" fill="#E5F5F0" stroke="#02665F" stroke-width="1.8"/>
+<text x="438.0" y="535" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">ICG</text>
+<text x="438" y="495" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">u_gate_ICG_clka_1st</text>
+<text x="438" y="575" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">ENA=en_1st_odd</text>
+<polyline points="486.00,535.00 585.00,535.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="585" y="510.0" width="252" height="50" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="711.0" y="535" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">clka_1st</text>
+<text x="62" y="640" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="start">SD_CLK_INV</text>
+<polyline points="255.00,640.00 390.00,640.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="390" y="611.0" width="96" height="58" fill="#E5F5F0" stroke="#02665F" stroke-width="1.8"/>
+<text x="438.0" y="640" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">ICG</text>
+<text x="438" y="600" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">u_gate_ICG_clka_2nd</text>
+<text x="438" y="680" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">ENA=en_2nd_odd</text>
+<polyline points="486.00,640.00 585.00,640.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="585" y="615.0" width="252" height="50" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="711.0" y="640" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">clka_2nd</text>
+<text x="62" y="745" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="start">SD_CLK_INV</text>
+<polyline points="255.00,745.00 390.00,745.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="390" y="716.0" width="96" height="58" fill="#E5F5F0" stroke="#02665F" stroke-width="1.8"/>
+<text x="438.0" y="745" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">ICG</text>
+<text x="438" y="705" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">u_gate_ICG_clkb_1st_sd</text>
+<text x="438" y="785" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">ENA=en_1st_even</text>
+<polyline points="486.00,745.00 585.00,745.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="585" y="720.0" width="252" height="50" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="711.0" y="745" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">clkb_1st_sd</text>
+<text x="62" y="850" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="start">DPLC_CLK</text>
+<polyline points="255.00,850.00 390.00,850.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="390" y="821.0" width="96" height="58" fill="#E5F5F0" stroke="#02665F" stroke-width="1.8"/>
+<text x="438.0" y="850" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">ICG</text>
+<text x="438" y="810" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">u_gate_ICG_clkb_1st_dplc</text>
+<text x="438" y="890" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">ENA=en_1st_even</text>
+<polyline points="486.00,850.00 585.00,850.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="585" y="825.0" width="252" height="50" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="711.0" y="850" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">clkb_1st_dplc</text>
+<text x="62" y="955" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="start">SD_CLK_INV</text>
+<polyline points="255.00,955.00 390.00,955.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="390" y="926.0" width="96" height="58" fill="#E5F5F0" stroke="#02665F" stroke-width="1.8"/>
+<text x="438.0" y="955" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">ICG</text>
+<text x="438" y="915" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">u_gate_ICG_clkb_2nd_sd</text>
+<text x="438" y="995" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">ENA=en_2nd_even</text>
+<polyline points="486.00,955.00 585.00,955.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="585" y="930.0" width="252" height="50" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="711.0" y="955" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">clkb_2nd_sd</text>
+<text x="62" y="1060" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="start">DPLC_CLK</text>
+<polyline points="255.00,1060.00 390.00,1060.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="390" y="1031.0" width="96" height="58" fill="#E5F5F0" stroke="#02665F" stroke-width="1.8"/>
+<text x="438.0" y="1060" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">ICG</text>
+<text x="438" y="1020" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">u_gate_ICG_clkb_2nd_dplc</text>
+<text x="438" y="1100" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">ENA=en_2nd_even</text>
+<polyline points="486.00,1060.00 585.00,1060.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="585" y="1035.0" width="252" height="50" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="711.0" y="1060" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">clkb_2nd_dplc</text>
+<polyline points="837.00,745.00 1010.00,745.00 1010.00,773.50 1082.00,773.50" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="837.00,850.00 1040.00,850.00 1040.00,821.50 1082.00,821.50" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1082.00,755.50 1154.00,770.50 1154.00,824.50 1082.00,839.50 1082.00,755.50" fill="#E5F5F0" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="1096" y="773.5" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">0</text>
+<text x="1096" y="821.5" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">1</text>
+<text x="1121.0" y="797.5" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">MUX</text>
+<text x="1118" y="739.5" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">u_gate_MUX_clkb_1st</text>
+<text x="1118" y="861.5" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">DPLC_MODE_TRUE</text>
+<polyline points="1154.00,797.50 1212.00,797.50" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1212" y="772.5" width="230" height="50" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="1327.0" y="797.5" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">clkb_1st</text>
+<polyline points="837.00,955.00 1010.00,955.00 1010.00,983.50 1082.00,983.50" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="837.00,1060.00 1040.00,1060.00 1040.00,1031.50 1082.00,1031.50" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1082.00,965.50 1154.00,980.50 1154.00,1034.50 1082.00,1049.50 1082.00,965.50" fill="#E5F5F0" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="1096" y="983.5" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">0</text>
+<text x="1096" y="1031.5" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">1</text>
+<text x="1121.0" y="1007.5" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">MUX</text>
+<text x="1118" y="949.5" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">u_gate_MUX_clkb_2nd</text>
+<text x="1118" y="1071.5" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" dominant-baseline="central" text-anchor="middle">DPLC_MODE_TRUE</text>
+<polyline points="1154.00,1007.50 1212.00,1007.50" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1212" y="982.5" width="230" height="50" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="1327.0" y="1007.5" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">clkb_2nd</text>
+<rect x="28" y="1119" width="2544" height="49" fill="#F1F6F9"/>
+<rect x="28" y="1119" width="55" height="49" fill="#02665F"/>
+<text x="55" y="1143" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">08</text>
+<text x="101" y="1143" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="start">SHL 选择与宏输入</text>
+<text x="2554" y="1143" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="400" dominant-baseline="central" text-anchor="end">DTCTL.v:929-932 · top-level FYS connection</text>
+<text x="1420" y="1181" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" dominant-baseline="central" text-anchor="end">0 clka_1st</text>
+<text x="1420" y="1207" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" dominant-baseline="central" text-anchor="end">1 clka_2nd</text>
+<polyline points="1430.00,1183.00 1518.00,1183.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1430.00,1205.00 1518.00,1205.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1518.00,1165.00 1582.00,1180.00 1582.00,1208.00 1518.00,1223.00 1518.00,1165.00" fill="#E5F5F0" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="1532" y="1183" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">0</text>
+<text x="1532" y="1205" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">1</text>
+<text x="1553.0" y="1194" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">MUX</text>
+<text x="1486" y="1194" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" dominant-baseline="central" text-anchor="middle">SHL</text>
+<polyline points="1582.00,1194.00 1634.00,1194.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1634" y="1173.0" width="122" height="42" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="1695.0" y="1194" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">FYSAL</text>
+<polyline points="1756.00,1194.00 1802.00,1194.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1802" y="1173.0" width="150" height="42" fill="#F1F6F9" stroke="#15334B" stroke-width="1.8"/>
+<text x="1877.0" y="1194" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">CLKA_L</text>
+<polyline points="1952.00,1194.00 2054.00,1194.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<text x="1420" y="1241" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" dominant-baseline="central" text-anchor="end">0 clka_2nd</text>
+<text x="1420" y="1267" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" dominant-baseline="central" text-anchor="end">1 clka_1st</text>
+<polyline points="1430.00,1243.00 1518.00,1243.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1430.00,1265.00 1518.00,1265.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1518.00,1225.00 1582.00,1240.00 1582.00,1268.00 1518.00,1283.00 1518.00,1225.00" fill="#E5F5F0" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="1532" y="1243" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">0</text>
+<text x="1532" y="1265" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">1</text>
+<text x="1553.0" y="1254" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">MUX</text>
+<text x="1486" y="1254" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" dominant-baseline="central" text-anchor="middle">SHL</text>
+<polyline points="1582.00,1254.00 1634.00,1254.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1634" y="1233.0" width="122" height="42" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="1695.0" y="1254" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">FYSAR</text>
+<polyline points="1756.00,1254.00 1802.00,1254.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1802" y="1233.0" width="150" height="42" fill="#F1F6F9" stroke="#15334B" stroke-width="1.8"/>
+<text x="1877.0" y="1254" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">CLKA_R</text>
+<polyline points="1952.00,1254.00 2054.00,1254.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<text x="1420" y="1301" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" dominant-baseline="central" text-anchor="end">0 clkb_1st</text>
+<text x="1420" y="1327" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" dominant-baseline="central" text-anchor="end">1 clkb_2nd</text>
+<polyline points="1430.00,1303.00 1518.00,1303.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1430.00,1325.00 1518.00,1325.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1518.00,1285.00 1582.00,1300.00 1582.00,1328.00 1518.00,1343.00 1518.00,1285.00" fill="#E5F5F0" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="1532" y="1303" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">0</text>
+<text x="1532" y="1325" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">1</text>
+<text x="1553.0" y="1314" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">MUX</text>
+<text x="1486" y="1314" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" dominant-baseline="central" text-anchor="middle">SHL</text>
+<polyline points="1582.00,1314.00 1634.00,1314.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1634" y="1293.0" width="122" height="42" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="1695.0" y="1314" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">FYSBL</text>
+<polyline points="1756.00,1314.00 1802.00,1314.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1802" y="1293.0" width="150" height="42" fill="#F1F6F9" stroke="#15334B" stroke-width="1.8"/>
+<text x="1877.0" y="1314" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">CLKB_L</text>
+<polyline points="1952.00,1314.00 2054.00,1314.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<text x="1420" y="1361" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" dominant-baseline="central" text-anchor="end">0 clkb_2nd</text>
+<text x="1420" y="1387" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="400" dominant-baseline="central" text-anchor="end">1 clkb_1st</text>
+<polyline points="1430.00,1363.00 1518.00,1363.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1430.00,1385.00 1518.00,1385.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1518.00,1345.00 1582.00,1360.00 1582.00,1388.00 1518.00,1403.00 1518.00,1345.00" fill="#E5F5F0" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="1532" y="1363" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">0</text>
+<text x="1532" y="1385" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">1</text>
+<text x="1553.0" y="1374" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">MUX</text>
+<text x="1486" y="1374" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" dominant-baseline="central" text-anchor="middle">SHL</text>
+<polyline points="1582.00,1374.00 1634.00,1374.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1634" y="1353.0" width="122" height="42" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.8"/>
+<text x="1695.0" y="1374" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">FYSBR</text>
+<polyline points="1756.00,1374.00 1802.00,1374.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="1802" y="1353.0" width="150" height="42" fill="#F1F6F9" stroke="#15334B" stroke-width="1.8"/>
+<text x="1877.0" y="1374" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">CLKB_R</text>
+<polyline points="1952.00,1374.00 2054.00,1374.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="2054" y="1180" width="470" height="225" fill="#F1F6F9" stroke="#15334B" stroke-width="2"/>
+<text x="2289" y="1222" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="middle">MACRO_TOP_1V11</text>
+<text x="2289" y="1263" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" dominant-baseline="central" text-anchor="middle">CLKA_L · CLKA_R</text>
+<text x="2289" y="1302" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" dominant-baseline="central" text-anchor="middle">CLKB_L · CLKB_R</text>
+<text x="66" y="1404" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="15" font-weight="400" dominant-baseline="central" text-anchor="start">PT badges describe the four upstream SHORT/LONG objects. DTCTL leaf outputs are RTL signals, not additional PT clock objects.</text>
+</svg>
+<!-- ymzhu 2026-12-24 19:15 -->

@@ -250,6 +250,12 @@ flowchart LR
 
 > 出处：0922 CDR_CRC_DET 525M what-if——报表里那条 13~20 级 `CLKINVX2AL9` 链引出的概念补课。550M 需求虽已 cut，概念常青。
 
+### 9.1 1V11 的 PT 逻辑时钟树
+
+![1V11 PT 时钟对象总览：root、generated clock 与 uncertainty 覆盖](./images/anim/clock_tree_overview.svg)
+
+图按 PT clock object 的 master 关系展示逻辑时钟树。它说明时钟对象如何由 root 派生，不表示 APR/CCOpt 插入的物理 CTS buffer 树，也不代表物理插入延迟或 skew。图中的 uncertainty 状态来自 **2026-12-24 15:28:31** PT 快照：3 个 root、27 个 generated clock 有直接 setup / hold uncertainty 读数，`WCLK1_A_I2C` 与 `I2C_CLK_INV` 两个 generated clock 未出现在该摘要中。另有独立的 `DCLK_DATA_DPLC` 漏钟问题，PT 报告指出 259 个 CK pin 为 `no_clock`，它不计入这两个 uncertainty 缺项。
+
 **时钟树从哪来**：一个时钟要喂上千个触发器 CK，源到各触发器物理距离不同。布局后由 **CTS（时钟树综合，1V11 用 Cadence CCOpt）**插时钟缓冲/反相器组织成一棵树——报表里 `ccopt_inst__ccl_inv_xxx / cfo_inv / cdb_inv` 那串 CLKINVX 就是树本身。
 
 **Balance（平衡）= 两个指标**：
@@ -291,8 +297,9 @@ Balance 的实质：**离源近的树枝多绕几级缓冲、离源远的少绕�
 - 交付纪律：<a href="./ch05-apr-signoff.html">五、APR SIGNOFF</a>；签核判读：<a href="./ch09-to-signoff.html">九、TO SIGNOFF</a>
 </script>
   <script src="./js/mermaid.min.js"></script>
+  <script src="./js/lightbox.js"></script>
   <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 15:12 -->
+<!-- ymzhu 2026-12-24 20:29 -->

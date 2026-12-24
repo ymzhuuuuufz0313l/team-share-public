@@ -116,6 +116,27 @@ PT `wc_typical_125` 的 clock_skew 表共列出 30 个对象，即 3 个 root cl
 
 另有独立的 clock coverage 问题：`DCLK_DATA_DPLC` 支路没有在当前本地时钟模型中建立 generated clock，PT 报告列出 `U_DPLC_DATA_GEN` 下 259 个 register clock pins with no clock。这个漏钟问题需要先补齐 clock model，再评估该支路的 uncertainty，不与上面两个“摘要缺行”合并计算。
 
+#### 1.2.2 1V11 PT 时钟树与 coverage 图
+
+![1V11 PT 时钟对象总览：root、generated clock 与 uncertainty 覆盖](./images/anim/clock_tree_overview.svg)
+
+这张图使用的 PT uncertainty 快照时间为 **2026-12-24 15:28:31**。本节的 1224V0 PBA summary 对应的 run 时间为 **13:58–14:01**，两者是不同时间、不同用途的报告口径。图中的 `WCLK1_A_I2C` 与 `I2C_CLK_INV` 是 uncertainty 摘要未列出的 generated clock；`DCLK_DATA_DPLC` 则是独立的漏钟支路，涉及 259 个 `no_clock` CK pin。两类问题分开标注，不能把漏钟 pin 数计入 uncertainty 缺项数。
+
+<details class="signoff-figure-note">
+<summary>展开查看五张分段时钟树图</summary>
+<p>分图来自同一份 PT 快照，展示各支路的时钟对象和门级关系。</p>
+<p><strong>RX_CLK：DATA、SD 与 DPLC 支路</strong></p>
+<img src="./images/anim/segment_rx_data_dplc.svg" alt="RX_CLK 数据、SD 与 DPLC 时钟支路" loading="lazy" decoding="async">
+<p><strong>RX_CLK：CONFIG 与 WCLK1_A_CHPI 支路</strong></p>
+<img src="./images/anim/segment_rx_config_chpi.svg" alt="RX_CLK CONFIG 与 WCLK1_A_CHPI 时钟支路" loading="lazy" decoding="async">
+<p><strong>I2C 与 OSC 独立支路</strong></p>
+<img src="./images/anim/segment_i2c_osc.svg" alt="I2C_CLK 与 OSC_CLK 独立时钟支路" loading="lazy" decoding="async">
+<p><strong>DCLK_DATA_DPLC：PT no_clock 支路</strong></p>
+<img src="./images/anim/segment_dplc_no_clock.svg" alt="DCLK_DATA_DPLC 到 U_DPLC_DATA_GEN.PIX_CLK 的漏钟支路，涉及 259 个 no_clock CK pin" loading="lazy" decoding="async">
+<p><strong>DTCTL ICG、CLKB mux 与宏输入</strong></p>
+<img src="./images/anim/segment_dtctl_macro.svg" alt="DTCTL 门控与时钟选择连接到 MACRO_TOP_1V11 四个时钟输入" loading="lazy" decoding="async">
+</details>
+
 ### 1.3 PT summary 报告图
 
 图表直接读取 `SYNTHESIS/top/sta/post/pt/summary/latest/` 中的五份 CSV。角名与报告数值沿用 CSV，负 slack 或越窗格以红色标出。
@@ -308,4 +329,4 @@ flowchart LR
   <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 19:43 -->
+<!-- ymzhu 2026-12-24 20:29 -->
