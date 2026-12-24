@@ -1,36 +1,46 @@
 # -*- coding: utf-8 -*-
-"""gen_long_short_charts.py — §4.7 长短编码模式对比图（ch08-powerpro）。
+"""gen_long_short_charts.py — §4.7 长短编码模式对比图（ch08-powerpro）· 1223 TOSIGNOFF Initial Design。
 
-生成（数据驱动，数值零手写，全部来自 longcode_{4g,3g}_data.json）：
-  images/power_module_compare_long_short.svg        模块级对比条形图（静态 = 事实源）
+生成（数据驱动，数值零手写，直接解析 1223 代 rep_dir_1222_* 的 hier_pwr_detail.csv）：
+  images/svg/power_module_compare_long_short.svg        模块级对比条形图（静态 = 事实源）
   images/anim/power_module_compare_long_short.svg   动画版（同几何，注入 kit CSS）
-  images/power_composition_donut_long_short.svg     长编码@4G 功耗组成环形图（静态）
+  images/svg/power_composition_donut_long_short.svg     长编码@4G 功耗组成环形图（静态）
   images/anim/power_composition_donut_long_short.svg 动画版
+  images/png/power_module_compare_long_short.png        Edge headless DPR2 快照（--png）
+  images/png/power_composition_donut_long_short.png     Edge headless DPR2 快照（--png）
 
-口径（与 §4.5/§4.6 同族，_draft_s47_longcode_compare.md 骨架）：
+口径（1223 TOSIGNOFF Initial Design = PowerPro 优化前；模块分层只有优化前段，不与优化后最终总量混配）：
   * 模块图：LC_CHPI_DECODE 下 LONG/SHORT_ENCODING 的叶子子块（组级口径），
-    三系列 = 长编码@4G（1118 包）/ 长编码@3G（1118 包）/ 短编码参照（1117 包 @4G，同频），
+    三系列 = 长编码@4G / 长编码@3G / 短编码参照@4G（均 1223 代 normal pattern，Initial Design），
     行序按 Δ(长@4G − 短@4G) 降序（同频 4G 对比）。
-  * 环形图：长编码@4G top total 组成（LONG 组 / SHORT 组 / 其他），
+  * 环形图：长编码@4G top total（Initial）组成（LONG 组 / SHORT 组 / 其他），
     断言 Σ片 == 中心值（QA 门 6）。
 
 用法：
   python gen_long_short_charts.py            # 生成/幂等更新 4 个 SVG
+  python gen_long_short_charts.py --png      # 同时用 Edge headless DPR2 重出 PNG
   python gen_long_short_charts.py --check    # 只读：与目标逐字节比对，漂移 exit 1
-
-PNG 快照（images/*.png）由 Edge headless 截图产出（blueprint-ui-style skill 流程），不入本脚本。
 """
 import argparse
 import hashlib
-import json
+import os
+import re
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent              # .../images/tools
 SITE_ROOT = HERE.parents[1]                         # 站点根
-DATA_DIR = Path(r"E:\project\HK1V11\script\_power1117")
-J4G = DATA_DIR / "longcode_4g_data.json"
-J3G = DATA_DIR / "longcode_3g_data.json"
+REPORT_ROOT = Path(r"E:\project\HK1V11\SYNTHESIS\ip\syn_HK1V11_digital_top\powerpro")
+REPS = {
+    "long_4g": "rep_dir_1222_1lane_4g_420b_normal",
+    "long_3g": "rep_dir_1222_1lane_3g_420b_normal",
+    "short_4g": "rep_dir_1222_1lane_4g_short_normal",
+}
+EDGE = r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"
+if not os.path.exists(EDGE):
+    EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
 # ---- 站点色板（blueprint-ui-style：纸底/墨/琥珀/深青/蓝；呈现层常量）----
 PAPER, SURFACE = "#f4f1ea", "#fffdf7"
@@ -78,10 +88,33 @@ ANIM_CSS = "\n".join([
 ])
 
 
+def _read_report_levels(rep_dir):
+    """Parse every hierarchy block's `total` row from one 1223 hier_pwr_detail.csv."""
+    f = REPORT_ROOT / rep_dir / "hier_pwr_detail.csv"
+    cur, levels = None, {}
+    for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+        c = [x.strip() for x in line.split(";")]
+        if len(c) < 8:
+            continue
+        if c[1] == "Power Group":
+            cur = c[0]
+            continue
+        if cur and c[1] == "total":
+            levels[cur] = float(c[6])
+    if "__Top_Node__" not in levels or "u_LOGIC_CENTER" not in levels:
+        raise SystemExit("missing top total rows in %s" % f)
+    top = levels["__Top_Node__"]
+    assert abs(top - levels["u_LOGIC_CENTER"]) < 0.02, "Top != u_LOGIC_CENTER in %s" % f
+    encoding_blocks = {
+        k: {"total": v} for k, v in levels.items()
+        if k.startswith("u_LOGIC_CENTER.LINK_LOGIC.LC_CHPI_DECODE.")
+    }
+    assert len(encoding_blocks) == 11, "expected 11 encoding hierarchy rows, got %d" % len(encoding_blocks)
+    return {"csv": str(f), "top_total_uW": top, "blocks": encoding_blocks}
+
+
 def load():
-    d4 = json.loads(J4G.read_text(encoding="utf-8"))["cases"]
-    d3 = json.loads(J3G.read_text(encoding="utf-8"))["cases"]
-    return d4["long_4g"], d3["long_3g"], d4["short_ref_4g"]   # F3：短码@4G 参照（同频）
+    return tuple(_read_report_levels(REPS[k]) for k in ("long_4g", "long_3g", "short_4g"))
 
 
 def _leaf(blocks, group):
@@ -133,7 +166,7 @@ def build_bar_svg(l4, l3, sr, anim):
     # 标题条
     o.append(f'<g class="head"><rect x="0" y="0" width="{W}" height="42" fill="{INK}"/>'
              f'<text x="14" y="21" dominant-baseline="central" fill="#f4f1ea" font-size="15" '
-             f'font-weight="bold">HK1V11 长短编码模块功耗对比 — LONG / SHORT_ENCODING 叶子子块（µW）</text>'
+             f'font-weight="bold">HK1V11 长短编码模块功耗对比 · 1223（TOSIGNOFF）Initial Design</text>'
              f'<text x="{W - 14}" y="21" text-anchor="end" dominant-baseline="central" '
              f'fill="#e8c59e" font-size="12">top total：长@4G {vfmt(t4)} mW · 长@3G {vfmt(t3)} mW · 短参照@4G {vfmt(ts)} mW</text></g>')
     # 轴 + 网格
@@ -183,13 +216,13 @@ def build_bar_svg(l4, l3, sr, anim):
     ly = H - 26
     lg = [f'<g class="fade">']
     lx = 268
-    for col, tag in ((C_LONG4G, "长编码 @4G（1118）"), (C_LONG3G, "长编码 @3G（1118）"),
-                     (C_SHORT, "短编码参照 @4G（1117）")):
+    for col, tag in ((C_LONG4G, "长编码 @4G（1223 Initial）"), (C_LONG3G, "长编码 @3G（1223 Initial）"),
+                     (C_SHORT, "短编码参照 @4G（1223 Initial）")):
         lg.append(f'<rect x="{lx}" y="{ly - 9}" width="14" height="10" fill="{col}"/>'
                   f'<text x="{lx + 20}" y="{ly - 4}" fill="{INK}" font-size="12">{tag}</text>')
         lx += 20 + 12 * len(tag) + 28
     lg.append(f'<text x="268" y="{ly + 14}" fill="{MUTED}" font-size="11">'
-              f'数据源 longcode_{{4g,3g}}_data.json · Initial Design</text>')
+              f'数据源 rep_dir_1222_1lane_* hier_pwr_detail.csv · Initial Design（优化前，非 §4.8 最终值）</text>')
     lg.append("</g>")
     o.extend(lg)
     o.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" '
@@ -219,9 +252,9 @@ def build_donut_svg(l4, l3, anim):
     o.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="{PAPER}"/>')
     o.append(f'<g class="head"><rect x="0" y="0" width="{W}" height="42" fill="{INK}"/>'
              f'<text x="14" y="21" dominant-baseline="central" fill="#f4f1ea" font-size="15" '
-             f'font-weight="bold">HK1V11 长编码 @4G 功耗组成（Initial Design）</text>'
+             f'font-weight="bold">HK1V11 长编码 @4G 功耗组成 · 1223（TOSIGNOFF）Initial Design</text>'
              f'<text x="{W - 14}" y="21" text-anchor="end" dominant-baseline="central" '
-             f'fill="#e8c59e" font-size="12">PACK_TAR_1118V0 rep_dir_1lane_4g_420b_1118</text></g>')
+             f'fill="#e8c59e" font-size="12">rep_dir_1222_1lane_4g_420b_normal</text></g>')
     # 环：pathLength=100 + dasharray（12 点起顺时针）
     cum = 0.0
     for name, v, col in slices:
@@ -281,15 +314,38 @@ def write(path, text):
           f"md5={hashlib.md5(text.encode('utf-8')).hexdigest()}")
 
 
+def render_png(svg_path, png_path):
+    """Edge headless DPR2 screenshot from the static SVG (same contract as render_png_1118v1.py)."""
+    m = re.search(r'width="(\d+)" height="(\d+)"', svg_path.read_text(encoding="utf-8")[:400])
+    w, h = int(m.group(1)), int(m.group(2))
+    if png_path.exists():
+        png_path.unlink()
+    url = "file:///" + str(svg_path).replace("\\", "/")
+    prof = os.path.join(os.environ.get("TEMP", "."), "dsh_png_longshort_" + png_path.stem)
+    cmd = [EDGE, "--headless=new", "--disable-gpu", "--user-data-dir=" + prof,
+           "--force-device-scale-factor=2", "--window-size=%d,%d" % (w, h),
+           "--virtual-time-budget=3000", "--screenshot=" + str(png_path), url]
+    subprocess.run(cmd, capture_output=True, timeout=120)
+    for _ in range(80):
+        if png_path.exists() and png_path.stat().st_size > 0:
+            break
+        time.sleep(0.5)
+    if not png_path.exists() or png_path.stat().st_size == 0:
+        raise SystemExit("PNG render failed: %s" % png_path)
+    print("PNG %s %dx%d md5=%s" % (png_path.relative_to(SITE_ROOT), w * 2, h * 2,
+                                   hashlib.md5(png_path.read_bytes()).hexdigest()))
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="只读比对，漂移 exit 1")
+    ap.add_argument("--png", action="store_true", help="SVG 写出后以 Edge headless DPR2 重出两张 PNG")
     a = ap.parse_args(argv)
     l4, l3, sr = load()
     outs = {
-        SITE_ROOT / "images/power_module_compare_long_short.svg": build_bar_svg(l4, l3, sr, False),
+        SITE_ROOT / "images/svg/power_module_compare_long_short.svg": build_bar_svg(l4, l3, sr, False),
         SITE_ROOT / "images/anim/power_module_compare_long_short.svg": build_bar_svg(l4, l3, sr, True),
-        SITE_ROOT / "images/power_composition_donut_long_short.svg": build_donut_svg(l4, l3, False),
+        SITE_ROOT / "images/svg/power_composition_donut_long_short.svg": build_donut_svg(l4, l3, False),
         SITE_ROOT / "images/anim/power_composition_donut_long_short.svg": build_donut_svg(l4, l3, True),
     }
     def _nosig(t):
@@ -305,9 +361,14 @@ def main(argv):
         return 0
     for p, t in outs.items():
         write(p, t)
+    if a.png:
+        render_png(SITE_ROOT / "images/svg/power_module_compare_long_short.svg",
+                   SITE_ROOT / "images/png/power_module_compare_long_short.png")
+        render_png(SITE_ROOT / "images/svg/power_composition_donut_long_short.svg",
+                   SITE_ROOT / "images/png/power_composition_donut_long_short.png")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
-# ymzhu 2026-11-18 11:30
+# ymzhu 2026-12-24 15:18

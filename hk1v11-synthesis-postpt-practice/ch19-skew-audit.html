@@ -50,7 +50,7 @@
       </div>
       <article class="article loading" id="article"></article>
       <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-10-28</div>
+      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-24</div>
     </div>
   </div>
   <script type="text/template" id="md">
@@ -76,20 +76,23 @@
 
 > - **第二轮八路复审（10-28 深夜）**：九角真值逐角在窗（最差 wc_cworst r −0.816993）、1008 对账一致、26 探针 RTL 全对；新挖 8 处 perl 健壮性隐患（修复清单 P10）与 5 处文档行号修正；15.12 之谜 = 时钟族确有 RX0_CLK_DIV1P5_1P（15.12），A 路抓错时钟名。详证：HK1V11 仓库审计文档 §6.1。
 > **全文**：本审计完整证据链（十角真值表 / P1-P10 / 两轮复核仲裁）已独立成章 <a href="./ch21-skew-probe-audit.html">ch21 · skew 探针污染审计定案</a>。
-> 静态版 fallback：`./images/skew_probe_audit_1028.svg`；项目内事实源与生成器：HK1V11 仓库 `docs/skew_probe_audit_1028/`。
 
 ## 0. 结论速览（TL;DR）
 
+> **历史存档说明**：以下 §0–§5 为 10-15 代审计原文；凡「DPLC CLKB margin_b_min 出窗 = 真违例 / 待 ECO」的结论均已于 2026-10-28 撤回（见章首更正与 <a href="./ch21-skew-probe-audit.html">ch21</a>）。正文保留原貌仅作审计过程记录，不得作为当前签核结论引用。
+
 - **14 是延迟预算不是周期数**：10-15 live 8/8 组在 wc_cworst_125 恰好闭环 14.000000（slack + arrival）；phy csv 100 格矩阵 99 正 + 1 负（−0.001051，rx0_00_min @ lt_typical_m40）。
 - **phy csv 的 "busskew" 值是 slack**（= check − 时钟 arrival，延迟预算）；**真相对 skew = sd csv 的 margin**（= 数据 arrival − 时钟 arrival，判读窗 1p ±3.5 / dplc −0.9~+4.1）。
-- **DPLC CLKB 出窗 = 真违例**：10-15 live margin_b_min 全 10 角 −1.17~−3.74，出左界 −0.9（非哨兵），签核待决。
+- **DPLC CLKB 出窗 = 真违例（已撤回，见章首 2026-10-28 更正）**：10-15 live 读数 −1.17~−3.74 来自被污染时钟报告；1028 真值全角在窗（最差 r −0.816993）。
 - **14 vs 12 差的是触发点**：当前实测 arrival ≤ 8.2 ns（10 角包络 2.0~8.2），两者全 MET、每格差常数 2；退化树（arrival 12~14 ns）12 提前 2 ns 报警。
 - **为什么 14**：2M23 同族已验证（HV2M23 ip_cons L657-660）+ pad 绝对预算（5G≈3.67 周期 / 3G≈2.20 周期）；STATUS: NOT YET CONFIRMED OK，最终值待系统规格确认。
 - **5G3G**：5G↔262.5 MHz（base 250）/ 3G↔157.5 MHz（base 150）；换频率需重定 min_pulse_width 等绝对 ns 约束。
 - **2M23 残留**：F1-F8 全修完（学习笔记重写 + 3 份 SDC NOTE + 2M23 专用脚本标注），live 树功能干净。
 - **全量审计**：12 项发现全部低危（行号漂移/笔误），当场修正；裁决 = 通过。
 
-![DELAY vs SKEW — set_max_delay (14/12) 与 skew 数值的关系](./images/anim/delay_skew_14vs12.svg?v=20261117)
+![DELAY vs SKEW — set_max_delay (14/12) 机制示意（1028 审计更正版）](./images/anim/delay_skew_14vs12.svg?v=20261224a)
+
+*图注：14/12 触发点机制示意（1028 审计更正版）：Panel A 仅讲 arrival/slack/margin 定义，已删撤回的 10-15 污染读数；DPLC 真值全角在窗（最差 r −0.816993，见 §0 更正）。*
 
 ---
 
@@ -100,7 +103,7 @@
 > 本文回答 4 个子问题，每个数字均带出处（文件+行号或 rpt 名）。
 > **数据源代际声明（防混代）**：
 > - **live 树 = 工作区根 `SYNTHESIS/top/sta/post/pt/summary/latest/`（10-15 09:29 跑批，SDC 10-10 17:31 write_sdc，已三方对齐核验）**。本文主数据源，下文所有 csv 实数均出自该代。
-> - **10-08 16:31 跑批（`script/_syn_1008v4/`，`script/_skew_最终核验.md` 数据源）** 是 10-09 10:30 的**历史签核基线**。两代对 DPLC CLKB 的结论一致（margin_b_min 全 10 角出窗 = 真实违例），但**具体数字不同**：10-08 代出窗深度 −1.93~−6.42；live（10-15）代 −1.17~−3.74。本文以 live 数为主、历史数作签核对照，二者分开标注，不混用。
+的旧判读一致（margin_b_min 全 10 角出窗 = 真实违例；该判读已撤回，见章首更正）
 > - 模式事实：1V11 = **1p 与 dplc**（无 2P）。"2P/1P"（`POST_PT_2P/POST_PT_1P`）是 **2M23（HV2M23）** 的命名/目录布局，勿与 1V11 的 1p/dplc 混淆。
 
 ---
@@ -302,7 +305,7 @@ margin 落在窗内 = 数据↔时钟相对到达满足面板采样要求；出�
 ##### 4.2 出窗 / 违例须处置（不能"放着不管"）
 
 - **1p 模式：全角全行在 ±3.5 窗内 ✅**（live 最差 `sd_l_1p_margin_b_min` wc_cworst = **−2.02**，仍 > −3.5）。
-- **DPLC 模式 CLKB margin_b_min：全 10 角出窗（左界）❌ = 真实违例，必须处置**：
+- **DPLC 模式 CLKB margin_b_min：全 10 角出窗（左界）❌ = 真实违例，必须处置**（**已撤回**：10-28 证实为探针污染假出窗，1028 真值全角在窗；以下为旧审计原文）：
   - live（10-15）代：`sd_l_dplc_margin_b_min` = −3.42/−3.74/−3.51/−1.23/−1.47/−1.32/−2.11/−1.80/−2.05/−1.88；`sd_r_dplc_margin_b_min` = −3.29/−3.52/−3.36/−1.17/−1.35/−1.24/−1.85/−1.71/−1.91/−1.78（`report_sd_busskew.csv` L54/L56）。全 10 角 < −0.9。
   - 历史（10-08）代：出窗深度 −1.93~−6.42（`_skew_最终核验.md` S3，数据源 `_syn_1008v4` run 10-08 16:31）。
   - **物理解释**（`_skew_最终核验.md` S1/S3）：DPLC 模式 CLKB 时钟树插入最深（live 代最晚到达 ~8.2 ns），比 CLKB 侧数据总线最早到达（~1.4-4.5 ns，live 1015 代）晚得多 → 相对 skew（data−clk）严重负偏 → 出 dplc 窗左界。**是真实计算值，非哨兵、非错位**。
@@ -312,7 +315,7 @@ margin 落在窗内 = 数据↔时钟相对到达满足面板采样要求；出�
 ##### 4.3 代际对齐（防混代）
 
 - 签核数字必须**标注来自哪一代跑批**，不同代数字不可混用。
-- 本任务涉及两代：**live 10-15 09:29（主）** 与 **历史 10-08 16:31（签核对照）**。二者对 DPLC CLKB 的**结论一致**（全 10 角出窗 = 真违例），**数字不同**（−1.17~−3.74 vs −1.93~−6.42）。
+- 本任务涉及两代：**live 10-15 09:29（主）**（旧判读已撤回，见章首更正）
 - **正确 = 引用任何数字时带"文件+代际"出处；跨代对比时明确两代各自来源**（本文 1.2/4.2 已分开标注）。
 
 ##### 4.4 小结："正确" = 四查全过
@@ -320,7 +323,7 @@ margin 落在窗内 = 数据↔时钟相对到达满足面板采样要求；出�
 | 查项 | 判定 | live 10-15 代结果 |
 |---|---|---|
 | ① 哨兵归零 | 无 0/1000/−99x | ✅ 全 100 格真实值 |
-| ② 出窗/违例处置 | margin 落窗 or 违例已闭环 | 1p ✅ 全落窗；**dplc CLKB margin_b_min ❌ 全 10 角出窗 = 真违例，待规格确认/ECO** |
+| ② 出窗/违例处置 | margin 落窗 or 违例已闭环 | 1p ✅ 全落窗；dplc CLKB margin_b_min 旧判「❌ 全 10 角出窗 = 真违例，待规格确认/ECO」**已撤回**（1028 真值全角在窗，见章首） |
 | ③ slack MET | phy csv 8 SD 组 + 2 RX 组 slack 正 | ✅（8 SD 组 slack 5.79~12.19，2 RX 组 0.002~1.89）|
 | ④ 代际对齐 | 数字带代际出处 | ✅（本文分 live / 历史两代标注）|
 
@@ -337,7 +340,7 @@ margin 落在窗内 = 数据↔时钟相对到达满足面板采样要求；出�
 | margin 公式 margin=data−clk | `SYNTHESIS/top/sta/post/common/get_sd_busskew.pl` L117-133 |
 | 判读窗 1p±3.5 / dplc−0.9~+4.1 | `SYNTHESIS/top/sta/post/common/merge_sd_busskew.pl` L61-77（spec 注记 L269-270）|
 | 哨兵 0/1000 | `get_sd_busskew.pl` L33-34；历史根因 `_syn_1008_skew_说明.md` §3/§5 |
-| DPLC CLKB 真违例（10-08 代 −1.93~−6.42）| `script/_skew_最终核验.md` S1/S2/S3 |
+| DPLC CLKB 真违例（旧判，已撤回；10-08 代 −1.93~−6.42）| `script/_skew_最终核验.md` S1/S2/S3 |
 | RX 输入同步探针 | `SYNTHESIS/top/sta/post/common/report_timing_skew_isprx.tcl` L3-8 |
 | I2C IO 探针（当前空）| `SYNTHESIS/top/sta/post/common/report_timing_skew_io.tcl` L12-17 |
 
@@ -407,7 +410,7 @@ margin 落在窗内 = 数据↔时钟相对到达满足面板采样要求；出�
 ##### 0.5 当前 skew 数据（事实，1015 live csv）
 
 `SYNTHESIS/top/sta/post/pt/summary/latest/report_sd_busskew.csv`（10 corner × 10 组）：
-- **DPLC CLKB margin_b_min 全 10 角出窗（左界 −0.9）**：
+- **DPLC CLKB margin_b_min 全 10 角出窗（左界 −0.9）**（旧读数，已被 10-28 审计撤回，见章首更正）：
   - `sd_l_dplc_margin_b_min`：−3.418 / −3.742 / −3.511 / −1.229 / −1.467 / −1.321 / −2.106 / −1.799 / −2.051 / −1.883（wc_cworst…tt_typical）。
   - `sd_r_dplc_margin_b_min`：−3.289 / −3.520 / −3.356 / −1.167 / −1.353 / −1.240 / −1.847 / −1.710 / −1.911 / −1.776。
   - 合 l+r 范围：**−3.74 ~ −1.17**（最差 wc_cbest −3.742）。
@@ -415,7 +418,7 @@ margin 落在窗内 = 数据↔时钟相对到达满足面板采样要求；出�
 - `report_phy_busskew.csv`：`report_timing_rx0_00_min.rpt` lt_typical_m40 = **−0.001051**（真实亚皮秒 min 路径违例）；`report_timing_rx0_00_max.rpt` 与四份 `sd_*_clk_a/b` rpt 均正常出数（如 wc_cworst `sd_l_1p_clk_a` 8.299 ns）。
 
 > **口径核验（事实）**：`get_sd_busskew.pl:131/133` `margin_b_min = data_b_min − clk_b_max`。复算：`sd_l_dplc_b_min`(wc_cworst)=4.098762 − `sd_l_dplc_clk_b_max`(wc_cworst)=7.516915 = **−3.418153**（与 csv 精确吻合）。负 margin = **最早数据到达早于最晚钟沿**（源同步失衡）。
-> **代际对比（事实）**：`script/_skew_最终核验.md` S3（1008v4 包，10-09 终审）DPLC CLKB margin_b_min 出窗 **−1.93~−6.42**（最差 wc_cbest −6.42）。1015 live 为 **−3.74~−1.17**，较 1008v4 改善约 2.7 ns，**但仍在窗外** —— DPLC CLKB 仍是活跃签核项。
+> **代际对比（旧读数，已被 10-28 审计撤回）**：`script/_skew_最终核验.md` S3（1008v4 包，10-09 终审）DPLC CLKB margin_b_min 出窗 −1.93~−6.42（最差 wc_cbest −6.42）。1015 live 旧读数 −3.74~−1.17；该“仍在窗外”判读系探针污染，1028 真值全角在窗。
 
 ##### 0.6 约束 check 位置（事实）
 
@@ -455,7 +458,7 @@ margin 落在窗内 = 数据↔时钟相对到达满足面板采样要求；出�
 | **约束 C6** | 约束 | `set_max_delay [expr $DPLC_CLKP*2]`（DPLC multicycle）→ `ip_cons:369,384,526-529` → 随 `DPLC_CLKP` 缩放；核对 `DPLC_CLKP` 指向正确周期（C2）。 |
 | **约束 C7** | 约束 | 历史脉络核对：`pending_constraints_SD_output_20260917.tcl`（前 20260916.tcl，项目 modify-log 目录）是 `set_max_delay 14` 的引入处 → 确认已并入 `ip_cons:227-230`，历史文件**保留不动**（只读参考）。 |
 | **CTS T1** | CTS | **重跑 CTS**（`compile_ultra`，10 corner）→ 换频率必重（1.2-1：绝对 skew 不变、占周期比翻倍）。5G 相对 4K180 周期 −14.8% → skew 占比 +17%。 |
-| **CTS T2** | CTS | **DPLC CLKB 树重平衡/去长绕线**（PR/ECO）→ 把 `DPLC_CLK`→CLKB 的 `clk_b_max`（当前 ~9.5-12ns）压向 data 包络 → 直接处置 DPLC CLKB 出窗（S3 修复选项 1）。 |
+| **CTS T2** | CTS | **DPLC CLKB 树重平衡/去长绕线**（PR/ECO）→ 把 `DPLC_CLK`→CLKB 的 `clk_b_max` 压向 data 包络 → 直接处置 DPLC CLKB 出窗（S3 修复选项 1）。**该建议基于被污染读数，已撤回**。 |
 | **CTS T3** | CTS | 保证 5G 下 `DCLK_DATA`/`DPLC_CLK`/`SD_CLK` 脉宽 ≥ 重定后的 `min_pulse_width`（C4/C5）→ CTS 上 size 约束。 |
 | **报告 R1** | 报告 | **phy skew 全 corner**：`SYNTHESIS/top/sta/post/common/report_timing_skew_io.tcl`（isprx+io）→ `report_phy_busskew.csv`（10 corner×10 组）。 |
 | **报告 R2** | 报告 | **sd skew 全 corner**：`report_timing_skew_sd.tcl` → `report_sd_busskew.csv`（10 corner×16 行）。重点盯 `sd_{l,r}_dplc_margin_b_min`。 |
@@ -491,7 +494,7 @@ margin 落在窗内 = 数据↔时钟相对到达满足面板采样要求；出�
 - **负值是合法测量结果（允许存在）**：skew / margin / slack 本质都是代数差（`data−clk`、`required−actual`），正负都是物理/数学事实，**负号本身不是错误**。
 - **但"允许" ≠ "允许忽略"**——必须按态分流处置：
   - **态 a（slack<0）= 时序违例** → 进 fix 流程（hold/setup 违例，不可带病放行）。
-  - **态 b（margin 出窗）= 出窗** → 出窗即需处置（S3 已升级签核项）；**先核规格**（DB 是否在 CLKB 下一拍采样、是否应按真实倍率补 multicycle/改窗，`_skew_最终核验.md` S3 选项 2），再决定 ECO。
+- **态 b（margin 出窗）= 出窗**（以下为一般方法论；DPLC CLKB 该实例已撤回，见章首）
   - **态 c（−99x）= 解析失败信号** → 不是测量值，**出现即报警**；处置对象是探针/约束（空 rpt），不是 RTL，也不是"放行"。
 - **判定链（可操作）**：
   1. 先看是不是 **−99x 哨兵**（是 → 态 c，报警查探针/约束，非测量值）；
@@ -514,7 +517,7 @@ margin 落在窗内 = 数据↔时钟相对到达满足面板采样要求；出�
 | check 源 `R_REG05_F_reg_7_` | `.../rpt/skew/report_timing_sd_l_dplc_clk_b.rpt`（多 `Startpoint` 行） |
 | 2M23 参考（check=14） | `report_timing_skew_sd.tcl:40-43` |
 | margin 公式 / 窗 | `get_sd_busskew.pl:120-133`；`merge_sd_busskew.pl:61-77` |
-| 当前 skew 数据（DPLC CLKB 出窗 −3.74~−1.17） | `report_sd_busskew.csv` L54-56（1015 live） |
+| 当前 skew 数据（10-15 旧读数：DPLC CLKB 出窗 −3.74~−1.17，已撤回） | `report_sd_busskew.csv` L54-56（1015 live） |
 | rx0_00_min 亚皮秒违例 −0.001051 | `report_phy_busskew.csv` L3（1015 live） |
 | DPLC CLKB 终审 −1.93~−6.42 / 三态 / 哨兵 | `script/_skew_最终核验.md` S1-S3（1008v4，10-09） |
 | 哨兵 −993 事故与修复 | `report_timing_skew_sd.tcl:13-24` |
@@ -860,7 +863,7 @@ D6. 2M23 专属参考文档整篇保留
   - **8 格 14.000000 闭环**：report_sd_busskew.csv（1015 live）sd_{l,r}_{1p,dplc}_{a,b}_max 全 10 角 = 14.000000 ✓。
   - 判读窗 1p[−3.5:+3.5] / dplc[−0.9:+4.1]：merge_sd_busskew.pl L61-77 + spec 注记 L269-270 ✓。
   - margin 复算：sd_l_dplc_b_min(wc_cworst)=4.098762 − sd_l_dplc_clk_b_max(wc_cworst)=7.516915 = **−3.418153** = csv 值 ✓。
-  - DPLC CLKB margin_b_min 全 10 角出窗：**live −1.17~−3.74**（1015）vs **1008v4 −1.93~−6.42**（S3 终审）✓。
+- DPLC CLKB margin_b_min 全 10 角出窗：live −1.17~−3.74（1015）vs 1008v4 −1.93~−6.42（S3 终审）✓（旧读数，已撤回）。
   - 哨兵 −993.56（09-16 事故，151 字节空 rpt）与修复（tcl L13-24）✓；当前 csv 无 −99x ✓。
   - 全部 tcl/pl 引用通过：skew_sd.tcl L13-24/33-51/40-43/59/65-76/89-91/157-169；get_sd_busskew.pl L33-34/37-51/117-133；get_phy_busskew.pl L28-31；report_timing_sd_io_skew.tcl L12-17 ✓。
   - gv L8257 = R_REG05_F_reg_7_ ✓；dplc CLKB rpt 左右各 24 个 startpoint（共 48）均为 R_REG05_F_reg_7_ ✓。
@@ -933,7 +936,7 @@ D6. 2M23 专属参考文档整篇保留
 - 四份交付物（t1/t2/t3/t4）**核心结论与数据全部准确**：2M23 残留分类与修正清单、set_max_delay 14 的 slack 关系与签核四查、1p/dplc 5G/3G 推演与负 skew 三态，均经逐条事实核对（源文件 + live csv/rpt 数据 + RTL）复现无误（除 F11/F12 两处数值计算，本次补修）。
 - 全部 12 项发现均为**低危**（10 项行号引用漂移/旧行号 + 2 项数值计算 F11/F12），无一项触及功能、数据或结论；已全部当场修正并逐条记入 CHANGES.md「全量审计修正」条目（含 before/after）。
 - **边界合规**：t2 修改面与 CHANGES.md 条目完全一致；script/_syn_*、pack_*、.kimi/、HDL/ 零触碰；3 个 gen_1v11_*.py md5 与基线一致；py_compile 4 脚本全过。
-- **遗留待办（非审计问题，需人定）**：① set_max_delay 14 最终确认（STATUS: NOT YET CONFIRMED OK，2M23 同族先例 + 8 格 14.000000 闭环支持其合理性）；② DPLC CLKB margin_b_min 出窗（live −1.17~−3.74）签核处置（规格确认/CLKB 树 ECO）；③ 5G/3G 新规格下判读窗与 set_max_delay 是否重定（t4 1.4 推演汇总第 3 项）。
+- **遗留待办（非审计问题，需人定）**：① set_max_delay 14 最终确认（STATUS: NOT YET CONFIRMED OK，2M23 同族先例 + 8 格 14.000000 闭环支持其合理性）；② DPLC CLKB margin_b_min 出窗（live −1.17~−3.74）签核处置（规格确认/CLKB 树 ECO）——**该出窗结论已撤回，不再作为待办**；③ 5G/3G 新规格下判读窗与 set_max_delay 是否重定（t4 1.4 推演汇总第 3 项）。
 
 ##### 机械化校验证据
 
@@ -960,4 +963,4 @@ D6. 2M23 专属参考文档整篇保留
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-17 19:21 -->
+<!-- ymzhu 2026-12-24 15:52 -->

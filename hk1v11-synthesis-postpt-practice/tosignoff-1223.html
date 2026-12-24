@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>TOSIGNOFF 1223 运行现状 · HK1V11 综合/签核流程实践</title>
-  <meta name="description" content="TOSIGNOFF 1223（PACK_TAR_1223V3）运行现状一页汇总：Area 327916 与 PowerPro 25 case 优化收益、PTPX 对照、PBA/GBA 双口径时序、功能验证快照、签核红线与待办。">
+  <meta name="description" content="TOSIGNOFF 1223（PACK_TAR_1223V3）运行现状一页汇总：Area 327916 与 PowerPro 25 case 优化收益、PTPX 对照、1223 PT 时序图集（Setup/Hold/DRV/Bus Skew）、PBA/GBA 双口径时序、功能验证快照、签核红线与待办。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
@@ -81,7 +81,7 @@
     <div class="ts-hero-inner">
       <div class="kicker">HK1V11 · TOSIGNOFF 1223 · RUN SNAPSHOT</div>
       <h1>HK1V11 · TOSIGNOFF 1223 运行现状</h1>
-      <p class="lead">一页汇总 2026-12-23 回传包的实测现状：面积与功耗收益、PBA / GBA 双口径时序、功能验证快照，以及签核红线与待办。</p>
+      <p class="lead">一页汇总 2026-12-23 回传包的实测现状：面积与功耗收益、由 1223 PT 五份 summary CSV 直读的时序图集、PBA / GBA 双口径文字读数、功能验证快照，以及签核红线与待办。</p>
       <div class="meta">
         <span>DATE <b>2026-12-23</b></span>
         <span>PACKAGE <b>PACK_TAR_1223V3</b></span>
@@ -104,7 +104,7 @@
     <div class="content">
       <article class="article loading" id="article"></article>
       <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-23</div>
+      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-24</div>
     </div>
   </div>
   <script type="text/template" id="md">
@@ -155,33 +155,71 @@ PTPX 1222 结果 25 例齐全（纯 PTPX，未与 PowerPro merge；`ptpx/report_
 
 PTPX 25 例实测全表见 [ch07 §3](./ch07-memory-power.html#3-PTPX-实测1223-TOSIGNOFF25-例)；逐例 PP/PTPX 对照见 [ch08 §4.8.2](./ch08-powerpro.html#48-TOSIGNOFF1223门级-PowerPro-与优化收益)。
 
-## 2. 时序：PBA / GBA 双口径
+## 2. 时序图集（1223 PT · 10 corner）
+
+### 2.1 Setup（PBA 逐路径）
+
+![Setup 时序违例（PBA，10 corner）](./images/anim/61_timing_setup_hk11.svg?v=20261224a)
+
+> **图 2 · Setup 违例（PBA，10 corner）**：`report_setup.csv` 逐组违例条数 / 最大负 slack（ns）；汇总 **400 条**全落 WC 三角，WNS **−0.389980 ns**（RX_CLK @wc_cworst_125）。签核计数以汇总行为准（分组行加总 407）；`tt_typical_25` 取逐角真值 +0.530530 ns。源：1223 PT，2026-12-23 11:30。
+
+### 2.2 Hold（零违例，薄余量）
+
+![Hold 余量（PBA，10 corner）](./images/anim/62_timing_hold_hk11.svg?v=20261224a)
+
+> **图 3 · Hold 余量（PBA，10 corner）**：`report_hold.csv` 有读数的 15 组 × 10 角余量（ns），"—" = 无读数。10 / 10 角零违例，最薄 **+0.000563 ns**（OSC_CLK @lt_typical_m40）；全表第二小 **+0.000806 ns**（RX_CLK @lt_typical_m40），次为 +0.001016 / +0.001068 ns；琥珀标 < 2 ps 共 6 格。**零违例不等于 hold 已签核**。
+
+### 2.3 DRV（capacitance / transition）
+
+![DRV 违例：capacitance / transition（PBA，10 corner）](./images/anim/63_timing_trans_hk11.svg?v=20261224a)
+
+> **图 4 · DRV 违例（PBA，10 corner）**：`report_trans.csv` 各格 = 违例条数 / 最大违例 slack（ns）。capacitance **10 条**（最差 **−0.627260 ns** @tt_cworst_25），transition **12 条**（最差 **−2.397429 ns** @wc_cworst_125），DRV 合计 **22 条**；clock_period、pulse_width 均为 0。源：1223 `report_trans.csv`。
+
+### 2.4 PHY bus skew（组内 slack）
+
+![PHY bus skew 各组 slack（PBA，10 corner）](./images/anim/64_timing_physkew_hk11.svg?v=20261224a)
+
+> **图 5 · PHY bus skew（PBA，10 corner）**：`report_phy_busskew.csv` 10 组 × 10 角共 100 个 slack 原值（ns）；每组最小加粗、全表最小琥珀标。全局最小 **0.023697 ns**（rx0_00_min @wc_cworst_125），最大 **12.559242 ns**（sd_l_dplc_clk_b @lt_cworst_m40）；本图不做规格窗判定。源：1223 PBA。
+
+### 2.5 SD bus skew margin（逐行规格窗）
+
+![SD bus skew margin 规格窗判定（PBA，10 corner）](./images/anim/65_timing_sdskew_margin_hk11.svg?v=20261224a)
+
+> **图 6 · SD bus skew margin（PBA，10 corner）**：`report_sd_busskew.csv` 16 个 `_margin_` 行 × 10 角共 160 个读数（ns）；规格窗逐行取自 CSV 标签（1P 族 [−3.5,+3.5]、DPLC 族 [−0.9,+4.1]）。**160 / 160 在窗内、出窗 0**；最近边界 **+0.003294 ns**（sd_r_dplc_margin_b_max @wc_cworst_125），最负 margin **−1.980576 ns**（sd_r_1p_margin_b_min @wc_cbest_125）仍在窗内。源：1223 PBA。
+
+### 2.6 附：时钟偏移容限（派生读数，非签核项）
+
+![时钟偏移容限（由 PHY CSV 派生，10 corner）](./images/anim/66_timing_shift_window_hk11.svg?v=20261224a)
+
+> **图 7 · 时钟偏移容限（由 PHY CSV 派生，10 corner）**：左移容限 = `rx0_00_max` + 0.30 + 0.40，右移 = `rx0_00_min` + 0.30 + 0.15（ns）。最紧左移 **1.121610 ns**（lt_typical_m40）、右移 **0.473697 ns**（wc_cworst_125）；公式沿用旧版派生口径，**只作参考、非签核项**。源：1223 `report_phy_busskew.csv`。
+
+## 3. 时序：PBA / GBA 双口径
 
 > **口径**：**PBA** = 逐路径报告（`report_timing_prj.tcl -pba_mode path`）及其汇总 `summary/latest/*.csv`（已落盘）；**GBA** = PT 原生 `report_global_timing` / `*.sum.rpt`（读数只在原包、未入库）。两套算法与统计对象不同，**条数与 slack 都不可互换、不可互相抵消**。报告日期 2026-12-23 11:29～11:30，包内无 RUN_ID，不猜。
 
-### 2.1 PBA 逐路径（10 corner）
+### 3.1 PBA 逐路径（10 corner）
 
-- **setup 400 条**全部落在 WC 三个慢角（wc_cworst 108 / wc_cbest 156 / wc_typical 136），其余 7 角 0 违例；角内 WNS：wc_cworst、wc_typical 在 RX_CLK，wc_cbest 在 gating（全局最差 −0.389980 ns，RX_CLK @wc_cworst_125）。`report_setup.csv` 分组行与 `setup.rpt` 汇总行有个位数口径差，**签核计数以汇总行 400 为准、分组行不作加总**；`tt_typical_25` setup 列写 0 是脚本初值哨兵，以逐角 csv 真值为准。
-- **hold**：10 / 10 角 PBA **0 违例**，但只是逐路径口径的违例计数为 0，余量极薄——最薄三颗 lt_typical_m40 +0.000563 ns、lt_cbest_m40 +0.001016 ns、lt_cworst_m40 +0.001068 ns，仅约 0.6～1.1 ps。**零违例不等于 hold 已签核**。
+- **setup 400 条**全部落在 WC 三个慢角（wc_cworst 108 / wc_cbest 156 / wc_typical 136），其余 7 角 0 违例；角内 WNS：wc_cworst、wc_typical 在 RX_CLK，wc_cbest 在 gating（全局最差 −0.389980 ns，RX_CLK @wc_cworst_125）。`report_setup.csv` 分组行逐角加总 **407**、`setup.rpt` 汇总行 **400**，相差 7 条（+2 / +3 / +2）；**签核计数以汇总行 400 为准、分组行不作加总**。`tt_typical_25` setup 列写 0 是脚本初值哨兵，逐角 csv 真值为 +0.530530 ns（RX_CLK）。
+- **hold**：10 / 10 角 PBA **0 违例**，但只是逐路径口径的违例计数为 0，余量极薄——三个最薄角（各角最小值）为 lt_typical_m40 +0.000563 ns、lt_cbest_m40 +0.001016 ns、lt_cworst_m40 +0.001068 ns，仅约 0.6～1.1 ps；全表第二小读数是 +0.000806 ns（RX_CLK @lt_typical_m40）。**零违例不等于 hold 已签核**。
 - **DRV**：capacitance 违例 10 条（10 角各 1）、transition 违例 12 条；clock_period、pulse_width 均为 0。
 - 逐角十格明细见 [ch09 最新实测 · 2026-12-23 TOSIGNOFF PT run（1223）](./ch09-to-signoff.html#最新实测--2026-12-23-TOSIGNOFF-PT-run1223)。
 
-### 2.2 GBA 原生（10 corner）
+### 3.2 GBA 原生（10 corner）
 
 - **GBA setup 518 条**全在 WC 三角，全局最差 −0.465738 ns @wc_cbest_125；其余 7 角 0 条。
 - **GBA hold 6 条**：lt_cbest_m40 2 条、lt_typical_m40 4 条；其余角 0 条。本节 DRV 只引 PBA summary，GBA 侧不另列。逐角 GBA 表见 ch09 最新实测。
 
-### 2.3 与上一轮（20261218_0）对比
+### 3.3 与上一轮（20261218_0）对比
 
 - **setup 375 → 400（+25）**，增量全在 WC 三角；全局最差 WNS 由 −0.467697 收窄至 −0.389980 ns（负得更少），但条数仍增——**条数与 WNS 是两个读数，不能互相替代**。
 - **hold 72 → 0（−72）**，PBA 口径下 10 角全清零；由负转正但最小余量仅 **+0.000563 ns**（约 0.563 ps），仍是最薄角。**DRV** 由 cap 0 / trans 25 变为 cap 10 / trans 12。
 - 上一轮数字按旧 CSV（`summary/history/latest-before-20261223/*.csv`）重核；GBA 只有本轮读数，未做跨轮对比。逐角对比见 ch09。
 
-## 3. 功能 / 验证快照
+## 4. 功能 / 验证快照
 
 功能验证侧：据 DV_TCON_C 1223V2 记录，新增 case 含 VBK_EN_SEL1 ×3、cosim ×2 等，明细见 DV 仓库，本页不展开。
 
-## 4. 签核状态与待办
+## 5. 签核状态与待办
 
 > **红线声明（口径）**：全包无正式 TO 放行/waiver 文件，页面只陈述实测与违例现状，不构成签核放行结论；口径（PBA vs GBA、优化前 vs 最终）由负责人定。
 
@@ -192,7 +230,7 @@ PTPX 25 例实测全表见 [ch07 §3](./ch07-memory-power.html#3-PTPX-实测1223
 1. **waive / 口径决策**：是否 waive、采用 PBA 还是 GBA 作为签核口径、功耗采用优化前还是最终口径，均由负责人定。
 2. **1223 原始报告归档**：原包 native GBA 的 `report_global_timing.rpt` / `*.sum.rpt` 目前只在原包、未入库；1223 原始报告需归档，归档后方可逐文件复核。
 
-## 5. 深链
+## 6. 深链
 
 - **ch08 §4.8**：门级 PowerPro 25 case 优化全表 + PTPX 逐例对照 → [ch08 §4.8 TOSIGNOFF（1223）门级 PowerPro 与优化收益](./ch08-powerpro.html#48-TOSIGNOFF1223门级-PowerPro-与优化收益)
 - **ch09 最新小节**：PBA 10 角实测、DRV、上一轮对比、GBA 原生表 → [ch09 最新实测 · 2026-12-23 TOSIGNOFF PT run（1223）](./ch09-to-signoff.html#最新实测--2026-12-23-TOSIGNOFF-PT-run1223)
@@ -206,4 +244,4 @@ PTPX 25 例实测全表见 [ch07 §3](./ch07-memory-power.html#3-PTPX-实测1223
   <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-23 16:41 -->
+<!-- ymzhu 2026-12-24 16:26 -->

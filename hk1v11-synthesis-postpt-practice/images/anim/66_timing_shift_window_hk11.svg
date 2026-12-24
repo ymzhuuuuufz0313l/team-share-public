@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1340" viewBox="0 0 1600 1340" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif">
+<style><![CDATA[
+.head{animation:riseIn .5s cubic-bezier(.22,.7,.3,1) both}
+.row{animation:riseIn .46s cubic-bezier(.22,.7,.3,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.crit{animation:critPulse 2.2s ease-in-out infinite}
+@keyframes critPulse{0%,100%{opacity:1;filter:drop-shadow(0 0 0 rgba(185,28,28,0))}50%{opacity:.72;filter:drop-shadow(0 0 10px rgba(185,28,28,.72))}}
+.thin{animation:thinBreathe 2.4s ease-in-out infinite}
+@keyframes thinBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+.scan{animation:scanMove 7.6s linear infinite}
+@keyframes scanMove{from{transform:translateX(0)}to{transform:translateX(var(--scanW,1400px))}}
+.march{animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-24}}
+.barGrow{transform-box:fill-box;transform-origin:bottom;animation:barGrow 1s cubic-bezier(.22,.7,.3,1) both}
+@keyframes barGrow{from{transform:scaleY(.04);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.crit,.thin{opacity:1!important;filter:none!important}}
+]]></style>
+<defs><linearGradient id="scanGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f0a137" stop-opacity="0"/><stop offset=".5" stop-color="#f0a137" stop-opacity=".20"/><stop offset="1" stop-color="#f0a137" stop-opacity="0"/></linearGradient><marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0e7490"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1340" fill="#f4f1ea"/>
+<rect x="16" y="16" width="1568" height="1308" rx="8" fill="#fffdf7" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="48" y="40" width="6" height="86" rx="3" fill="#b45309"/>
+<text x="68" y="58" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#b45309" font-weight="600" letter-spacing="1.2">HK1V11 · TOSIGNOFF 1223 · TIMING PLATE 06 / 06 · PBA · 10 CORNER</text>
+<text x="68" y="108" font-size="34" fill="#1c2534" font-weight="700">⑥ 时钟偏移容限 — 采样沿可左移 / 右移多少</text>
+<text x="68" y="139" font-size="18.5" fill="#5b6675">派生读数：report_phy_busskew.csv 的 rx0_00_max / rx0_00_min 两行 + 预算还原公式 · 单位 ns</text>
+<text x="1552" y="58" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="end">PACK_TAR_1223V3 · PT POST 2026-12-23 11:30</text>
+<text x="1552" y="82" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="end">UNIT ns · DATA = CURRENT CSV</text>
+<text x="1552" y="106" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" text-anchor="end">BLUEPRINT TIMING ATLAS · rev 20261224a</text>
+<line x1="48" y1="160" x2="1552" y2="160" stroke="#ddd6c8" stroke-width="1.5"/>
+<line x1="48" y1="160" x2="1552" y2="160" stroke="#b45309" stroke-width="2" stroke-dasharray="10 14" class="march" opacity="0.85"/>
+<g class="row" style="animation-delay:0.05s">
+<rect x="48.0" y="178" width="490.6666666666667" height="112" rx="6" fill="#eef3ff" stroke="#ddd6c8" stroke-width="1.2"/>
+<rect x="48.0" y="190" width="4" height="88" rx="2" fill="#1d4ed8"/>
+<text x="68" y="208" font-size="15.5" fill="#5b6675">左移容限（setup 侧）</text>
+<text x="68" y="249" font-size="34" fill="#1d4ed8" font-weight="700">+1.121610 ns</text>
+<text x="68" y="276" font-size="14.5" fill="#5b6675">最紧 lt_typical_m40 · rx0_00_max + 0.30 + 0.40</text>
+</g>
+<g class="row" style="animation-delay:0.11s">
+<rect x="554.6666666666667" y="178" width="490.6666666666667" height="112" rx="6" fill="#f1f9fa" stroke="#ddd6c8" stroke-width="1.2"/>
+<rect x="554.6666666666667" y="190" width="4" height="88" rx="2" fill="#0e7490"/>
+<text x="574.7" y="208" font-size="15.5" fill="#5b6675">右移容限（hold 侧）</text>
+<text x="574.7" y="249" font-size="34" fill="#0e7490" font-weight="700">+0.473697 ns</text>
+<text x="574.7" y="276" font-size="14.5" fill="#5b6675">最紧 wc_cworst_125 · rx0_00_min + 0.30 + 0.15</text>
+</g>
+<g class="row" style="animation-delay:0.17s">
+<rect x="1061.3333333333335" y="178" width="490.6666666666667" height="112" rx="6" fill="#fffdf7" stroke="#ddd6c8" stroke-width="1.2"/>
+<rect x="1061.3333333333335" y="190" width="4" height="88" rx="2" fill="#1c2534"/>
+<text x="1081.3" y="208" font-size="15.5" fill="#5b6675">逐角范围（10 corner）</text>
+<text x="1081.3" y="249" font-size="27" fill="#1c2534" font-weight="700">1.121610 ~ 2.814712 ns</text>
+<text x="1081.3" y="276" font-size="14.5" fill="#5b6675">左移范围如上；右移 0.473697 ~ 0.590829 ns</text>
+</g>
+<g class="row" style="animation-delay:.10s">
+<rect x="48" y="310" width="1504" height="432" rx="6" fill="#faf7ef" stroke="#ddd6c8" stroke-width="1.3"/>
+<text x="72" y="346" font-size="20" fill="#1c2534" font-weight="700">① 容限窗全景 · 名义采样沿可在 [−1.121610, +0.473697] ns 内左右偏移</text>
+<rect x="695.8333333333334" y="468" width="218.33333333333337" height="48" rx="3" fill="#0e7490"/>
+<text x="805" y="499" font-size="18" fill="#fffdf7" font-weight="700" text-anchor="middle">数据有效窗</text>
+<line x1="315.2303" y1="382" x2="315.2303" y2="658" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="7 5" class="crit"/>
+<line x1="1011.8476900000001" y1="382" x2="1011.8476900000001" y2="658" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="7 5" class="crit"/>
+<line x1="805.0" y1="548" x2="315.2" y2="548" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrBlue)"/>
+<line x1="805.0" y1="580" x2="1011.8" y2="580" stroke="#0e7490" stroke-width="3" marker-end="url(#arrTeal)"/>
+<text x="560.5" y="406" font-size="23" fill="#1d4ed8" font-weight="700" text-anchor="middle">← 左移容限 1.121610 ns</text>
+<text x="560.5" y="432" font-size="16.5" fill="#5b6675" text-anchor="middle">= rx0_00_max + 0.30 + 0.40 · lt_typical_m40 先碰界</text>
+<text x="1053.8" y="578" font-size="23" fill="#0e7490" font-weight="700">右移容限 0.473697 ns →</text>
+<text x="1053.8" y="604" font-size="16.5" fill="#5b6675">= rx0_00_min + 0.30 + 0.15 · wc_cworst_125 先碰界</text>
+<line x1="150.0" y1="646" x2="1460.0" y2="646" stroke="#1c2534" stroke-width="2.2"/>
+<line x1="150.0" y1="646" x2="1460.0" y2="646" stroke="#b45309" stroke-width="2.2" stroke-dasharray="10 14" class="march" opacity=".9"/>
+<line x1="150.0" y1="646" x2="150.0" y2="654" stroke="#5b6675" stroke-width="1.2"/>
+<text x="150" y="676" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="middle">-1.5</text>
+<line x1="368.3" y1="646" x2="368.3" y2="654" stroke="#5b6675" stroke-width="1.2"/>
+<text x="368.3" y="676" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="middle">-1.0</text>
+<line x1="586.7" y1="646" x2="586.7" y2="654" stroke="#5b6675" stroke-width="1.2"/>
+<text x="586.7" y="676" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="middle">-0.5</text>
+<line x1="805.0" y1="646" x2="805.0" y2="654" stroke="#5b6675" stroke-width="1.2"/>
+<text x="805" y="676" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="middle">0.0</text>
+<line x1="1023.3" y1="646" x2="1023.3" y2="654" stroke="#5b6675" stroke-width="1.2"/>
+<text x="1023.3" y="676" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="middle">+0.5</text>
+<line x1="1241.7" y1="646" x2="1241.7" y2="654" stroke="#5b6675" stroke-width="1.2"/>
+<text x="1241.7" y="676" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="middle">+1.0</text>
+<line x1="1460.0" y1="646" x2="1460.0" y2="654" stroke="#5b6675" stroke-width="1.2"/>
+<text x="1460" y="676" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="middle">+1.5</text>
+<text x="150" y="706" font-size="15" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675">ns</text>
+<text x="315.2" y="706" font-size="17" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#b91c1c" font-weight="700" text-anchor="middle">−1.121610 ns · 左界</text>
+<text x="1011.8" y="706" font-size="17" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#b91c1c" font-weight="700" text-anchor="middle">+0.473697 ns · 右界</text>
+</g>
+<g class="row" style="animation-delay:.22s">
+<rect x="48" y="762" width="1504" height="348" rx="6" fill="#faf7ef" stroke="#ddd6c8" stroke-width="1.3"/>
+<text x="72" y="798" font-size="20" fill="#1c2534" font-weight="700">② 逐角容限 · 蓝 = 左移（setup 侧） / 青 = 右移（hold 侧）</text>
+<text x="1528" y="797" font-size="15.5" fill="#5b6675" text-anchor="end">全角最紧：左 1.121610（lt_typical） / 右 0.473697（wc_cworst）</text>
+<line x1="120" y1="1066.0" x2="1530" y2="1066.0" stroke="#c9bfa8" stroke-width="1.8"/>
+<text x="112" y="1071" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="end">0.0</text>
+<line x1="120" y1="1030.3" x2="1530" y2="1030.3" stroke="#ddd6c8" stroke-width="1.0"/>
+<text x="112" y="1035.3" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="end">0.5</text>
+<line x1="120" y1="994.7" x2="1530" y2="994.7" stroke="#ddd6c8" stroke-width="1.0"/>
+<text x="112" y="999.7" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="end">1.0</text>
+<line x1="120" y1="959.0" x2="1530" y2="959.0" stroke="#ddd6c8" stroke-width="1.0"/>
+<text x="112" y="964" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="end">1.5</text>
+<line x1="120" y1="923.3" x2="1530" y2="923.3" stroke="#ddd6c8" stroke-width="1.0"/>
+<text x="112" y="928.3" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="end">2.0</text>
+<line x1="120" y1="887.7" x2="1530" y2="887.7" stroke="#ddd6c8" stroke-width="1.0"/>
+<text x="112" y="892.7" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="end">2.5</text>
+<line x1="120" y1="852.0" x2="1530" y2="852.0" stroke="#ddd6c8" stroke-width="1.0"/>
+<text x="112" y="857" font-size="14.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#5b6675" text-anchor="end">3.0</text>
+<rect x="181.0" y="983.8" width="34" height="82.2" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.25s"/>
+<text x="198" y="977.8" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">1.151676</text>
+<rect x="223.0" y="1032.0" width="34" height="34.0" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.25s"/>
+<text x="257" y="1026" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.476177</text>
+<text x="219" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">lt_cbest</text>
+<rect x="319.0" y="985.6" width="34" height="80.4" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.29s"/>
+<text x="336" y="979.6" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">1.127247</text>
+<rect x="361.0" y="1032.0" width="34" height="34.0" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.29s"/>
+<text x="395" y="1026" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.476685</text>
+<text x="357" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">lt_cworst</text>
+<rect x="457.0" y="986.0" width="34" height="80.0" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.33s"/>
+<text x="474" y="980" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">1.121610</text>
+<rect x="499.0" y="1031.9" width="34" height="34.1" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.33s"/>
+<text x="533" y="1025.9" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.477355</text>
+<text x="495" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">lt_typical</text>
+<rect x="595.0" y="961.9" width="34" height="104.1" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.37s"/>
+<text x="612" y="955.9" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">1.459753</text>
+<rect x="637.0" y="1028.7" width="34" height="37.3" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.37s"/>
+<text x="671" y="1022.7" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.523204</text>
+<text x="633" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">ml_cbest</text>
+<rect x="733.0" y="949.3" width="34" height="116.7" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.41s"/>
+<text x="750" y="943.3" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">1.635949</text>
+<rect x="775.0" y="1023.9" width="34" height="42.1" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.41s"/>
+<text x="809" y="1017.9" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.590829</text>
+<text x="771" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">tt_cbest</text>
+<rect x="871.0" y="949.2" width="34" height="116.8" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.45s"/>
+<text x="888" y="943.2" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">1.636805</text>
+<rect x="913.0" y="1023.9" width="34" height="42.1" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.45s"/>
+<text x="947" y="1017.9" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.589864</text>
+<text x="909" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">tt_cworst</text>
+<rect x="1009.0" y="950.7" width="34" height="115.3" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.49s"/>
+<text x="1026" y="944.7" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">1.616037</text>
+<rect x="1051.0" y="1024.0" width="34" height="42.0" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.49s"/>
+<text x="1085" y="1018" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.588728</text>
+<text x="1047" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">tt_typical</text>
+<rect x="1147.0" y="865.6" width="34" height="200.4" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.53s"/>
+<text x="1164" y="859.6" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">2.809520</text>
+<rect x="1189.0" y="1029.1" width="34" height="36.9" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.53s"/>
+<text x="1223" y="1023.1" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.516897</text>
+<text x="1185" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">wc_cbest</text>
+<rect x="1285.0" y="866.2" width="34" height="199.8" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.57s"/>
+<text x="1302" y="860.2" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">2.800985</text>
+<rect x="1327.0" y="1032.2" width="34" height="33.8" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.57s"/>
+<text x="1361" y="1026.2" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.473697</text>
+<text x="1323" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">wc_cworst</text>
+<rect x="1423.0" y="865.2" width="34" height="200.8" rx="1.5" fill="#1d4ed8" opacity="0.92" class="barGrow" style="animation-delay:0.61s"/>
+<text x="1440" y="859.2" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="700" text-anchor="middle">2.814712</text>
+<rect x="1465.0" y="1028.9" width="34" height="37.1" rx="1.5" fill="#0e7490" opacity="0.92" class="barGrow" style="animation-delay:0.61s"/>
+<text x="1499" y="1022.9" font-size="13.2" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#0e7490" font-weight="700" text-anchor="middle">0.519591</text>
+<text x="1461" y="1091" font-size="15.5" font-family="'IBM Plex Mono', Consolas, 'Courier New', monospace" fill="#1c2534" text-anchor="middle">wc_typical</text>
+</g>
+<text x="48" y="1156" font-size="14.6" fill="#5b6675">公式：左移容限 = rx0_00_max + 0.30（max input delay）+ 0.40（setup uncertainty）；右移容限 = rx0_00_min + 0.30 + 0.15（hold uncertainty）。</text>
+<text x="48" y="1180" font-size="14.6" fill="#5b6675">图中线位：左界 = −左移容限，右界 = +右移容限；数据有效窗仅示意名义采样沿两侧范围，不是实测窗口。</text>
+<text x="48" y="1204" font-size="14.6" fill="#5b6675">口径：rx0_00_max / rx0_00_min 取 report_phy_busskew.csv 的 report_timing_rx0_00_max.rpt / _min.rpt 两行作为 port→FF setup / hold 最差 slack。</text>
+<text x="48" y="1228" font-size="14.6" fill="#5b6675">性质：本图是旧版 ch09 §6.3 派生口径的 1223 复算，非 PT 直接读数、不改写原 CSV；预算还原公式沿用旧代（1104V0）口径，现行 ch09 已删该节。</text>
+<text x="48" y="1252" font-size="14.6" fill="#5b6675">风险提示：派生读数只作参考，不作签核读数，是否采用由负责人确认。</text>
+<text x="48" y="1276" font-size="14.6" fill="#5b6675">源：SYNTHESIS/top/sta/post/pt/summary/latest/report_phy_busskew.csv · 2026-12-23 11:30 · 派生值全部由当前 CSV 直算；角名简写 lt_/ml_ = −40 °C、tt_ = 25 °C、wc_ = 125 °C。</text>
+<rect x="48" y="762" width="132" height="348" fill="url(#scanGrad)" class="scan" style="--scanW:1372px;animation-duration:9s"/>
+</svg>

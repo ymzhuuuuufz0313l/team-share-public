@@ -2,7 +2,12 @@
 # -*- coding: utf-8 -*-
 """make_anim_delay_skew_14vs12.py — v4（Motion Kit v4，整体重写；旧版 tick 呼吸/行呼吸不沿用）
 
-delay_skew_14vs12（1440×950，三面板 STA skew 讲解图，静态版=images/ 同名 svg）规格：
+【2026-12-24 口径更正 v4.2】静态源 images/svg/delay_skew_14vs12.svg 已由 images/tools/gen_delay_skew_14vs12.py 重出为
+机制示意版（删除已撤回 10-15 污染读数；正常树按 ch18/ch19 更正口径 arrival ≤8.2、12/14 全 MET，
+slack 下界 +3.8/+5.8；退化 13.0/严重坏 15.0 标假设；页眉/页脚去掉 LIVE 10-15 GEN）。
+本脚本同步更新文本锚点：margin = t_data / 落在 check 以下 / 口径：机制示意；几何与动效族不变。
+
+delay_skew_14vs12（1440×950，三面板 STA skew 讲解图，静态版=images/svg/ 同名 svg）规格：
 - 入场（总长 ≤2.5s，先容器→再内容→最后箭头）：
   · 页眉：kicker .head(0)、主标题 .head(0.05)、图例行簇 .row(0.15)
   · 面板① .row(0.2)：面板矩形随容器；注解框/坐标轴 .fade(0.25~0.6)；
@@ -49,7 +54,7 @@ import re
 import os
 
 BASE = Path(r"E:\project\team-share-public\hk1v11-synthesis-postpt-practice")
-SRC = BASE / "images" / "delay_skew_14vs12.svg"
+SRC = BASE / "images" / "svg" / "delay_skew_14vs12.svg"
 OUT = BASE / "images" / "anim" / "delay_skew_14vs12.svg"
 
 # FX_CSS — 源样式里被引用的动画名，其 @keyframes 在源文件里从未定义（v4 重写时留下的
@@ -227,7 +232,7 @@ def build():
     datalab = find(lambda s: "数据总线 → DB1 arrival" in s, p1, p1c)
     drd = find(lambda s: 'class="dRed"' in s, p1, p1c)
     ared1 = find(lambda s: 'class="aRed"' in s, p1, p1c)
-    margt = find(lambda s: "margin = 4.098762" in s, p1, p1c)
+    margt = find(lambda s: "margin = t_data" in s, p1, p1c)
     m12a = find(lambda s: 'class="march"' in s and 'x1="840"' in s, p1, p1c)
     m12lab = m12a + 1
     assert ">12<" in lines[m12lab]
@@ -265,7 +270,7 @@ def build():
     ax3a = find(lambda s: 'x1="770" y1="590" x2="1350" y2="590"' in s, p3, p3c)
     ax3z = find(lambda s: 'x="1362" y="594"' in s, p3, p3c)
     grna = find(lambda s: 'x="828" y="520"' in s, p3, p3c)
-    grnz = find(lambda s: "1p ~2.0–6.5" in s, p3, p3c)
+    grnz = find(lambda s: "落在 check 以下" in s, p3, p3c)
     reda = find(lambda s: 'x="1176" y="520"' in s, p3, p3c)
     redz = find(lambda s: "（漏失区）" in s, p3, p3c)
     thr3_a = find(lambda s: 'class="march"' in s and 'x1="1118"' in s, p3, p3c)
@@ -281,7 +286,7 @@ def build():
     badge_z = find(lambda s: "14 vs 12 不是" in s, p3, p3c)
     status = find(lambda s: "STATUS: NOT YET CONFIRMED" in s, p3, p3c)
 
-    footer = find(lambda s: "全部数值：live 10-15" in s)
+    footer = find(lambda s: "口径：机制示意" in s)
     plate_a = find(lambda s: 'x="1080" y="878"' in s)
     plate_z = find(lambda s: "DELAY BUDGET 14 vs 12" in s)
 
@@ -435,7 +440,7 @@ def build():
         text += eol
     # 输出尾签名：去掉继承自静态源的旧签名，盖本生成器时间戳（幂等）
     text = re.sub(r"<!-- ymzhu \d{4}-\d{2}-\d{2} \d{2}:\d{2} -->\s*$", "", text)
-    text = text.rstrip(eol) + eol + "<!-- ymzhu 2026-11-02 19:15 -->" + eol
+    text = text.rstrip(eol) + eol + "<!-- ymzhu 2026-12-24 15:40 -->" + eol
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(text, encoding="utf-8", newline="")
 
@@ -516,4 +521,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ymzhu 2026-11-17 14:24
+# ymzhu 2026-12-24 15:40

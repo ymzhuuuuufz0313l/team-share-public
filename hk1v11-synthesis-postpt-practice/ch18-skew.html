@@ -25,7 +25,7 @@
   <div class="container with-toc">
     <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
     <div class="content">
-      <div class="section-title">聚合 · 10-15 代签核结论（100 格 slack 矩阵）</div>
+      <div class="section-title">历史快照 · 10-15 代 skew 判读（DPLC 出窗结论已于 10-28 撤回）</div>
       <div class="chapter-grid" style="margin-bottom: 12px;">
         <div class="chapter-card card-span card-hero card-center">
           <div class="num">set_max_delay 14 · 10 组 × 10 corner = 100 格（其中 8 SD 组闭环 14.0 · live 10-15 09:29）</div>
@@ -44,19 +44,21 @@
         </div>
         <div class="chapter-card card-center card-mini">
           <div class="num">DPLC 判读窗</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--warn);">出窗 ❌</div>
-          <div class="desc">margin_b_min 全 10 角 −1.17~−3.74，出左界 −0.9（真违例）</div>
+          <div class="title" style="font-family: var(--font-mono); color: var(--muted);">已撤回</div>
+          <div class="desc">10-15 读数后被证实为探针污染；1028 真值全角在窗（最差 r −0.816993）</div>
         </div>
       </div>
       <article class="article loading" id="article"></article>
       <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-10-20</div>
+      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-24</div>
     </div>
   </div>
   <script type="text/template" id="md">
 # 十八、Clock Skew 从原理到实战 · 小白自学教程
 
-> 个人学习资料 · 面向刚接触 skew 的读者。全部例子来自 HK1V11 1008 包真实文件；豁免/配对方法论见 <a href="./ch11-violation-atlas.html">ch11 §12</a>。
+> ⚠️ **2026-10-28 更正**：本章 §4.4/§4.6 与首页卡曾把 10-15 代 `sd_{l,r}_dplc_margin_b_min` 全角出窗判为「真违例」；该读数基于被污染的时钟报告（探针少写一层），**结论已撤回**。1028 真值全角在窗（最差 wc_cworst r −0.816993）；完整证据链见 <a href="./ch21-skew-probe-audit.html">ch21 定案</a>。本章相关数字仅作 10-15 代历史读数保留。
+>
+> 个人学习资料 · 面向刚接触 skew 的读者。
 
 ---
 
@@ -319,7 +321,7 @@ set_sense u_LOGIC_CENTER/LC_CLK_RST_GEN/CLKGEN/u_gate_MUX_WCK1_ASEL/CLKMUX2X2/S 
 | 模式 | 判读窗 | 本 run 实况 |
 |---|---|---|
 | normal (1p) | **±3.5** | 全部 10 角落窗，最差 `sd_l_1p_margin_b_min = −2.02`（wc_cworst）→ **SD 源同步接口签核过** |
-| dplc | **−0.9 ~ +4.1** | 哨兵修复后 10-15 代 live 复测：margin_b_min 全 10 角 −1.17~−3.74 出左界（真违例，签核待决，见 §4.6） |
+| dplc | **−0.9 ~ +4.1** | 10-15 代读数后被证实为探针污染假出窗（已撤回，见章首）；1028 真值全角在窗（最差 r −0.816993） |
 
 注意 csv 行头旧印 `[−2.5:+2.5]/[−1:4]` 是脚本内旧值，以 spec 为准（`get_sd_busskew.pl` 里窗值待同步）。
 
@@ -339,13 +341,15 @@ set_sense u_LOGIC_CENTER/LC_CLK_RST_GEN/CLKGEN/u_gate_MUX_WCK1_ASEL/CLKMUX2X2/S 
 
 **② phy 的值是 slack，sd 的 margin 才是真相对 skew**：phy csv 的 "busskew" = check − 时钟 arrival（延迟预算余量）；sd csv 的 margin = 数据 arrival − 时钟 arrival（真相对 skew，判读窗见 §4.4）。两者共用同一棵时钟树（§1.5 inter-clock 的报表形态）。
 
-**③ DPLC CLKB 出窗 = 真违例（签核待决）**：10-15 live `sd_{l,r}_dplc_margin_b_min` 全 10 角 **−1.17~−3.74**，全部出左界 −0.9——非哨兵（rpt 非空、值真实），是数据/钟到达差的真实超窗。1p 各 margin 行仍全落窗（最差 −2.02）。
+**③ DPLC CLKB 出窗 = 真违例（已撤回，见章首 2026-10-28 更正）**：10-15 live 的 `sd_{l,r}_dplc_margin_b_min` −1.17~−3.74 来自被污染的时钟报告（dplc clk_b 探针少写 `CLKMUX2X2/` 层 → UITE-416 → 数据路径冒充时钟到达），并非真实超窗；1028 逐路径真值全角在窗，最差 wc_cworst r −0.816993（余 0.083）。1p 各 margin 行仍全落窗（最差 −2.02）。
 
 **④ 14 vs 12：差的是触发点，不是对错**：当前实测 arrival 包络 2.0~8.2 ns（10 角 min..max），12 与 14 全 MET、每格数值差常数 2；差别 = 报警提前量——退化树（arrival 12~14 ns）12 提前 2 ns 抓住、14 会漏。check 必须夹在"正常包络"与"面板采样失效点"之间：设小误报、设远漏失。14 = 2M23 同族已验证值（HV2M23 ip_cons L657-660 同款 4 端口）+ pad 绝对预算（非周期数：5G≈3.67 周期 / 3G≈2.20 周期）。
 
-![DELAY vs SKEW — set_max_delay (14/12) 与 skew 数值的关系](./images/anim/delay_skew_14vs12.svg?v=20261117)
+![DELAY vs SKEW — set_max_delay (14/12) 机制示意（1028 审计更正版）](./images/anim/delay_skew_14vs12.svg?v=20261224a)
 
-四份完整报告（14 判读 / 5G3G 推演 / 2M23 残留审计 / 全量审计裁决）与图解生成脚本见 <a href="./ch19-skew-audit.html">ch19 10-15 代 skew 全量审计与 5G3G 推演</a>。
+*图注：14/12 触发点机制示意（1028 审计更正版）：Panel A 仅讲 arrival/slack/margin 定义，已删撤回的 10-15 污染读数；正常树 arrival ≤8.2 ns 时 12/14 全 MET，差异在报警提前量。*
+
+四份完整报告（14 判读 / 5G3G 推演 / 2M23 残留审计 / 全量审计裁决）见 <a href="./ch19-skew-audit.html">ch19 10-15 代 skew 全量审计与 5G3G 推演</a>。
 
 ---
 
@@ -370,7 +374,7 @@ set_sense u_LOGIC_CENTER/LC_CLK_RST_GEN/CLKGEN/u_gate_MUX_WCK1_ASEL/CLKMUX2X2/S 
 
 ## 6. 交叉引用
 
-- 10-15 代 live 数据与四份全量审计报告（14=slack 闭环 / DPLC 出窗 / 5G3G 推演 / 2M23 残留审计）：<a href="./ch19-skew-audit.html">ch19 10-15 代 skew 全量审计与 5G3G 推演</a>
+- 10-15 代 live 数据与四份全量审计报告（14=slack 闭环 / DPLC 出窗结论已撤回 / 5G3G 推演 / 2M23 残留审计）：<a href="./ch19-skew-audit.html">ch19 10-15 代 skew 全量审计与 5G3G 推演</a>
 - 豁免列表配对方法论（为什么 6.40ns 包络要配 async 对）：<a href="./ch11-violation-atlas.html">ch11 §12 时钟豁免体系的列表配对方法论</a>
 - 约束入门（kv_clock/kv_genclock 与 multicycle 语义）：<a href="./ch12-constraint-tutorial.html">ch12 时序约束入门教学</a>
 - 999 事件原始分析档：`script/_syn_1008_skew_说明.md`（HK1V11 仓库，commit 6a5e7ec8 附带）
@@ -380,4 +384,4 @@ set_sense u_LOGIC_CENTER/LC_CLK_RST_GEN/CLKGEN/u_gate_MUX_WCK1_ASEL/CLKMUX2X2/S 
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-17 19:21 -->
+<!-- ymzhu 2026-12-24 15:52 -->

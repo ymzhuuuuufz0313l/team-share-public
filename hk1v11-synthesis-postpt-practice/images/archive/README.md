@@ -189,3 +189,77 @@
 | 20261223 | `power_compare_1v11_1v22_h1line_1223r1.png` | `5e3c7ee90d4324e3b2cc8fb5d6ad059a` | 71175 B | 图② 标签口径修正前版本（PNG，原管线 2005×577，S=4） |
 
 <!-- ymzhu 2026-12-23 15:43 -->
+
+### 2026-12-24 ch08 功耗图刷新：长短路图 1223 换代 + 1117/1118 双环退引归档
+
+本轮修改 ch08-powerpro.html：§4.7.2 长短路图两对重出为 1223（TOSIGNOFF）Initial Design；§4.5.1/§4.6.1 旧 1117 代 1V11-vs-1V22 双环退引（1223 报告不含 1V22 分层），由 1223 单报告环替代；旧件按旧版内容日归档如下。
+
+| 日期 | 文件 | md5 | 大小 | 说明 |
+|---|---|---|---|---|
+| 20261118 | `power_module_compare_long_short_1118r1.svg` | `dadf828a87ee0a9a471f74898ca2201c` | 10197 B | §4.7.2 长短编码模块对比条形图旧静态版（长码 1118 / 短码参照 1117，top 35.22/26.23/24.15 mW），被 1223 TOSIGNOFF Initial Design 版替换 |
+| 20261118 | `power_module_compare_long_short_1118r1_anim.svg` | `8e5b0a02ff4db6d63c5ba62bc0aa1a18` | 13618 B | 同上旧动画版（gen_long_short_charts.py kit 注入，1118/1117 数据） |
+| 20261118 | `power_module_compare_long_short_1118r1.png` | `c14f8f32aac71bdd4f80290c74ce671a` | 45676 B | 同上旧 PNG（1300×780，1118/1117 数据），被 1223 版替换 |
+| 20261118 | `power_composition_donut_long_short_1118r1.svg` | `681426f0592e4c7753269410d588f726` | 2827 B | §4.7.2 长编码@4G 组成环旧静态版（Initial，LONG 18704.72 / SHORT 1232.62 / 其他 15281.55，中心 35218.89 µW，1118 包），被 1223 版替换 |
+| 20261118 | `power_composition_donut_long_short_1118r1_anim.svg` | `c4fb15d1d64b747210746b586197974f` | 5442 B | 同上旧动画版（LONG/SHORT/其他三片，中心 35218.89 µW） |
+| 20261118 | `power_composition_donut_long_short_1118r1.png` | `462176955ccbbba1a6d3636c8bea927b` | 34590 B | 同上旧 PNG（1300×780），被 1223 版替换 |
+| 20261118 | `power_composition_donut_1v11_1v22_1118r2.svg` | `9b3c30407ce7508c8714d2bab88c3fcf` | 17009 B | 双环对比图 @4.46G 旧静态版（1V11=1117 代 / 1V22=1015V1 代，Initial，9 片残差闭合，中心 27044.19 vs 18970 µW）；1223 报告无 1V22 分层，不能再作同代双环，退引并由 1223 单报告环替代 |
+| 20261118 | `power_composition_donut_1v11_1v22_1118r2_anim.svg` | `221926f51560b923635b2141830d3b1f` | 23380 B | 同上旧动画版（双环 9 片，1117/1015V1 数据） |
+| 20261117 | `power_composition_donut_1v11_1v22_3g_1117r2.svg` | `6b8e1524eef65ad25f8a6fa909c86e1e` | 16105 B | 双环对比图 @3G 旧静态版（1V11=1117 代 / 1V22=1117 代，Initial，全分类闭合）；1223 报告无 1V22 分层，退引并由 1223 单报告环替代 |
+| 20261117 | `power_composition_donut_1v11_1v22_3g_1117r2_anim.svg` | `107a46f58f47770354fe56eb8ff66c91` | 22288 B | 同上旧动画版（双环 @3G，1117 数据） |
+
+> 同 md5 去重说明：旧 `images/png/power_composition_donut_1v11_1v22.png` 与已归档 `20261118/power_composition_donut_1v11_1v22_canon2.png` 字节相同（实为 canon2 改前 7 片旧 PNG，与 1118r2 静态 SVG 非同一版），按 archive_snapshot 同 md5 规则复用既有归档；旧 `images/png/power_composition_donut_1v11_1v22_3g.png` 与已归档 `20261130/preview/power_composition_donut_1v11_1v22_3g.png` 字节相同，同理复用。
+
+<!-- ymzhu 2026-12-24 15:20 -->
+
+### 2026-12-24 图片资产线收口：delay_skew 更正换代 / DC 表 PNG 同版重出 / 1118V1·1207·1202 旧代与孤儿移档
+
+日期列为旧版内容日（delay_skew 取站点旧静态/动画内容日 20261117，其旧 PNG mtime 10-26；DC 旧 PNG 取 mtime 20261026；1118V1=20261118；1207=20261207；1202=20261202；孤儿按清理日 20261224/orphan）。本轮只增档案、不改既有件；当前目录退引/替换件已移出，实体全部保留在 archive。
+
+| 日期 | 文件 | md5 | 大小 | 说明 |
+|---|---|---|---|---|
+| 20261117 | `delay_skew_14vs12_1117live1015.svg` | `6afd89c0e6893b187476b9bf7c2ff161` | 18857 B | delay_skew_14vs12 旧静态版（标题 LIVE 10-15 GEN / 含已撤回污染读数 7.516915、−3.418153；页脚 2026-10-20 版式，站点 mtime 11-17；被 2026-12-24 机制示意更正版替换） |
+| 20261117 | `delay_skew_14vs12_1117live1015_anim.svg` | `90b7adc5bbc53ece153d249d22d75a8e` | 26797 B | 同上旧动画版（make_anim_delay_skew_14vs12.py v4.1 旧源派生；md5 90b7adc5…） |
+| 20261117 | `delay_skew_14vs12_1117live1015.png` | `1e6b82af3af75dc067c3dc180023c57e` | 162208 B | 同上旧 PNG（1440×950，旧代污染读数 + LIVE 10-15 GEN；被 2026-12-24 DPR2 更正版 PNG 替换） |
+| 20261026 | `dc_area_evolution_table_1026v0.png` | `652197b253ea4336fddc743eeaa20bd5` | 333894 B | dc_area_evolution_table 旧 PNG（2743×1009，mtime 2026-10-26 18:15；旧渲染：底色 (253,252,246)、与当前静态 SVG 不同版；被 2026-12-24 Edge DPR2 从当前 svg 重出的 5486×2018 PNG 替换） |
+| 20261026 | `dc_gen_summary_table_1026v0.png` | `b38a8e4004c6a99de3bc42d32c6cc266` | 224076 B | dc_gen_summary_table 旧 PNG（3928×489，mtime 2026-10-26 18:15；旧渲染底色 (253,252,246)，与当前静态 SVG 不同版；被 2026-12-24 Edge DPR2 重出的 7856×978 PNG 替换） |
+| 20261118 | `51_signoff_setup_hk11_1118v1.svg` | `7a68e5cc199340dadc0bfb5fdd8989a3` | 55112 B | report_setup.csv（HK1V11 1118V1）站点静态版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261118 | `51_signoff_setup_hk11_1118v1_anim.svg` | `b9d7c972915e6185aaf75b9849d43d6b` | 55514 B | report_setup.csv（HK1V11 1118V1）站点动画版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261118 | `52_signoff_hold_hk11_1118v1.svg` | `48ca5847647f5023972406cd400b28b8` | 51205 B | report_hold.csv（HK1V11 1118V1）站点静态版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261118 | `52_signoff_hold_hk11_1118v1_anim.svg` | `dcd4f09bf73c94307ee425319b65951e` | 51607 B | report_hold.csv（HK1V11 1118V1）站点动画版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261118 | `53_signoff_trans_hk11_1118v1.svg` | `669ccbeff58e0b13e5fc8ee0c9703ced` | 8114 B | report_trans.csv（HK1V11 1118V1）站点静态版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261118 | `53_signoff_trans_hk11_1118v1_anim.svg` | `dece5ec1585242a1bff1582d1312e69b` | 9110 B | report_trans.csv（HK1V11 1118V1）站点动画版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261118 | `54_signoff_physkew_hk11_1118v1.svg` | `c6585207ba1293a7b4d19835dcb223cc` | 19269 B | report_phy_busskew.csv（HK1V11 1118V1）站点静态版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261118 | `54_signoff_physkew_hk11_1118v1_anim.svg` | `115bffd161a7a8e54cec3550e218e4af` | 20265 B | report_phy_busskew.csv（HK1V11 1118V1）站点动画版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261118 | `55_signoff_sdskew_margin_hk11_1118v1.svg` | `7cee46ec5696eaadac86dcef15429c2b` | 28987 B | report_sd_busskew.csv（HK1V11 1118V1）站点静态版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261118 | `55_signoff_sdskew_margin_hk11_1118v1_anim.svg` | `04bf2b07196b418ae0023bf4b136cc2e` | 29983 B | report_sd_busskew.csv（HK1V11 1118V1）站点动画版（1118V1，零页面引用旧代闲置；2026-12-24 内容日归档移出当前目录。timing-sop 新生成器只产 timing_* 不动用此名） |
+| 20261207 | `power_compare_1207_1207v0.svg` | `24789759c6d87fe2ae639a1a556e8970` | 14973 B | power_compare_1207 旧代闲置静态版（标题 HK1V11 1207 代、Area 311772；全站 HTML 零引用；mtime 2026-12-07 20:39；移出当前 svg/） |
+| 20261207 | `power_compare_1207_1207v0.png` | `7f110a9ef40e81f72cffe11dfdd372eb` | 200919 B | power_compare_1207 旧代闲置 PNG（3671×753，同上；移出当前 png/） |
+| 20261202 | `ptpx_compare_1202_normal_1202v0.svg` | `7bf8e9911d7a946d57be536521d43485` | 10357 B | ptpx_compare_1202_normal 旧代闲置静态版（6 行 NORMAL，Area 297037，mtime 2026-12-02；全站 HTML 零引用；移出当前 svg/） |
+| 20261202 | `ptpx_compare_1202_normal_1202v0.png` | `f6a1a233c3552a20db94c08d8b80a2a0` | 132141 B | ptpx_compare_1202_normal 旧代闲置 PNG（6 行 NORMAL，同上；移出当前 png/） |
+| 20261202 | `ptpx_compare_1202_3g_pattern_1202v0.svg` | `3354cba5654d344516263afea82fe12d` | 7691 B | ptpx_compare_1202_3g_pattern 旧代闲置静态版（4 行短编码 3G 图案，Area 297037，mtime 2026-12-02；全站 HTML 零引用；移出当前 svg/） |
+| 20261202 | `ptpx_compare_1202_3g_pattern_1202v0.png` | `e1d8842240e978e0f958bdbc61481719` | 88798 B | ptpx_compare_1202_3g_pattern 旧代闲置 PNG（4 行短编码 3G 图案，同上；移出当前 png/） |
+| 20261202 | `ptpx_compare_1202_3g_420b_pattern_1202v0.svg` | `1a2c083cab79eaad310c38698a856826` | 7693 B | ptpx_compare_1202_3g_420b_pattern 旧代闲置静态版（4 行长编码 3G 图案，Area 297037，mtime 2026-12-02；全站 HTML 零引用；移出当前 svg/） |
+| 20261202 | `ptpx_compare_1202_3g_420b_pattern_1202v0.png` | `989fd88de147a8b4a954afaabf0d1685` | 90211 B | ptpx_compare_1202_3g_420b_pattern 旧代闲置 PNG（4 行长编码 3G 图案，同上；移出当前 png/） |
+| 20261224 | `power_breakdown_ls1127.png` | `fa1e90ce4835c70f09d66af8fc38234b` | 125220 B | 旧孤儿 PNG（仅 PNG 无 SVG/ANIM，3415×665，mtime 2026-12-01 11:19；全站 HTML 零引用，非当前 1223 在用图；按清理日归档至 orphan/，保留不删） |
+
+**同 md5 去重（未重复复制实体，仅从当前目录移除副本）**：`51~55_signoff_*_hk11.png` 5 件分别等于既有 `20261118/5x_signoff_*_hk11_1118v1.png`；`56_signoff_shift_window_hk11.{svg,anim.svg,png}` 3 件分别等于既有 `20261118/56_signoff_shift_window_hk11_1118v1r2{,_anim,_}.{svg,svg,png}`。均逐件 md5 核对一致（png 4d4e1aeb…/b90db526…/6f8ddd44…/c5bc25d6…/cfc9dac8…；56 三件 9bab3f41…/971dfcac…/4c1986ae…），已登记的归档件原样保留。
+
+**核对记录**：51~56 共 18 件当前主名位副本已移出 `images/{svg,anim,png}/`（10 件新归档 + 8 件同 md5 复用既有归档）；`timing-sop` 新生成器 `images/tools/gen_timing_1223.py` / `render_timing_1223_png.py` 只产 `61~66_timing_*_hk11`，grep 不含 51~56 名称。`power_compare_1207` 2 件、`ptpx_compare_1202_*` 6 件迁前已确认全站 HTML 零引用；新 1223 未接线候选 `power_compare_3way_{3g,4g,45g}` 未动。
+
+**未归档（保留当前目录，证据见报告）**：`power_compare_1127.png`、`power_compare_1v11_1v22_h1line.png` 经 lead 转达 1223 终审 R6 实测与当前 PNG 生成器内存渲染逐字节一致（1127 为 10.69 且标题新口径），mtime 早于 SVG 仅两条管线独立落盘，非滞后；不动 PNG/SVG/生成器。
+
+
+## 2026-12-24 ch08 旧代/混代内容退引归档（独立审查 F1/F3）
+
+背景：1223 TOSIGNOFF 报告只含 HK1V11、无 1V22 任何 case。为消除同节旧代 hero/表/结论与 1223 图并置的口径矛盾，ch08 将无法同代重出的两张混代模块条形图（1V11=1223 Initial，1V22=1117）退引；原 §4.5–§4.7 旧全文另存归档文本。当前页仅保留 1223 单侧长短码图、已单列的跨代 H1LINE 参考图、跨项目高亮表与 §4.8 的 1223 数据/单报告环。
+
+| 日期 | 文件 | md5 | 大小 | 说明 |
+|---|---|---|---|---|
+| 20261224 | `power_module_compare_1v11_1v22_mixed1223_1117v22.svg` | `eb78756ca60a1dc747648f5ca05be31a` | 9820 B | power_module_compare_1v11_1v22 @4.46G 混代条形图旧在用版（1V11=1223 Initial，1V22=1117；静态 SVG）；2026-12-24 审查 F1 退引归档，当前页不再引用 |
+| 20261224 | `power_module_compare_1v11_1v22_mixed1223_1117v22_anim.svg` | `1167defdc8cf61c489fc97f453a130ca` | 14131 B | power_module_compare_1v11_1v22 @4.46G 混代条形图旧在用版（1V11=1223 Initial，1V22=1117；动画 SVG）；2026-12-24 审查 F1 退引归档，当前页不再引用 |
+| 20261224 | `power_module_compare_1v11_1v22_mixed1223_1117v22.png` | `d6876803506e59c6dc93384cd0f0964c` | 218745 B | power_module_compare_1v11_1v22 @4.46G 混代条形图旧在用版（1V11=1223 Initial，1V22=1117；PNG）；2026-12-24 审查 F1 退引归档，当前页不再引用 |
+| 20261224 | `power_module_compare_1v11_1v22_3g_mixed1223_1117v22.svg` | `0e213b968f9ba8c447ebbdc3f5885cb7` | 9626 B | power_module_compare_1v11_1v22_3g @3G 混代条形图旧在用版（1V11=1223 Initial，1V22=1117；静态 SVG）；2026-12-24 审查 F1 退引归档，当前页不再引用 |
+| 20261224 | `power_module_compare_1v11_1v22_3g_mixed1223_1117v22_anim.svg` | `be12903b58ebae4db7d56b43ee6f7d7e` | 13937 B | power_module_compare_1v11_1v22_3g @3G 混代条形图旧在用版（1V11=1223 Initial，1V22=1117；动画 SVG）；2026-12-24 审查 F1 退引归档，当前页不再引用 |
+| 20261224 | `power_module_compare_1v11_1v22_3g_mixed1223_1117v22.png` | `48e5d63d970abf2ce5bd4afae0a614ac` | 214553 B | power_module_compare_1v11_1v22_3g @3G 混代条形图旧在用版（1V11=1223 Initial，1V22=1117；PNG）；2026-12-24 审查 F1 退引归档，当前页不再引用 |
+| 20261224 | `retired_ch08_sections_1117.md` | `55162542616b319c168870ac2b2faba3` | 35925 B | ch08 原 §4.5–§4.7 旧代（1117/1118）全文归档：旧 hero/表/结论；审查 F1/F3 后从当前页退引，非当前结论 |
+<!-- ymzhu 2026-12-24 16:26 -->

@@ -399,7 +399,7 @@
       <div class="meta">
         <span>AUTHOR <b>ymzhuuuu</b></span>
         <span>PROJECT <b>HK1V11</b></span>
-        <span>SPAN <b>0916~1019</b></span>
+        <span>SPAN <b>0916~1223</b></span>
       </div>
       <div class="hero-hint">
         <span>⭐</span>
@@ -407,8 +407,8 @@
       </div>
       <div class="reg">
         CURRENT
-        <span class="ver">1013</span>
-        REV 2026-10-21
+        <span class="ver">1223</span>
+        REV 2026-12-24
       </div>
     </div>
   </header>
@@ -418,21 +418,18 @@
       <!-- LATEST 卡维护规则：时间线每条只写一句话（标题+一句话结论+详情页链接）；完整证据链/commit/判据写入页面底部「状态跟踪总账」对应 details 块（新增主题加块，勿回填时间线） -->
       <div class="badge">
         <span class="tag">LATEST</span>
-        <span class="num">1028</span>
+        <span class="num">1223</span>
       </div>
       <div class="body">
-        <div class="t">1008~1029 · 约束三笔 V3 实证 · skew 探针污染更正（DPLC 假出窗撤回）· set_sense 闭环 · 全站收敛</div>
+        <div class="t">1223 TOSIGNOFF · PT 1223 实测与功耗收益收官 · 1028 skew 探针更正</div>
         <ul>
-          <li><b>1029V0 post-PT 新基线</b>——P1 修复后首个 run：skew b 组 20/20 在窗，全套 signoff 表图上线 ch09 §6（<a href="./ch09-to-signoff.html">表图</a> / <a href="./ch06-postpt.html">ch06 基线卡</a>）</li>
-          <li><b>1028 skew 探针审计更正</b>——DPLC CLKB「真违例 −6.42」撤回：dplc clk_b 探针少写一层层次 → UITE-416 → 数据路径冒充时钟，真值全角在窗（<a href="./ch21-skew-probe-audit.html">ch21 定案全文</a> · ch19 更正段）</li>
-          <li><b>1008 约束三笔 V3 run 实证</b>——WCLK1_A_I2C async 489→0、setup 119→87、hold 7563→242（<a href="./ch14-violation-disposition.html">ch14 §5.3</a>）</li>
-          <li><b>skew 链路修复</b>——探针换名失配修复（−900 哨兵定案）+ 规格窗收紧 ±3.5 / −0.9~+4.1（<a href="./ch18-skew.html">ch18</a>）</li>
-          <li><b>set_sense 关键命令闭环</b>——S 腿钟传播物理层修法 pt_shell 实测生效（<a href="./ch18-skew.html">ch18 §4.2</a>）</li>
-          <li><b>BKDU bkdu_sync 决策</b>——不打拍不实施（非本人模块），方案移交 owner、27 条留账（<a href="./ch14-violation-disposition.html">ch14 §5.4</a>）</li>
-          <li><b>全站收敛 S1-S5</b>——单一出处化完成，452→11 总账唯一出处在 <a href="./ch16-dc1004-review.html">ch16</a></li>
+          <li><b>1223 TOSIGNOFF PT run</b>——10 corner：PBA setup 400 条（全在 WC 三角，worst −0.389980）/ hold 0 条（最薄 +0.000563 ns）/ DRV cap 10 + trans 12；GBA 并存 setup 518 / hold 6；无正式放行（<a href="./ch09-to-signoff.html">ch09 最新实测</a> · <a href="./tosignoff-1223.html">TOSIGNOFF 1223 一页汇总</a>）</li>
+          <li><b>1223 代功耗</b>——PowerPro / PTPX Run 代 1223；TOSIGNOFF 长短编码 × 测试图案 24 档与 1V11 vs 1V22 对比图已更新（<a href="./ch07-memory-power.html">ch07</a> · <a href="./ch08-powerpro.html">ch08</a>）</li>
+          <li><b>违例现状</b>——1223 逐路径违例归属与红线见 <a href="./ch14-violation-disposition.html">ch14 §6</a>；PBA hold=0 不等于全口径清零（GBA hold 6）</li>
+          <li><b>1028 skew 探针审计更正</b>——DPLC CLKB「真违例 −6.42」撤回：探针少写一层 → UITE-416 → 数据路径冒充时钟，真值全角在窗（<a href="./ch21-skew-probe-audit.html">ch21 定案全文</a> · ch18/ch19 更正）</li>
         </ul>
       </div>
-      <a class="more" href="./ch14-violation-disposition.html">违例分组处置 →</a>
+      <a class="more" href="./tosignoff-1223.html">TOSIGNOFF 1223 运行现状 →</a>
     </div>
 
     <div class="stats">
@@ -603,6 +600,12 @@
     </style>
     <div class="st-details">
     <details open>
+      <summary>✅ <span class="st-date">1223</span> — TOSIGNOFF 1223：PT 实测、功耗收益与签核红线</summary>
+      <div class="st-body"><b>1223 TOSIGNOFF</b>：PACK_TAR_1223V3（服务器 2026-12-23，10 corner，包内无 RUN_ID，不猜）。PBA 逐路径 setup 400 条全在 WC 三角（worst −0.389980 RX_CLK @wc_cworst_125）、hold 0 条（最小正余量 +0.000563 ns @lt_typical_m40）、DRV cap 10 + trans 12；GBA 原生 setup 518 / hold 6。上一轮 20261218_0 的 PBA 375/72 仅作对比基线，非当前值。全包无正式 TO 放行 / waiver，不构成放行结论。详见 <a href="./ch09-to-signoff.html">ch09 最新实测</a> · <a href="./ch14-violation-disposition.html">ch14 §6</a> · <a href="./tosignoff-1223.html">TOSIGNOFF 1223</a>。</div>
+    </details>
+
+
+    <details open>
       <summary>⚠️ <span class="st-date">1028</span> — skew 探针审计更正：DPLC CLKB 假出窗（探针污染），10-09 核验 −6.42 撤回</summary>
       <div class="st-body"><b>skew 探针污染定案</b>：`report_timing_skew_sd.tcl:157` dplc clk_b 探针少写 <code>CLKMUX2X2/</code> 层 → UITE-416 → catch-all，56 条 WCLK1 数据路径冒充时钟到达；1028 真值 margin_b 全角在窗（l −0.744 / r −0.817，r 余 0.083）；1008 真值 l −1.762/r −0.978 确真出窗、1028 已修复；margin_a「出窗」= 窗口标签口径（a 侧适用性无规格依据）；rx0_00 max/min = 两类路径最差 slack 非 skew；io 行缺失 = SDA_OE 无 output delay。审计文档 HK1V11 仓库 <code>docs/HK1V11_skew_probe_audit_20261028.md</code>，四面板动画图已入 ch19。</div>
     </details>
@@ -664,4 +667,4 @@
   <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-23 14:43 -->
+<!-- ymzhu 2026-12-24 15:12 -->
