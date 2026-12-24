@@ -13,6 +13,7 @@
 | `gen_clkperiod_image.py` | `image/26_clk_period.png` | 从真实 `clk_period.tcl`（HV2M23 本机路径）取行 → 复用 `_gen_be_review_images.py` 渲染器出代码片段图；与本目录 `_gen_be_review_images.py` 同目录 import |
 | `gen_postpt_tables_anim.py` | `image/anim/30_postpt_{setup,hold,trans}_{2p,1p}.svg` + `image/anim/31_postpt_{setup,hold,trans}_1p.svg` | postPT 四指标表（2P/1P）动画 SVG 确定性生成器：直读 `server-reports/postpt_summary/POST_PT_{2P,1P}/report_*.csv`；内置六项校验（XML/无 script/keyframes/转录逐值/行数/幂等）；用法 `--metric setup|hold|trans --mode 2P|1P` |
 | `gen_postpt_skew_tables_anim.py` | `image/anim/30_postpt_{trans,physkew}_{2p,1p}.svg`、`image/anim/31_postpt_physkew_1p.svg`、`image/anim/33_postpt_sdskew_margin_2p.svg`、`image/anim/34_postpt_sdskew_margin_1p.svg` | postPT trans/physkew/sdskew-margin 六张表动画 SVG 生成器（同上六项校验）；用法 `--all` 或 `--metric trans|physkew|sdskew --mode 2P|1P` |
+| `gen_hv2m23_uncertainty.py` | `image/hv2m23_uncertainty_{tree,slack,flow}.svg`、`image/anim/` 同名动效版和 TO SIGNOFF §4 逐时钟表 | 输入为 `image/tools/data/hv2m23_clock_audit.json`，含 2026-08-19 快照的 21 个对象、路径读数及统计。在指南目录运行 `python image/tools/gen_hv2m23_uncertainty.py --page to-signoff.html`，再运行 `python ../scripts/generate_search_index.py --page to-signoff.html`，同时刷新离线和在线搜索。敏感度试算仅用于解释余量。 |
 | `gen_buf_type_anim.py` | `image/anim/38_buf_type.svg` | IO 首/末级 buffer type 统计双栏表动画 SVG 生成器：直读 `server-reports/{input,output}_port_{first,last}_buf_type.tsv`；幂等 |
 | `make_flow_anim.py` | `image/anim/script-flow-overview.svg`（动画版） | 从静态主名 `image/script-flow-overview.svg` 确定性重建动画版（flowdot 装饰 + 虚线 dash march）；幂等，md5 可复验 |
 | `gen_power_compare_descramble.py` | `image/power_compare_descramble_1106.png` | descramble/noscramble 2lane 1.6G 单独对比图（1106，teal 6 列同款模板）；**数值从 `image/tools/data/descramble_power.json` 读取**（与页面表格同源）；4x 超采样 + 单字体整串 + ascent 居中（pil-table-render teal 节合规） |
@@ -67,4 +68,4 @@ $P image/tools/gen_clkperiod_image.py        # 含 HV2M23 本机数据源，仅�
 
 > 结论：这 6 类是"数据源在库外"，不是"图缺归档"。图本身全部在 `image/` 且有历史快照（见 `image/archive/README.md` 覆盖率表）。
 
-<!-- ymzhu 2026-11-17 20:50 -->
+<!-- ymzhu 2026-12-24 19:22 -->

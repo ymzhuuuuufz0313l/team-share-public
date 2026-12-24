@@ -1,0 +1,564 @@
+{
+  "snapshot": "2026-08-19",
+  "units": "ns",
+  "clocks": {
+    "RX0_CLK": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        0,
+        0
+      ],
+      "period": [
+        10.08,
+        10.71
+      ],
+      "setup": [
+        0.504,
+        0.5355
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "RX1_CLK": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        0,
+        0
+      ],
+      "period": [
+        17.1,
+        10.71
+      ],
+      "setup": [
+        0.855,
+        0.5355
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "RX0_OD_CLK": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        5.04,
+        5.355
+      ],
+      "setup": [
+        0.4,
+        0.4
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "RX1_OD_CLK": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        8.55,
+        5.355
+      ],
+      "setup": [
+        0.4275,
+        0.4
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "VS_CLK": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        100.0,
+        100.0
+      ],
+      "setup": [
+        2.0,
+        2.0
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "LS_CLK": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        100.0,
+        100.0
+      ],
+      "setup": [
+        2.0,
+        2.0
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "POWERON_CLK": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        100.0,
+        100.0
+      ],
+      "setup": [
+        2.0,
+        2.0
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "OSC_CLK_IN": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        20.0,
+        20.0
+      ],
+      "setup": [
+        1.0,
+        1.0
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "I2C_CLK": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        500.0,
+        500.0
+      ],
+      "setup": [
+        2.0,
+        2.0
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "RX0_OD_CLK_DIV2": {
+      "kind": "generated",
+      "master": "RX0_OD_CLK",
+      "transform": "edges(2 4 6)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        10.08,
+        10.71
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "RX1_OD_CLK_DIV2": {
+      "kind": "generated",
+      "master": "RX1_OD_CLK",
+      "transform": "edges(2 4 6)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        0,
+        1
+      ],
+      "period": [
+        17.1,
+        10.71
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "RX0_CLK_DIV1P5": {
+      "kind": "generated",
+      "master": "RX0_OD_CLK_DIV2",
+      "transform": "edges(1 3 4)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        15.12,
+        16.065
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "RX1_CLK_DIV1P5": {
+      "kind": "generated",
+      "master": "RX0_OD_CLK_DIV2",
+      "transform": "edges(1 3 4)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        15.12,
+        16.065
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "RX1_CLK_DIV1P5_ADJ": {
+      "kind": "generated",
+      "master": "RX0_OD_CLK_DIV2",
+      "transform": "edges(2 4 5)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        0,
+        0
+      ],
+      "period": [
+        15.12,
+        16.065
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "CLK_L0_DTCTL_OD_DIV1P5": {
+      "kind": "generated",
+      "master": "RX0_OD_CLK",
+      "transform": "edges(1 3 4)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        0,
+        1
+      ],
+      "period": [
+        7.56,
+        8.0325
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "CLK_L1_DTCTL_OD_DIV1P5": {
+      "kind": "generated",
+      "master": "RX0_OD_CLK",
+      "transform": "edges(1 3 4)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        0,
+        1
+      ],
+      "period": [
+        7.56,
+        8.0325
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "CLK_L1_ADJ_DTCTL_OD_DIV1P5": {
+      "kind": "generated",
+      "master": "RX0_OD_CLK",
+      "transform": "edges(2 4 5)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        0,
+        0
+      ],
+      "period": [
+        7.56,
+        8.0325
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "WCLK1_A_I2C": {
+      "kind": "generated",
+      "master": "I2C_CLK",
+      "transform": "div(1)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        500.0,
+        500.0
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "WCLK1_A_DCLK": {
+      "kind": "generated",
+      "master": "RX0_CLK_DIV1P5",
+      "transform": "div(1)",
+      "method": "create_generated_clock",
+      "direct": 0,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        15.12,
+        16.065
+      ],
+      "setup": [
+        null,
+        null
+      ],
+      "hold": [
+        null,
+        null
+      ]
+    },
+    "RX0_CLK_DIV1P5_1P": {
+      "kind": "generated",
+      "master": "RX0_CLK_DIV1P5",
+      "transform": "div(2)",
+      "method": "kv_genclock",
+      "direct": 2,
+      "seq": [
+        0,
+        0
+      ],
+      "period": [
+        30.24,
+        32.13
+      ],
+      "setup": [
+        1.008,
+        1.071
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    },
+    "STB_CLK": {
+      "kind": "root",
+      "master": "",
+      "transform": "",
+      "method": "kv_clock",
+      "direct": 2,
+      "seq": [
+        1,
+        1
+      ],
+      "period": [
+        6.43,
+        6.43
+      ],
+      "setup": [
+        0.4,
+        0.4
+      ],
+      "hold": [
+        0.15,
+        0.15
+      ]
+    }
+  },
+  "examples": [
+    {
+      "mode": "2P",
+      "corner": "wc_cworst_125",
+      "check": "setup",
+      "clock": "CLK_L0_DTCTL_OD_DIV1P5",
+      "slack": "0.093393",
+      "assumed_delta": "0.400",
+      "sensitivity": "-0.306607"
+    },
+    {
+      "mode": "1P",
+      "corner": "lt_typical_m40",
+      "check": "hold",
+      "clock": "RX0_OD_CLK_DIV2",
+      "slack": "0.036835",
+      "assumed_delta": "0.150",
+      "sensitivity": "-0.113165"
+    }
+  ],
+  "stats": {
+    "tcl_files": 350,
+    "with_sta_patterns": 48,
+    "dirs": 20,
+    "unique_corner_names": 9,
+    "clock_objects": 21,
+    "path_group_reports": 840,
+    "mismatch": 94,
+    "mismatch_ge_1ps": 59,
+    "printed_slacks": 5159,
+    "gap_printed_slacks": 3720,
+    "with_uncertainty": 1439,
+    "1p_setup": {
+      "no_paths": 80,
+      "slack": 130,
+      "matched_gap_reports": 45,
+      "sensitivity_delta_ns": "0.400",
+      "first_slack_below_delta": 0,
+      "summary_diff": 34,
+      "gap_reports_with_slack": 50,
+      "gap_reports_with_unc_line": 0
+    },
+    "1p_hold": {
+      "no_paths": 80,
+      "slack": 66,
+      "filter_only": 64,
+      "matched_gap_reports": 20,
+      "sensitivity_delta_ns": "0.150",
+      "first_slack_below_delta": 16,
+      "summary_diff": 5,
+      "gap_reports_with_slack": 24,
+      "gap_reports_with_unc_line": 0
+    },
+    "2p_setup": {
+      "slack": 160,
+      "no_paths": 50,
+      "matched_gap_reports": 72,
+      "sensitivity_delta_ns": "0.400",
+      "first_slack_below_delta": 14,
+      "summary_diff": 49,
+      "gap_reports_with_slack": 80,
+      "gap_reports_with_unc_line": 0
+    },
+    "2p_hold": {
+      "filter_only": 84,
+      "no_paths": 50,
+      "slack": 76,
+      "matched_gap_reports": 28,
+      "sensitivity_delta_ns": "0.150",
+      "first_slack_below_delta": 20,
+      "summary_diff": 6,
+      "gap_reports_with_slack": 34,
+      "gap_reports_with_unc_line": 0
+    }
+  }
+}

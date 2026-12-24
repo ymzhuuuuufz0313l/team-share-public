@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <meta name="description" content="从 HV2M23 的 21 个时钟、两条 MET 路径和 postPT 归档，复查派生时钟的 setup / hold uncertainty、分析角与签核依据。">
   <title>TO SIGNOFF · 综合与集成签核流程手册</title>
   <script src="./js/marked.min.js"></script>
   <script src="./glossary.js"></script>
@@ -348,7 +349,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
   transform: translateX(-50%);
 }
 
-  
+
 @media (prefers-color-scheme: dark) {
   .term-tooltip {
     --tooltip-bg-rgb: 58, 47, 26;
@@ -356,21 +357,135 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 }
 .mermaid { margin: 28px 0; text-align: center; }
 .mermaid svg { max-width: 100%; }
+/* Preserve the anchor below the sticky navigation, including its wrapped mobile layout. */
+:root { --chapter-offset: 80px; }
+.toc { top: var(--chapter-offset); max-height: calc(100vh - var(--chapter-offset) - 16px); }
+.navbar-inner .search-btn { margin-left: 0; }
+.navbar-links a.active { background: var(--accent-strong); color: var(--surface); }
+@media screen and (max-width: 1130px) {
+  .navbar-links { flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; order: 2; }
+  .navbar-inner #motionToggle { margin-left: auto; }
+}
+@media screen and (max-width: 420px) {
+  .navbar-inner .search-btn kbd { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#uncertainty, #clock-tree, #clock-audit, .article h2, .article h3 { scroll-margin-top: var(--chapter-offset); }
+#uncertainty { display: block; height: 0; }
+#uncertainty + h2 { margin-top: 16px; }
+.article > h4 { font-size: 17px; margin: 28px 0 10px; }
+.article :not(pre) > code, .article .callout { overflow-wrap: anywhere; }
+.article img[src*="hv2m23_uncertainty_"] { width: 100%; height: auto; margin: 18px auto 12px; }
+.article img[src*="hv2m23_uncertainty_tree"] { aspect-ratio: 1584/1356; }
+.article img[src*="hv2m23_uncertainty_flow"] { aspect-ratio: 1216/701; }
+.article img[src*="hv2m23_uncertainty_slack"] { aspect-ratio: 1140/588; }
+.audit-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 14px 0 24px; font-weight: 600; font-size: 15px; }
+.audit-links a { text-underline-offset: 5px; text-decoration: underline; text-decoration-thickness: 1px; }
+.audit-caption { color: var(--muted); font-size: 14px; margin: 10px 0 22px; }
+.audit-caption a { text-decoration: underline; text-underline-offset: 3px; }
+#clock-audit { margin: 24px 0 12px; container-type: inline-size; }
+.audit-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.audit-controls [role="group"] { display: flex; margin-right: 10px; }
+.audit-controls button, .audit-controls select {
+  border: 1px solid var(--line); font: inherit; font-size: 14px; line-height: 1.35; min-height: 40px;
+  color: var(--text); background: var(--surface); padding: 7px 13px; cursor: pointer;
+}
+.audit-controls label { color: var(--muted); font-size: 14px; }
+.audit-controls button { font: 600 15px var(--font-mono); min-width: 54px; }
+.audit-controls button:first-child { border-radius: 6px 0 0 6px; }
+.audit-controls button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+.audit-controls select { border-radius: 6px; max-width: 100%; }
+.audit-controls button[aria-pressed="true"] { background: var(--accent-strong); color: var(--surface); border-color: var(--accent-strong); }
+.audit-controls :focus-visible { outline: 3px solid var(--info); outline-offset: 3px; z-index: 1; }
+#clock-count { color: var(--muted); font-size: 14px; margin: 12px 0 6px; }
+#clock-audit table { margin: 8px 0; table-layout: fixed; font-size: 13px; line-height: 1.5; }
+#clock-audit th, #clock-audit td { padding: 9px 8px; font-variant-numeric: tabular-nums; }
+#clock-audit thead th:nth-child(1) { width: 34%; }
+#clock-audit thead th:nth-child(2) { width: 25%; }
+#clock-audit thead th:nth-child(3) { width: 12%; }
+#clock-audit thead th:nth-child(4) { width: 10%; }
+#clock-audit thead th:nth-child(5) { width: 19%; }
+#clock-audit tbody th { background: transparent; }
+#clock-audit code { background: none; padding: 0; color: var(--text); font: 13px/1.55 Consolas, monospace; word-break: normal; overflow-wrap: anywhere; }
+#clock-audit th code { font-weight: 700; }
+#clock-audit small { display: block; color: var(--muted); font: 13px/1.5 Consolas, monospace; }
+#clock-audit tr[data-covered="0"] th { border-left: 3px solid var(--warn); }
+#clock-audit tr[data-covered="1"] th { border-left: 3px solid var(--ok); }
+#clock-audit .audit-missing { color: var(--accent-strong); }
+#clock-audit[data-mode="1p"] .value-2p, #clock-audit[data-mode="2p"] .value-1p,
+#clock-audit tr[hidden] { display: none; }
+@media screen {
+@container (max-width: 640px) {
+  #clock-audit table, #clock-audit tbody, #clock-audit tr, #clock-audit tbody th { display: block; }
+  #clock-audit thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #clock-audit tbody tr { border-bottom: 1px solid var(--line); margin: 0 0 12px; padding: 0 0 8px; }
+  #clock-audit tbody th { padding: 6px 10px; border: 0; background: var(--chip); }
+  #clock-audit tbody td { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; border: 0; padding: 3px 4px; }
+  #clock-audit tbody td::before { content: attr(data-label); color: var(--muted); margin-right: auto; flex: 0 0 auto; }
+  #clock-audit tbody td small { display: inline; white-space: nowrap; }
+  #clock-audit tbody td code { text-align: right; }
+  .audit-controls label { position: absolute; clip-path: inset(50%); }
+  .audit-controls [role="group"] { margin: 0; }
+  .audit-controls select { flex: 1 1 174px; min-width: 0; padding: 6px; }
+}
+}
+@media screen and (max-width: 980px) {
+  .container.with-toc { display: block; }
+  .toc-wrapper { display: none; }
+  .article { padding: 30px 22px; }
+}
+@media screen and (max-width: 640px) {
+  .article { padding: 26px 16px; }
+  .article td, .article th { padding: 7px 5px; font-size: 13px; }
+  .article h2 { font-size: 22px; }
+  .article h3 { font-size: 19px; }
+  .navbar-inner { gap: 6px; }
+  .navbar .search-btn { padding: 5px 8px; }
+  .article .callout { padding: 12px; }
+}
+@media print {
+  #clock-audit .audit-controls, #clock-count { display: none; }
+  #clock-audit tbody tr[hidden] { display: table-row; }
+  #clock-audit tr { break-inside: avoid; }
+  #clock-audit[data-mode] td .value-1p, #clock-audit[data-mode] td .value-2p { display: block; }
+  #clock-audit .value-1p::before { content: "1P "; }
+  #clock-audit .value-2p::before { content: "2P "; }
+  html.fx-on #article .fx-r, html.fx-on #article .fx-t tr { opacity: 1; transform: none; }
+  .navbar, .toc-wrapper, .page-nav, .footer, .audit-links { display: none; }
+  .container.with-toc { display: block; padding: 0; }
+  .article { padding: 0; box-shadow: none; }
+  .article h2, .article h3, .article h4 { break-after: avoid; }
+}
+/* Reserve space for older figures above the deep link. */
+.article img[src*="30_postpt_setup_2p.svg"] { aspect-ratio: auto 2519/1169; }
+.article img[src*="31_postpt_setup_1p.svg"] { aspect-ratio: auto 2519/1169; }
+.article img[src*="30_postpt_hold_2p.svg"] { aspect-ratio: auto 2519/1169; }
+.article img[src*="31_postpt_hold_1p.svg"] { aspect-ratio: auto 2519/1169; }
+.article img[src*="30_postpt_trans_2p.svg"] { aspect-ratio: auto 2350/290; }
+.article img[src*="31_postpt_trans_1p.svg"] { aspect-ratio: auto 2519/288.168; }
+.article img[src*="30_postpt_physkew_2p.svg"] { aspect-ratio: auto 2337/554; }
+.article img[src*="31_postpt_physkew_1p.svg"] { aspect-ratio: auto 2519/464.336; }
+.article img[src*="33_postpt_sdskew_margin_2p.svg"] { aspect-ratio: auto 2241/1170; }
+.article img[src*="34_postpt_sdskew_margin_1p.svg"] { aspect-ratio: auto 2241/1170; }
+.article img[src*="38_buf_type.svg"] { aspect-ratio: auto 1318/364; }
+
 </style>
+  <script src="./search-index.js?v=20261224a" defer></script>
   <script src="./search.js" defer></script>
   <link rel="stylesheet" href="./fx.css?v=11">
 </head>
 <body>
-  <nav class="navbar">
+  <nav class="navbar" aria-label="章节导航">
     <div class="navbar-inner">
       <a class="navbar-brand" href="./">SYN_FLOW_GUIDE</a>
       <div class="navbar-links" id="navbar-links"></div>
+      <button type="button" id="motionToggle" class="navbar-motion" title="切换图示动效与静态模式" aria-label="图示动效" aria-pressed="true">动效</button>
     </div>
   </nav>
 
-  <div class="container with-toc"><aside class="toc-wrapper"><nav class="toc" id="toc"></nav></aside><div class="content">
+  <div class="container with-toc"><aside class="toc-wrapper"><nav class="toc" id="toc" aria-label="本页目录"></nav></aside><div class="content">
     <article class="article" id="article">
-      
+
     </article>
     <div class="page-nav"><a href="./powerpro.html"><span class="label">上一篇</span><span class="title">PowerPro 功耗评估</span></a>
 <a class="next" href="./faq.html"><span class="label">下一篇</span><span class="title">FAQ 与清单</span></a></div>
@@ -380,9 +495,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
   <script type="text/template" id="md">
 # 九、TO SIGNOFF
 
-&gt; 最终签核前的最后一道确认：APR 把全部内容修改完成后，**再跑一次 postPT + run_summary**，确认时序全部 ready，才进入 signoff。
+APR 完成修调和 ECO 后，重跑 postPT，用同一批报告核对时序、IO、分析角与约束覆盖。
 
-KEY: <span class="badge badge-tx">签核前重点 check</span> **generated clock 的 uncertainty 不会从 master clock 自动继承。** 直接手写 `create_generated_clock` 的时钟若没有自己的 `set_clock_uncertainty`，PT 会按 uncertainty = 0 做 setup / hold 检查，余量偏乐观——五个 csv 全绿也不能代替这项检查。逐时钟核对方法与 HV2M23 本地复核见 <a href="#uncertainty">§4 generated clock uncertainty 覆盖</a>。
+KEY: <span class="badge badge-tx">签核前必查</span> **五张 CSV 全绿，时钟余量仍可能漏算。** HV2M23 有 11 个派生时钟，10 个缺少直接的 setup 和 hold uncertainty。<a href="#uncertainty">§4 用两条 MET 路径和一张时钟树说明怎样查出遗漏</a>。
 
 ## 1. 最终确认流程
 
@@ -391,18 +506,18 @@ KEY: <span class="badge badge-tx">签核前重点 check</span> **generated clock
 ```mermaid
 flowchart LR
   A["APR 修改全部完成<br/>(修调 / ECO)"] --> B["重跑 postPT<br/>10 个 corner"]
-  B --> C["run_summary"]
-  C --> D["逐个看 5 个 merge csv"]
-  D --> E{"全部 ready?"}
+  B --> C["核对模式、库和 SDC<br/>同批汇总"]
+  C --> D["复查 5 张 CSV 和 IO<br/>时钟、路径与例外"]
+  D --> E{"全部通过？"}
   E -->|"是"| F["✅ TO SIGNOFF<br/>进入最终签核"]
   E -->|"否"| G["回到约束迭代闭环<br/>或继续修调"]
 ```
 
-1. APR 修改全部完成（修调 / ECO 全部落定）；
-2. 重跑 postPT 全部 10 个 corner（`pararrel_run_pt.py` 批量提交）；
-3. 执行 `run_summary` 生成 merge 总表（按模式：`summary/latest_1p/` 1P、`summary/latest_2p/` 2P 各一份）；
-4. **逐个打开 5 个 csv 确认**（各 csv 报告实例见下节）；
-5. 全部 ready → 进入最终签核（TO SIGNOFF）；任何一项不 ready → 回 <a href="./pt-intro.html" target="_blank">约束迭代闭环</a> 或继续修调。
+1. 确认 APR 修调与 ECO 全部落定，锁定网表、寄生参数和约束版本。
+2. 用 `pararrel_run_pt.py` 按模式重跑 10 个目标角，核对每套日志实际加载的 `CORNER`、库和 SDC。
+3. 对同批报告执行 `run_summary`，分别生成 1P 和 2P 总表，抽查原始路径。
+4. 逐张查看五份 CSV，确认 IO 末级 buffer，按 <a href="#uncertainty">§4</a> 逐时钟检查 uncertainty、例外和未约束端点。
+5. 全部通过后进入最终签核。有疑点就回到 <a href="./pt-intro.html" target="_blank" rel="noopener">约束迭代</a> 或继续修调。
 
 ## 2. 五个 csv 各看什么
 
@@ -422,9 +537,9 @@ flowchart LR
 
 ![report_setup.csv 1P](./image/anim/31_postpt_setup_1p.svg?v=20261117)
 
-NOTE: 最新版本（8/17）1P 的 setup 违例已全部消除——`RX0_CLK` 组在 10 个 corner 下 violation number 全 0、biggest violation 全部为正（此前 1P 曾有 `LENB_R` output delay 违例 `−0.225507`，经 setcase 修复后已不再出现）。1P / 2P 两套 setup 总表现在均无负 slack。
+NOTE: 本页下载的 1P、2P setup 和 hold 四张表，按模式、分析角和时钟名核对，840 个分组的汇总数值与 8 月 19 日路径归档相符。无路径或未达到打印阈值时，表中的 0 是占位值。§4.3 的 94 处差异来自项目目录里另一批旧汇总。
 
-原始文件：<a href="./server-reports/postpt_summary/POST_PT_2P/report_setup.csv" target="_blank">report_setup.csv</a>（逐 corner 原始报告见 <a href="./server-reports/postpt_summary/POST_PT_2P/" target="_blank">POST_PT 目录</a>）
+下载原表　<a href="./server-reports/postpt_summary/POST_PT_2P/report_setup.csv" target="_blank" rel="noopener">2P report_setup.csv</a>　·　<a href="./server-reports/postpt_summary/POST_PT_1P/report_setup.csv" target="_blank" rel="noopener">1P report_setup.csv</a>
 
 **`report_hold.csv`**（hold / min 路径违例总表）：
 
@@ -432,7 +547,7 @@ NOTE: 最新版本（8/17）1P 的 setup 违例已全部消除——`RX0_CLK` �
 
 ![report_hold.csv 1P](./image/anim/31_postpt_hold_1p.svg?v=20261117)
 
-原始文件：<a href="./server-reports/postpt_summary/POST_PT_2P/report_hold.csv" target="_blank">report_hold.csv</a>（逐 corner 原始报告见 <a href="./server-reports/postpt_summary/POST_PT_2P/" target="_blank">POST_PT 目录</a>）
+下载原表　<a href="./server-reports/postpt_summary/POST_PT_2P/report_hold.csv" target="_blank" rel="noopener">2P report_hold.csv</a>　·　<a href="./server-reports/postpt_summary/POST_PT_1P/report_hold.csv" target="_blank" rel="noopener">1P report_hold.csv</a>
 
 **`report_trans.csv`**（max_transition / max_capacitance 违规）：
 
@@ -440,7 +555,7 @@ NOTE: 最新版本（8/17）1P 的 setup 违例已全部消除——`RX0_CLK` �
 
 ![report_trans.csv 1P](./image/anim/31_postpt_trans_1p.svg?v=20261117)
 
-原始文件：<a href="./server-reports/postpt_summary/POST_PT_2P/report_trans.csv" target="_blank">report_trans.csv</a>（逐 corner 原始报告见 <a href="./server-reports/postpt_summary/POST_PT_2P/" target="_blank">POST_PT 目录</a>）
+下载原表　<a href="./server-reports/postpt_summary/POST_PT_2P/report_trans.csv" target="_blank" rel="noopener">2P report_trans.csv</a>　·　<a href="./server-reports/postpt_summary/POST_PT_1P/report_trans.csv" target="_blank" rel="noopener">1P report_trans.csv</a>
 
 **`report_phy_busskew.csv`**（PHY bus skew 分组 slack）：
 
@@ -448,7 +563,7 @@ NOTE: 最新版本（8/17）1P 的 setup 违例已全部消除——`RX0_CLK` �
 
 ![report_phy_busskew.csv 1P](./image/anim/31_postpt_physkew_1p.svg?v=20261117)
 
-原始文件：<a href="./server-reports/postpt_summary/POST_PT_2P/report_phy_busskew.csv" target="_blank">report_phy_busskew.csv</a>（逐 corner 原始报告见 <a href="./server-reports/postpt_summary/POST_PT_2P/" target="_blank">POST_PT 目录</a>）
+下载原表　<a href="./server-reports/postpt_summary/POST_PT_2P/report_phy_busskew.csv" target="_blank" rel="noopener">2P report_phy_busskew.csv</a>　·　<a href="./server-reports/postpt_summary/POST_PT_1P/report_phy_busskew.csv" target="_blank" rel="noopener">1P report_phy_busskew.csv</a>
 
 **`report_sd_busskew.csv`**（SD data/clock skew 分组 margin）：
 
@@ -456,11 +571,11 @@ NOTE: 最新版本（8/17）1P 的 setup 违例已全部消除——`RX0_CLK` �
 
 ![report_sd_busskew.csv margin [-1:6] 1P](./image/anim/34_postpt_sdskew_margin_1p.svg?v=20261117)
 
-原始文件：<a href="./server-reports/postpt_summary/POST_PT_2P/report_sd_busskew.csv" target="_blank">report_sd_busskew.csv</a>（逐 corner 原始报告见 <a href="./server-reports/postpt_summary/POST_PT_2P/" target="_blank">POST_PT 目录</a>）
+下载原表　<a href="./server-reports/postpt_summary/POST_PT_2P/report_sd_busskew.csv" target="_blank" rel="noopener">2P report_sd_busskew.csv</a>　·　<a href="./server-reports/postpt_summary/POST_PT_1P/report_sd_busskew.csv" target="_blank" rel="noopener">1P report_sd_busskew.csv</a>
 
 注意：
 
-- 报告按模式分 **1P / 2P 两份**：<a href="./server-reports/postpt_summary/POST_PT_1P/" target="_blank">POST_PT_1P</a>（单 lane）与 <a href="./server-reports/postpt_summary/POST_PT_2P/" target="_blank">POST_PT_2P</a>（双 lane）。上面链接默认指向 2P（主模式）；1P 报告结构相同，数值按 1P 模式独立。
+- 1P（单 lane）与 2P（双 lane）独立汇总。上方每组图都附有两种模式的原表。
 - 这 5 个文件由 `run_summary` 调用 `get_*.pl` / `merge_*.pl` 自动生成（脚本条目见 <a href="./script-dict.html#run_summary" target="_blank">脚本字典</a>），列 = corner、行 = 分组指标；
 - 残留违例必须逐条能说清来历：已豁免的假路径要能对上 dco 里的 `set_false_path` / `set_multicycle_path` 条目，说不清的不能放行；
 - 某 corner 结果为空先查 `DUMP_SDF` 是否忘关（见 <a href="./pt-intro.html" target="_blank">POSTPT 页 SDF 生成一节</a>），不要当成"无违例"放过。
@@ -476,7 +591,7 @@ NOTE: 最新版本（8/17）1P 的 setup 违例已全部消除——`RX0_CLK` �
 | `report_input_last_buf.tcl` | 列出输入路径的末级 buffer 及其 type |
 | `report_output_last_buf.tcl` | 列出输出路径的末级 buffer 及其 type |
 
-逐个核对报告中的 buf type 与本项目 IO 设计要求一致后，才算完成 TO SIGNOFF 的全部确认。
+核对完输入、输出的末级 buffer，还要确认下节的时钟约束覆盖。
 
 ### 3.1 报告实例与判读
 
@@ -511,66 +626,137 @@ CSCL_I      CLKBUFX8AS9      C_3__IOBUF           MULTI_LOAD(2)
 ```
 
 
-<a id="uncertainty"></a>
-## 4. 重点 check：generated clock uncertainty 覆盖
+<div id="uncertainty"></div>
 
-TO SIGNOFF 的五个 csv 全绿，只说明**已进入计时分析的路径**通过；如果 generated clock 漏了 uncertainty，PT 会用默认 0 去算，结果偏乐观。这是约束完备性问题，签核前必须单独核对。
+## 4. HV2M23 时钟树与 uncertainty 覆盖
 
-### 4.1 为什么主时钟有、generated clock 却没有
+**10 个主时钟都有 setup 和 hold 约束，11 个派生时钟却只覆盖了 1 个。** 缺少直接约束的 10 个里，1P 有 5 个、2P 有 8 个连到了时序引脚。唯一有约束的派生时钟，在两个模式的分组报告里都显示 `No Paths.`。
 
-`set_clock_uncertainty` 按 clock object 生效，**不会从 master clock 自动继承**；每个 generated clock 都必须显式写自己的 setup / hold uncertainty。
+本节复查 2026 年 8 月 19 日的 postPT 归档。先看两条通过检查的路径，再沿时钟树找出遗漏发生的位置。
 
-在 HV2M23 约束源头 `SYNTHESIS/common/ip_cons/HV2M23_digital_top.tcl` 中：
+<nav class="audit-links" aria-label="时钟审查快速导航"><a href="#sec-5">4.1 路径与根因</a><a href="#clock-tree">看时钟树</a><a href="#clock-audit">查 21 个时钟</a><a href="#sec-7">签核前复查</a></nav>
 
-- 10 个主时钟都经 `kv_clock` 创建，helper 内自动写 `set_clock_uncertainty -setup/-hold`；
-- 11 个 generated clock 里，只有 `RX0_CLK_DIV1P5_1P` 经 `kv_genclock` 创建（helper 自动写），其余 10 个是手写 `create_generated_clock`，后面没有 uncertainty 命令。
+### 4.1 为什么主时钟有 uncertainty，派生时钟却漏了
 
-```mermaid
-flowchart LR
-  A["约束源头 ip_cons"] --> B["kv_clock<br/>主时钟"]
-  A --> C["kv_genclock<br/>generated clock"]
-  A --> D["手写 create_generated_clock"]
-  B --> E["helper 自动写 setup/hold uncertainty"]
-  C --> E
-  D --> F["无 uncertainty 命令<br/>PT 默认按 0 检查"]
-  E --> G["PT 导出 SDC / post-CTS SDC"]
-  F --> G
-  G --> H{"逐 clock 核对<br/>setup/hold 都有值?"}
-  H -->|"有"| I["进入 TO SIGNOFF 判读"]
-  H -->|"缺失"| J["回源头补 helper 调用<br/>重生成 SDC → 重跑 PT"]
-```
+**11 个派生时钟中有 10 个漏了直接约束，遗漏率为 90.9%。** 这 10 个都走了手写建钟的分支。在 `HV2M23_digital_top.tcl` 里，`kv_clock` 给 10 个主时钟各写一对 setup / hold，`kv_genclock` 给 `RX0_CLK_DIV1P5_1P` 写了一对。其余 10 个派生时钟直接调用 `create_generated_clock`，指定了来源、边沿和目标引脚，却没有后续的 `set_clock_uncertainty`。
 
-### 4.2 HV2M23 本地实测结果
+`-master_clock` 指定参考时钟，不会替派生时钟写入直接的 setup 和 hold 约束。**检查时要从全部时钟出发。只看 uncertainty 表，就会把缺行的 10 个时钟整个漏掉。**
 
-| 检查对象 | 本地证据 | 结果 |
-|----------|----------|------|
-| 规则默认值 | `SYNTHESIS/common/tcl_dir/common/kv_clkio.tcl` 第 3–6 行 | `setup_uncty 0.400`、`hold_uncty 0.150`；`kv_uncertainty` 在 PT 下取 max(周期×5%, margin)，上限 2.0 |
-| 约束源头 | `SYNTHESIS/common/ip_cons/HV2M23_digital_top.tcl` | 10 个 `kv_clock` + 10 个手写 `create_generated_clock` + 1 个 `kv_genclock`（`RX0_CLK_DIV1P5_1P`）；`CLKA_*` / `CLKB_*` 已注释、无 clock 对象 |
-| PT 导出 SDC | `SYNTHESIS/top/sta/pre/sdc_pr/HV2M23_digital_top.tcl`（`fc_pre` 同时钟段一致） | 10 个 root、11 个 generated clock；22 条 `set_clock_uncertainty` = 10 root + `RX0_CLK_DIV1P5_1P`（setup 1.008 / hold 0.15，本地 1P 快照） |
-| PT 实际加载日志 | `SYNTHESIS/top/sta/post/pt/tt_typical_25/latest_1p/pt.log` 第 1287 行加载 `HV2M23_digital_top_postcts.sdc`；`log/read_cons.log` 第 461–549 行 | 只回显 22 条 `set_clock_uncertainty`，覆盖同上；其余 generated clock 没有任何 uncertainty 设置 |
+#### 两条标为 MET 的路径
 
-缺 uncertainty 的 10 个 generated clock（PT 默认按 0 检查）：
+- **2P setup** · `wc_cworst_125`，L1 DTCTL 发出，L0 DTCTL 捕获。要求时间 12.473819 ns，数据到达 12.380426 ns，只剩 **+0.093393 ns**。
+- **1P hold** · `lt_typical_m40`，发出和捕获都用 `RX0_OD_CLK_DIV2`。余量为 **+0.036835 ns**。
 
-| # | clock | # | clock |
-|---|-------|---|-------|
-| 1 | `RX1_OD_CLK_DIV2` | 6 | `CLK_L1_ADJ_DTCTL_OD_DIV1P5` |
-| 2 | `CLK_L0_DTCTL_OD_DIV1P5` | 7 | `RX1_CLK_DIV1P5_ADJ` |
-| 3 | `CLK_L1_DTCTL_OD_DIV1P5` | 8 | `RX0_CLK_DIV1P5` |
-| 4 | `WCLK1_A_I2C` | 9 | `RX1_CLK_DIV1P5` |
-| 5 | `RX0_OD_CLK_DIV2` | 10 | `WCLK1_A_DCLK` |
+两条路径都没有 `clock uncertainty` 行。再看同批 1P 的一条输出路径。发出端 `RX0_OD_CLK_DIV2` 也缺直接约束，输出端以 `RX0_CLK` 为参考，报告却明确列出 `clock uncertainty -0.504000`。**只看发出时钟的名字，无法判断整条路径扣了多少。**
 
-NOTE: 数值随配置变化。本地检出为 1P 快照：`RX0_CLK` 10.08 ns → setup 0.504；`RX0_CLK_DIV1P5_1P` = 10.08 × 2 × 5% = 1.008。2026-12-24 复核所引新版读数（`RX0_CLK` / `RX1_CLK` 均 0.855，`RX0_CLK_DIV1P5_1P` = 17.1 × 2 × 5% = 1.71）与 2P 配置（两个 root 均 17.1 ns）自洽，但该新 run 的 SDC / 日志不在本地，未独立核到行。两版共同可证：10 个 root 全覆盖；11 个 generated clock 只有 `RX0_CLK_DIV1P5_1P` 有；缺命令的 10 个名单与根因一致。
+![2P setup 余量从 +0.093393 试算至 −0.306607 ns，1P hold 从 +0.036835 试算至 −0.113165 ns](./image/anim/hv2m23_uncertainty_slack.svg?v=20261224a)
 
-WARNING: <span class="badge badge-tx">必须</span> 五个 csv 全 ready ≠ 约束完备。未设 uncertainty 的 generated clock 按 0 检查；是否改变违例读数，取决于该 clock 是否实际参与计时（是否被 false path / clock_groups 完全隔离）。必须补齐后重跑 PT 对比，不能只看表面绿灯放行。
+WARNING: **上图是敏感度试算。** 固定其他项，用项目 helper 的 setup 下限 0.400 ns 和 hold 值 0.150 ns 举例，两条路径的余量会分别变成 **−0.306607 ns** 和 **−0.113165 ns**。这些数值仅说明原有余量能承受多少扣减。实际策略要核对时钟关系，违例情况要在重跑后确认。
 
-### 4.3 TO SIGNOFF 前怎么做
+#### 先复查哪些报告
 
-1. **取全集**：从 final post-CTS SDC 或 PT `read_cons.log` 列出全部 `create_generated_clock` 名称，再列全部 `set_clock_uncertainty` 的目标 clock，逐个 generated clock 匹配；setup 与 hold 两项都必须有值。
-2. **回源头修**：让每个 generated clock 经 `kv_genclock` 或等价 helper，按自身周期显式写入 setup / hold uncertainty；不要只手改 `write_sdc` 产物，否则重新生成一次就丢。
-3. **重跑复核**：补齐后重跑 10 corner postPT + `run_summary`，对比 setup / hold / DRV 读数变化再进入签核。
+只统计缺约束且打印了 slack 的报告，每份取第一条。先排除 §4.3 中分析角与配置不符的 `tt_typical_25` 目录，再按上图的假设筛选。
 
-参考：uncertainty 的来源与放宽纪律见 <a href="./pt-intro.html" target="_blank">POSTPT 页 uncertainty 与放宽纪律</a>；约束迭代闭环见同页 §3.2。
+| 首条余量 | 1P | 2P |
+|---|---:|---:|
+| Setup 小于 0.400 ns | 0 / 45 份 | **14 / 72 份** |
+| Hold 小于 0.150 ns | **16 / 20 份** | **20 / 28 份** |
 
+**只查 1P setup 会漏掉这批风险。** 建议先回看 2P 的 DTCTL、L1 分频支路，以及两种模式下的 hold 路径。分母仅包含打印了余量的报告，hold 报告还设有 0.200 ns 的筛选上限。这些比例不能当作全芯片违例率。
+
+<h4 id="clock-tree">沿时钟树查遗漏</h4>
+
+![HV2M23 逻辑时钟树，含两路接收时钟、DTCTL 选择器、WCK1_A 双源和 21 个时钟的直接约束状态](./image/anim/hv2m23_uncertainty_tree.svg?v=20261224a)
+
+<div class="audit-caption"><a href="./image/hv2m23_uncertainty_tree.svg?v=20261224a" target="_blank" rel="noopener">单独打开时钟树 ↗</a>　R 为主时钟，G 为已覆盖的派生时钟，! 表示缺少直接 setup 和 hold 命令。图中相同字母的端口相连。连线按 RTL 逻辑关系绘制，未展示 CTS 物理插入延迟。</div>
+
+1. **通道编号不能代替 master。** 两路 OD 在负沿采样各自的参考时钟。L1 的 ÷2 支路进入 DCLK1 选择器，但 `RX1_CLK_DIV1P5` 和它的 ADJ 支路都从 **DCLK0** 取钟。只凭 `RX1` 前缀判断 master，容易改错。
+2. **分频比相同，也要看取钟点和边沿。** B0、B1、BA 从 L0 的 ÷2 输出再 ÷1.5。DTCTL 的另一组输入从 A 点的原始 OD 直接 ÷1.5。`DRDOD_EN & DP_SEL` 决定走哪一组。2P 下新增时序引脚的三项正是 L1 的 ÷2 和 L0、L1 的两条 DTCTL 原始 OD 支路。
+3. **一个输出可以有两个时钟对象。** `WCLK1_A_DCLK` 经门控，`WCLK1_A_I2C` 来自 SCL 与写使能。两者经 `TEST_EN` 选择，用 `-add` 共存于同一输出。按 pin 去重会丢掉一个对象，这里两项都漏了约束。
+
+### 4.2 按模式核对 21 个时钟
+
+在 350 个 Tcl 文件中，48 个命中时序相关关键词。实际覆盖以加载的 SDC 命令和 PT 报告为准。每个模式都建了 21 个时钟，展开后有 **22 条** `set_clock_uncertainty`，正好对应 `clock_skew` 表中 **11 个**对象的 setup 和 hold。后面的 source latency 表不能算作 uncertainty。
+
+<div id="clock-audit" data-mode="2p" role="region" aria-label="HV2M23 时钟覆盖查询">
+<div class="audit-controls">
+<div role="group" aria-label="模式"><button type="button" data-mode="1p" aria-pressed="false">1P</button><button type="button" data-mode="2p" aria-pressed="true">2P</button></div>
+<label for="clock-filter">查看</label>
+<select id="clock-filter"><option value="generated">全部派生时钟</option><option value="active">缺约束且有时序引脚</option><option value="gap">全部缺约束项</option><option value="root">全部主时钟</option><option value="all">全部时钟</option></select>
+</div>
+<p id="clock-count" role="status" aria-live="polite"></p>
+<table aria-label="时钟来源、变换、周期、时序引脚和直接约束">
+<thead><tr><th scope="col">时钟对象</th><th scope="col">Master 和变换</th><th scope="col">周期<br>(ns)</th><th scope="col">时序<br>引脚</th><th scope="col">Setup / hold<br>(ns)</th></tr></thead>
+<tbody>
+<!-- clock-rows:start -->
+<tr data-kind="root" data-seq="00" data-covered="1"><th scope="row"><code>RX0_CLK</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">10.08</span><span class="value-2p">10.71</span></td><td data-label="时序引脚"><span class="value-1p">无</span><span class="value-2p">无</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">0.504 / 0.15</span><span class="value-2p">0.5355 / 0.15</span></td></tr>
+<tr data-kind="root" data-seq="00" data-covered="1"><th scope="row"><code>RX1_CLK</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">17.1</span><span class="value-2p">10.71</span></td><td data-label="时序引脚"><span class="value-1p">无</span><span class="value-2p">无</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">0.855 / 0.15</span><span class="value-2p">0.5355 / 0.15</span></td></tr>
+<tr data-kind="root" data-seq="11" data-covered="1"><th scope="row"><code>RX0_OD_CLK</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">5.04</span><span class="value-2p">5.355</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">0.4 / 0.15</span><span class="value-2p">0.4 / 0.15</span></td></tr>
+<tr data-kind="root" data-seq="11" data-covered="1"><th scope="row"><code>RX1_OD_CLK</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">8.55</span><span class="value-2p">5.355</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">0.4275 / 0.15</span><span class="value-2p">0.4 / 0.15</span></td></tr>
+<tr data-kind="root" data-seq="11" data-covered="1"><th scope="row"><code>VS_CLK</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">100</span><span class="value-2p">100</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">2 / 0.15</span><span class="value-2p">2 / 0.15</span></td></tr>
+<tr data-kind="root" data-seq="11" data-covered="1"><th scope="row"><code>LS_CLK</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">100</span><span class="value-2p">100</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">2 / 0.15</span><span class="value-2p">2 / 0.15</span></td></tr>
+<tr data-kind="root" data-seq="11" data-covered="1"><th scope="row"><code>POWERON_CLK</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">100</span><span class="value-2p">100</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">2 / 0.15</span><span class="value-2p">2 / 0.15</span></td></tr>
+<tr data-kind="root" data-seq="11" data-covered="1"><th scope="row"><code>OSC_CLK_IN</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">20</span><span class="value-2p">20</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">1 / 0.15</span><span class="value-2p">1 / 0.15</span></td></tr>
+<tr data-kind="root" data-seq="11" data-covered="1"><th scope="row"><code>I2C_CLK</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">500</span><span class="value-2p">500</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">2 / 0.15</span><span class="value-2p">2 / 0.15</span></td></tr>
+<tr data-kind="generated" data-seq="11" data-covered="0"><th scope="row"><code>RX0_OD_CLK_DIV2</code></th><td data-label="Master 和变换"><code>RX0_OD_CLK</code><small>{2 4 6}</small></td><td data-label="周期 (ns)"><span class="value-1p">10.08</span><span class="value-2p">10.71</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="01" data-covered="0"><th scope="row"><code>RX1_OD_CLK_DIV2</code></th><td data-label="Master 和变换"><code>RX1_OD_CLK</code><small>{2 4 6}</small></td><td data-label="周期 (ns)"><span class="value-1p">17.1</span><span class="value-2p">10.71</span></td><td data-label="时序引脚"><span class="value-1p">无</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="11" data-covered="0"><th scope="row"><code>RX0_CLK_DIV1P5</code></th><td data-label="Master 和变换"><code>RX0_OD_CLK_DIV2</code><small>{1 3 4}</small></td><td data-label="周期 (ns)"><span class="value-1p">15.12</span><span class="value-2p">16.065</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="11" data-covered="0"><th scope="row"><code>RX1_CLK_DIV1P5</code></th><td data-label="Master 和变换"><code>RX0_OD_CLK_DIV2</code><small>{1 3 4}</small></td><td data-label="周期 (ns)"><span class="value-1p">15.12</span><span class="value-2p">16.065</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="00" data-covered="0"><th scope="row"><code>RX1_CLK_DIV1P5_ADJ</code></th><td data-label="Master 和变换"><code>RX0_OD_CLK_DIV2</code><small>{2 4 5}</small></td><td data-label="周期 (ns)"><span class="value-1p">15.12</span><span class="value-2p">16.065</span></td><td data-label="时序引脚"><span class="value-1p">无</span><span class="value-2p">无</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="01" data-covered="0"><th scope="row"><code>CLK_L0_DTCTL_OD_DIV1P5</code></th><td data-label="Master 和变换"><code>RX0_OD_CLK</code><small>{1 3 4}</small></td><td data-label="周期 (ns)"><span class="value-1p">7.56</span><span class="value-2p">8.0325</span></td><td data-label="时序引脚"><span class="value-1p">无</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="01" data-covered="0"><th scope="row"><code>CLK_L1_DTCTL_OD_DIV1P5</code></th><td data-label="Master 和变换"><code>RX0_OD_CLK</code><small>{1 3 4}</small></td><td data-label="周期 (ns)"><span class="value-1p">7.56</span><span class="value-2p">8.0325</span></td><td data-label="时序引脚"><span class="value-1p">无</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="00" data-covered="0"><th scope="row"><code>CLK_L1_ADJ_DTCTL_OD_DIV1P5</code></th><td data-label="Master 和变换"><code>RX0_OD_CLK</code><small>{2 4 5}</small></td><td data-label="周期 (ns)"><span class="value-1p">7.56</span><span class="value-2p">8.0325</span></td><td data-label="时序引脚"><span class="value-1p">无</span><span class="value-2p">无</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="11" data-covered="0"><th scope="row"><code>WCLK1_A_I2C</code></th><td data-label="Master 和变换"><code>I2C_CLK</code><small>÷1</small></td><td data-label="周期 (ns)"><span class="value-1p">500</span><span class="value-2p">500</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="11" data-covered="0"><th scope="row"><code>WCLK1_A_DCLK</code></th><td data-label="Master 和变换"><code>RX0_CLK_DIV1P5</code><small>÷1</small></td><td data-label="周期 (ns)"><span class="value-1p">15.12</span><span class="value-2p">16.065</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><strong class="audit-missing">两项均缺</strong></td></tr>
+<tr data-kind="generated" data-seq="00" data-covered="1"><th scope="row"><code>RX0_CLK_DIV1P5_1P</code></th><td data-label="Master 和变换"><code>RX0_CLK_DIV1P5</code><small>÷2</small></td><td data-label="周期 (ns)"><span class="value-1p">30.24</span><span class="value-2p">32.13</span></td><td data-label="时序引脚"><span class="value-1p">无</span><span class="value-2p">无</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">1.008 / 0.15</span><span class="value-2p">1.071 / 0.15</span></td></tr>
+<tr data-kind="root" data-seq="11" data-covered="1"><th scope="row"><code>STB_CLK</code></th><td data-label="Master 和变换">主时钟</td><td data-label="周期 (ns)"><span class="value-1p">6.43</span><span class="value-2p">6.43</span></td><td data-label="时序引脚"><span class="value-1p">有</span><span class="value-2p">有</span></td><td data-label="Setup / hold (ns)"><span class="value-1p">0.4 / 0.15</span><span class="value-2p">0.4 / 0.15</span></td></tr>
+<!-- clock-rows:end -->
+</tbody>
+</table>
+</div>
+
+<div class="audit-caption">花括号表示 <code>-edges</code>，÷ 表示 <code>-divide_by</code>。周期最多保留四位小数。引脚列来自 PT 的 sequential clock pins 统计。“无”仍可能有输出延迟路径，例如 <code>RX0_CLK</code>。<a href="./image/tools/data/hv2m23_clock_audit.json?v=20261224a" target="_blank" rel="noopener">查看两种模式的图表数据 ↗</a></div>
+
+#### 有命令也要复算周期
+
+项目的 `kv_uncertainty` 在 PT 下按输入周期的 5% 计算 setup，下限 0.400 ns、上限 2.000 ns，hold 为 0.150 ns。第 111 行创建 `RX0_CLK_DIV1P5_1P` 时传入的是 `$RX0_CLKP`。helper 再乘 2，而 PT 给出的 master 是已经 ÷1.5 的 `RX0_CLK_DIV1P5`。
+
+| 参数（ns） | 1P · DPSEL_I = 0 | 2P · DPSEL_I = 1 |
+|---|---:|---:|
+| RX0 / RX1 周期 | 10.08 / 17.10 | 10.71 / 10.71 |
+| RX0 / RX1 的 setup | 0.504 / 0.855 | 0.5355 / 0.5355 |
+| 实际 master 周期 | 15.12 | 16.065 |
+| `_1P` 对象周期 | 30.24 | 32.13 |
+| 已写入的 setup | 1.008 | 1.071 |
+| 若按对象自身周期取 5% | 1.512 | 1.6065 |
+
+最后一行用来核对策略，须由设计和 STA 负责人确认周期基准。另一次记录的 0.855 / 1.710 ns 对应双路 17.10 ns 的假设，缺少同批 SDC 和报告，不能用来解释这里的 2P。
+
+#### 哪些路径实际列出了扣减
+
+20 套归档 × 21 个时钟组 × setup / hold 共 **840 份报告**。其中 432 份打印了 slack，260 份显示 `No Paths.`，另有 148 份只说明没有低于 0.200 ns 的路径。后两类都不能当成实测 slack 为 0。
+
+| 分组 | 有 slack 的报告 | 打印的路径记录 | 有 uncertainty 行的记录 |
+|---|---:|---:|---:|
+| 10 个缺项 | 188 | 3,720 | **0** |
+| 11 个已覆盖对象 | 244 | 1,439 | 1,439 |
+
+记录按报告中每次打印累计，跨目录或重复输出可能包含同一路径。这里能确认的是这些记录中是否出现扣减行。判断具体路径还要查 launch / capture、时钟对约束和例外，不能把表中缺行一概填成 0 ns。
+
+### 4.3 TO SIGNOFF 前怎么复查
+
+![从约束源头核对展开命令、PT 表、实际路径，再核对批次和分析角](./image/anim/hv2m23_uncertainty_flow.svg?v=20261224a)
+
+1. **确认分析角和批次。** 先核对模式、库、网表、寄生参数和 SDC 时间。两个模式的 `tt_typical_25` 目录配置写着 `tt_typ`，日志却是 `lt_cbest`，加载的库也与后者一致。20 套日志只见 9 种 `CORNER`。先查清第十个目标角，再确认覆盖。
+2. **逐对象核对策略。** 从 PT 时钟全集出发，分开查 setup、hold、时钟对和例外。保留原有 `-source`、`-master_clock`、`-edges` 和 `-add`，在源头统一补充经确认的策略。只改导出的 SDC，下一次生成就会丢失。
+3. **逐路径验证效果。** 重建 SDC，按模式和目标角重跑，复查 §4.1 的两条路径及最差路径。另查例外集合和未约束端点。本批 `REG_MAPPING_HV2M23/DRD_PANEL` 有两条多周期命令未命中目标，另有 99 个端点缺最大延迟约束。两类问题都要单独处理。
+4. **只用同批结果放行。** 项目目录里 1P、2P 旧汇总文件的修改时间分别为 8 月 17 日、8 月 13 日。与 8 月 19 日报告相比，840 项中 **94 项**首条 slack 不同，59 项相差至少 1 ps。例如 1P `wc_cbest_125` 的 `OSC_CLK_IN` setup，旧表写着 5.188823 ns，原报告和本页下载表都是 0.468649 ns。即便两次都通过，余量也相差 **4.720174 ns**。
+
+NOTE: `no_clock` 也要看检查类型。本批 1P / 2P 的 6,623 / 6,618 条 `no_clock` 全部出现在 RB、SB 引脚的最小脉宽检查中。不能把这些数直接当作寄存器漏钟数，也不能只看筛选后的 coverage 为 100%。
+
+**放行前**，逐一说明每个时钟在各模式下采用的 setup 和 hold 策略、例外依据和实际路径扣减。再用同批报告重建五张表，核对分析角、IO 和剩余问题。
+
+继续阅读 <a href="./pt-intro.html" target="_blank" rel="noopener">POSTPT 的 uncertainty 来源、放宽纪律与约束迭代</a>。
 </script>
 
   <script>
@@ -597,6 +783,7 @@ chapters.forEach(([slug, label]) => {
   a.textContent = label;
   if (currentPath === filename || currentPath.endsWith('/' + filename) || (currentPath === '' && slug === 'index')) {
     a.classList.add('active');
+    a.setAttribute('aria-current', 'page');
   }
   linksContainer.appendChild(a);
 });
@@ -690,8 +877,54 @@ document.addEventListener('keydown', (e) => {
 const article = document.getElementById('article');
 article.innerHTML = marked.parse(document.getElementById('md').textContent, {gfm:true, breaks:false});
 applyGlossary(article);
-// Render mermaid diagrams (applyGlossary skips pre/code, so sources stay intact)
-(function () {
+// Each mode uses the same 21 clock objects. Keep filtering local for offline use.
+(function initialiseClockAudit() {
+  const audit = document.getElementById('clock-audit');
+  if (!audit) return;
+  const filter = document.getElementById('clock-filter');
+  const count = document.getElementById('clock-count');
+  const rows = Array.from(audit.querySelectorAll('tbody tr'));
+  const modes = audit.querySelectorAll('button[data-mode]');
+  function render(mode) {
+    audit.dataset.mode = mode;
+    modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    const index = mode === '1p' ? 0 : 1;
+    let shown = 0, missing = 0, withPins = 0;
+    rows.forEach(row => {
+      const gap = row.dataset.covered === '0';
+      const active = gap && row.dataset.seq[index] === '1';
+      row.hidden = !(filter.value === 'all' || row.dataset.kind === filter.value ||
+                     (filter.value === 'gap' && gap) || (filter.value === 'active' && active));
+      if (!row.hidden) {
+        shown++;
+        if (gap) missing++;
+        if (active) withPins++;
+      }
+    });
+    count.textContent = mode.toUpperCase() + ' · 显示 ' + shown + ' 个时钟，' +
+      (missing ? missing + ' 个缺直接约束，其中 ' + withPins + ' 个有时序引脚。' : '均有直接 setup 和 hold 约束。');
+  }
+  modes.forEach(button => button.addEventListener('click', () => render(button.dataset.mode)));
+  filter.addEventListener('change', () => render(audit.dataset.mode));
+  render(audit.dataset.mode);
+  const nav = document.querySelector('.navbar');
+  const offset = () => document.documentElement.style.setProperty('--chapter-offset', (nav.offsetHeight + 14) + 'px');
+  offset();
+  const activeLink = linksContainer.querySelector('[aria-current="page"]');
+  if (activeLink) linksContainer.scrollLeft = activeLink.offsetLeft - linksContainer.clientWidth / 2;
+  if (window.ResizeObserver) new ResizeObserver(offset).observe(nav);
+})();
+
+// Do not move readers who have already started navigating.
+const initialTarget = location.hash.slice(1);
+const initialNavigation = new AbortController();
+for (const eventName of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) {
+  window.addEventListener(eventName, () => initialNavigation.abort(),
+    {once: true, passive: true, signal: initialNavigation.signal});
+}
+
+// Render the diagram above the clock section before settling a deep link.
+const chartReady = (function () {
   const blocks = article.querySelectorAll('pre > code.language-mermaid');
   if (!blocks.length || typeof mermaid === 'undefined') return;
   blocks.forEach(code => {
@@ -704,8 +937,19 @@ applyGlossary(article);
     startOnLoad: false,
     theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default'
   });
-  mermaid.run({ nodes: article.querySelectorAll('.mermaid') });
+  return mermaid.run({ nodes: article.querySelectorAll('.mermaid') });
 })();
+window.addEventListener('load', async () => {
+  await Promise.allSettled([chartReady, document.fonts.ready]);
+  requestAnimationFrame(() => {
+    const target = document.getElementById(initialTarget);
+    if (target && !initialNavigation.signal.aborted && article.contains(target) &&
+        location.hash === '#' + initialTarget && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      target.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
+    initialNavigation.abort();
+  });
+}, {once: true});
 const toc = document.getElementById('toc');
 const h1 = article.querySelector('h1');
 const headings = article.querySelectorAll('h2, h3');
@@ -798,4 +1042,4 @@ headings.forEach(h => observer.observe(h));
 </body>
 </html>
 
-<!-- ymzhu 2026-12-15 17:09 -->
+<!-- ymzhu 2026-12-24 19:47 -->

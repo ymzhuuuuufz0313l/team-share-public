@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1216" height="701" viewBox="0 0 1216 701" role="img" aria-labelledby="title desc">
+<title id="title">HV2M23 从建钟到签核的四步复查</title>
+<desc id="desc">检查对象全集、展开命令、时序路径和汇总批次，然后回源头修复并复跑。</desc>
+<rect x="0" y="0" width="1216" height="701" fill="#FFFFFF"/>
+<text x="35" y="42" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="30" font-weight="700" dominant-baseline="central" text-anchor="start">HV2M23   /   从建钟到签核的四步复查</text>
+<text x="1178" y="42" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="end">2026-08-19  归档</text>
+<polyline points="35.00,81.00 1181.00,81.00" fill="none" stroke="#15334B" stroke-width="2" stroke-linejoin="round"/>
+<rect x="35" y="104" width="312" height="56" fill="#15334B"/>
+<text x="191.0" y="132" fill="#FFFFFF" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">01   约束源头</text>
+<rect x="397" y="104" width="328" height="56" fill="#15334B"/>
+<text x="561.0" y="132" fill="#FFFFFF" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">02   uncertainty 命令与 PT 表</text>
+<rect x="778" y="104" width="403" height="56" fill="#15334B"/>
+<text x="979.5" y="132" fill="#FFFFFF" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">03   路径报告</text>
+<rect x="35" y="185" width="312" height="98" fill="#E5F5F0" stroke="#02665F" stroke-width="1.6"/>
+<text x="191.0" y="217" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="middle">kv_clock</text>
+<text x="191.0" y="254" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="middle">10 个 root</text>
+<rect x="397" y="185" width="328" height="98" fill="#E5F5F0" stroke="#02665F" stroke-width="1.6"/>
+<text x="561.0" y="217" fill="#02665F" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">20 条命令</text>
+<text x="561.0" y="254" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="middle">10 行 uncertainty</text>
+<rect x="778" y="185" width="403" height="98" fill="#E5F5F0" stroke="#02665F" stroke-width="1.6"/>
+<text x="979.5" y="217" fill="#02665F" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">RX0_CLK 的输出路径</text>
+<text x="979.5" y="254" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="middle">1P setup 有 −0.504 ns 扣减</text>
+<polyline points="347.00,234.00 387.00,234.00" fill="none" stroke="#02665F" stroke-width="3" stroke-linejoin="round" class="trace"/>
+<polyline points="397.00,234.00 384.00,228.00 384.00,240.00 397.00,234.00" fill="#02665F" stroke="#02665F" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="725.00,234.00 768.00,234.00" fill="none" stroke="#02665F" stroke-width="3" stroke-linejoin="round" class="trace"/>
+<polyline points="778.00,234.00 765.00,228.00 765.00,240.00 778.00,234.00" fill="#02665F" stroke="#02665F" stroke-width="1" stroke-linejoin="round"/>
+<rect x="35" y="309" width="312" height="98" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.6"/>
+<text x="191.0" y="341" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="middle">kv_genclock</text>
+<text x="191.0" y="378" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="middle">1 个 generated</text>
+<rect x="397" y="309" width="328" height="98" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.6"/>
+<text x="561.0" y="341" fill="#1C549B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">2 条命令</text>
+<text x="561.0" y="378" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="middle">1 行 uncertainty</text>
+<rect x="778" y="309" width="403" height="98" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.6"/>
+<text x="979.5" y="341" fill="#1C549B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">两种模式的该组均为 No Paths</text>
+<text x="979.5" y="378" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="middle">还要核对 helper 传入的周期</text>
+<polyline points="347.00,358.00 387.00,358.00" fill="none" stroke="#1C549B" stroke-width="3" stroke-linejoin="round" class="trace"/>
+<polyline points="397.00,358.00 384.00,352.00 384.00,364.00 397.00,358.00" fill="#1C549B" stroke="#1C549B" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="725.00,358.00 768.00,358.00" fill="none" stroke="#1C549B" stroke-width="3" stroke-linejoin="round" class="trace"/>
+<polyline points="778.00,358.00 765.00,352.00 765.00,364.00 778.00,358.00" fill="#1C549B" stroke="#1C549B" stroke-width="1" stroke-linejoin="round"/>
+<rect x="35" y="433" width="312" height="98" fill="#FFF2D9" stroke="#914607" stroke-width="1.6"/>
+<text x="191.0" y="465" fill="#914607" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="middle">create_generated_clock</text>
+<text x="191.0" y="502" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="middle">10 个手写 generated</text>
+<rect x="397" y="433" width="328" height="98" fill="#FFF2D9" stroke="#914607" stroke-width="1.6"/>
+<text x="561.0" y="465" fill="#914607" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">0 条直接命令</text>
+<text x="561.0" y="502" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="middle">10 个对象均未列出</text>
+<rect x="778" y="433" width="403" height="98" fill="#FFF2D9" stroke="#914607" stroke-width="1.6"/>
+<text x="979.5" y="465" fill="#914607" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="middle">188 份报告打印了 slack</text>
+<text x="979.5" y="502" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="middle">这些报告均未列出扣减行</text>
+<polyline points="347.00,482.00 387.00,482.00" fill="none" stroke="#914607" stroke-width="3" stroke-linejoin="round" class="trace"/>
+<polyline points="397.00,482.00 384.00,476.00 384.00,488.00 397.00,482.00" fill="#914607" stroke="#914607" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="725.00,482.00 768.00,482.00" fill="none" stroke="#914607" stroke-width="3" stroke-linejoin="round" class="trace"/>
+<polyline points="778.00,482.00 765.00,476.00 765.00,488.00 778.00,482.00" fill="#914607" stroke="#914607" stroke-width="1" stroke-linejoin="round"/>
+<rect x="35" y="561" width="1146" height="106" fill="#F1F6F9"/>
+<text x="56" y="593" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="22" font-weight="700" dominant-baseline="central" text-anchor="start">04   核对批次和分析角</text>
+<text x="351" y="593" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="20" font-weight="400" dominant-baseline="central" text-anchor="start">20 套日志只见 9 种 CORNER，840 项中有 94 项首条余量与旧汇总不同。</text>
+<text x="56" y="635" fill="#02665F" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="start">确认模式、库和例外  →  回源头补策略  →  重建 SDC  →  重跑目标矩阵  →  同批汇总并复核关键路径</text>
+</svg>
+<!-- ymzhu 2026-12-24 18:45 -->

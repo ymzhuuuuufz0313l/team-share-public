@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Generate search-index.json for synthesis-integration-flow-guide.
+Generate search-index.json and search-index.js for synthesis-integration-flow-guide.
 
 Scans every *.html page in the guide directory, extracts the markdown stored
 in <script type="text/template" id="md">, splits it into h2/h3 sections and
-writes search-index.json. Section ids match the runtime anchor scheme used by
+writes both search indexes. Section ids match the runtime anchor scheme used by
 the pages: headings are numbered sec-0, sec-1, ... in document order.
 
-Run: python generate_search_index.py
+Run: python generate_search_index.py [--page to-signoff.html]
 """
-import glob
+import argparse
 import json
-import os
+from pathlib import Path
 import re
 
-GUIDE_DIR = os.path.join(os.path.dirname(__file__), '..', 'synthesis-integration-flow-guide')
+GUIDE_DIR = Path(__file__).resolve().parents[1] / 'synthesis-integration-flow-guide'
 
 
 def extract_md(html):
@@ -35,7 +35,7 @@ def strip_md(text):
     text = re.sub(r'!\[[^\]]*\]\([^)]*\)', ' ', text)          # images
     text = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', text)       # links -> text
     text = re.sub(r'<[^>]+>', ' ', text)                       # inline html
-    text = re.sub(r'[`*_~]', '', text)                         # emphasis marks
+    text = re.sub(r'[`*~]', '', text)                         # preserve identifiers such as RX0_CLK_DIV1P5_1P
     return re.sub(r'\s+', ' ', text).strip()
 
 
@@ -70,25 +70,37 @@ def parse_sections(md):
     return out
 
 
-def main():
-    index = []
-    for path in sorted(glob.glob(os.path.join(GUIDE_DIR, '*.html'))):
-        fname = os.path.basename(path)
-        with open(path, encoding='utf-8') as f:
-            html = f.read()
-        md = extract_md(html)
-        sections = parse_sections(md)
-        index.append({
-            'page': fname,
-            'pageTitle': extract_title(html) or fname,
-            'sections': sections,
-        })
-    out = os.path.join(GUIDE_DIR, 'search-index.json')
-    with open(out, 'w', encoding='utf-8') as f:
-        json.dump(index, f, ensure_ascii=False, indent=1)
+def page_record(path):
+    html = path.read_text(encoding='utf-8')
+    return {
+        'page': path.name,
+        'pageTitle': extract_title(html) or path.name,
+        'sections': parse_sections(extract_md(html)),
+    }
+
+
+def generate(guide, page=None):
+    dest = guide / 'search-index.json'
+    if page:
+        if Path(page).name != page or not page.endswith('.html'):
+            raise ValueError('--page expects a guide HTML filename')
+        existing = json.loads(dest.read_text(encoding='utf-8'))
+        pages = {entry['page']: entry for entry in existing}
+        pages[page] = page_record(guide / page)
+        index = [pages[key] for key in sorted(pages)]
+    else:
+        index = [page_record(path) for path in sorted(guide.glob('*.html'), key=lambda path: path.name)]
+    # The file:// loader and HTTP fallback must see the same chapter data.
+    js = 'window.SEARCH_INDEX = ' + json.dumps(index, ensure_ascii=False) + ';\n'
+    dest.write_text(json.dumps(index, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    (guide / 'search-index.js').write_text(js, encoding='utf-8', newline='\n')
     total = sum(len(p['sections']) for p in index)
-    print('Generated %s: %d pages, %d sections' % (out, len(index), total))
+    print('Generated search-index.json and .js: %d pages, %d sections' % (len(index), total))
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--page', help='Refresh one HTML page in the existing JSON index')
+    generate(GUIDE_DIR, parser.parse_args().page)
+
+# ymzhu 2026-12-24 19:47

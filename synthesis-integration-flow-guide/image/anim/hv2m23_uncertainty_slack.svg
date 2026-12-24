@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="588" viewBox="0 0 1140 588" role="img" aria-labelledby="title desc">
+<title id="title">两条路径的余量有多大？</title>
+<desc id="desc">只改变假设扣减量的算术敏感度示例。两个圆点为原始报告的正余量，三角为试算，尚未重跑 STA。</desc>
+<style>@keyframes trace{0%,100%{stroke-opacity:1}45%{stroke-opacity:.35}}
+@keyframes mark{0%,100%{fill-opacity:1}45%{fill-opacity:.55}}
+.trace{animation:trace 2.7s ease-in-out 2}
+.mark{animation:mark 2.7s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.trace,.mark{animation:none}}</style>
+<rect x="0" y="0" width="1140" height="588" fill="#FFFFFF"/>
+<text x="38" y="45" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="30" font-weight="700" dominant-baseline="central" text-anchor="start">两条 MET 路径能承受多少额外扣减？</text>
+<text x="1102" y="45" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="end">SLACK   /   ns</text>
+<circle cx="51" cy="101" r="8" fill="#02665F" stroke="#02665F" stroke-width="2"/>
+<text x="75" y="101" fill="#02665F" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">PT 报告值</text>
+<polyline points="266.00,101.00 235.00,101.00" fill="none" stroke="#AF392B" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="225.00,101.00 238.00,95.00 238.00,107.00 225.00,101.00" fill="#AF392B" stroke="#AF392B" stroke-width="1" stroke-linejoin="round"/>
+<text x="279" y="101" fill="#AF392B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">只改变一个扣减量的试算</text>
+<text x="1102" y="101" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="19" font-weight="400" dominant-baseline="central" text-anchor="end">零线左侧为负余量</text>
+<rect x="38" y="152" width="800" height="344" fill="#FFF8F4"/>
+<rect x="838" y="152" width="264" height="344" fill="#F0F9F6"/>
+<polyline points="38.00,152.00 38.00,496.00" fill="none" stroke="#B7CBD6" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="38.0" y="521" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" dominant-baseline="central" text-anchor="middle">-0.4</text>
+<polyline points="238.00,152.00 238.00,496.00" fill="none" stroke="#B7CBD6" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="238.0" y="521" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" dominant-baseline="central" text-anchor="middle">-0.3</text>
+<polyline points="438.00,152.00 438.00,496.00" fill="none" stroke="#B7CBD6" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="438.0" y="521" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" dominant-baseline="central" text-anchor="middle">-0.2</text>
+<polyline points="638.00,152.00 638.00,496.00" fill="none" stroke="#B7CBD6" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="638.0" y="521" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" dominant-baseline="central" text-anchor="middle">-0.1</text>
+<polyline points="838.00,152.00 838.00,496.00" fill="none" stroke="#15334B" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="838.0" y="521" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" dominant-baseline="central" text-anchor="middle">0</text>
+<polyline points="1038.00,152.00 1038.00,496.00" fill="none" stroke="#B7CBD6" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="1038.0" y="521" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" dominant-baseline="central" text-anchor="middle">+0.1</text>
+<g id="setup" data-slack="0.093393" data-delta="0.400" data-result="-0.306607">
+<rect x="49" y="168" width="763" height="41" fill="#FFFFFF"/>
+<text x="62" y="188" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">2P   SETUP   /   wc_cworst_125   /   CLK_L0_DTCTL_OD_DIV1P5</text>
+<polyline points="1024.79,263.00 234.79,263.00" fill="none" stroke="#AF392B" stroke-width="4" stroke-linejoin="round" class="trace"/>
+<polyline points="224.79,263.00 237.79,257.00 237.79,269.00 224.79,263.00" fill="#AF392B" stroke="#AF392B" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="1024.786" cy="263" r="9" fill="#02665F" stroke="#02665F" stroke-width="2"/>
+<text x="1024.786" y="230" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">+0.093393</text>
+<text x="224.786" y="296" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">-0.306607</text>
+<text x="624.7860000000001" y="237" fill="#AF392B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">假设再扣 0.400</text>
+</g>
+<g id="hold" data-slack="0.036835" data-delta="0.150" data-result="-0.113165">
+<rect x="49" y="339" width="763" height="41" fill="#FFFFFF"/>
+<text x="62" y="359" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">1P   HOLD   /   lt_typical_m40   /   RX0_OD_CLK_DIV2</text>
+<polyline points="911.67,434.00 621.67,434.00" fill="none" stroke="#AF392B" stroke-width="4" stroke-linejoin="round" class="trace"/>
+<polyline points="611.67,434.00 624.67,428.00 624.67,440.00 611.67,434.00" fill="#AF392B" stroke="#AF392B" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="911.67" cy="434" r="9" fill="#02665F" stroke="#02665F" stroke-width="2"/>
+<text x="911.67" y="401" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">+0.036835</text>
+<text x="611.67" y="467" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">-0.113165</text>
+<text x="761.67" y="408" fill="#AF392B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">假设再扣 0.150</text>
+</g>
+<polyline points="38.00,323.00 1102.00,323.00" fill="none" stroke="#B7CBD6" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="38" y="561" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="20" font-weight="400" dominant-baseline="central" text-anchor="start">原报告均未列出 clock uncertainty。试算固定其他项，不代表重跑结果或建议约束值。</text>
+</svg>
+<!-- ymzhu 2026-12-24 18:45 -->
