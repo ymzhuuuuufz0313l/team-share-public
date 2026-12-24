@@ -4,44 +4,61 @@
 <text x="28" y="75" fill="#1c2534" font-family="Microsoft YaHei,Arial,sans-serif" font-size="30" font-weight="700">采样时钟偏移容限 <tspan fill="#687386" font-size="20" font-weight="400">当前 PT 与 SDC 逐角换算</tspan></text>
 <rect x="28" y="102" width="1604" height="355" rx="12" fill="#fffdf7" stroke="#ddd6c8" stroke-width="2"/>
 <text x="56" y="143" fill="#1c2534" font-family="Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="700">① 全角保守窗口 · 以最先碰界角作为左右边界</text>
-<line x1="308.1" y1="190" x2="308.1" y2="340" stroke="#a3332b" stroke-width="3" stroke-dasharray="8 6"/>
-<line x1="1408.5" y1="190" x2="1408.5" y2="340" stroke="#a3332b" stroke-width="3" stroke-dasharray="8 6"/>
-<line x1="930.1" y1="226" x2="308.1" y2="226" stroke="#245fbe" stroke-width="5"/>
-<path d="M 308.1 226 l 18 -10 v 20 z" fill="#245fbe"/>
-<line x1="930.1" y1="260" x2="1408.5" y2="260" stroke="#0e7490" stroke-width="5"/>
-<path d="M 1408.5 260 l -18 -10 v 20 z" fill="#0e7490"/>
-<text x="551.2" y="202" text-anchor="middle" fill="#245fbe" font-family="Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="700">← 左移最小容限 1.116472 ns</text>
-<text x="551.2" y="250" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="14">lt_typical_m40 · setup 先碰界</text>
-<text x="1292.2" y="202" text-anchor="middle" fill="#0e7490" font-family="Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="700">右移最小容限 0.858777 ns →</text>
-<text x="1292.2" y="284" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="14">wc_cworst_125 · hold 先碰界</text>
-<rect x="790.8" y="292" width="278.5" height="26" rx="4" fill="#0e7490" opacity=".78"/>
-<text x="930.1" y="311" text-anchor="middle" fill="#fffdf7" font-family="Microsoft YaHei,Arial,sans-serif" font-size="13">示意数据窗</text>
-<line x1="178" y1="326" x2="1515" y2="326" stroke="#1c2534" stroke-width="2"/>
-<line x1="233.7" y1="326" x2="233.7" y2="335" stroke="#687386"/>
-<text x="233.7" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-1.25</text>
-<line x1="373.0" y1="326" x2="373.0" y2="335" stroke="#687386"/>
-<text x="373.0" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-1.00</text>
-<line x1="512.2" y1="326" x2="512.2" y2="335" stroke="#687386"/>
-<text x="512.2" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-0.75</text>
-<line x1="651.5" y1="326" x2="651.5" y2="335" stroke="#687386"/>
-<text x="651.5" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-0.50</text>
-<line x1="790.8" y1="326" x2="790.8" y2="335" stroke="#687386"/>
-<text x="790.8" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-0.25</text>
-<line x1="930.1" y1="326" x2="930.1" y2="335" stroke="#687386"/>
-<text x="930.1" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+0.00</text>
-<line x1="1069.3" y1="326" x2="1069.3" y2="335" stroke="#687386"/>
-<text x="1069.3" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+0.25</text>
-<line x1="1208.6" y1="326" x2="1208.6" y2="335" stroke="#687386"/>
-<text x="1208.6" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+0.50</text>
-<line x1="1347.9" y1="326" x2="1347.9" y2="335" stroke="#687386"/>
-<text x="1347.9" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+0.75</text>
-<line x1="1487.1" y1="326" x2="1487.1" y2="335" stroke="#687386"/>
-<text x="1487.1" y="357" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+1.00</text>
-<text x="320.1" y="382" text-anchor="start" fill="#a3332b" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="14" font-weight="700">−1.116472 · setup 边界</text>
-<text x="1396.5" y="382" text-anchor="end" fill="#a3332b" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="14" font-weight="700">+0.858777 · hold 边界</text>
-<rect x="56" y="394" width="1548" height="43" rx="7" fill="#f4f1ea" stroke="#ddd6c8"/>
-<text x="76" y="421" fill="#1c2534" font-family="Microsoft YaHei,Arial,sans-serif" font-size="13">左移容限 = rx0_00_max + 0.30 ns（max input delay）+ 0.20 ns（setup uncertainty）</text>
-<text x="820" y="421" fill="#1c2534" font-family="Microsoft YaHei,Arial,sans-serif" font-size="13">右移容限 = rx0_00_min − (-0.30 ns)（min input delay）+ 0.15 ns（hold uncertainty）</text>
+<rect x="76" y="169" width="470" height="78" rx="10" fill="#e8f1fd" stroke="#b7ccec" stroke-width="1.5"/>
+<rect x="76" y="169" width="7" height="78" rx="3.5" fill="#245fbe"/>
+<text x="101" y="196" fill="#245fbe" font-family="Microsoft YaHei,Arial,sans-serif" font-size="18" font-weight="700">左移最小容限</text>
+<text x="101" y="222" fill="#1c2534" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="20" font-weight="700">1.116472 ns</text>
+<text x="524" y="222" text-anchor="end" fill="#687386" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="12">lt_typical_m40</text>
+<rect x="1114" y="169" width="470" height="78" rx="10" fill="#e4f1f2" stroke="#acd3d8" stroke-width="1.5"/>
+<rect x="1577" y="169" width="7" height="78" rx="3.5" fill="#0e7490"/>
+<text x="1139" y="196" fill="#0e7490" font-family="Microsoft YaHei,Arial,sans-serif" font-size="18" font-weight="700">右移最小容限</text>
+<text x="1139" y="222" fill="#1c2534" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="20" font-weight="700">0.858777 ns</text>
+<text x="1559" y="222" text-anchor="end" fill="#687386" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="12">wc_cworst_125</text>
+<rect x="837.1" y="169" width="186" height="42" rx="21" fill="#fffdf7" stroke="#ddd6c8" stroke-width="1.5"/>
+<circle cx="868.1" cy="190" r="6" fill="#1c2534"/>
+<text x="883.1" y="196" fill="#1c2534" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">0 ns nominal</text>
+<line x1="308.1" y1="248" x2="308.1" y2="346" stroke="#a3332b" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="1408.5" y1="248" x2="1408.5" y2="346" stroke="#a3332b" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="930.1" y1="270" x2="308.1" y2="270" stroke="#245fbe" stroke-width="4"/>
+<path d="M 308.1 270 l 16 -9 v 18 z" fill="#245fbe"/>
+<line x1="930.1" y1="298" x2="1408.5" y2="298" stroke="#0e7490" stroke-width="4"/>
+<path d="M 1408.5 298 l -16 -9 v 18 z" fill="#0e7490"/>
+<text x="619.1" y="265" text-anchor="middle" fill="#245fbe" font-family="Microsoft YaHei,Arial,sans-serif" font-size="14" font-weight="700">setup 侧 · 向左移动</text>
+<text x="1169.3" y="293" text-anchor="middle" fill="#0e7490" font-family="Microsoft YaHei,Arial,sans-serif" font-size="14" font-weight="700">hold 侧 · 向右移动</text>
+<line x1="930.1" y1="244" x2="930.1" y2="346" stroke="#1c2534" stroke-width="2" opacity=".75"/>
+<rect x="790.8" y="306" width="278.5" height="28" rx="14" fill="#e4f1f2" stroke="#0e7490" stroke-width="1.5"/>
+<text x="930.1" y="325" text-anchor="middle" fill="#0e7490" font-family="Microsoft YaHei,Arial,sans-serif" font-size="13" font-weight="700">示意数据窗 · ±0.25 ns</text>
+<line x1="178" y1="332" x2="1515" y2="332" stroke="#1c2534" stroke-width="2"/>
+<line x1="233.7" y1="332" x2="233.7" y2="341" stroke="#687386"/>
+<text x="233.7" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-1.25</text>
+<line x1="373.0" y1="332" x2="373.0" y2="341" stroke="#687386"/>
+<text x="373.0" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-1.00</text>
+<line x1="512.2" y1="332" x2="512.2" y2="341" stroke="#687386"/>
+<text x="512.2" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-0.75</text>
+<line x1="651.5" y1="332" x2="651.5" y2="341" stroke="#687386"/>
+<text x="651.5" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-0.50</text>
+<line x1="790.8" y1="332" x2="790.8" y2="341" stroke="#687386"/>
+<text x="790.8" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">-0.25</text>
+<line x1="930.1" y1="332" x2="930.1" y2="341" stroke="#687386"/>
+<text x="930.1" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+0.00</text>
+<line x1="1069.3" y1="332" x2="1069.3" y2="341" stroke="#687386"/>
+<text x="1069.3" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+0.25</text>
+<line x1="1208.6" y1="332" x2="1208.6" y2="341" stroke="#687386"/>
+<text x="1208.6" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+0.50</text>
+<line x1="1347.9" y1="332" x2="1347.9" y2="341" stroke="#687386"/>
+<text x="1347.9" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+0.75</text>
+<line x1="1487.1" y1="332" x2="1487.1" y2="341" stroke="#687386"/>
+<text x="1487.1" y="363" text-anchor="middle" fill="#687386" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">+1.00</text>
+<text x="320.1" y="387" text-anchor="start" fill="#a3332b" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">−1.116472 · setup 边界</text>
+<text x="1396.5" y="387" text-anchor="end" fill="#a3332b" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">+0.858777 · hold 边界</text>
+<rect x="56" y="398" width="748" height="45" rx="9" fill="#f4f1ea" stroke="#ddd6c8"/>
+<text x="78" y="416" fill="#245fbe" font-family="Microsoft YaHei,Arial,sans-serif" font-size="12" font-weight="700">左移容限</text>
+<text x="78" y="434" fill="#1c2534" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="12">rx0_00_max + 0.30 ns + 0.20 ns</text>
+<text x="782" y="434" text-anchor="end" fill="#687386" font-family="Microsoft YaHei,Arial,sans-serif" font-size="11">max input delay · setup uncertainty</text>
+<rect x="856" y="398" width="748" height="45" rx="9" fill="#f4f1ea" stroke="#ddd6c8"/>
+<text x="878" y="416" fill="#0e7490" font-family="Microsoft YaHei,Arial,sans-serif" font-size="12" font-weight="700">右移容限</text>
+<text x="878" y="434" fill="#1c2534" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="12">rx0_00_min − (-0.30 ns) + 0.15 ns</text>
+<text x="1582" y="434" text-anchor="end" fill="#687386" font-family="Microsoft YaHei,Arial,sans-serif" font-size="11">min input delay · hold uncertainty</text>
 <rect x="28" y="479" width="1604" height="475" rx="12" fill="#fffdf7" stroke="#ddd6c8" stroke-width="2"/>
 <text x="56" y="521" fill="#1c2534" font-family="Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="700">② 逐角容限 · RX_CLK input port → FF，PBA summary</text>
 <rect x="732" y="505" width="18" height="14" rx="2" fill="#245fbe"/><text x="760" y="518" fill="#1c2534" font-family="Microsoft YaHei,Arial,sans-serif" font-size="14">左移 / setup 侧</text>

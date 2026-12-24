@@ -102,24 +102,40 @@ def build_svg(rows: list[dict[str, float | str]], setup_uncertainty: float,
         f'<text x="56" y="143" fill="{INK}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="700">① 全角保守窗口 · 以最先碰界角作为左右边界</text>',
     ]
     # The central data-valid window is explicitly schematic, as in the earlier figure.
+    # Keep the scale data-driven, while giving the upper panel a calmer card hierarchy.
     x0, x1 = 178, 1515
     vmin, vmax = -1.35, 1.05
     def tx(value: float) -> float:
         return x0 + (value - vmin) / (vmax - vmin) * (x1 - x0)
-    axis_y = 326
+    axis_y = 332
+    nominal_x = tx(0)
+    left_x = tx(-left_min)
+    right_x = tx(right_min)
     out.extend([
-        f'<line x1="{tx(-left_min):.1f}" y1="190" x2="{tx(-left_min):.1f}" y2="{axis_y + 14}" stroke="{RED}" stroke-width="3" stroke-dasharray="8 6"/>',
-        f'<line x1="{tx(right_min):.1f}" y1="190" x2="{tx(right_min):.1f}" y2="{axis_y + 14}" stroke="{RED}" stroke-width="3" stroke-dasharray="8 6"/>',
-        f'<line x1="{tx(0):.1f}" y1="226" x2="{tx(-left_min):.1f}" y2="226" stroke="{BLUE}" stroke-width="5"/>',
-        f'<path d="M {tx(-left_min):.1f} 226 l 18 -10 v 20 z" fill="{BLUE}"/>',
-        f'<line x1="{tx(0):.1f}" y1="260" x2="{tx(right_min):.1f}" y2="260" stroke="{TEAL}" stroke-width="5"/>',
-        f'<path d="M {tx(right_min):.1f} 260 l -18 -10 v 20 z" fill="{TEAL}"/>',
-        f'<text x="{tx(-0.68):.1f}" y="202" text-anchor="middle" fill="{BLUE}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="700">← 左移最小容限 {left_min:.6f} ns</text>',
-        f'<text x="{tx(-0.68):.1f}" y="250" text-anchor="middle" fill="{MUTED}" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="14">{html.escape(str(left_row["corner"]))} · setup 先碰界</text>',
-        f'<text x="{tx(0.65):.1f}" y="202" text-anchor="middle" fill="{TEAL}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="700">右移最小容限 {right_min:.6f} ns →</text>',
-        f'<text x="{tx(0.65):.1f}" y="284" text-anchor="middle" fill="{MUTED}" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="14">{html.escape(str(right_row["corner"]))} · hold 先碰界</text>',
-        f'<rect x="{tx(-0.25):.1f}" y="292" width="{tx(0.25)-tx(-0.25):.1f}" height="26" rx="4" fill="{TEAL}" opacity=".78"/>',
-        f'<text x="{tx(0):.1f}" y="311" text-anchor="middle" fill="{PAPER}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="13">示意数据窗</text>',
+        f'<rect x="76" y="169" width="470" height="78" rx="10" fill="{BLUE_PALE}" stroke="#b7ccec" stroke-width="1.5"/>',
+        f'<rect x="76" y="169" width="7" height="78" rx="3.5" fill="{BLUE}"/>',
+        f'<text x="101" y="196" fill="{BLUE}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="18" font-weight="700">左移最小容限</text>',
+        f'<text x="101" y="222" fill="{INK}" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="20" font-weight="700">{left_min:.6f} ns</text>',
+        f'<text x="524" y="222" text-anchor="end" fill="{MUTED}" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="12">{html.escape(str(left_row["corner"]))}</text>',
+        f'<rect x="1114" y="169" width="470" height="78" rx="10" fill="{TEAL_PALE}" stroke="#acd3d8" stroke-width="1.5"/>',
+        f'<rect x="1577" y="169" width="7" height="78" rx="3.5" fill="{TEAL}"/>',
+        f'<text x="1139" y="196" fill="{TEAL}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="18" font-weight="700">右移最小容限</text>',
+        f'<text x="1139" y="222" fill="{INK}" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="20" font-weight="700">{right_min:.6f} ns</text>',
+        f'<text x="1559" y="222" text-anchor="end" fill="{MUTED}" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="12">{html.escape(str(right_row["corner"]))}</text>',
+        f'<rect x="{nominal_x-93:.1f}" y="169" width="186" height="42" rx="21" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>',
+        f'<circle cx="{nominal_x-62:.1f}" cy="190" r="6" fill="{INK}"/>',
+        f'<text x="{nominal_x-47:.1f}" y="196" fill="{INK}" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">0 ns nominal</text>',
+        f'<line x1="{left_x:.1f}" y1="248" x2="{left_x:.1f}" y2="{axis_y + 14}" stroke="{RED}" stroke-width="3" stroke-dasharray="8 6"/>',
+        f'<line x1="{right_x:.1f}" y1="248" x2="{right_x:.1f}" y2="{axis_y + 14}" stroke="{RED}" stroke-width="3" stroke-dasharray="8 6"/>',
+        f'<line x1="{nominal_x:.1f}" y1="270" x2="{left_x:.1f}" y2="270" stroke="{BLUE}" stroke-width="4"/>',
+        f'<path d="M {left_x:.1f} 270 l 16 -9 v 18 z" fill="{BLUE}"/>',
+        f'<line x1="{nominal_x:.1f}" y1="298" x2="{right_x:.1f}" y2="298" stroke="{TEAL}" stroke-width="4"/>',
+        f'<path d="M {right_x:.1f} 298 l -16 -9 v 18 z" fill="{TEAL}"/>',
+        f'<text x="{(nominal_x+left_x)/2:.1f}" y="265" text-anchor="middle" fill="{BLUE}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="14" font-weight="700">setup 侧 · 向左移动</text>',
+        f'<text x="{(nominal_x+right_x)/2:.1f}" y="293" text-anchor="middle" fill="{TEAL}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="14" font-weight="700">hold 侧 · 向右移动</text>',
+        f'<line x1="{nominal_x:.1f}" y1="244" x2="{nominal_x:.1f}" y2="{axis_y + 14}" stroke="{INK}" stroke-width="2" opacity=".75"/>',
+        f'<rect x="{tx(-0.25):.1f}" y="306" width="{tx(0.25)-tx(-0.25):.1f}" height="28" rx="14" fill="{TEAL_PALE}" stroke="{TEAL}" stroke-width="1.5"/>',
+        f'<text x="{nominal_x:.1f}" y="325" text-anchor="middle" fill="{TEAL}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="13" font-weight="700">示意数据窗 · ±0.25 ns</text>',
         f'<line x1="{x0}" y1="{axis_y}" x2="{x1}" y2="{axis_y}" stroke="{INK}" stroke-width="2"/>',
     ])
     for tick in range(-125, 101, 25):
@@ -128,11 +144,16 @@ def build_svg(rows: list[dict[str, float | str]], setup_uncertainty: float,
         out.append(f'<line x1="{x:.1f}" y1="{axis_y}" x2="{x:.1f}" y2="{axis_y+9}" stroke="{MUTED}"/>')
         out.append(f'<text x="{x:.1f}" y="{axis_y+31}" text-anchor="middle" fill="{MUTED}" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="13">{value:+.2f}</text>')
     out.extend([
-        f'<text x="{tx(-left_min)+12:.1f}" y="{axis_y+56}" text-anchor="start" fill="{RED}" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="14" font-weight="700">−{left_min:.6f} · setup 边界</text>',
-        f'<text x="{tx(right_min)-12:.1f}" y="{axis_y+56}" text-anchor="end" fill="{RED}" font-family="Microsoft YaHei,Consolas,sans-serif" font-size="14" font-weight="700">+{right_min:.6f} · hold 边界</text>',
-        f'<rect x="56" y="394" width="1548" height="43" rx="7" fill="{BG}" stroke="{LINE}"/>',
-        f'<text x="76" y="421" fill="{INK}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="13">左移容限 = rx0_00_max + {max_delay:.2f} ns（max input delay）+ {setup_uncertainty:.2f} ns（setup uncertainty）</text>',
-        f'<text x="820" y="421" fill="{INK}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="13">右移容限 = rx0_00_min − ({min_delay:.2f} ns)（min input delay）+ {hold_uncertainty:.2f} ns（hold uncertainty）</text>',
+        f'<text x="{left_x+12:.1f}" y="{axis_y+55}" text-anchor="start" fill="{RED}" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">−{left_min:.6f} · setup 边界</text>',
+        f'<text x="{right_x-12:.1f}" y="{axis_y+55}" text-anchor="end" fill="{RED}" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">+{right_min:.6f} · hold 边界</text>',
+        f'<rect x="56" y="398" width="748" height="45" rx="9" fill="{BG}" stroke="{LINE}"/>',
+        f'<text x="78" y="416" fill="{BLUE}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="12" font-weight="700">左移容限</text>',
+        f'<text x="78" y="434" fill="{INK}" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="12">rx0_00_max + {max_delay:.2f} ns + {setup_uncertainty:.2f} ns</text>',
+        f'<text x="782" y="434" text-anchor="end" fill="{MUTED}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="11">max input delay · setup uncertainty</text>',
+        f'<rect x="856" y="398" width="748" height="45" rx="9" fill="{BG}" stroke="{LINE}"/>',
+        f'<text x="878" y="416" fill="{TEAL}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="12" font-weight="700">右移容限</text>',
+        f'<text x="878" y="434" fill="{INK}" font-family="Consolas,Microsoft YaHei,sans-serif" font-size="12">rx0_00_min − ({min_delay:.2f} ns) + {hold_uncertainty:.2f} ns</text>',
+        f'<text x="1582" y="434" text-anchor="end" fill="{MUTED}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="11">min input delay · hold uncertainty</text>',
         f'<rect x="28" y="479" width="1604" height="475" rx="12" fill="{PAPER}" stroke="{LINE}" stroke-width="2"/>',
         f'<text x="56" y="521" fill="{INK}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="21" font-weight="700">② 逐角容限 · RX_CLK input port → FF，PBA summary</text>',
         f'<rect x="732" y="505" width="18" height="14" rx="2" fill="{BLUE}"/><text x="760" y="518" fill="{INK}" font-family="Microsoft YaHei,Arial,sans-serif" font-size="14">左移 / setup 侧</text>',
@@ -199,4 +220,4 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-# ymzhu 2026-12-24 19:03
+# ymzhu 2026-12-24 19:43

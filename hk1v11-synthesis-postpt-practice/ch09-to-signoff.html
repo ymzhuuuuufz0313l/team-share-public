@@ -156,7 +156,7 @@ capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮�
 
 #### 1.4.3 RX_CLK 采样时钟偏移容限
 
-![1224V0 RX_CLK sampling edge shift window，10 corners](./images/anim/76_signoff_shift_window_1224.svg?v=20261224V0r2)
+![1224V0 RX_CLK sampling edge shift window，10 corners](./images/anim/76_signoff_shift_window_1224.svg?v=20261224V0r3)
 
 按本轮 SDC 的 `dout_lane` 输入延迟与 RX_CLK uncertainty，逐角换算 RX_CLK input port → FF 的采样时钟偏移窗口。10 角中最先碰 setup 边界的是 `lt_typical_m40`，左移 **1.116472 ns**；最先碰 hold 边界的是 `wc_cworst_125`，右移 **0.858777 ns**。当前共同窗口为 **−1.116472 ns 至 +0.858777 ns**，以名义采样沿为 0。
 
@@ -308,4 +308,4 @@ flowchart LR
   <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 19:12 -->
+<!-- ymzhu 2026-12-24 19:43 -->
