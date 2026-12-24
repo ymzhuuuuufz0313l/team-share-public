@@ -23,8 +23,6 @@ TEAL = "#0e7490"
 TEAL_PALE = "#e4f1f2"
 BLUE = "#245fbe"
 BLUE_PALE = "#e8f1fd"
-GREEN = "#26734d"
-GREEN_PALE = "#e7f3e9"
 AMBER = "#b45309"
 RED = "#9b2c20"
 RED_PALE = "#fbe8e2"
@@ -120,16 +118,17 @@ def table_svg(title: str, subtitle: str, corners: list[str], rows: list[tuple[st
         out.append(f'<text x="18" y="{y + 25}" fill="{INK}" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="{700 if summary else 400}">{html.escape(label)}</text>')
         for ci, (display, state) in enumerate(cells):
             x = LABEL_W + ci * COL_W
-            fills = {"bad": RED_PALE, "outside": RED_PALE, "within": GREEN_PALE}
+            fills = {"bad": RED_PALE, "outside": RED_PALE, "within": BLUE_PALE}
             if state == "positive" and positive_blue:
                 fills[state] = BLUE_PALE
             elif state == "zero":
-                fills[state] = TEAL_PALE
+                fills[state] = BLUE_PALE if positive_blue else TEAL_PALE
             if state in fills:
                 out.append(f'<rect x="{x + 2}" y="{y + 3}" width="{COL_W - 4}" height="{ROW_H - 6}" rx="5" fill="{fills[state]}"/>')
             is_summary_flag = summary and (state in {"bad", "positive"} or display not in {"+0.000000", "0.000000"})
             pulse = ' class="pulse"' if animated and is_summary_flag else ""
-            color = RED if state in {"bad", "outside"} else GREEN if state == "within" else BLUE if state == "positive" and positive_blue else TEAL if state == "zero" else INK
+            blue = state == "within" or (positive_blue and state in {"positive", "zero"})
+            color = RED if state in {"bad", "outside"} else BLUE if blue else TEAL if state == "zero" else INK
             out.append(f'<text{pulse} x="{x + COL_W / 2:.1f}" y="{y + 25}" text-anchor="middle" fill="{color}" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="{700 if state in {"bad", "outside"} or summary else 400}">{html.escape(display)}</text>')
         out.append("</g>")
     grid_top = TITLE_H
@@ -200,4 +199,4 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-# ymzhu 2026-12-24 18:37
+# ymzhu 2026-12-24 18:45

@@ -111,7 +111,7 @@ PT `wc_typical_125` 的 clock_skew 表共列出 30 个对象，即 3 个 root cl
 
 图表直接读取 `SYNTHESIS/top/sta/post/pt/summary/latest/` 中的五份 CSV。角名与报告数值沿用 CSV，负 slack 或越窗格以红色标出。
 
-颜色说明：setup / hold 的正 slack 格子为浅蓝色；SD 图只展示 CSV 明确给出上下限的 16 行，窗口内格子为浅绿色，越窗格为浅红色。
+颜色说明：setup / hold 的非负 slack（含 0）格子为浅蓝色；SD 图只展示 CSV 明确给出上下限的 16 行，窗口内格子为浅蓝色，越窗格为浅红色。
 
 #### 1.3.1 Setup
 
@@ -284,4 +284,4 @@ flowchart LR
   <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:39 -->
+<!-- ymzhu 2026-12-24 18:45 -->
