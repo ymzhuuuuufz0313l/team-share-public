@@ -157,6 +157,9 @@ def collect_keyframes(css: str) -> dict:
 def main():
     target = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / 'fx.css'
     css = strip_comments(target.read_text(encoding='utf-8'))
+    if not css.strip():
+        print(f"[check_fx_clip] FAIL: empty CSS input: {target}")
+        sys.exit(1)
     kf = collect_keyframes(css)
     issues = check(target, css, kf)
     print(f"[check_fx_clip] {target} — clip:text 规则完整性")
@@ -171,4 +174,4 @@ def main():
 if __name__ == '__main__':
     main()
 
-# ymzhu 2026-11-05 14:55
+# ymzhu 2026-12-24 17:54

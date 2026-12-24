@@ -1,0 +1,82 @@
+{
+  "version": "1216v1",
+  "source": {
+    "workbook": "HK1V11_Register_20261216.xlsm",
+    "sheets": [
+      "Reg_1V11",
+      "Reg_description_F_CHIP_SEL=0",
+      "Reg_description_F_CHIP_SEL=1"
+    ],
+    "rtl": "LC_CPUWR_history/LC_CPUWR.v",
+    "reviewed_on": "2026-12-24"
+  },
+  "items": [
+    {
+      "id": "vbk_en",
+      "name": "VBK_EN",
+      "address": "0X1F",
+      "decimal": 31,
+      "bit": 1,
+      "scope": "CHIP_SEL=0",
+      "category": "UNLOCK RESET EXCEPTION",
+      "summary": "Kept across unlock reset.",
+      "reset": "RSTN",
+      "accent": "amber",
+      "source_cells": [
+        "Reg_1V11!C27",
+        "Reg_1V11!M27",
+        "Reg_1V11!Q17",
+        "Reg_1V11!R17",
+        "Reg_1V11!G77"
+      ],
+      "rtl_signal": "R_REG31_F[1]"
+    },
+    {
+      "id": "vbk_en_sel1",
+      "name": "VBK_EN_SEL1",
+      "address": "0X28",
+      "decimal": 40,
+      "bit": 6,
+      "scope": "CHIP_SEL=1",
+      "category": "UNLOCK RESET EXCEPTION",
+      "summary": "Output gated by CHIP_SEL and LSI_PRTECT.",
+      "reset": "RSTN",
+      "accent": "amber",
+      "source_cells": [
+        "Reg_1V11!C37",
+        "Reg_1V11!H37",
+        "Reg_description_F_CHIP_SEL=0!C111",
+        "Reg_description_F_CHIP_SEL=1!C113",
+        "Reg_1V11!Q22",
+        "Reg_1V11!R22"
+      ],
+      "rtl_signal": "R_REG40_F[6]",
+      "conflict": {
+        "main_register_table": "0X28[6]",
+        "rtl": "R_REG40_F[6]",
+        "unlock_reset_exception_list": "0X2C",
+        "status": "User confirmed displaying 0X28[6] from the main table and RTL while documenting the exception-list entry at 0X2C."
+      }
+    },
+    {
+      "id": "vsync_sel",
+      "name": "VSYNC_SEL",
+      "address": "0X06",
+      "decimal": 6,
+      "bit": 0,
+      "scope": "CHIP_SEL=0/1",
+      "category": "CHECKSUM PROTECTED",
+      "summary": "Included in checksum-protected set.",
+      "reset": "N_RST_NLOCK",
+      "accent": "teal",
+      "source_cells": [
+        "Reg_1V11!C18",
+        "Reg_1V11!N18",
+        "Reg_1V11!O18",
+        "Reg_description_F_CHIP_SEL=0!C27",
+        "Reg_description_F_CHIP_SEL=1!C27"
+      ],
+      "rtl_signal": "R_REG06_F[0]"
+    }
+  ]
+}

@@ -296,9 +296,9 @@
 
 LC_CPUWR 的寄存器更新核心机制：**写入一个寄存器需要连续 3 次 CHPI 帧 blank 期间数据一致，才会真正更新**。
 
-![Seg1 checksum 实现逻辑全景（动画版：主干流光点=数据流向；★5'h04 卡呼吸=1027v1-B 修复点；绿色提交门呼吸）](./images/anim/checksum_logic_flow.svg?v=20261101)
+![Seg1 checksum 实现逻辑全景](./images/anim/checksum_logic_flow.svg?v=20261101)
 
-> **实现逻辑全景图**（2026-10-27 新增，随 1027v1-B 交付）：四层阅读——① 帧数据流（3B/beat，`xdata_a` 按拍选择参与字节，★卡即 1027v1-B 修复的 `5'h04: C^D`）→ ② 累加与锁存（`xsum_a` 运行 XOR / `prev_xsum_a` 帧尾锁存）→ ③ 帧尾比较 + 1023v1 合法性防护（`match_eff_a`）→ ④ 提交门控（`update_en_a`）与 mismatch 计数（连续 5 次 unlock）。静态原版在 `images/checksum_logic_flow.svg`。
+> 按拍累加并在帧尾比较后决定是否提交；★ 标出 1027v1-B 修复的 0x0A 分支。
 
 ### 1.1 机制来源
 
@@ -537,8 +537,8 @@ DV `t_8b1lane_checksum_boundary_chip1` F30（chip_sel=1）暴露：改 0x0A PWRC
 
 修复一行：`(FREG_CHPI == 5'h04) ? (DATA_C ^ DATA_D)`。验证三件套全 PASS：
 
-- **四轴交叉验证**（`script/xcheck_1027v1_xdata_a.py`）：解码线性律 14/14 ✓ / 头注释↔表达式逐拍一致 ✓ / 参与集 = 0716v1_work 等价集 `{0x00-0x06,0x08,0x09,0x0A,0x1D,0x1E,0x1F}`+0x27 ✓ / 增量恰为 {0x0A} 且每个使能拍显式分支 ✓
-- **同类错误六轴排查**（`script/xcheck_1027v1_similar.py`）：13/13 影子写入槽位=解码槽位 ✓ / 0x07 直写 R_REG07_F（设计如此）✓ / 参与拍↔使能拍一一对应 ✓ / 0x07 正确排除 XOR ✓ / 读回齐全 ✓ / LC_REG_MAPPING 回拼无槽选择面 ✓ —— **无其他同类错误**
+- **四轴交叉验证**（内部交叉核对记录）：解码线性律 14/14 ✓ / 头注释↔表达式逐拍一致 ✓ / 参与集 = 0716v1_work 等价集 `{0x00-0x06,0x08,0x09,0x0A,0x1D,0x1E,0x1F}`+0x27 ✓ / 增量恰为 {0x0A} 且每个使能拍显式分支 ✓
+- **同类错误六轴排查**（内部交叉核对记录）：13/13 影子写入槽位=解码槽位 ✓ / 0x07 直写 R_REG07_F（设计如此）✓ / 参与拍↔使能拍一一对应 ✓ / 0x07 正确排除 XOR ✓ / 读回齐全 ✓ / LC_REG_MAPPING 回拼无槽选择面 ✓ —— **无其他同类错误**
 - **iverilog 受控对照**：vs 1023v1 基线错误集逐行一致（20×CLKINVX4AL9 均既有）
 
 ### 10.4 成因复盘与教训
@@ -749,4 +749,4 @@ const article = document.getElementById('article');
 </body>
 </html>
 
-<!-- ymzhu 2026-12-21 18:09 -->
+<!-- ymzhu 2026-12-24 18:26 -->

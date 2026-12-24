@@ -335,8 +335,8 @@
 
 ## 6. 登记状态
 
-- **changelist**：`back3.HK1V11_changelist.xlsx` Register Change **NO56**（R58，`script/add_regchange_1106v1.py`，openpyxl 写前备份读后核对；SMART_CS 恒直出 / VPS_EN_0 / TP_SEL@0x08 / khead / BACSCR_EOL / SCS_PKT_HALF / TP_F_AHEAD 删除）
-- **双轨 CHANGES**：目录级 `LC_CPUWR_history/CHANGES.md` + 根级 `修改记录/CHANGES.md` 已同步（1106v1 条目，服务器端 (a)~(j) 十项）
+- **changelist**：`back3.HK1V11_changelist.xlsx` Register Change **NO56**（R58，内部交叉核对记录，openpyxl 写前备份读后核对；SMART_CS 恒直出 / VPS_EN_0 / TP_SEL@0x08 / khead / BACSCR_EOL / SCS_PKT_HALF / TP_F_AHEAD 删除）
+- **双轨 CHANGES**：目录级 `CHANGES.md` + 根级 `修改记录/CHANGES.md` 已同步（1106v1 条目，服务器端 (a)~(j) 十项）
 - **三件套同步**：`LC_CPUWR_history/{LC_CPUWR,LC_REG_MAPPING,LINK_CONFIG_CTRL}.v` ← 覆盖后 HDL 同名文件逐字节 + 文件头升 1106v1（英文，CJK 检查 0 命中）+ 尾签名 `// ymzhu 2026-11-06 18:26`（不建快照目录，git 即备份）
 - **版本号**：三件套 = **1106v1**；站点 CURRENT 升至 1106v1
 
@@ -548,8 +548,8 @@ const article = document.getElementById('article');
     window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-18 16:46 -->
+<!-- ymzhu 2026-12-24 18:31 -->

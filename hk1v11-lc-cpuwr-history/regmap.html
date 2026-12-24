@@ -771,7 +771,7 @@ assign 未解锁分支与复位块（RSTN_NLOCK_NORMAL）两处 default 均按 L
 | `HIZ_MIN_SEL/VAL` | 0x2F[1]/[6:2] | 门控 `TP_F_AHEAD==1 & LD_F==1`；公式 `HIZ_MIN_VAL×4PKT+4PKT`、默认 42PKT+100ns | 透传不变；CHPI_SD_CTRL.v:187 原值直用的量纲对应**待设计确认** |
 
 - 0919 裁决的规格回填 5 项（0x08=0X02、0x33=0X00、0x04 行 9dB 残留、0x34 Access、0x43[7]）在 0929 表仍未执行
-- 审查报告：`script/reg20260929_audit_glm53flash.md`（HK1V11 commit 8d1808c1）
+- 审查报告：内部交叉核对记录（HK1V11 commit 8d1808c1）
 
 ## 29. 寄存器可视化大图
 
@@ -842,7 +842,7 @@ chip_sel=0/1 默认字节映射、checksum 地址覆盖、LSI 保护范围、复
 
 > ⚠️ **本节为 1029v1 历史记录**：`HK1V11_Register_20261111.xlsm`（1111v1）起 `khead_20b_sel[2:0]` 回 **0x1D[7:5]**、`0x33[6:2]` 回 Reserved，当前状态以 §36 为准。
 
-**表源**：20261028 表 COM 全量 diff（新增 `script/dump_reg_full.ps1` + `reg20261028_full_dump.txt`，逐 sheet 结构化对比）。用户 2026-10-29 三项拍板：khead 输出换 LC_CPUWR / 加 LSI 门控 / TP_SEL 位置 = 0x34[7:6]（表内矛盾澄清：history+Reg_1V11=0x34[7:6] vs cs=1 描述=0x03[6:5]（笔误）vs cs=0 缺失）。
+**表源**：20261028 表 COM 全量 diff（新增 COM 全量差异导出与逐 sheet 对比记录）。用户 2026-10-29 三项拍板：khead 输出换 LC_CPUWR / 加 LSI 门控 / TP_SEL 位置 = 0x34[7:6]（表内矛盾澄清：history+Reg_1V11=0x34[7:6] vs cs=1 描述=0x03[6:5]（笔误）vs cs=0 缺失）。
 
 | 字段 | 位置 | 默认 | 访问 | 保护 | 输出（均 LC_CPUWR，LSI 门控，上层挂账） |
 |------|------|------|------|------|------------------------------------------|
@@ -870,7 +870,7 @@ chip_sel=0/1 默认字节映射、checksum 地址覆盖、LSI 保护范围、复
 
 ## 36. 20261111 表：VSYNC_SEL 新增 + 描述更新（依 HK1V11_Register_20261111.xlsm，1111v1）
 
-**表源**：20261111 表 COM 通道全量提取（`script/reg_site_1111/excel_20261111_extract.json`）对比站点（T1 差异清单 `site_diff.md`）。11/6 批量变更 1106v2 代已全覆盖，本轮仅四项：
+**表源**：20261111 表经 COM 全量提取并与站点逐项对比（T1 差异清单 `site_diff.md`）。11/6 批量变更 1106v2 代已全覆盖，本轮仅四项：
 
 | 字段 | 变更 | 落位 |
 |------|------|------|
@@ -882,6 +882,18 @@ chip_sel=0/1 默认字节映射、checksum 地址覆盖、LSI 保护范围、复
 **PORSD 复位域口径**：以 RTL 1118v1 为准（RSTN，不受 NLOCK reset 控制）——excel 11/6 豁免表漏列 PORSD 属表缺陷，站点呈现按 RTL 终态并加注（见 [复位规格 §4](./reset-spec.html)）。
 
 ![20261111 表 · VSYNC_SEL 新增 + 描述更新（1111v1）](./images/anim/reg_table_1111v1.svg?v=20261118)
+
+## 37. 1216v1 寄存器表更新（2026-12-16）
+
+以下字段按 20261216 版寄存器表核对，并与 LC_CPUWR 1216v1 RTL 对照。旧版完整位图仍保留在[寄存器图解](./diagrams.html)的 1111v1 基线章节。
+
+| 字段 | 地址与位段 | 默认值 / CHIP_SEL | 保护与复位 | RTL 核对 |
+|------|------------|------------------|-------------|----------|
+| VBK_EN | 0X1F[1]（dec 31） | 0；CHIP_SEL=0 字段 | unlock reset 例外；RSTN 域 | R_REG31_F[1] |
+| VBK_EN_SEL1 | 0X28[6]（dec 40） | 0；仅 CHIP_SEL=1 有效 | unlock reset 例外；RSTN 域；输出受 CHIP_SEL 与 LSI_PRTECT 门控 | R_REG40_F[6] |
+| VSYNC_SEL | 0X06[0]（dec 6） | 0；CHIP_SEL=0/1 共用 | checksum 保护；普通 unlock reset 域（N_RST_NLOCK） | R_REG06_F[0] |
+
+**工作簿地址冲突**：主表的 0X28 位图和两张 CHIP_SEL 描述页都将 VBK_EN_SEL1 记为 0X28[6]，RTL 也使用 R_REG40_F[6]。但 unlock reset 例外清单第 18 项写成 0X2C。表内两处地址不一致。按用户确认，站点采用主表与 RTL 一致的 0X28[6]，并注明例外清单中的 0X2C 冲突。
 
   </script>
   <script>
@@ -1083,8 +1095,8 @@ const article = document.getElementById('article');
     window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-18 16:40 -->
+<!-- ymzhu 2026-12-24 18:26 -->

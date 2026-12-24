@@ -61,14 +61,20 @@
   function svgImgs() {
     return Array.prototype.filter.call(document.querySelectorAll('img'), isSvgImg);
   }
-  function staticSrcOf(str) {
-    /* 去掉 src 中的 /anim/ 段（anim/foo.svg → ./foo.svg；images/anim/foo.svg → images/foo.svg）；无 /anim/ 原样返回 */
+  function staticSrcsOf(str) {
+    /* 去掉 src 中的 /anim/ 段还原静态版候选（按优先级，与 scripts/check_anim_pairs.py static_candidates 同语义）：
+       anim/foo.svg → [./foo.svg]；images/anim/foo.svg → [images/svg/foo.svg, images/foo.svg]（2026-11-30 起 hk1v11 站
+       静态版统一在 images/svg/，其它站旧布局 images/ 兜底；swapSrc 按序预加载，第一个可加载的才切换）。无 /anim/ 原样返回单候选。 */
     var s2 = (str || '').split('?')[0];
     var idx = s2.indexOf('/anim/');
-    if (idx === -1) return s2;
+    if (idx === -1) return [s2];
     var prefix = s2.slice(0, idx).replace(/\/+$/, '');
-    return (prefix ? prefix + '/' : './') + s2.split('/').pop();
+    var name = s2.split('/').pop();
+    var base = (prefix ? prefix + '/' : './') + name;
+    if (prefix === 'images' || prefix.slice(-7) === '/images') return [prefix + '/svg/' + name, base];
+    return [base];
   }
+  function staticSrcOf(str) { return staticSrcsOf(str)[0]; }
   function animSrcOf(img) {
     if (img.dataset.fxAnim) return img.dataset.fxAnim;
     var s2 = (img.getAttribute('src') || '').split('?')[0];
@@ -94,24 +100,32 @@
         即时，无空白窗口）；onerror 保持原 src 不动（防断图）。__fxWant 记录最新意图，
         预载期间模式又切走则放弃过期写入。目标与当前 src 相同（含初始化 anim 模式）则
         完全不动 → 页面加载即播的动画不被打断。全程禁止 Date.now()/随机数 query。 */
-  function swapSrc(img, target) {
-    img.__fxWant = target;
+  function swapSrc(img, target, altTargets) {
+    /* target 必须可加载才切换（v4.2：先预加载，防 404 断图）；altTargets 为回退候选（2026-11-30：
+       静态版 images/svg/<n> 不存在时回退旧布局 images/<n>），按序尝试，全部失败保持原 src。 */
+    var cands = Array.isArray(altTargets) && altTargets.length ? altTargets : [target];
+    var want = cands.slice();           /* 本次请求的候选集合（竞态令牌）：onload 时集合未变才切换 */
+    img.__fxWant = want;
     if ((img.getAttribute('src') || '').split('?')[0] === target) return;
-    var pre = new Image();
-    pre.onload = function () {
-      if (img.__fxWant === target && (img.getAttribute('src') || '').split('?')[0] !== target) {
-        img.src = target;
-      }
-    };
-    pre.onerror = function () { /* 目标版缺失/不可读：保持原 src */ };
-    pre.src = target;
+    function tryNext() {
+      if (img.__fxWant !== want) return; /* 期间用户又切换了模式：本次请求作废 */
+      var t = cands.shift();
+      if (!t) return;                    /* 目标版缺失/不可读：保持原 src */
+      var pre = new Image();
+      pre.onload = function () {
+        if (img.__fxWant === want && (img.getAttribute('src') || '').split('?')[0] !== t) img.src = t;
+      };
+      pre.onerror = tryNext;
+      pre.src = t;
+    }
+    tryNext();
   }
   function applySvg() {
     svgImgs().forEach(function (img) {
       img.loading = 'lazy';
       armLock(img);
       var a = animSrcOf(img);
-      swapSrc(img, (mode === 'anim') ? a : staticSrcOf(a));
+      swapSrc(img, (mode === 'anim') ? a : staticSrcsOf(a)[0], (mode === 'anim') ? null : staticSrcsOf(a));
     });
     observe();
   }
@@ -449,4 +463,4 @@
   }
 })();
 
-/* ymzhu 2026-11-02 22:35 */
+// ymzhu 2026-12-24 18:40

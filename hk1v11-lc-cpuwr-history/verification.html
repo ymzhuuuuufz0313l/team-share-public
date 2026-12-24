@@ -449,9 +449,9 @@ DV env 同步继续暂缓期间，RTL 侧每个版本仍独立完成验收三关
 | 0909v1 | 09-09 | SCREN `` `ifdef VU440_FPGA `` 强制分支注释停用（全平台含 FPGA 由软件经 0x00[4] 控制，默认关）；0907v1 CHIP_SEL 门控确认服务器已按同款写法合入 | iverilog 两分支 exit 0（注释停用无功能变化） |
 | 0918v1 | 09-18 | EQ 默认值调整：`reg_eq_bias_tune` 默认 8'h55→8'h17、`reg_eq_rbc1` 默认 0→1、`reg_eq_rbc0` 保持 0（0x08/0x36 字节默认 0x00→0x02 / 0x55→0x17）；基线重建为服务器 0917 版（FPGA ILA / ECO ifdef / AUTO_EQ `{AEQ,1'b0}` / 0827v1 集成挂账清零） | 三关全过（iverilog 两分支；review pass=true，critical=0/high=0；trace 链路完整；报告在 `markdownfile/0918v1/`） |
 | 0920v1 | 09-20 | EQ 引脚查表 12dB 编码修正（仅 LC_REG_MAPPING）：`EQ[0:2]=100/101` → `reg_lane_ctrl=5'b10100`（原 `5'b10000`），其余表项不变（依 HK1V11_Register_20260919） | 三关全过（iverilog 默认 EXIT 0 / FPGA 仅缺 ILA；review pass=true；连接零变化；报告在 `markdownfile/0920v1/`） |
-| 20260929 表 | 09-29 | 规格审查（非 RTL 版本）：HK1V11_Register_20260929 全量审查，12 条变更全为描述类（SP_S→dummy、VBK/TP_F_AHEAD/HIZ_MIN_*），Reg_1V11 零变化，三件套零修改 | 无 RTL 变更，无三关需求；glm-5.3 团队 + captain 独立 diff 双向交叉，报告 `script/reg20260929_audit_glm53flash.md` |
+| 20260929 表 | 09-29 | 规格审查（非 RTL 版本）：HK1V11_Register_20260929 全量审查，12 条变更全为描述类（SP_S→dummy、VBK/TP_F_AHEAD/HIZ_MIN_*），Reg_1V11 零变化，三件套零修改 | 无 RTL 变更，无三关需求；glm-5.3 团队 + captain 独立 diff 双向交叉，报告 内部交叉核对记录 |
 
-> *0903v1 review 唯一 HIGH 为验证影响（非 RTL 缺陷）：DV 侧 t_reg_i2c_rst / chpi checker / reg_defines_i2c 仍编码 0x29 旧默认 0x00，env 同步暂缓期间列为交付前跟踪项；trace 附带低危观测项（未开 LSI 保护时 0x29 I2C 读回 0x00≠新默认 0x02）。评审与追踪报告：`LC_CPUWR_history/markdownfile/0903v1/`。
+> *0903v1 review 唯一 HIGH 为验证影响（非 RTL 缺陷）：DV 侧 t_reg_i2c_rst / chpi checker / reg_defines_i2c 仍编码 0x29 旧默认 0x00，env 同步暂缓期间列为交付前跟踪项；trace 附带低危观测项（未开 LSI 保护时 0x29 I2C 读回 0x00≠新默认 0x02）。评审与追踪报告：`内部归档记录`。
 
 **0828 包集成后的 env 缺口**（在原暂缓项之上新增）：
 
@@ -477,7 +477,7 @@ DV env 同步继续暂缓期间，RTL 侧每个版本仍独立完成验收三关
 
 **DV 侧待办**：match 防护改动后，checksum/NG-unlock case 需冒烟确认（本地不跑仿真，VM 上执行，见[状态 §3](./status.html)）。
 
-报告：`LC_CPUWR_history/markdownfile/1023v1/`（对拍 + 角相位 + 信号追踪）+ `1023v1_rtl/`（guard TB + 评审 + 实施报告）。
+报告：`内部归档记录`（对拍 + 角相位 + 信号追踪）+ `1023v1_rtl/`（guard TB + 评审 + 实施报告）。
 
 ## 10. 1027v1 验收：三关（无重定时，无对拍 TB）
 
@@ -498,9 +498,9 @@ LC_CPUWR 1027v1-B（Seg1 checksum 0x0A XOR 覆盖修复）按用户 2026-10-27 �
 | 关卡 | 口径 | 结果 |
 |------|------|------|
 | ① iverilog | 受控对照：vs 1023v1 基线同命令（`-Wall` + HDL_define.v） | 错误集逐行一致（20×CLKINVX4AL9 均 1022v1 服务器代码既有 std-cell 缺库），无新增 |
-| ② 评审（时序/可维护/综合/接口/功能） | diff 级评审 + **同类错误六轴排查**（`script/xcheck_1027v1_similar.py`） | **PASS（critical=0/high=0/low=1）**——low：xsum_a 锥新增一级 XOR（可忽略）；六轴：影子写入槽位 13/13=解码槽位、0x07 直写 R_REG07_F 属设计、参与拍↔xor_en 使能拍一一对应、0x07 正确排除 XOR、0x00-0x1F 读回齐全、LC_REG_MAPPING 回拼无槽选择面——**无其他同类错误** |
+| ② 评审（时序/可维护/综合/接口/功能） | diff 级评审 + **同类错误六轴排查**（内部交叉核对记录） | **PASS（critical=0/high=0/low=1）**——low：xsum_a 锥新增一级 XOR（可忽略）；六轴：影子写入槽位 13/13=解码槽位、0x07 直写 R_REG07_F 属设计、参与拍↔xor_en 使能拍一一对应、0x07 正确排除 XOR、0x00-0x1F 读回齐全、LC_REG_MAPPING 回拼无槽选择面——**无其他同类错误** |
 | ③ 信号链 | xdata_a 全消费者枚举 | xsum_a / prev_xsum_a / match_a→match_eff_a→update_en_a(含输出)/match_cnt_a/unmatch_cnt_a/unlock_one_shot_a 全 WCK1_A 单域无 CDC；无重定时，Workflow C 未触发 |
-| **四轴交叉验证**（本版核心证据） | `script/xcheck_1027v1_xdata_a.py` | **PASS**：A 解码线性律 14/14；B 头注释表↔修复表达式逐拍一致（原 bug 正是二者矛盾）；C 参与集=0716v1_work 等价集；D 旧→新增量恰为 {0x0A}+每个使能拍显式分支守卫 |
+| **四轴交叉验证**（本版核心证据） | 内部交叉核对记录 | **PASS**：A 解码线性律 14/14；B 头注释表↔修复表达式逐拍一致（原 bug 正是二者矛盾）；C 参与集=0716v1_work 等价集；D 旧→新增量恰为 {0x0A}+每个使能拍显式分支守卫 |
 
 **DV 侧待办（VM 恢复后）**：`t_8b1lane_checksum_boundary_chip1` 复跑（F30 应转 mismatch 不提交）；`t_8b1lane_checksum_pwrc_p1/p2/p3` 期望值按正确行为复核；建议补一帧"改 0x0A+正确校验"的合法提交路径回归。
 
@@ -733,8 +733,8 @@ const article = document.getElementById('article');
     window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-17 19:27 -->
+<!-- ymzhu 2026-12-24 18:26 -->

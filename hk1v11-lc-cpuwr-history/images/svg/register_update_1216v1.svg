@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
+<title id="title">1216v1 register update</title>
+<desc id="desc">Three register items, their bit positions, reset treatment, checksum protection, and one workbook address conflict.</desc>
+<!-- source-fingerprint: e34d74979b4dcb88be33e57f8c98b9997e8c8bee434a185e1006a9335689f9ef -->
+<rect width="1200" height="690" fill="#f4f1ea"/>
+<text x="58" y="48" fill="#0e7490" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="600">LC_CPUWR  /  REGISTER AUDIT  /  2026-12-16</text>
+<text x="58" y="94" fill="#1c2534" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="30" font-weight="700">1216v1 · 寄存器表变更对照</text>
+<text x="58" y="119" fill="#5b6675" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" font-weight="400">两项 unlock reset 豁免 + 一项 checksum 保护字段</text>
+<g id="item-vbk_en">
+<rect x="48" y="156" width="1104" height="108" rx="15" fill="#fffdf7" stroke="#ddd6c8"/>
+<rect x="48" y="156" width="5" height="108" rx="2.5" fill="#b45309"/>
+<circle class="step-mark step-mark-1" cx="76" cy="182" r="5.5" fill="#b45309"/>
+<text x="93" y="187" fill="#b45309" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="600">01 / UNLOCK RESET EXCEPTION</text>
+<text x="76" y="226" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="24" font-weight="600">0X1F</text>
+<text x="76" y="247" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="400">dec 31</text>
+<text x="220" y="203" fill="#1c2534" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="650">VBK_EN</text>
+<text x="220" y="226" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" font-weight="500">CHIP_SEL=0</text>
+<text x="220" y="247" fill="#5b6675" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12" font-weight="400">Kept across unlock reset.</text>
+<rect x="500" y="175" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="529.0" text-anchor="middle" y="191" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b7</text>
+<text x="529.0" text-anchor="middle" y="222" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="562" y="175" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="591.0" text-anchor="middle" y="191" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b6</text>
+<text x="591.0" text-anchor="middle" y="222" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="624" y="175" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="653.0" text-anchor="middle" y="191" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b5</text>
+<text x="653.0" text-anchor="middle" y="222" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="686" y="175" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="715.0" text-anchor="middle" y="191" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b4</text>
+<text x="715.0" text-anchor="middle" y="222" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="748" y="175" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="777.0" text-anchor="middle" y="191" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b3</text>
+<text x="777.0" text-anchor="middle" y="222" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="810" y="175" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="839.0" text-anchor="middle" y="191" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b2</text>
+<text x="839.0" text-anchor="middle" y="222" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="872" y="175" width="58" height="68" rx="8" fill="#f7e8d4" stroke="#b45309" stroke-width="2"/>
+<text x="901.0" text-anchor="middle" y="191" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b1</text>
+<text x="901.0" text-anchor="middle" y="222" fill="#b45309" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10" font-weight="600">VBK_EN</text>
+<rect x="934" y="175" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="963.0" text-anchor="middle" y="191" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b0</text>
+<text x="963.0" text-anchor="middle" y="222" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="1012" y="181" width="74" height="25" rx="12.5" fill="#f7e8d4"/>
+<text x="1049.0" text-anchor="middle" y="198" fill="#b45309" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="600">RSTN</text>
+</g>
+<g id="item-vbk_en_sel1">
+<rect x="48" y="280" width="1104" height="108" rx="15" fill="#fffdf7" stroke="#ddd6c8"/>
+<rect x="48" y="280" width="5" height="108" rx="2.5" fill="#b45309"/>
+<circle class="step-mark step-mark-2" cx="76" cy="306" r="5.5" fill="#b45309"/>
+<text x="93" y="311" fill="#b45309" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="600">02 / UNLOCK RESET EXCEPTION</text>
+<text x="76" y="350" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="24" font-weight="600">0X28</text>
+<text x="76" y="371" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="400">dec 40</text>
+<text x="220" y="327" fill="#1c2534" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="650">VBK_EN_SEL1</text>
+<text x="220" y="350" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" font-weight="500">CHIP_SEL=1</text>
+<text x="220" y="371" fill="#5b6675" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12" font-weight="400">Output gated by CHIP_SEL and LSI_PRTECT.</text>
+<rect x="500" y="299" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="529.0" text-anchor="middle" y="315" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b7</text>
+<text x="529.0" text-anchor="middle" y="346" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="562" y="299" width="58" height="68" rx="8" fill="#f7e8d4" stroke="#b45309" stroke-width="2"/>
+<text x="591.0" text-anchor="middle" y="315" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b6</text>
+<text x="591.0" text-anchor="middle" y="346" fill="#b45309" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="9" font-weight="600">VBK_EN_SEL1</text>
+<rect x="624" y="299" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="653.0" text-anchor="middle" y="315" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b5</text>
+<text x="653.0" text-anchor="middle" y="346" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="686" y="299" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="715.0" text-anchor="middle" y="315" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b4</text>
+<text x="715.0" text-anchor="middle" y="346" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="748" y="299" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="777.0" text-anchor="middle" y="315" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b3</text>
+<text x="777.0" text-anchor="middle" y="346" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="810" y="299" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="839.0" text-anchor="middle" y="315" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b2</text>
+<text x="839.0" text-anchor="middle" y="346" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="872" y="299" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="901.0" text-anchor="middle" y="315" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b1</text>
+<text x="901.0" text-anchor="middle" y="346" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="934" y="299" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="963.0" text-anchor="middle" y="315" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b0</text>
+<text x="963.0" text-anchor="middle" y="346" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="1012" y="305" width="74" height="25" rx="12.5" fill="#f7e8d4"/>
+<text x="1049.0" text-anchor="middle" y="322" fill="#b45309" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="600">RSTN</text>
+</g>
+<g id="item-vsync_sel">
+<rect x="48" y="404" width="1104" height="108" rx="15" fill="#fffdf7" stroke="#ddd6c8"/>
+<rect x="48" y="404" width="5" height="108" rx="2.5" fill="#0e7490"/>
+<circle class="step-mark step-mark-3" cx="76" cy="430" r="5.5" fill="#0e7490"/>
+<text x="93" y="435" fill="#0e7490" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="600">03 / CHECKSUM PROTECTED</text>
+<text x="76" y="474" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="24" font-weight="600">0X06</text>
+<text x="76" y="495" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="400">dec 6</text>
+<text x="220" y="451" fill="#1c2534" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" font-weight="650">VSYNC_SEL</text>
+<text x="220" y="474" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" font-weight="500">CHIP_SEL=0/1</text>
+<text x="220" y="495" fill="#5b6675" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12" font-weight="400">Included in checksum-protected set.</text>
+<rect x="500" y="423" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="529.0" text-anchor="middle" y="439" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b7</text>
+<text x="529.0" text-anchor="middle" y="470" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="562" y="423" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="591.0" text-anchor="middle" y="439" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b6</text>
+<text x="591.0" text-anchor="middle" y="470" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="624" y="423" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="653.0" text-anchor="middle" y="439" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b5</text>
+<text x="653.0" text-anchor="middle" y="470" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="686" y="423" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="715.0" text-anchor="middle" y="439" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b4</text>
+<text x="715.0" text-anchor="middle" y="470" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="748" y="423" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="777.0" text-anchor="middle" y="439" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b3</text>
+<text x="777.0" text-anchor="middle" y="470" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="810" y="423" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="839.0" text-anchor="middle" y="439" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b2</text>
+<text x="839.0" text-anchor="middle" y="470" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="872" y="423" width="58" height="68" rx="8" fill="#f8f6f0" stroke="#ddd6c8" stroke-width="1"/>
+<text x="901.0" text-anchor="middle" y="439" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b1</text>
+<text x="901.0" text-anchor="middle" y="470" fill="#a39b8d" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" font-weight="400">·</text>
+<rect x="934" y="423" width="58" height="68" rx="8" fill="#dceff0" stroke="#0e7490" stroke-width="2"/>
+<text x="963.0" text-anchor="middle" y="439" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">b0</text>
+<text x="963.0" text-anchor="middle" y="470" fill="#0e7490" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="9" font-weight="600">VSYNC_SEL</text>
+<rect x="1012" y="429" width="92" height="25" rx="12.5" fill="#dceff0"/>
+<text x="1058.0" text-anchor="middle" y="446" fill="#0e7490" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="600">CHECKSUM</text>
+</g>
+<rect x="48" y="546" width="1104" height="72" rx="12" fill="#f7e8d4" stroke="#e8c69e"/>
+<text x="70" y="574" fill="#b45309" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" font-weight="700">SPEC CHECK</text>
+<text x="70" y="599" fill="#1c2534" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" font-weight="600">地址冲突：例外清单记为 0X2C，主表与 RTL 为 0X28[6]。</text>
+<text x="58" y="652" fill="#5b6675" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" font-weight="500">SOURCE  HK1V11 Register table · 2026-12-16   /   RTL 1216v1</text>
+</svg>

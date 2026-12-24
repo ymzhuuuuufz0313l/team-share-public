@@ -501,8 +501,8 @@ DV `t_8b1lane_checksum_boundary_chip1` F30（chip_sel=1）暴露：改 0x0A PWRC
 
 修复一行：`(FREG_CHPI == 5'h04) ? (DATA_C ^ DATA_D)`。验证三件套全 PASS：
 
-- **四轴交叉验证**（`script/xcheck_1027v1_xdata_a.py`）：解码线性律 14/14 ✓ / 头注释↔表达式逐拍一致 ✓ / 参与集 = 0716v1_work 等价集 `{0x00-0x06,0x08,0x09,0x0A,0x1D,0x1E,0x1F}`+0x27 ✓ / 增量恰为 {0x0A} 且每个使能拍显式分支 ✓
-- **同类错误六轴排查**（`script/xcheck_1027v1_similar.py`）：13/13 影子写入槽位=解码槽位 ✓ / 0x07 直写 R_REG07_F（设计如此）✓ / 参与拍↔使能拍一一对应 ✓ / 0x07 正确排除 XOR ✓ / 读回齐全 ✓ / LC_REG_MAPPING 回拼无槽选择面 ✓ —— **无其他同类错误**
+- **四轴交叉验证**（内部交叉核对记录）：解码线性律 14/14 ✓ / 头注释↔表达式逐拍一致 ✓ / 参与集 = 0716v1_work 等价集 `{0x00-0x06,0x08,0x09,0x0A,0x1D,0x1E,0x1F}`+0x27 ✓ / 增量恰为 {0x0A} 且每个使能拍显式分支 ✓
+- **同类错误六轴排查**（内部交叉核对记录）：13/13 影子写入槽位=解码槽位 ✓ / 0x07 直写 R_REG07_F（设计如此）✓ / 参与拍↔使能拍一一对应 ✓ / 0x07 正确排除 XOR ✓ / 读回齐全 ✓ / LC_REG_MAPPING 回拼无槽选择面 ✓ —— **无其他同类错误**
 - **iverilog 受控对照**：vs 1023v1 基线错误集逐行一致（20×CLKINVX4AL9 均既有）
 
 ### 10.4 成因复盘与教训
@@ -663,8 +663,8 @@ const article = document.getElementById('article');
     window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-17 19:27 -->
+<!-- ymzhu 2026-12-24 18:26 -->

@@ -300,7 +300,7 @@
 
 | 维度 | 现行方案（旧，正式生效） | 2026-12-18 提案（新，未上线） |
 |------|--------------------------|-------------------------------|
-| 依据 | 正式 RTL `LC_CPUWR 1216v1`（2026-12-16），active 与 history 已同步 | 仅 `内部分享/20261218/07.NG解锁错误信号方案/LC_CPUWR.v` 提案副本（3157 行，基准 1216v1）；未进正式 HDL/history/上层/DV/规格 |
+| 依据 | 正式 RTL `LC_CPUWR 1216v1`（2026-12-16），active 与 history 已同步 | 仅一份基于 1216v1 的提案副本（3157 行）；尚未纳入正式 RTL、上层集成或验证规格 |
 | 置位 | 第 5 次合法 mismatch 的 `frame_end` 置位 `unlock_one_shot_a` | 同一拍位置位 `ng_unlock_err_a`，sticky，输出 `NG_UNLOCK_ERR` |
 | 保持/清除 | 只高一帧；F6 尾沿自动清 0，`!chksum_mode` 也清 | 无 else，一直保持；**唯一清零**是 `N_RST_NLOCK_NORMAL` 异步复位（测试模式例外见 §3.5） |
 | 检测后的动作 | 下一帧 F6 整帧绕过 checksum 直写 active（含 `SCREN`），F7 起恢复保护 | **CPUWR 不再直写**：23 处 one-shot 旁路删除；只报错给 reset owner；复位/恢复由 owner 决定 |
@@ -311,19 +311,19 @@
 
 ## 2. 现行方案（旧）：one-shot 一次直写
 
-> **适用版本**：正式 RTL `1216v1`（2026-12-16）**现行生效**的旧方案。以下两张图来自内部分享 `20261218/08.NG解锁旧方案_设计思路图解`，对应当前 RTL 的真实行为；均为逻辑示意，非仿真。点击图片可放大。
+> **适用版本**：正式 RTL `1216v1`（2026-12-16）**现行生效**的旧方案。以下两张图依据 2026-12-18 提案阶段的旧方案设计说明，对应当前 RTL 的真实行为；均为逻辑示意，非仿真。点击图片可放大。
 
 ### 2.1 流程图：旧方案的设计思路
 
-![图 1｜现行旧方案（one-shot）设计思路流程图：F0 种子 → F1..F5 连续合法 mismatch → F5 帧尾置位 unlock_one_shot_a → F6 整帧直写 active → F6 尾沿自动清 0 → F7 恢复 checksum 保护（现行 RTL 1216v1，逻辑示意非仿真）](./images/png/ng_unlock_oneshot_flow.png?v=20261218)
+![现行 one-shot 直写流程图](./images/png/ng_unlock_oneshot_flow.png?v=20261218)
 
-**图 1｜现行旧方案（one-shot）设计思路流程图**（`images/png/ng_unlock_oneshot_flow.png`，3600×2912）。性质：**现行 RTL 1216v1 行为，逻辑示意非仿真**。可编辑原生源 `old_flow.vsdx`，图文册 `旧方案图解.xlsx`。
+**现行 RTL 1216v1 的逻辑示意，非仿真。**连续 mismatch 后开放一帧直写，随后恢复 checksum 保护。
 
 ### 2.2 帧级时序：F0..F6 七帧
 
-![图 2｜现行旧方案（one-shot）帧级时序图：F0 只作种子、F1..F5 连续合法 mismatch 计数累加、F5 帧尾置位 one-shot、F6 整帧直写（含 SCREN）、F6 尾沿清零、F7 恢复 checksum 保护（现行 RTL 1216v1，逻辑示意非仿真）](./images/png/ng_unlock_oneshot_timing.png?v=20261218)
+![现行 one-shot 帧级时序图](./images/png/ng_unlock_oneshot_timing.png?v=20261218)
 
-**图 2｜现行旧方案（one-shot）帧级时序图**（`images/png/ng_unlock_oneshot_timing.png`，3600×2296）。性质：**现行 RTL 1216v1 行为，逻辑示意非仿真**。可编辑原生源 `old_timing.vsdx`，图文册 `旧方案图解.xlsx`。
+**现行 RTL 1216v1 的时序示意，非仿真。**F0 作种子，F1–F5 计数，F6 直写，F7 恢复保护。
 
 ### 2.3 要点：为何曾是"逃生门"
 
@@ -348,15 +348,15 @@
 
 ### 3.1 流程图：检测 → 错误输出 → reset owner 建议 → 复位后恢复
 
-![图 3｜2026-12-18 提案（未上线）设计思路与代码流程图：① WCK1_A 域检测与 sticky 置位 ② NG_UNLOCK_ERR 输出、旧 one-shot 直写旁路已删除 ③ reset owner 采样/展宽/施复位（建议示意） ④ 复位释放后首帧明文直写与 M1/M2/M3 提交（逻辑示意非仿真）](./images/png/ng_unlock_errsignal_flow.png?v=20261218)
+![NG Unlock 新方案提案流程图](./images/png/ng_unlock_errsignal_flow.png?v=20261218)
 
-**图 3｜2026-12-18 提案设计思路与代码流程图**（`images/png/ng_unlock_errsignal_flow.png`，4080×3080）。性质：**提案、未上线；reset owner 侧为建议示意，非已实现 RTL**。可编辑原生源 `new_flow.vsdx`，图文册 `新方案图解.xlsx`。
+**2026-12-18 提案，尚未上线。**reset owner 部分为建议示意，尚未实现。
 
 ### 3.2 逻辑时序图：错误置位/复位握手 + 复位后恢复
 
-![图 4｜2026-12-18 提案（未上线）逻辑时序图：Panel A 错误置位与复位握手（F0 种子 + F1..F5 连续合法 mismatch → F5 帧尾置位 → reset owner 握手）；Panel B 复位后重发与 checksum 恢复（首帧明文直写生效 → M1 种子 / M2 匹配 / M3 提交）；逻辑示意、非仿真、非等周期](./images/png/ng_unlock_errsignal_timing.png?v=20261218)
+![NG Unlock 新方案提案时序图](./images/png/ng_unlock_errsignal_timing.png?v=20261218)
 
-**图 4｜2026-12-18 提案逻辑时序图**（`images/png/ng_unlock_errsignal_timing.png`，4080×2800）。性质：**提案、未上线；reset owner 电路为建议示意；逻辑示意、非仿真、非等周期（横轴事件压缩）**。可编辑原生源 `new_timing.vsdx`，图文册 `新方案图解.xlsx`。
+**2026-12-18 提案，尚未上线。**逻辑示意、非仿真，横轴按事件压缩。
 
 ### 3.3 关键设计点
 
@@ -392,18 +392,18 @@
 | R-08 | MEDIUM | **`NG_RST_HOLD` 与模拟延迟参数待定**：`N`、`T_rstn_min`、`T_cr_fall`、`T_cr_rise`、`f_OSC` 待模拟/系统给值；`NG_RST_HOLD=8` 只是伪代码占位，8-bit 计数最大 255，**不能直接当推荐值**；`OSC_CLK_I` 是否常开决定同步/计数/去抖是否有效 |
 | R-09～R-13 | LOW/INFO | 伪代码门级细节与位宽参数化、注释措辞、仅副本未接线（正式接通需 6 模块/7 文件透传 + active/history 双份切换）、位置连接 wrapper 复核、是否需要额外 clear/握手端口（当前需求下不需要） |
 
-> 完整 R-01..R-13 原文与"结论边界"见 `内部分享/20261218/09.NG解锁新方案_设计思路图解/01_新方案代码与设计说明.md` §8.3。
+> 完整 R-01..R-13 需求和结论边界保存在项目设计资料中；本页展示对外可读的方案摘要。
 
 ### 3.6 影响面与本次未做事项
 
-- **未改**：正式 active `HDL/.../LC_CPUWR.v`（3123 行，1216v1）、`LC_CPUWR_history/LC_CPUWR.v`（3111 行，1216v1）、上层、DV、规格、`CHANGES.md` 全部未改；`NG_UNLOCK_ERR`/`ng_unlock_err_a` 在 active 中 0 命中，只在 07 副本。
+- **未改**：正式 active `HDL/.../LC_CPUWR.v`（3123 行，1216v1）、归档 RTL 副本（3111 行，1216v1）、上层、DV、规格、`CHANGES.md` 全部未改；`NG_UNLOCK_ERR`/`ng_unlock_err_a` 在 active 中 0 命中，只在 07 副本。
 - **若将来正式采纳**：需 active + history 套 patch、上层 6 模块/7 文件透传 `NG_UNLOCK_ERR`、RSTNGEN 按建议实现 owner 电路、走 L2 闸门；DV 需改 8 个资产、回归 29 个 case（5 个旧 `ng_unlock` case + 2 个 `unlock_chip0/1` + 通用 checker 等）——均为**提案评估，本轮未做**。
 - **不受影响**：`LC_MONBLOCK.v:226` 的 `FRAME_WR_FLAG = update_en_a_ext | (~K1_FIND_LATCH) & one_wr_flag` 不依赖 one-shot；`update_en_a` 通路定义与连接不变。
 - **06 前序方案作废**：`06.NG解锁改复位方案` 曾提 `NG_UNLOCK_RST_REQ`（CPUWR 出请求、片内自复位），最终 07 口径改为 sticky 错误输出、由 reset owner 决定执行；06 的旧占位名作废，只保留复位域背景参考。
 
 ## 4. 文件与依据
 
-### 4.1 上游定稿（内部分享 `20261218`）
+### 4.1 提案基线（2026-12-18）
 
 | 目录 | 内容 | 说明 |
 |------|------|------|
@@ -421,7 +421,7 @@
 | `images/data/ng_unlock_figures.json` | 四图来源/口径/字节/md5/sha256 清单（不入网页，只做漂移与来源校验） |
 | `images/tools/ingest_ng_unlock_figs.py` | 入站/校验小工具：纯拷贝 + 校验 + 清单 + 换版归档，不画图；`--check` 判漂移，默认幂等 |
 
-- **无 SVG 源豁免**：四张图是 Visio 原生 `.vsdx` + Pillow 2x 预览 PNG，没有也不会手写 SVG 源；按 `blueprint-ui-style`"无 SVG 源的站点主配图可占主名位"直接放 `images/png/`，不进 `images/anim/`、不伪造 SVG，也不把 `.vsdx/.xlsx` 拷进站点（原生源留在内部分享）。
+- 四张图以 PNG 形式展示，原生可编辑图稿保存在项目资料库。
 - **首次入站无归档**：四张均为新增的当前展示内容（旧方案图不是"旧版位图"），`images/archive/` 本次无新增。将来任一张被新版替换：旧 PNG 按旧版自己的内容日归档到 `images/archive/<旧版内容日YYYYMMDD>/`，文件名带版本标签，同名不覆盖，旧版永不删除；新图回主名位。
 - **上游重跑**：旧方案在 `08…/gen/` 下 `python gen_flow.py`、`python gen_timing.py`；新方案在 `09…/` 条目根下 `python gen/build_flow.py`、`python gen/build_timing.py`（Python 3.10+、Pillow、msyh/arial 字体）。重跑后由站点线执行 `python images/tools/ingest_ng_unlock_figs.py --check` 核对字节；若上游图变了需走换版归档流程（`--content-date`），不得直接覆盖主名位。
 
@@ -630,4 +630,4 @@ const article = document.getElementById('article');
 </body>
 </html>
 
-<!-- ymzhu 2026-12-21 18:09 -->
+<!-- ymzhu 2026-12-24 18:26 -->

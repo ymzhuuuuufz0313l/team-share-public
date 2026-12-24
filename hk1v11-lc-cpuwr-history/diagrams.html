@@ -183,6 +183,13 @@
     pre { background: var(--bg); padding: 18px; border-radius: 10px; overflow-x: auto; border: 1px solid var(--line); }
     pre code { padding: 0; background: transparent; color: var(--text); }
     blockquote { border-left: 4px solid var(--accent); margin: 20px 0; padding: 14px 20px; background: var(--accent-soft); border-radius: 0 10px 10px 0; }
+    .article details { margin: 18px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .article details summary { padding: 10px 14px; cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 600; list-style: none; }
+    .article details summary::-webkit-details-marker { display: none; }
+    .article details summary::before { content: "▸"; margin-right: 8px; color: var(--accent); }
+    .article details[open] summary::before { content: "▾"; }
+    .article details[open] summary { border-bottom: 1px solid var(--line); color: var(--text); }
+    .article details > p { margin: 0; padding: 12px 16px 14px; }
     ul, ol { padding-left: 28px; }
     li { margin: 8px 0; }
     hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
@@ -328,29 +335,52 @@
   <script type="text/template" id="md">
 # 二、寄存器图解 Sheet（推荐先看）
 
-> ⭐ **本章优先级最高**：建议在读完后文之前，先浏览本章六张全景图，建立 LC_CPUWR 寄存器空间的整体印象，再深入各个变更细节。
+> **先看当前增量**：1216v1 的三项寄存器变化见第一节。后面的六张大图是 1111v1 全景基线，保留用于地址空间和 CHIP_SEL 对照。
 
-> **1111v1 注记**：本章寄存器图数据已按 `HK1V11_Register_20261111.xlsm` **重新机器派生**（`script/reg_site_1111/derive_chip_sel_from_excel.py` 直读 Excel 抽取 JSON，禁止从旧 SVG 反推、禁止手写字段），逐行「Σ字段值 == POR 字节」与 Excel 双向核对均通过。图面事实更新：`0x1D` 位图现为 `[7:5] khead_20b_sel[2:0]`（默认 `3'b000`；`3'b101`=40-bit、其余=20-bit，仅用于 normal encoding，无 LSI 门控，见 [1104 同步 §6.2](./sync-1104.html)）、`[4] BACSCR_EOL`、`[3:1] SP_S[2:0]`、`[0] VPS_EN_0`（详见[寄存器 §32/§36](./regmap.html)）；`0x33[6:2]` 为 Reserved（`0x33` 仅 `[7] reg_pin_eq`、`[1] reg_lane_ck_inv_en`、`[0] CG_OFF`）；`0x02` 的 `SMART_CS_0/1/2/3`（bit2/3/6/7）在 **chip_sel=0 与 chip_sel=1 两版图中都在场**，不再是 cs=1 专用；`0x08` 字节默认 `0x30`（`SD_CHOP_F[1:0]`@[7:6]、`TP_SEL[1:0]`@[5:4]=`2'b11`、`TP_CONTROL`@[3]、`STP_EN`@[2]），`reg_eq_rbc1/0` 位于 `0x23[1:0]`；`0x2F[0]` 仍为 `SCS_PKT_HALF`（默认 `1'b0`）；`0x29` 图中已是 `0x02`。`0x36=0x17` 保留。`SCREN`：0903v1 曾引入 FPGA 强制常开分支，**0909v1 起已注释停用**——全平台（含 FPGA）`R_SCREN=R_REG00_F[4]` 由软件控制（默认关，详见[寄存器 §25](./regmap.html)）。
->
-> **动画版**：六张图均已提供动画版（行级渐入 + 变更字段高亮），页面默认加载 `images/anim/` 下的动画 SVG；静态原版保留在 `images/` 同名文件。
+<details>
+<summary>1111v1 字段核对与历史注记</summary>
 
-## 1. chip_sel = 0 默认字节映射
+**1111v1 注记**：本章寄存器图数据已按 `HK1V11_Register_20261111.xlsm` **重新机器派生**（由本地脚本直接读取 Excel，禁止从旧 SVG 反推或手写字段），逐行「Σ字段值 == POR 字节」与 Excel 双向核对均通过。图面事实更新：`0x1D` 位图现为 `[7:5] khead_20b_sel[2:0]`（默认 `3'b000`；`3'b101`=40-bit、其余=20-bit，仅用于 normal encoding，无 LSI 门控，见 [1104 同步 §6.2](./sync-1104.html)）、`[4] BACSCR_EOL`、`[3:1] SP_S[2:0]`、`[0] VPS_EN_0`（详见[寄存器 §32/§36](./regmap.html)）；`0x33[6:2]` 为 Reserved（`0x33` 仅 `[7] reg_pin_eq`、`[1] reg_lane_ck_inv_en`、`[0] CG_OFF`）；`0x02` 的 `SMART_CS_0/1/2/3`（bit2/3/6/7）在 **chip_sel=0 与 chip_sel=1 两版图中都在场**，不再是 cs=1 专用；`0x08` 字节默认 `0x30`（`SD_CHOP_F[1:0]`@[7:6]、`TP_SEL[1:0]`@[5:4]=`2'b11`、`TP_CONTROL`@[3]、`STP_EN`@[2]），`reg_eq_rbc1/0` 位于 `0x23[1:0]`；`0x2F[0]` 仍为 `SCS_PKT_HALF`（默认 `1'b0`）；`0x29` 图中已是 `0x02`。`0x36=0x17` 保留。`SCREN`：0903v1 曾引入 FPGA 强制常开分支，**0909v1 起已注释停用**——全平台（含 FPGA）`R_SCREN=R_REG00_F[4]` 由软件控制（默认关，详见[寄存器 §25](./regmap.html)）。
+
+</details>
+
+## 1. 1216v1 寄存器表更新
+
+本节概览 1216v1 的三项字段变化，地址、位段和复位口径见图中标注。
+
+![1216v1 寄存器表更新与位段核对](./images/anim/register_update_1216v1.svg?v=20261224r3)
+
+## 2. 1111v1 全景映射基线
+
+以下六张全景图仍准确呈现 1111v1 的寄存器快照。1216v1 的更新以第一节和[当前寄存器表](./regmap.html)为准。
+
+## 3. chip_sel = 0 默认字节映射
+
+<details>
+<summary>chip_sel=0 字段来源与版本细节</summary>
 
 这张图展示当前（1111v1 数据，0827v1 起的结构基线）chip_sel=0 模式下 POR 后的寄存器默认值布局，字段名/位段/默认值均由脚本从 `HK1V11_Register_20261111.xlsm` 的 `Reg_1V11` + `Reg_description_F_CHIP_SEL=0` 机器派生（`images/data/chip_sel0_register_map_1111v1.json`），用于建立寄存器空间基线并支撑后续 chip_sel=1 回拼差异分析。0827v1：0x02/0x03/0x04 新增单 bit `sw_reg_lane_ctrl3/4/1/2/0`（默认 `1'b0`，chip_sel=0/1 共用，由 LC_REG_MAPPING 输出）；0820v1：reg36[7:6] `cr_done_filter[1:0]`；0819v2：reg37/38 CDR/KVCO 默认值由 Loop_sel 选择。**1111v1 图面事实**：`0x1D` = `[7:5] khead_20b_sel[2:0]`（默认 `3'b000`）+ `[4] BACSCR_EOL` + `[3:1] SP_S[2:0]` + `[0] VPS_EN_0`；`0x33[6:2]` 为 Reserved（`0x33` 其余为 `[7] reg_pin_eq`、`[1] reg_lane_ck_inv_en`、`[0] CG_OFF`）；`0x02` 含 `SMART_CS_0/1/2/3`（bit2/3/6/7，cs=0 与 cs=1 都在场）；`0x08` 字节默认 `0x30`（`SD_CHOP_F[1:0]`@[7:6]、`TP_SEL[1:0]`@[5:4]=`2'b11`），`reg_eq_rbc1/0` 在 `0x23[1:0]`；`0x2F[0]` 为 `SCS_PKT_HALF`（默认 `1'b0`）。xlsm 中整字节 Reserved 或不收录的地址段在图中折叠为一行虚线 `⋯ 无有效字段 ⋯`（避免误标语义）。
 
-chip_sel=0 模式下 POR 后寄存器默认值全景；绿色为控制、黄色为电源、蓝紫为模拟相关字段。
+</details>
 
 ![chip_sel=0 寄存器默认字节映射](./images/anim/chip_sel0_register_map.svg?v=20261118)
 
-## 2. chip_sel = 1 默认字节映射
+> POR 默认值按控制、电源和模拟字段着色。
+
+## 4. chip_sel = 1 默认字节映射
+
+<details>
+<summary>chip_sel=1 字段来源与版本细节</summary>
 
 这张图展示当前（1111v1 数据，0827v1 起的结构基线）chip_sel=1 模式下 POR 后的寄存器默认值布局，字段名/位段/默认值由脚本从 `HK1V11_Register_20261111.xlsm` 的 `Reg_1V11` + `Reg_description_F_CHIP_SEL=1` 机器派生（`images/data/chip_sel1_register_map_1111v1.json`），用于定位 chip_sel=1 相对于 chip_sel=0 发生默认值变化的字段。0827v1 注：0x02/0x03/0x04 的单 bit `sw_reg_lane_ctrl0~4` 两种 chip_sel 完全共用（图中无差异星标）。**1111v1 图面事实**：`0x02` 的 `SMART_CS_0/1/2/3`（bit2/3/6/7）在 **cs=0 与 cs=1 两版图中都在场**，不再是 cs=1 专用；`0x33[6:2]` 两版同为 Reserved；`0x1D` = `[7:5] khead_20b_sel[2:0]`（默认 `3'b000`）+ `[4] BACSCR_EOL` + `[3:1] SP_S[2:0]` + `[0] VPS_EN_0`（字段规格两版一致）；`0x2F[0]` 为 `SCS_PKT_HALF`（默认 `1'b0`）；cs=1 独有地址仅 `0x09`（默认 `0xFF`）/ `0x0A`（默认 `0xA5`），由 `Reg_1V11` 的 `CHIP_SEL=1` 行提供，在 cs=0 图中折叠为 `⋯ 无有效字段 ⋯`；`0x1F` **不属于 cs=1 独有**——两版都在场：cs=0 为 `PWRC_P3/PWRC_N3/PWRC_P2/PWRC_N2/PWRC_P1/PWRC_N1/VBK_EN/PWRC_CTRL`（[7]…[0]，POR `0x00`），cs=1 为 `PWRC_NB/NA/PB/PA`（各 2 bit，POR `0xAA`，由 LC_REG_MAPPING 回拼）。
 
-所谓「回拼」是因为 LC_CPUWR 模块内部的默认值逻辑只针对 chip_sel=0 场景实现；当 chip_sel=1 时，部分地址（如 0x09 / 0x0A / 0x1F）需要通过 LC_REG_MAPPING 额外写标志并把对应字节回写到寄存器影子值，才能让 I2C 读出的内容与 chip_sel=1 期望的默认值一致。
+</details>
 
-chip_sel=1 模式下 POR 后默认值；红色标出与 chip_sel=0 不同、由 LC_REG_MAPPING 回拼的字段。
+chip_sel=1 的差异默认值由 LC_REG_MAPPING 写入寄存器影子值，保证 I2C 回读符合对应模式。
 
 ![chip_sel=1 寄存器默认字节映射](./images/anim/chip_sel1_register_map.svg?v=20261118)
+
+> 红色标出与 chip_sel=0 不同、由 LC_REG_MAPPING 回拼的字段。
 
 > **0819v2 变更**：上两图中 `reg_cdr_icp`（0x25[7:4]）与 `reg_kvco_ctrl`（0x26[7:4]）的**默认值不再固定**，改由新增输入 `Loop_sel[2:0]` 选择：
 > - `reg_kvco_ctrl`：`Loop_sel[2]=0` → `4'b1010(A)`；`Loop_sel[2]=1` → `4'b1000(8)`
@@ -358,21 +388,33 @@ chip_sel=1 模式下 POR 后默认值；红色标出与 chip_sel=0 不同、由 
 > - `reg_cdr_rlpf`（0x25[3:0]）：恒为 `4'b1100(C)`，不随 Loop_sel 变化
 > - 图内对应字段值标注为 `Loop_sel:4/6/8/C`、`Loop_sel:A/8`；LINK_CONFIG_CTRL `.Loop_sel()` 空接（实际 3 个 PIN 待 projectleader 定）
 
-## 3. Checksum 地址覆盖
+## 5. Checksum 地址覆盖
+
+<details>
+<summary>checksum 地址图的字段与版本细节</summary>
 
 这张图基于 `LC_CPUWR.v` Part 18 的 checksum 逻辑（参与地址范围自 0810v1 起未变：`0x00~0x1F` 除 0x07，frame_end=0x27），标出参与 XOR 累加的地址范围，帮助确认 0x07 控制寄存器、0x27 frame end 边界以及 Seg1/Seg2 的 checksum 覆盖范围。0827v1 后 0x02 因 cs0/cs1 字段不同继续双行对照，0x03/0x04 的 lane_ctrl 单 bit 两种模式一致、单行展示。图内默认值口径已对齐 **1111v1**（`HK1V11_Register_20261111.xlsm`）：`0x1D` = `[7:5] khead_20b_sel[2:0]`（默认 `3'b000`）+ `[4] BACSCR_EOL` + `[3:1] SP_S[2:0]` + `[0] VPS_EN_0`；`0x08` 字节默认 `0x30`，`reg_eq_rbc1/0` 位于 `0x23[1:0]`。**LC_CPUWR 1027v1（2026-10-27 晚）修复 0x0A XOR 覆盖丢失**（0721v1 重排回归，DV boundary_chip1 F30 假提交暴露，详见[校验和 §10](./checksum.html)）：本图所示参与集自始为设计意图，修复后 RTL 才真正兑现——**图中脉冲已移至 0x0A 行 PWRC_P[1:0] 单元格**（F30 写入的字段）；checksum 机制本身 1023v1 增加了首帧/幻影防护（不参与地址范围不变，见[校验和 §9](./checksum.html)）。
 
-标出参与 checksum XOR 累加的地址；同一地址在两种 chip_sel 下字段不同时拆成双行展示。
+</details>
 
 ![参与 checksum 的地址](./images/anim/checksum_address_map.svg?v=20261119)
 
-## 4. LSI 保护范围
+> 参与 XOR 的地址按 chip_sel 差异拆行。
+
+## 6. LSI 保护范围
+
+<details>
+<summary>LSI 保护图的字段与版本细节</summary>
 
 这张图展示各地址在 LSI_PRTECT 下的保护状态（红色=输出/读回经保护掩码，绿色=不受保护，紫色=密码寄存器 0x30），用于理解密码解锁前后的寄存器可见性差异。**0827v1 全部重生成**：字段名/默认值直接取自 `chip_sel0_register_address_map.md`，保护状态对照 RTL 真值；`0x38[6]` 新增 `reg_eol`（受保护）；`0x33[6:2]` 原 `sw_reg_lane_ctrl` 改 Reserved；`0x02/0x03/0x04` 新增单 bit lane_ctrl（地址 ≤0x1F，不受保护）；保护范围自 0810v1 起不变（reg48/reg160/reg161 无掩码、reg147 保留保护）。**1023v1**：`0x2F[0]` 新增 `SCS_PKT_HALF`（受保护，0x2F 整字节本就在保护窗 0x20~0x2F 内，保护范围不变）。**1111v1**：`0x1D` 位图为 `[7:5] khead_20b_sel[2:0]`（默认 `3'b000`）+ `[4] BACSCR_EOL` + `[3:1] SP_S[2:0]` + `[0] VPS_EN_0`（无 LSI_PRTECT 门控，0x1D 本就在保护窗外，保护状态不变）。
 
+</details>
+
 ![LSI 保护范围](./images/anim/lsi_unprotected_address_map.svg?v=20261119)
 
-## 5. 复位域分类
+> 红色为受保护，绿色为未保护，紫色为密码寄存器。
+
+## 7. 复位域分类
 
 这张图基于 `LC_CPUWR.v` 寄存器声明中的复位域属性（数据同步至 1111v1），用于判断全局复位或局部复位后哪些配置会被清零、哪些会保持。1023v1 新增的 `0x2F[0] SCS_PKT_HALF` 与字节其余位同属 **N_RST_NLOCK**（`shadow_47_F` 复位块），复位域分类无变化；`0x1D` 的 `khead_20b_sel[2:0]`/`BACSCR_EOL`/`SP_S[2:0]`/`VPS_EN_0` 同属 **N_RST_NLOCK**（`R_REG29_F` 复位块，复位 `8'h00`），复位域分类无变化。
 
@@ -388,7 +430,9 @@ SPEC 中「I2C_EN=1 时所有寄存器不做 unlock reset」的 RTL 路径为：
 
 ![复位域分类](./images/anim/reset_domain_address_map.svg?v=20261119)
 
-## 6. 0721v1 配置拍重组对照（2B/拍 → 3B/拍）
+> 颜色区分复位域；图中沿用历史信号名。
+
+## 8. 0721v1 配置拍重组对照（2B/拍 → 3B/拍）
 
 这张图展示 0721v1 最核心的协议级差异：`LCONFIG_DATA` / `FCONFIG_DATA` 由 16bit 扩为 24bit，每个 ADD 步进写的寄存器数从 2 个变为 3 个。左右对照同一字节流在两种分组下的拍归属，并标注每拍参与 checksum 折叠的字节。
 
@@ -630,8 +674,8 @@ const chapters = [
     window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-19 01:39 -->
+<!-- ymzhu 2026-12-24 18:34 -->

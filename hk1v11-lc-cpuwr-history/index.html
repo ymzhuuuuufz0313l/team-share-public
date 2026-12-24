@@ -402,11 +402,11 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="kicker">HK1V11 · TCON · CPU 写寄存器接口</div>
-      <h1>LC_CPUWR<br>代码修改<span class="thin">全记录</span></h1>
-      <p class="lead">一个寄存器接口模块七个月的演进档案：从 0612 基线重构，到 1022v1 服务器版采纳、1023v1 K1 打拍 / match 首帧幻影防护 / SCS_PKT_HALF，1027v1 khead_20b_sel 与 checksum 0x0A 修复、1028v1 回拼时序修复、1029v1 三字段落地，1104 服务器同步（5 处差异全采、未升号），直至 1104v1 三件套升版（四项移址 + 0x08 默认 0x30 + 旧位回 Reserved + 输出口归属修正，LINK_CONFIG_CTRL 首次加版本头；GLM-5.3 全量审查放行），再到 1106 服务器回传包批准覆盖 + 三件套升 1106v1（SMART_CS 恒直出 + VPS_EN_0 新端口 + khead 消费链 [2:0] 收窄 + env_cfg 19 hunk）。</p>
+      <h1>LC_CPUWR<br>寄存器接口<span class="thin">演进档案</span></h1>
+      <p class="lead">从寄存器定义、复位域到 RTL 落地，按版本梳理关键变更与核对依据。当前规格基线为 1216v1。</p>
       <div class="meta">
         <span>AUTHOR <b>ymzhuuuu</b></span>
-        <span>SPAN <b>2026-04 → 2026-11</b></span>
+        <span>SPAN <b>2026-04 → 2026-12</b></span>
         <span>ARCHIVE <b>LC_CPUWR_history</b></span>
       </div>
       <div class="hero-hint">
@@ -415,8 +415,8 @@
       </div>
       <div class="reg">
         CURRENT
-        <span class="ver">1106v4</span>
-        REV 2026-11-10
+        <span class="ver">1216v1</span>
+        REV 2026-12-16
       </div>
     </div>
   </header>
@@ -425,23 +425,22 @@
     <div class="latest">
       <div class="badge">
         <span class="tag">LATEST</span>
-        <span class="num">1106v4</span>
+        <span class="num">1216v1</span>
       </div>
       <div class="body">
-        <div class="t">1106v4 · 用户 review 修复（11-10 · 基线 1106v3 · <strong>PORSD 写门控漏改终版修复</strong> · 复位规格补丁）</div>
+        <div class="t">1216v1 · 2026-12-16 寄存器表与复位域更新</div>
         <ul>
-          <li>1106v2 断言「PORSD 不受 password &amp; checksum 保护」但 RTL `CHKSUM_A_EN` 分支下 `PORSD@0x01[5]` 直写仍被 chksum 门控——checksum 锁定态写 PORSD 只进 shadow 不生效</li>
-          <li>修复：`R_REG01_F[5]` 直写<strong>移出门控</strong>（任意 `ADDR01_F` 拍生效）+ `update_en_a` 提交路径 [5] shadow 回填移除（用户拍板：PORSD 完全不参与 checksum 提交机制，消除 shadow↔直写冲突隐患）</li>
-          <li>仅 `LC_CPUWR.v` 单文件迭代（另两件维持 1106v3）；RTL 三关全过（iverilog 0 err / 对抗自审全绿 / 链路未动）；changelist <strong>NO59</strong></li>
-          <li><strong>三路 DS 独立盲审</strong>四维度全过（复位选择/密码保护/checksum 参与/位置）+ 两项裁定关闭（#6 LSI 输出掩蔽 / #7 SCREN 独立复位）→ 详见「复位规格 · 20261106」（1106v4 注记）</li>
+          <li><code>VBK_EN_SEL1</code> 新增于 <code>0X28[6]</code>，只在 <code>CHIP_SEL=1</code> 生效，并归入 RSTN 复位域</li>
+          <li><code>VBK_EN</code> <code>0X1F[1]</code> 归入 RSTN 复位域；字段写入与 checksum 路径保持原样</li>
+          <li><code>VSYNC_SEL</code> <code>0X06[0]</code> 列入 checksum 保护字段。工作簿例外清单把 <code>VBK_EN_SEL1</code> 地址写成 <code>0X2C</code>，与主表及 RTL 的 <code>0X28[6]</code> 不一致</li>
         </ul>
       </div>
-      <a class="more" href="./reset-spec.html">1106v4 PORSD 写门控修复 + 三路盲审 →</a>
+      <a class="more" href="./diagrams.html">查看 1216v1 位段图与复位说明 →</a>
     </div>
 
     <div class="stats">
       <div class="stat"><div class="v">13</div><div class="k">章节页面</div></div>
-      <div class="stat"><div class="v">49</div><div class="k">归档版本（0612 → 1106v4）</div></div>
+      <div class="stat"><div class="v">50</div><div class="k">版本记录（0612 → 1216v1）</div></div>
       <div class="stat"><div class="v">3</div><div class="k">道验收关（iverilog / review / trace）</div></div>
       <div class="stat"><div class="v">06-15</div><div class="k">归档体系建立</div></div>
     </div>
@@ -449,17 +448,17 @@
     <div class="section-title">章节索引</div>
     <div class="chapter-grid">
       <a class="chapter-card" href="./intro.html"><div class="num">01</div><div class="title">引言与归档体系</div><div class="desc">模块定位、目录结构与归档规则</div></a>
-      <a class="chapter-card" href="./diagrams.html"><div class="num">02</div><div class="title">寄存器图解 Sheet<span class="star">先看图</span></div><div class="desc">chip_sel 默认字节映射、checksum、LSI、复位域、0721v1 拍重组对照（1027v1 数据 + 动画版）</div></a>
+      <a class="chapter-card" href="./diagrams.html"><div class="num">02</div><div class="title">寄存器图解 Sheet<span class="star">1216v1</span></div><div class="desc">先看最新位段变更，再查 1111v1 地址空间基线与 chip_sel 差异全景</div></a>
       <a class="chapter-card" href="./timeline.html"><div class="num">03</div><div class="title">核心变更时间线</div><div class="desc">从 0612 基线重构到 1027v1 khead_20b_sel 输出端口</div></a>
       <a class="chapter-card" href="./checksum.html"><div class="num">04</div><div class="title">校验和机制演进</div><div class="desc">双段 checksum、NG Unlock、Seg2 删除、1023v1 首帧/幻影防护（1027v1 机制不变）</div></a>
       <a class="chapter-card" href="./regmap.html"><div class="num">05</div><div class="title">寄存器映射与命名规范化</div><div class="desc">位段迁移、chip_sel 默认值、十进制命名、1022v1 rbc 回退、1023v1 SCS_PKT_HALF、1027v1 khead_20b_sel</div></a>
       <a class="chapter-card" href="./register-research.html"><div class="num">06</div><div class="title">寄存器规格交叉验证</div><div class="desc">RTL / Excel / 地址映射三方核对、属性总表</div></a>
       <a class="chapter-card" href="./verification.html"><div class="num">07</div><div class="title">验证同步与 Checker 统一</div><div class="desc">checker 迁移、case 同步、仿真计划</div></a>
-      <a class="chapter-card" href="./status.html"><div class="num">08</div><div class="title">当前状态与后续</div><div class="desc">1029v1 状态、khead_20b_sel / SCS_PKT_HALF 上层连线挂账、BCC 待接入、DV 待同步</div></a>
+      <a class="chapter-card" href="./status.html"><div class="num">08</div><div class="title">当前状态与后续</div><div class="desc">1216v1 当前基线、18 项 unlock reset 例外、checksum 与待办状态</div></a>
       <a class="chapter-card" href="./sync-1104.html"><div class="num">09</div><div class="title">1104 服务器同步 → 1104v1 迭代</div><div class="desc">1104 服务器同步（5 差异全采、未升号）+ 1104v1 三件套升版：四项移址 / 0x08 默认 0x30 / 旧位回 Reserved / LINK_CONFIG_CTRL 首次加版本头（三关全过）</div></a>
       <a class="chapter-card" href="./sync-1106.html"><div class="num">10</div><div class="title">1106 服务器同步 → 1106v1</div><div class="desc">1106 服务器回传包批准覆盖 + 三件套升 1106v1：SMART_CS 恒直出 / VPS_EN_0 新端口 / khead 消费链 [2:0] 收窄 / env_cfg 19 hunk（10 corner 验证收敛）</div></a>
-      <a class="chapter-card" href="./sync-1106v2.html"><div class="num">11</div><div class="title">1106v2 · 20261106 全链更新<span class="star">最新</span></div><div class="desc">20261106 新表全链更新（四字段迁址 + unlock reset 6 组迁 RSTN + env 追平；双盲审→交叉验证→RTL 三关，NO57）+ <strong>1106v3 用户 review 修复</strong>：VPS_EN_0 输出口归属迁 LC_REG_MAPPING（地址规则；全库排查唯一违规；三关全过，NO58）+ <strong>1106v4 复位修复</strong>：PORSD 写门控漏改（直写绕 chksum 门控 + update_en_a 回填移除；三路盲审四维度全过，NO59）</div></a>
-      <a class="chapter-card" href="./reset-spec.html"><div class="num">12</div><div class="title">复位规格 · 20261106</div><div class="desc">用户补充复位规格三条落地：unlock reset 例外 13 组全 RSTN / I2C_EN=1 全免 / PORSD 不受 password&amp;checksum 保护 / password error reset 例外地址段（1106v2）</div></a>
+      <a class="chapter-card" href="./sync-1106v2.html"><div class="num">11</div><div class="title">1106v2 · 20261106 全链更新<span class="star">历史</span></div><div class="desc">20261106 新表全链更新与 1106v3/v4 后续修复；当前寄存器基线见状态页和寄存器图解</div></a>
+      <a class="chapter-card" href="./reset-spec.html"><div class="num">12</div><div class="title">复位规格与当前例外 · 1216v1</div><div class="desc">1216v1 新增两项 unlock reset 例外；查看 18 项总表、checksum 与 PORSD 口径</div></a>
       <a class="chapter-card" href="./ngunlock.html"><div class="num">13</div><div class="title">NG Unlock 专题图解<span class="star">提案</span></div><div class="desc">现行 1216v1 旧 one-shot 两图 vs 2026-12-18 提案：只报错不直写、sticky NG_UNLOCK_ERR、reset owner 建议（提案未上线，4 张原图）</div></a>
     </div>
 
@@ -542,4 +541,4 @@
 </body>
 </html>
 
-<!-- ymzhu 2026-12-21 18:09 -->
+<!-- ymzhu 2026-12-24 18:31 -->

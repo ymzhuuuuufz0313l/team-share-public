@@ -10,13 +10,13 @@ HTML 引用一律指向动画版（<dir>/anim/<name>.svg，含 images/anim/）�
   检查去掉该 /anim/ 段后的同名静态版文件是否存在，输出缺失清单 + 总计。
   （与 fx.js staticSrcOf 语义一致：只去掉第一处 /anim/ 段，例：
     anim/foo.svg            -> foo.svg
-    images/anim/foo.svg     -> images/foo.svg
+    images/anim/foo.svg     -> images/foo.svg  或  images/svg/foo.svg（2026-11-30 目录迁移后布局，两者皆认）
     ./anim/foo.svg          -> ./foo.svg）
 
 跳过目录：.git / node_modules / .venv / 任意路径中含 site-packages 的目录。
 
 用法：python scripts/check_anim_pairs.py [repo_root]   （缺省 = 本脚本上两级 = 仓库根）
-退出码：0 = 全部配对；1 = 存在缺失静态版的孤儿动画版；2 = 仓库根不存在。
+退出码：0 = 扫描非空且全部配对；1 = 空扫描或存在缺失静态版；2 = 仓库根不存在。
 只扫描报告，不做任何修复。
 """
 import sys
@@ -43,6 +43,24 @@ def static_of(rel: Path) -> Path:
     return Path(*parts)
 
 
+def static_candidates(rel: Path, root: Path):
+    """静态版候选路径（按优先级）。2026-11-30 起 hk1v11 站静态版统一在 images/svg/<name>：
+    images/anim/foo.svg 先找 images/svg/foo.svg，再退回旧布局 images/foo.svg；其它形态只有一种。"""
+    expect = static_of(rel)
+    cands = []
+    parts = list(expect.parts)
+    if len(parts) >= 2 and parts[-2] == 'images':
+        alt = Path(*parts[:-1]) / 'svg' / parts[-1]
+        cands.append(alt)
+    cands.append(expect)
+    # 去重保序
+    seen = set(); out = []
+    for c in cands:
+        if c.as_posix() not in seen:
+            seen.add(c.as_posix()); out.append(c)
+    return out
+
+
 def main() -> int:
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
     if not root.is_dir():
@@ -57,16 +75,16 @@ def main() -> int:
     missing = []
     for _p, rel in iter_anim_svgs(root):
         total += 1
-        expect = static_of(rel)
-        if not (root / expect).is_file():
-            missing.append((rel.as_posix(), expect.as_posix()))
+        cands = static_candidates(rel, root)
+        if not any((root / c).is_file() for c in cands):
+            missing.append((rel.as_posix(), ' | '.join(c.as_posix() for c in cands)))
 
     print('[check_anim_pairs] repo: %s' % root)
     print('[check_anim_pairs] anim svg total: %d' % total)
     if total == 0:
         # 0 个动态 SVG 时不能报 OK —— 那是"没做任何判定"而不是"判定通过"（空跑假绿）。
-        print('[check_anim_pairs] RESULT: SKIP (0 anim svg in this repo — no pairing check performed)')
-        return 0
+        print('[check_anim_pairs] RESULT: FAIL (0 anim svg — empty scan cannot pass)')
+        return 1
     if missing:
         print('[check_anim_pairs] MISSING static counterpart: %d' % len(missing))
         for anim, expect in missing:
@@ -80,4 +98,4 @@ def main() -> int:
 if __name__ == '__main__':
     sys.exit(main())
 
-# ymzhu 2026-11-17 21:23
+# ymzhu 2026-12-24 17:54

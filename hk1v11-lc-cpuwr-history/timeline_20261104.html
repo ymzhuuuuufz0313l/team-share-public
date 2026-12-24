@@ -260,7 +260,7 @@
 
 ## 1. 2026-06-15：LC_CPUWR_history 归档目录建立
 
-在迭代进入密集期之前，项目建立了独立的版本归档目录 `E:\\project\\HK1V11\\LC_CPUWR_history`，用于：
+在迭代进入密集期之前，项目建立了独立的版本归档目录 项目归档目录，用于：
 
 - 保存每一次重要变更的 RTL 快照
 - 集中存放 changelist、modify plan、compliance report 等文档
@@ -580,7 +580,7 @@
 - **0825 包集成**（commit `f54f8d6`）：服务器 0825 RTL 整体替换本地 `HDL/`；DV_TCON_C（V2，剔除 ppm）按文件名替换
 - **0828 包集成**（commit `d00e2a0`）：`PACK_TAR_0828V0.tar.gz` 覆盖 `HDL/`——修改 16 / 新增 2 / 删除 0，MD5 复核 310/310 零差异；覆盖后 LC_CPUWR = **0821v2**（4.15b 定论随包回归）；其余差异主线：AUTO_EQ 复位链贯通、bcc_ctrl 协议增强（SDID_allocation 等）、LONG_ENCODING endian 修复、PIX_CLK_EN 常开修复
 - **LINK_CONFIG_CTRL = 服务器 0825 版**：SDID 只读接通、BCC_M 上抛、AUTO_EQ mux 连接在位；⚠️ 服务器版本**移除了 cr_done_filter 透传端口**（0820v1 曾加，LC_CPUWR 输出现在悬空于 LINK_CONFIG_CTRL 内部，下游如需需补连接）；`TOP/LOGIC_CENTER.v` 服务器为 symlink，本地以同内容普通文件落地
-- **history 副本同步**（commit `b9e85a0`）：`LC_CPUWR_history/LINK_CONFIG_CTRL.v` 经用户确认整文件替换为服务器 0825 版（原为本地 0821v1 旧版）；接口增量：+input `DCLK/LOOP_SEL/EQ/AEQ_reg_lane_ctrl/SDID/EQ_MODE/AUTO_EQ_EN`，+output `BCC_M/VBK/reg_lane_ctrl`，−output `reg_lane_ctrl_pre/reg_pin_eq/cr_done_filter`
+- **history 副本同步**（commit `b9e85a0`）：归档 RTL 副本经用户确认整文件替换为服务器 0825 版（原为本地 0821v1 旧版）；接口增量：+input `DCLK/LOOP_SEL/EQ/AEQ_reg_lane_ctrl/SDID/EQ_MODE/AUTO_EQ_EN`，+output `BCC_M/VBK/reg_lane_ctrl`，−output `reg_lane_ctrl_pre/reg_pin_eq/cr_done_filter`
 - **0827v1 重放状态**：评估确认 LC_CPUWR / LC_REG_MAPPING 的 0827v1 为 0828 包对应文件的**严格超集**——拷回 HDL + LINK_CONFIG_CTRL 集成补丁（删 `.sw_reg_lane_ctrl` 连接 ×2 + LC_REG_MAPPING 实例补 5 个新 output 连接 + 可选 `.reg_eol()`）即完成重放，零冲突；详见评估报告 `script\pack_0828_eval_0827v1.md` §5
 
 ### 5.21 0903v1 寄存器表同步（HK1V11_Register_20260903.xlsm）：0x29 默认值变更 + FPGA SCREN 常开
@@ -649,7 +649,7 @@
 - **判定：三件套（0918v1/0920v1）无需任何修改**；TP_F_AHEAD 数字行为 CHPI_SD_CTRL 已有、HIZ/SP_S/VBK 均为透传
 - 2 项待设计确认：① SP_S 已标 dummy 但 RTL 输出链（LC_REG_MAPPING.v:196→LOGIC_CENTER）未断（保留透传合规，断链为可选清理）；② HIZ_MIN_VAL 新公式量纲 vs CHPI_SD_CTRL.v:187 原值直用且无新门控
 - 0919 裁决的规格回填 5 项（0x08=0X02、0x33=0X00、0x04 行 9dB 残留、0x34 Access、0x43[7]）0929 表仍未执行，继续挂规格 owner
-- 报告：`script/reg20260929_audit_glm53flash.md` + 独立 diff `reg20260929_vs_0919_diff_captain.txt`（HK1V11 commit 8d1808c1）
+- 报告：内部交叉核对记录 + 独立 diff `reg20260929_vs_0919_diff_captain.txt`（HK1V11 commit 8d1808c1）
 
 ### 5.27 1022v1 服务器 1022 包状态采纳为本地最新版
 
@@ -708,7 +708,7 @@
 - **双向破坏**：仅改 0x0A+陈旧校验 → 假匹配误提交（F30 实测，unmatch_cnt 被误清）；改 0x0A+正确校验 → 假 mismatch（提交被阻+unmatch 污染，5 连可误触发 unlock）；1023v1 match 防护管不住（防幻影/残帧，不防完整帧的数据覆盖洞）
 - **修复**：补一行 `(FREG_CHPI == 5'h04) ? (DATA_C ^ DATA_D)`，LC_CPUWR 1023v1→1027v1；纯组合一分支，其余拍逐字节不变
 - **验证（代码级三件套）**：四轴交叉验证 PASS（解码线性律/注释↔代码/0716 等价集/增量恰为 {0x0A}）；同类错误六轴排查 PASS（**无其他同类错误**：影子槽位 13/13、0x07 直写属设计、参与拍↔使能拍一一对应、读回齐全、回拼无槽选择面）；iverilog 受控对照错误集一致
-- **成因复盘**：结构重排用"XOR 结合律总量不变"集合级推理验收，未做逐拍×逐槽枚举核对；三元链默认分支静默吞掉漏写项；三关纪律与 G13 条款（0929）彼时未建立；DV pwrc case 同 commit 交付未跑到暴露窗口。最小拦截检查（注释/表格↔表达式逐拍比对）已沉淀为 `script/xcheck_1027v1_xdata_a.py` B 轴
+- **成因复盘**：结构重排用"XOR 结合律总量不变"集合级推理验收，未做逐拍×逐槽枚举核对；三元链默认分支静默吞掉漏写项；三关纪律与 G13 条款（0929）彼时未建立；DV pwrc case 同 commit 交付未跑到暴露窗口。最小拦截检查（注释/表格↔表达式逐拍比对）已沉淀为 内部交叉核对记录 B 轴
 - Excel 登记 NO51；站点 checksum.html §10 + §7 勘误 + 脉冲移至 0x0A PWRC_P
 
 ### 5.31 1028v1 LC_CPUWR 修复 chip_sel=1 回拼写标志置位时序
@@ -723,7 +723,7 @@
 
 ### 5.32 1029v1 三字段落地（khead 移址 + TP_SEL + BACSCR_EOL）
 
-2026-10-29，HK1V11_Register_20261028.xlsm 到货（COM 全量 diff 工具沉淀 `script/dump_reg_full.ps1`）。用户三项拍板：khead 输出换 LC_CPUWR / 加 LSI 门控 / TP_SEL=0x34[7:6]（表内矛盾澄清）。
+2026-10-29，HK1V11_Register_20261028.xlsm 到货，并完成 COM 全量差异核对。用户三项拍板：khead 输出换 LC_CPUWR / 加 LSI 门控 / TP_SEL=0x34[7:6]（表内矛盾澄清）。
 
 - **khead 移址**：0x1D[7:3]→**0x33[6:2]**（0x1D[7:3] 回 Reserved）。LC_CPUWR 新增 `R_KHEAD_20B_SEL[4:0]=LSI_PRTECT?R_REG51_F[6:2]:5'b00000`（52>31 规则走 CPUWR；加门控）；LC_REG_MAPPING 1027v1 端口+assign 整体回退（本就挂账未连，LINK_CONFIG_CTRL 零残连）
 - **TP_SEL[1:0] @0x34[7:6]**：LD output selection（00=TP&PORSD 默认/01=TP/10=K3/11=setting），`R_TP_SEL[1:0]`（LSI 门控）；cs=1 描述 sheet 0x03[6:5] 为笔误、cs=0 缺行（待反馈 spec owner）
@@ -887,8 +887,8 @@ const article = document.getElementById('article');
     window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-17 19:27 -->
+<!-- ymzhu 2026-12-24 18:31 -->

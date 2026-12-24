@@ -313,17 +313,17 @@
 ## 3. 采用与验证
 
 - **采用**（t3 寄存器三件套 + t11 非寄存器 26 文件，同名直接覆盖、逐字节验证与包一致）：
-  - t3：寄存器三件套 `LC_CPUWR` / `LC_REG_MAPPING` / `LINK_CONFIG_CTRL` 服务器态 → `seperated_code/`（覆盖前 1029v1 备份在 `script/_1104_reg_before/`，已 gitignore，可还原）
-  - t11：非寄存器 26 文件（25 .v + scratch `seperated_code/1`）→ 对应路径，26/26 逐字节与包一致（md5 旧→新见 `script/_1104_reg_before/md5_after_table.md`）
+  - t3：寄存器三件套 `LC_CPUWR` / `LC_REG_MAPPING` / `LINK_CONFIG_CTRL` 服务器态 → `seperated_code/`（覆盖前 1029v1 备份保存在内部版本归档，已 gitignore，可还原）
+  - t11：非寄存器 26 文件（25 .v + scratch `seperated_code/1`）→ 对应路径，26/26 逐字节与包一致（md5 旧→新对照见内部核对记录）
 - **架构一致性**：khead_20b_sel 架构与本地 1029v1 一致（移入 LC_CPUWR 0x33[6:2]，`R_KHEAD_20B_SEL[4:0]=LSI_PRTECT?R_REG51_F[6:2]:5'b00000`）；LC_REG_MAPPING 内 1027v1 的 R_KHEAD_20B_SEL 端口/assign 均已注释停用（功能等同 1029v1 移除）
 - **代际三方对齐**（1104 代际，用内容标记不靠 mtime）：`sum.rpt` Date=Wed Nov 4 09:47（10 corner）/ `read_cons.log` write_sdc=Tue Nov 3 10:53 / `dc.log` 标记=Tue Nov 3 01:20，三方一致，代际无串味
 - **验收口径**：服务器包采纳（非本地功能修改），RTL 三关不适用（1022v1 口径）；逐字节 md5 核验 + 架构一致性 grep 核实 + 代际三方对齐
 
 ## 4. 登记状态
 
-- **changelist**：`back3.HK1V11_changelist.xlsx` Register Change **NO54** 登记草稿（`script/_1104_reg_changelist_draft.md`，**待用户登记**，本同步不写 xlsx）
+- **changelist**：`back3.HK1V11_changelist.xlsx` Register Change **NO54** 登记草稿（内部交叉核对记录，**待用户登记**，本同步不写 xlsx）
 - **勘误**：本同步 commit `f883565` 信息中「NO=12」系笔误（t8 草稿误判表末行 NO=11），正确为 **NO54**（back3 表末行 NO53 顺延）；站点引用已统一改为 NO54。
-- **双轨 CHANGES**：根级 `修改记录/CHANGES.md` + 目录级 `LC_CPUWR_history/CHANGES.md` 已同步（1104 服务器同步条目，用户 11-04 确认全采）
+- **双轨 CHANGES**：根级 `修改记录/CHANGES.md` + 目录级 `CHANGES.md` 已同步（1104 服务器同步条目，用户 11-04 确认全采）
 - **版本号**：本同步**未单独升版本号**（LC_CPUWR 头 1029v1 / LC_REG_MAPPING 头 1027v1）；站点 CURRENT 仍为 **1029v1**，本同步作为 1029v1 之上的服务器态覆盖记录
 
 ## 5. 与 POSTPT 1104V0 的关系
@@ -367,9 +367,9 @@
 
 - **版本号**：LC_CPUWR = 1104v1 / LC_REG_MAPPING = 1104v1 / **LINK_CONFIG_CTRL = 1104v1（首次加版本头）**；11-04 14:45 输出口归属修正（b49e5741）**不升版**（三件套头注释各加 fix 记录，见 §6.5）
 - **验收三关**：iverilog 语法 ✅ / rtl-code-review 对抗评审 ✅（初评 critical=0, high=1, medium=2，门禁 critical==0 && high<=1；**b49e5741 归属修正后复评 critical=0/high=0/medium=0/low=0**）/ rtl-signal-trace 信号链路 ✅（修正后三信号 source→sink 全连通、无新增 CDC）
-- **changelist**：Register Change 登记草稿（`LC_CPUWR_history/markdownfile/1104v1/LC_CPUWR_1104v1_changelist.md`，STATUS=Done，待用户登记 xlsx）；NO54 comment 已追加「输出归属修正 11-04，TP_SEL/khead/BACSCR_EOL 移 LC_REG_MAPPING」（`script/update_regchange_1104v1_fix.py`，UTF-8 回读验证）
-- **双轨 CHANGES**：根级 + 目录级已同步（1104v1 迭代 + 归属修正条目）；逐 bit 一致性对照见 `script/_reg_20261103_consistency.md`
-- **GLM-5.3 全量审查（t3）**：critical=0 **放行**——七项范围全过（NO55 五处差异逐处 PASS / NO54 逐 bit 一致 / 归属修正数据通路等价无多驱动 / checksum 审计 9 项论断独立复核成立 / 8 地址全 bit 抽验零错位 / 双轨记录准确 / 挂账清单完整）；报告 `script/_reg_review_glm_1104.md`，发现清单（H1/M1/M2/L1/L2/L3）已吸收进 §6.3 / §6.5
+- **changelist**：Register Change 登记草稿留存在项目内部（STATUS=Done，待用户登记 xlsx）；NO54 comment 已追加「输出归属修正 11-04，TP_SEL/khead/BACSCR_EOL 移 LC_REG_MAPPING」，并完成 UTF-8 回读核对
+- **双轨 CHANGES**：根级 + 目录级已同步（1104v1 迭代 + 归属修正条目）；逐 bit 一致性对照见内部核对记录
+- **GLM-5.3 全量审查（t3）**：critical=0 **放行**——七项范围全过（NO55 五处差异逐处 PASS / NO54 逐 bit 一致 / 归属修正数据通路等价无多驱动 / checksum 审计 9 项论断独立复核成立 / 8 地址全 bit 抽验零错位 / 双轨记录准确 / 挂账清单完整）；发现清单（H1/M1/M2/L1/L2/L3）已吸收进 §6.3 / §6.5，评审材料留存在项目内部
 
 ### 6.5 输出口归属修正（b49e5741，2026-11-04 14:45，非升版 fix）
 
@@ -586,8 +586,8 @@ const article = document.getElementById('article');
     window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./fx.js?v=12"></script>
 </body>
 </html>
 
-<!-- ymzhu 2026-11-18 16:15 -->
+<!-- ymzhu 2026-12-24 18:31 -->
