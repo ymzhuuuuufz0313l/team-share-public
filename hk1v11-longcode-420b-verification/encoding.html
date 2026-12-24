@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./fx.css?v=10">
-  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="./css/style.css?v=20261224-2">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 <body data-page="encoding">
@@ -157,6 +157,11 @@ Header 为 `{tag[5:0], toggle}`，toggle 位于 bit0，**toggle 先发**，随�
 
 ### 5.2 联调暴露并已修复的编码侧问题
 
+发送端的位序和加扰策略已对齐。`CTRL_F` 始终不加扰，配置数据从 0924 起放在第一条 VFP 行。
+
+<details>
+<summary>编码侧的 5 项问题与处理记录</summary>
+
 | 问题 | 处理 | 状态 |
 |------|------|------|
 | TX 三处 encode 硬编码 `scramble_en=1'b1`，case `SCREN=0` 时 DUT 不解扰 → CTRL_F/VBLK/ACT 密文 | 改为 `env_cfg.SCREN`（与 DUT `R_SCREN` 同源），LSP 恒不加扰 | <span class="badge badge-fixed">已修复</span> |
@@ -164,6 +169,8 @@ Header 为 `{tag[5:0], toggle}`，toggle 位于 bit0，**toggle 先发**，随�
 | 末行 Active 嵌入 K4+CTRL_F、Active 结束标记不统一 | Config Line 单独成行（0717 定稿；**0924 起演进为第一条 VFP 行承载**，行尾 K3(SCREN=1)\|K2，帧内不加行，见「帧结构」页）；所有 Active Line 统一 K2 结束 | <span class="badge badge-fixed">已修复</span> |
 | ref model `decode_420b_to_413b()` 与 encode 语义不一致（tag 提取差一位；scren=1 先解扰后判定替换；线上组位反转致 keystream 错位） | `tag = header[6:1]`；线上组先判定替换（低 6 位 == tag、bit6 = type）再全组统一解扰；改自然位序。Python 逐行直译 roundtrip 复验通过（scren=0/1，416 块含 244 块替换路径）；随 0807v1 服务器包入库 git | <span class="badge badge-fixed">已修复 07/20</span> |
 | Dmy 处理方式 | 确认内嵌于 413b 零补齐 + 140-bit 截断（64B CTRL_F → 560 encoded bits 含 Dmy）；0825 起 CTRL_F 行 Dmy 补齐到整行 raw 长度 | <span class="badge badge-fixed">已确认</span> |
+
+</details>
 
 ### 5.3 已知偏差
 
@@ -186,4 +193,4 @@ Header 为 `{tag[5:0], toggle}`，toggle 位于 bit0，**toggle 先发**，随�
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:34 -->
+<!-- ymzhu 2026-12-24 19:21 -->

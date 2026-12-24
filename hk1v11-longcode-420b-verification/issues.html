@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./fx.css?v=10">
-  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="./css/style.css?v=20261224-2">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 <body data-page="issues">
@@ -73,6 +73,11 @@
 
 ## 3. 已解决或移交
 
+7 项已解决或移交。`decode_ignore` 的位宽判断已修复，`tag_value` 在块尾是否提前更新仍需[波形确认](./debug-log.html#toc-12)。
+
+<details>
+<summary>7 月至 11 月的处理记录与修复依据</summary>
+
 | 问题 | 时间 | 说明 |
 |------|------|------|
 | transaction/driver enum 顺序不一致（K-code 错解） | <span class="badge badge-fixed">0715</span> | enum 统一为 K1/K2/K3/K4，case 通过 |
@@ -82,9 +87,6 @@
 | TX/RX 加扰策略不一致 | <span class="badge badge-fixed">0717</span> | 三处 `scramble_en` 改为 `env_cfg.SCREN` |
 | pixel/VBK 压流位序（逐位反转） | <span class="badge badge-fixed">0717</span> | 两处循环改 LSB-first |
 | **`decode_ignore` 位宽（RTL 侧）** | <span class="badge badge-fixed">0924~1022</span> | `decoder_7b.v:353` 改 6-bit 对 `{0,63}`，随服务器包波次入树；SCREN=1 验证的前置条件之一已落实 |
-
-<details>
-<summary>查看 7 月至 11 月的修复依据</summary>
 
 - **2026-11-05**　`decoder_7b.v:353` 已修正 `decode_ignore` 的位宽判断。`tag_value` 的加载逻辑仍为 `tag_value <= din_20b_aligned_d2[6:1]`。
 - **07/22**　有效区第 5 行末尾的 `7'h41` 因 tag 提前切换而漏替换为 `0x7F`，输出字节为 `0x04`。`check_rtl_tag.py` 未报异常，`compare_pkt20.py` 以 DAP 为源时收发一致。
@@ -104,4 +106,4 @@
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:46 -->
+<!-- ymzhu 2026-12-24 19:21 -->

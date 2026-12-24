@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./fx.css?v=10">
-  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="./css/style.css?v=20261224-2">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 <body data-page="cases">
@@ -102,7 +102,10 @@ t_H{HACT}_V16_FPS{FPS}_PORT_NUM{PORT_NUM}[_{维度参数...}]_420b[_{用途后�
 
 ## 5. 基线规划对照（07-13，未采用）
 
-> 07-13 规划的命名和分类未用于实际回归。实际用例数见[第 2 节](#toc-1)。
+实际回归按[维度矩阵](#toc-2)组织，共入库 [192 个用例](#toc-1)。早期规划的 53 个用例不计入这个总数。
+
+<details>
+<summary>07-13 规划的 7 类用例</summary>
 
 | 类别 | 数量 | 说明 |
 |------|------|------|
@@ -114,6 +117,8 @@ t_H{HACT}_V16_FPS{FPS}_PORT_NUM{PORT_NUM}[_{维度参数...}]_420b[_{用途后�
 | Resolution Sweep | 8 | 4K/1080p/1440p 等 × 多刷新率/端口 |
 | Isolation | 2 | 420b vs 8B/10B、8B/10B regression |
 | **合计** | **53** | 按 Phase 1~7 分阶段执行（未采用，见「阶段」页 §5） |
+
+</details>
   </script>
 
   <footer class="shell footer">
@@ -126,4 +131,4 @@ t_H{HACT}_V16_FPS{FPS}_PORT_NUM{PORT_NUM}[_{维度参数...}]_420b[_{用途后�
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:46 -->
+<!-- ymzhu 2026-12-24 19:21 -->

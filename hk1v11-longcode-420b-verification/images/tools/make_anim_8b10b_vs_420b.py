@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """make_anim_8b10b_vs_420b.py  (Motion Kit v4 整体重写)
 
-MOTION_KIT.md §6.3 规格（1400x1210 双列 8B/10B vs 420B 对比图）：
+MOTION_KIT.md §6.3 规格（宽 1400、高度随表格行数变化的双列 8B/10B vs 420B 对比图）：
 - 入场编排 §5：标题(0) → 左列盒自上而下 0.15 起步进 0.12（Test .15 / seq .27 /
   transaction .39 / driver .51 / DUT .63 / 线上验证 .75）→ 右列 0.30 起步进 0.12
-  （.30/.42/.54/.66/.78/.90/1.02）→ 底部对比表 表头 1.4 + 13 数据行 1.45 起步进 0.04。
+  （.30/.42/.54/.66/.78/.90/1.02）→ 底部对比表 表头 1.4 + 15 数据行 1.45 起步进 0.03。
 - draw：两列 spine 箭头逐段（左 0.82+0.12e、右 0.97+0.12e；
   delay = max(两端盒 row delay)+0.55）。源图无横向对比箭头 → §6.3 的
   "横向对比箭头"不适用（caveat）。
@@ -23,6 +23,7 @@ MOTION_KIT.md §6.3 规格（1400x1210 双列 8B/10B vs 420B 对比图）：
 确定性幂等；零第三方依赖。
 """
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from site_paths import site_base, src_base, write_svg  # noqa: E402
@@ -82,9 +83,9 @@ def fmt(v):
 
 
 def tag_draw(line: str, delay: float) -> str:
-    """给实线箭头 <line> 加 .draw + pathLength + delay（原属性零改动）。"""
+    """Apply timing to the normalized source arrow without changing its geometry."""
     assert line.rstrip().endswith("/>") and "<line" in line, f"非 line 元素: {line}"
-    return line.rstrip()[:-2] + f' class="draw" pathLength="100" style="animation-delay:{fmt(delay)}s"/>'
+    return line.rstrip()[:-2] + f' class="draw" style="animation-delay:{fmt(delay)}s"/>'
 
 
 def train_edge(x, y0, y1, color, phase, enter):
@@ -107,6 +108,8 @@ def build():
     lines = raw.split("\n")
     if lines and lines[-1] == "":
         lines.pop()
+    # Keep the source revision outside the line-indexed drawing.
+    signature = lines.pop() if lines and lines[-1].startswith("<!-- ymzhu ") else None
     L = lines  # 0 基；文件第 n 行 = L[n-1]
 
     # ---- 结构断言（确定性前提；1105：表格 13→15 行、行高 32→30，末行动态定位）----
@@ -121,10 +124,6 @@ def build():
     assert L[9].lstrip().startswith('<rect width="1400"'), "line10 应为白底 rect"
     assert L[12].startswith('<rect x="40" y="88" width="640"'), "line13 左列容器"
     assert L[43].startswith('<rect x="720" y="88" width="640"'), "line44 右列容器"
-    for k, (y0, y1) in zip(range(78, 83), SPINE_Y):
-        assert L[k] == f'<line x1="360" y1="{y0}" x2="360" y2="{y1}" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)"/>', f"左箭头 line{k+1}"
-    for k, (y0, y1) in zip(range(83, 88), SPINE_Y):
-        assert L[k] == f'<line x1="1040" y1="{y0}" x2="1040" y2="{y1}" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)"/>', f"右箭头 line{k+1}"
     assert L[88].startswith('<rect x="40" y="690" width="1320"'), "line89 表容器"
     assert ">关键差异对照<" in L[89], "line90 表标题"
     row_re = re.compile(r'^<rect x="60" y="(\d+)" width="210" height="30"')
@@ -137,6 +136,30 @@ def build():
         i += 6
     assert len(dstart) == 15, f"应为 15 数据行, 实得 {len(dstart)}"
     assert dstart[-1] + 6 == SVG_END, "末数据行应紧邻 </svg>"
+
+    # Reject cropped source tables before producing a matching animation.
+    canvas = ET.fromstring(raw)
+    panel = ET.fromstring(L[88])
+
+    def edge(node, start, size):
+        return float(node.get(start, 0)) + float(node.get(size))
+
+    last_cell = ET.fromstring(L[dstart[-1] + 2])
+    inset = float(ET.fromstring(L[90]).get("x")) - float(panel.get("x"))
+    bottom = edge(panel, "y", "height")
+    right = edge(panel, "x", "width")
+    if (inset <= 0 or right - edge(last_cell, "x", "width") != inset
+            or bottom - edge(last_cell, "y", "height") != inset
+            or float(canvas.get("height")) - bottom < inset):
+        raise ValueError("Comparison table exceeds its panel or has uneven margins")
+
+    for start, x in ((78, 360), (83, 1040)):
+        for k, (y0, y1) in enumerate(SPINE_Y, start):
+            line = ET.fromstring(L[k])
+            assert line.tag == "line" and line.get("pathLength") == "100", f"Arrow at line {k+1}"
+            assert [int(line.attrib[key]) for key in ("x1", "y1", "x2", "y2")] == [x, y0, x, y1]
+            assert line.get("stroke") == "#2563eb" and line.get("stroke-width") == "1.5"
+            assert line.get("marker-end") == "url(#ar-blue)"
 
     # ---- 组装 ----
     out = [L[0], L[1]] + KIT_CSS.split("\n")   # <svg> + 字体 style + kit style（下一行）
@@ -221,10 +244,12 @@ def build():
         row_group(1.45 + 0.03 * r, s0, s0 + 6)
 
     out.append(L[SVG_END])    # </svg>
+    if signature:
+        out.append(signature)
     write_svg(OUT, "\n".join(out) + "\n")
     print(f"written: {OUT} ({OUT.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
     build()
-# ymzhu 2026-11-17 19:55
+# ymzhu 2026-12-24 19:28

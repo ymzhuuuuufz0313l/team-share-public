@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1210" width="1400" height="1210">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1252" width="1400" height="1252">
   <style>text { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', 'Microsoft JhengHei', 'SimHei', sans-serif; }</style>
 <style>
 .row{opacity:0;animation:rowIn .55s cubic-bezier(.22,.7,.3,1) forwards}
@@ -38,7 +38,7 @@
     <marker id="ar-orange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#ea580c"/></marker>
     <marker id="ar-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#9ca3af"/></marker>
   </defs>
-  <rect width="1400" height="1210" fill="#ffffff"/>
+  <rect width="1400" height="1252" fill="#ffffff"/>
 <g class="head">
 <text x="700" y="42" font-size="22" fill="#1e293b" text-anchor="middle" font-weight="600">8B/10B vs 420B 长编码 · 验证架构对比</text>
 <text x="700" y="66" font-size="12" fill="#64748b" text-anchor="middle">0717v1 修正：420b 发送方向 LSB-first（0715 起与 8B/10B 一致）；0924~1028 增补：CTRL_F 恒不加扰 · K3 锁 SCREN · DUT 编码 TX 通路成型</text>
@@ -159,30 +159,30 @@
 <text x="1040.0" y="617.5" font-size="9" fill="#047857" text-anchor="middle">bind tap DATA_ALIGN_PRE → decode_dap.py 离线 413b/420b 解码 → 逐区域 diff（不看 RTL 解码器）</text>
 </g>
 </g>
-<line x1="360" y1="174" x2="360" y2="190" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:0.82s"/>
-<line x1="360" y1="316" x2="360" y2="332" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:0.94s"/>
-<line x1="360" y1="392" x2="360" y2="408" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:1.06s"/>
-<line x1="360" y1="464" x2="360" y2="480" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:1.18s"/>
-<line x1="360" y1="558" x2="360" y2="574" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:1.3s"/>
-<line x1="1040" y1="174" x2="1040" y2="190" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:0.97s"/>
-<line x1="1040" y1="316" x2="1040" y2="332" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:1.09s"/>
-<line x1="1040" y1="392" x2="1040" y2="408" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:1.21s"/>
-<line x1="1040" y1="464" x2="1040" y2="480" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:1.33s"/>
-<line x1="1040" y1="558" x2="1040" y2="574" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" class="draw" pathLength="100" style="animation-delay:1.45s"/>
+<line x1="360" y1="174" x2="360" y2="190" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:0.82s"/>
+<line x1="360" y1="316" x2="360" y2="332" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:0.94s"/>
+<line x1="360" y1="392" x2="360" y2="408" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:1.06s"/>
+<line x1="360" y1="464" x2="360" y2="480" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:1.18s"/>
+<line x1="360" y1="558" x2="360" y2="574" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:1.3s"/>
+<line x1="1040" y1="174" x2="1040" y2="190" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:0.97s"/>
+<line x1="1040" y1="316" x2="1040" y2="332" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:1.09s"/>
+<line x1="1040" y1="392" x2="1040" y2="408" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:1.21s"/>
+<line x1="1040" y1="464" x2="1040" y2="480" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:1.33s"/>
+<line x1="1040" y1="558" x2="1040" y2="574" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ar-blue)" pathLength="100" class="draw" style="animation-delay:1.45s"/>
 <g class="row" style="animation-delay:1.4s">
-<rect x="40" y="690" width="1320" height="500" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="40" y="690" width="1320" height="542" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
 <text x="56" y="712" font-size="13" fill="#1e293b" text-anchor="start" font-weight="600">关键差异对照</text>
 <rect x="60" y="726" width="210" height="36" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="726" width="470" height="36" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="726" width="580" height="36" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="726" width="600" height="36" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
 <text x="165.0" y="749" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">项目</text>
 <text x="505.0" y="749" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">8B/10B 模式</text>
-<text x="1030.0" y="749" font-size="12.5" fill="#6b21a8" text-anchor="middle" font-weight="600">420B 长编码模式</text>
+<text x="1040.0" y="749" font-size="12.5" fill="#6b21a8" text-anchor="middle" font-weight="600">420B 长编码模式</text>
 </g>
 <g class="row" style="animation-delay:1.45s">
 <rect x="60" y="762" width="210" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="762" width="470" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="762" width="580" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="762" width="600" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="782" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">模式开关</text>
 <text x="280" y="782" font-size="11" fill="#374151" text-anchor="start">无宏</text>
 <text x="750" y="782" font-size="11" fill="#6b21a8" text-anchor="start">`define CHPI_MODE_420B</text>
@@ -190,7 +190,7 @@
 <g class="row" style="animation-delay:1.48s">
 <rect x="60" y="792" width="210" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="792" width="470" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="792" width="580" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="792" width="600" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="812" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">输入粒度</text>
 <text x="280" y="812" font-size="11" fill="#374151" text-anchor="start">8-bit byte</text>
 <text x="750" y="812" font-size="11" fill="#6b21a8" text-anchor="start">8-bit byte → 7-bit group（413b = 59 组）</text>
@@ -198,7 +198,7 @@
 <g class="row" style="animation-delay:1.51s">
 <rect x="60" y="822" width="210" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="822" width="470" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="822" width="580" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="822" width="600" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="842" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">编码</text>
 <text x="280" y="842" font-size="11" fill="#374151" text-anchor="start">8B/10B 表 → 10-bit symbol</text>
 <text x="750" y="842" font-size="11" fill="#6b21a8" text-anchor="start">413b → 420b tag 替换 + 70-bit 对齐</text>
@@ -206,7 +206,7 @@
 <g class="row" style="animation-delay:1.54s">
 <rect x="60" y="852" width="210" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="852" width="470" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="852" width="580" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="852" width="600" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="872" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">K-code 宽度</text>
 <text x="280" y="872" font-size="11" fill="#374151" text-anchor="start">10-bit K1~K4</text>
 <text x="750" y="872" font-size="11" fill="#6b21a8" text-anchor="start">40-bit K1~K4</text>
@@ -214,7 +214,7 @@
 <g class="row" style="animation-delay:1.57s">
 <rect x="60" y="882" width="210" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="882" width="470" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="882" width="580" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="882" width="600" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="902" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">IDLE</text>
 <text x="280" y="902" font-size="11" fill="#374151" text-anchor="start">无独立 IDLE</text>
 <text x="750" y="902" font-size="11" fill="#6b21a8" text-anchor="start">10-bit K5~K8</text>
@@ -222,7 +222,7 @@
 <g class="row" style="animation-delay:1.6s">
 <rect x="60" y="912" width="210" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="912" width="470" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="912" width="580" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="912" width="600" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="932" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">加扰 LFSR</text>
 <text x="280" y="932" font-size="11" fill="#374151" text-anchor="start">24-bit G24(X)</text>
 <text x="750" y="932" font-size="11" fill="#6b21a8" text-anchor="start">16-bit G16(X)（7-bit / 步）· K3 边界复位 0XFFFF</text>
@@ -230,7 +230,7 @@
 <g class="row" style="animation-delay:1.63s">
 <rect x="60" y="942" width="210" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="942" width="470" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="942" width="580" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="942" width="600" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="962" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">CTRL_F 加扰</text>
 <text x="280" y="962" font-size="11" fill="#374151" text-anchor="start">不加扰</text>
 <text x="750" y="962" font-size="11" fill="#6b21a8" text-anchor="start">恒不加扰 · 不推 SCR_KEY · SCREN=1 行尾 K3（0924）</text>
@@ -238,7 +238,7 @@
 <g class="row" style="animation-delay:1.66s">
 <rect x="60" y="972" width="210" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="972" width="470" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="972" width="580" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="972" width="600" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="992" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">LSP 训练数据</text>
 <text x="280" y="992" font-size="11" fill="#374151" text-anchor="start">训练序列一部分</text>
 <text x="750" y="992" font-size="11" fill="#6b21a8" text-anchor="start">直接 413b/420b 编码 · 不加扰</text>
@@ -246,7 +246,7 @@
 <g class="row" style="animation-delay:1.69s">
 <rect x="60" y="1002" width="210" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="1002" width="470" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="1002" width="580" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="1002" width="600" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="1022" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">发送方向</text>
 <text x="280" y="1022" font-size="11" fill="#374151" text-anchor="start">LSB-first</text>
 <text x="750" y="1022" font-size="11" fill="#6b21a8" text-anchor="start">LSB-first（0715 起对齐，曾误为 MSB-first）</text>
@@ -254,7 +254,7 @@
 <g class="row" style="animation-delay:1.72s">
 <rect x="60" y="1032" width="210" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="1032" width="470" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="1032" width="580" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="1032" width="600" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="1052" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">跨 lane 对齐</text>
 <text x="280" y="1052" font-size="11" fill="#374151" text-anchor="start">字节对齐</text>
 <text x="750" y="1052" font-size="11" fill="#6b21a8" text-anchor="start">70-bit dummy 对齐</text>
@@ -262,7 +262,7 @@
 <g class="row" style="animation-delay:1.75s">
 <rect x="60" y="1062" width="210" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="1062" width="470" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="1062" width="580" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="1062" width="600" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="1082" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">参考模型</text>
 <text x="280" y="1082" font-size="11" fill="#374151" text-anchor="start">encode_8b10b() 内嵌 sequence</text>
 <text x="750" y="1082" font-size="11" fill="#6b21a8" text-anchor="start">独立 long_encoding_ref_model.sv</text>
@@ -270,7 +270,7 @@
 <g class="row" style="animation-delay:1.78s">
 <rect x="60" y="1092" width="210" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="1092" width="470" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="1092" width="580" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="1092" width="600" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="1112" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">DUT 解码</text>
 <text x="280" y="1112" font-size="11" fill="#374151" text-anchor="start">8B/10B decode</text>
 <text x="750" y="1112" font-size="11" fill="#6b21a8" text-anchor="start">long_decoding_top / decoder_7b / descramble_7b</text>
@@ -278,7 +278,7 @@
 <g class="row" style="animation-delay:1.81s">
 <rect x="60" y="1122" width="210" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="1122" width="470" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="1122" width="580" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="1122" width="600" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="1142" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">DUT 编码 TX 通路</text>
 <text x="280" y="1142" font-size="11" fill="#374151" text-anchor="start">encode_8b10b() 内嵌 sequence</text>
 <text x="750" y="1142" font-size="11" fill="#6b21a8" text-anchor="start">LONG_ENCODING_ALIGN / ERROR_CTRL / OUTPUT（0807 后新增）</text>
@@ -286,7 +286,7 @@
 <g class="row" style="animation-delay:1.84s">
 <rect x="60" y="1152" width="210" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="1152" width="470" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="1152" width="580" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="1152" width="600" height="30" rx="2" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="1172" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">输出</text>
 <text x="280" y="1172" font-size="11" fill="#374151" text-anchor="start">8-bit data</text>
 <text x="750" y="1172" font-size="11" fill="#6b21a8" text-anchor="start">24-bit + 2-bit valid</text>
@@ -294,9 +294,10 @@
 <g class="row" style="animation-delay:1.87s">
 <rect x="60" y="1182" width="210" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="270" y="1182" width="470" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<rect x="740" y="1182" width="580" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="740" y="1182" width="600" height="30" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="70" y="1202" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">线上数据验证</text>
 <text x="280" y="1202" font-size="11" fill="#374151" text-anchor="start">C model / checker 对比</text>
 <text x="750" y="1202" font-size="11" fill="#6b21a8" text-anchor="start">bind tap + decode_dap.py 离线比对（不看 RTL）</text>
 </g>
 </svg>
+<!-- ymzhu 2026-12-24 19:28 -->

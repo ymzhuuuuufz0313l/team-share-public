@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./fx.css?v=10">
-  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="./css/style.css?v=20261224-2">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 <body data-page="next">
@@ -52,6 +52,11 @@
 
 ## 1. 实现对齐
 
+- [ ] **`tag_value` 块边界时序修复后回归**（RTL 加载逻辑与基线相同，未见延拍修复证据，需最新波形确认——2026-11-05 复核仍开放）；回归时用 `long_kcode_seq/drv` 日志复核 K-code 序列
+
+<details>
+<summary>已完成的 7 项实现调整</summary>
+
 - [x] 修复 reference model 与 driver 的 LSB-first / 从右到左实现（0713 已完成）
 - [x] 将 `t_8b1lane_420b_basic` 同步到 `DV_TCON_C/top/tests/`（0716 已完成并跑通）
 - [x] Config Line 单独成行，Active Line 统一 K2 结束（0717v1 已完成；0924 演进为第一条 VFP 行承载 + K3|K2 结尾）
@@ -59,13 +64,21 @@
 - [x] 无编码标记更正为 tag∈{0,63}（spec 发送顺序读法），tag 搜索跳过保留值 0/63（0721 已完成，1044 块 roundtrip 全对）
 - [x] 替换点自动判定 debug 与离线工具链：`long_rtl_tag_debug` + `check_rtl_tag.py` / `decode_max.py` / `compare_pkt20.py`（0721~0722 已完成）
 - [x] RTL 侧 `decode_ignore` 修正（tag∈{0,63}）：**已修**（`decoder_7b.v:353` 改 6-bit 对 `{0,63}`，随 0924~1022 间服务器包入树；SCREN=1 验证的前置条件之一已落实，SCREN1 case 亦于 1022 入库）
-- [ ] **`tag_value` 块边界时序修复后回归**（RTL 加载逻辑与基线相同，未见延拍修复证据，需最新波形确认——2026-11-05 复核仍开放）；回归时用 `long_kcode_seq/drv` 日志复核 K-code 序列
+
+</details>
 
 ## 2. Case 扩展
+
+[192 个用例](./cases.html#toc-1)已入库，包含 BOE 回放和 SCREN1。420b 主流程每帧调用 C-model 生成比对数据。
+
+<details>
+<summary>0924 至 1022 的用例与 C-model 接入记录</summary>
 
 - [x] 按 Phase 1~7 逐步扩展 420b case → **已被 0924 维度矩阵一次性落地取代**（1 → 190；1022 +2 达 192，见「Case」页）
 - [x] C-model 相关 checker 与 420b 主流程打通：0924 起 `send_ppm_420b` 每帧前置 `process_line + exec_c`，golden `outResult/digital/*` 供 digital_top 检查（原「关闭 C model checker」待办已被「接入闭环」取代）
 - [x] BOE 回放 case（`t_H1440_..._boe_test`）与 SCREN1 case（`for_chengli_test`）入库（1022）
+
+</details>
 
 ## 3. Spec 与回归
 
@@ -91,4 +104,4 @@
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:34 -->
+<!-- ymzhu 2026-12-24 19:21 -->

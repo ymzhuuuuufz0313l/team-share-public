@@ -390,11 +390,41 @@ html:not(.fx-on) .hero::before {
   font-size: 15px;
   line-height: 1.85;
 }
-.article details { margin-block: 20px; border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; background: var(--surface); }
-.article summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 600; padding-block: 12px; }
-.article details[open] { padding-bottom: 12px; }
-.article details .table-wrap { margin-top: 4px; }
-.article details > ul, .article details > p { font-size: 15px; }
+.article details {
+  margin-block: 18px;
+  padding-inline: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.article details > summary {
+  margin-inline: -16px;
+  padding: 10px 16px;
+  border-radius: inherit;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.article details > summary::marker { color: var(--accent); }
+.article details > summary:is(:hover, :focus-visible) { color: var(--accent); }
+.article details[open] { padding-bottom: 14px; }
+.article details[open] > summary {
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 10px 10px 0 0;
+  color: var(--text);
+}
+.article details > .table-wrap { margin-block: 12px; }
+.article details > :is(ul, p) { font-size: 15px; }
+.article details > :last-child { margin-bottom: 0; }
+/* Disclosed content must be visible on the first frame, even off screen. */
+html.fx-on .article details .fx-r,
+html.fx-on .article details .fx-t tr {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
 .article blockquote p + p { margin-top: 10px; }
 .article code, pre { font-family: var(--font-mono); }
 .article :not(pre) > code {
@@ -761,4 +791,4 @@ body[data-page="phases"] .fbox b { grid-row: 1/3; }
   .table-wrap, .table-wrap table { overflow: visible; font-size: 10pt; max-height: none; }
   .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
-/* ymzhu 2026-12-24 18:51 */
+/* ymzhu 2026-12-24 19:31 */

@@ -74,10 +74,11 @@ def container(x, y, w, h, label, lfill="#475569", fill=C["container"], stroke=C[
             text(x + 16, y + 22, label, 13, lfill, "600", "start")]
 
 
-def arrow(x1, y1, x2, y2, color="blue", sw=1.5, dash=None):
+def arrow(x1, y1, x2, y2, color="blue", sw=1.5, dash=None, *, path_length=None):
     d = f' stroke-dasharray="{dash}"' if dash else ""
+    length = f' pathLength="{path_length}"' if path_length is not None else ""
     return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{C[color]}" '
-            f'stroke-width="{sw}"{d} marker-end="url(#ar-{color})"/>')
+            f'stroke-width="{sw}"{d} marker-end="url(#ar-{color})"{length}/>')
 
 
 def path(d, color="blue", sw=1.5, dash=None):
@@ -380,7 +381,7 @@ def gen_pydec():
 # 图 3：8B/10B vs 420B 架构对比（0717v1 修正）
 # ---------------------------------------------------------------------------
 def gen_compare():
-    L = head(1400, 1210)
+    L = []
     A = L.append
     A(text(700, 42, "8B/10B vs 420B 长编码 · 验证架构对比", 22, C["dark"], "600"))
     A(text(700, 66, "0717v1 修正：420b 发送方向 LSB-first（0715 起与 8B/10B 一致）；0924~1028 增补：CTRL_F 恒不加扰 · K3 锁 SCREN · DUT 编码 TX 通路成型",
@@ -443,22 +444,10 @@ def gen_compare():
 
     # ---- 列内箭头 ----
     for x in (360, 1040):
-        A(arrow(x, 174, x, 190, "blue"))
-        A(arrow(x, 316, x, 332, "blue"))
-        A(arrow(x, 392, x, 408, "blue"))
-        A(arrow(x, 464, x, 480, "blue"))
-        A(arrow(x, 558, x, 574, "blue"))
+        for start, end in ((174, 190), (316, 332), (392, 408), (464, 480), (558, 574)):
+            A(arrow(x, start, x, end, "blue", path_length=100))
 
     # ---- 差异对照表 ----
-    L += container(40, 690, 1320, 500, "关键差异对照", C["dark"])
-    x0, c1, c2, c3 = 60, 210, 470, 580
-    y0, hh, rh = 726, 36, 30
-    A(rect(x0, y0, c1, hh, "#e2e8f0", "#cbd5e1", 4, 1))
-    A(rect(x0 + c1, y0, c2, hh, "#e2e8f0", "#cbd5e1", 4, 1))
-    A(rect(x0 + c1 + c2, y0, c3, hh, "#e2e8f0", "#cbd5e1", 4, 1))
-    A(text(x0 + c1 / 2, y0 + 23, "项目", 12.5, C["dark"], "600"))
-    A(text(x0 + c1 + c2 / 2, y0 + 23, "8B/10B 模式", 12.5, C["dark"], "600"))
-    A(text(x0 + c1 + c2 + c3 / 2, y0 + 23, "420B 长编码模式", 12.5, "#6b21a8", "600"))
     rows = [
         ("模式开关", "无宏", "`define CHPI_MODE_420B"),
         ("输入粒度", "8-bit byte", "8-bit byte → 7-bit group（413b = 59 组）"),
@@ -476,6 +465,23 @@ def gen_compare():
         ("输出", "8-bit data", "24-bit + 2-bit valid"),
         ("线上数据验证", "C model / checker 对比", "bind tap + decode_dap.py 离线比对（不看 RTL）"),
     ]
+
+    # Derive the panel and canvas from the actual rows, including the final row.
+    panel_x, panel_y, panel_w = 40, 690, 1320
+    inset = 20
+    x0, y0 = panel_x + inset, panel_y + 36
+    hh, rh = 36, 30
+    c1, c2 = 210, 470
+    c3 = panel_w - 2 * inset - c1 - c2
+    table_bottom = y0 + hh + len(rows) * rh
+    panel_bottom = table_bottom + inset
+    L += container(panel_x, panel_y, panel_w, panel_bottom - panel_y, "关键差异对照", C["dark"])
+    A(rect(x0, y0, c1, hh, "#e2e8f0", "#cbd5e1", 4, 1))
+    A(rect(x0 + c1, y0, c2, hh, "#e2e8f0", "#cbd5e1", 4, 1))
+    A(rect(x0 + c1 + c2, y0, c3, hh, "#e2e8f0", "#cbd5e1", 4, 1))
+    A(text(x0 + c1 / 2, y0 + 23, "项目", 12.5, C["dark"], "600"))
+    A(text(x0 + c1 + c2 / 2, y0 + 23, "8B/10B 模式", 12.5, C["dark"], "600"))
+    A(text(x0 + c1 + c2 + c3 / 2, y0 + 23, "420B 长编码模式", 12.5, "#6b21a8", "600"))
     for i, (a, b, c3v) in enumerate(rows):
         ry = y0 + hh + i * rh
         fill = "#ffffff" if i % 2 == 0 else "#f9fafb"
@@ -487,7 +493,10 @@ def gen_compare():
         A(text(x0 + c1 + c2 + 10, ry + 20, c3v, 11, "#6b21a8", None, "start"))
 
     A('</svg>')
-    return "\n".join(L)
+    # Use the drawing revision so repeat builds produce identical files.
+    revision = "2026-12-24 19:28"
+    A(f'<!-- ymzhu {revision} -->')
+    return "\n".join(head(1400, panel_bottom + inset) + L) + "\n"
 
 
 # ---------------------------------------------------------------------------
@@ -969,4 +978,4 @@ if __name__ == "__main__":
         with open(p, "w", encoding="utf-8") as f:
             f.write(gen())
         print("written:", p)
-# ymzhu 2026-11-05 15:39
+# ymzhu 2026-12-24 19:28

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./fx.css?v=10">
-  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="./css/style.css?v=20261224-2">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 <body data-page="kcode-debug">
@@ -333,6 +333,11 @@ u_LOGIC_CENTER.LINK_LOGIC.LC_CHPI_DECODE.LONG_ENCODING.LONG_ENCODING_ALIGN
 
 ### 10.1 成员报告清单（`docs/boe_kcode_debug_1105/`）
 
+实际匹配器是 `LONG_ENCODING_ALIGN`，由 `LONG_ENCODING.v:81` 实例化。`CHPI_KCODE_ALIGN_LONG_L0.v` 虽列入编译清单，但未实例化。
+
+<details>
+<summary>位序排查报告与模块核对依据</summary>
+
 | 报告 | 路 | 核心贡献 |
 |---|---|---|
 | `m_glm53a.md` | GLM 盲测 | 4 符号全序列 24 份全 0 命中 |
@@ -356,7 +361,12 @@ u_LOGIC_CENTER.LINK_LOGIC.LC_CHPI_DECODE.LONG_ENCODING.LONG_ENCODING_ALIGN
 
 > **注（模块同一性，队长 HDL 查实，v3 §9）**：数据通路真模块 = **`LONG_ENCODING_ALIGN`**（`LONG_ENCODING.v:81` 实例化）；**`CHPI_KCODE_ALIGN_LONG_L0.v`**（337 行，`long_encoding.f:1` 编译包含、**从未实例化**）是其**同构孪生**——两文件 K 码模板常量逐 bit 相同、`DATA_ALIGN_PRE` 缝合表达式逐条相同、半窗比对语义相同（真模块比 `DATA_ALIGN_PRE_D` 多一级打拍 + CODE2 多 `~KEY_CODE_20B` 掩码），v3 结论全部成立。站点 RTL 行号一律以真模块 `LONG_ENCODING_ALIGN.v` 为准：K 码模板 :101-104 / `DATA_ALIGN_PRE` 缝合 :394-413 / K1_CODE1/2 比对 :419-420 / 训练序列注释 :280-282。
 
+</details>
+
 ### 10.2 队长验证脚本清单
+
+<details>
+<summary>行结构、K 码与 RTL 模板核对脚本</summary>
 
 | 脚本 | 作用 |
 |---|---|
@@ -365,7 +375,9 @@ u_LOGIC_CENTER.LINK_LOGIC.LC_CHPI_DECODE.LONG_ENCODING.LONG_ENCODING_ALIGN
 | `captain_verify_long.py` | 决定性验证：LONG 路径 RTL 模板 vs 文件真实 K 码（bitrev40 关系） |
 | `captain_verify_long2.py` | K3/K4 计数 + 实例化确认（LONG vs SHORT 孤儿文件） |
 
-> 所有数字均出自上述报告与脚本输出；未决点已在 §8（3 问）标注，待与同事对齐后闭环。
+</details>
+
+训练阶段已恢复 K 码识别。训练后的异常仍在排查，见[待确认问题](#toc-20)和[验证记录](#toc-21)。
   </script>
 
   <footer class="shell footer">
@@ -378,4 +390,4 @@ u_LOGIC_CENTER.LINK_LOGIC.LC_CHPI_DECODE.LONG_ENCODING.LONG_ENCODING_ALIGN
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:51 -->
+<!-- ymzhu 2026-12-24 19:21 -->

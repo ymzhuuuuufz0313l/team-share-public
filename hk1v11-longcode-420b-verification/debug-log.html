@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./fx.css?v=10">
-  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="./css/style.css?v=20261224-2">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 <body data-page="debug-log">
@@ -73,6 +73,11 @@
 
 ## 2. 问题定位时间线
 
+0717 建立了三级交叉验证，0924 引入用例矩阵，1022 增加 BOE 回放。各波次提交见[第 6 节](#toc-17)，组件变更见[整体架构](./architecture.html#toc-9)。
+
+<details>
+<summary>07/15 至 10/28 的排障时间线</summary>
+
 <div class="timeline">
   <div class="titem"><span class="tdate">07/15</span>LSP 阶段 K-code 错解 → 定位为 enum 顺序不一致，修复通过 🔵</div>
   <div class="titem"><span class="tdate">07/16</span>帧结构对齐 PDF spec：Config Line 单独成行，Active Line 统一 K2 结束 🔵</div>
@@ -83,7 +88,7 @@
   <div class="titem"><span class="tdate">10/28</span>服务器包 overlay（HDL 21 文件 + DV 51 改/24 新），激励源主体无进一步语义变化</div>
 </div>
 
-> 07-13 之后的波次见[第 6 节](#toc-17)，组件增量见[整体架构](./architecture.html#toc-9)。
+</details>
 
 ## 3. 问题定位记录
 
@@ -224,7 +229,7 @@
 相对 07-13 基线 `66ecf97d`，0924 引入用例矩阵，1022 补齐 BOE 回放与 SCREN1。组件差异见[整体架构](./architecture.html#toc-9)。
 
 <details>
-<summary>查看 1028 至 0721v1 的提交与变更</summary>
+<summary>0721v1 至 1028 的提交与变更</summary>
 
 | 波次 | commit | 日期 | 对 420b 验证体系的语义级影响 |
 |------|--------|------|------------------------------|
@@ -252,4 +257,4 @@
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:46 -->
+<!-- ymzhu 2026-12-24 19:21 -->

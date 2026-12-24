@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./fx.css?v=10">
-  <link rel="stylesheet" href="./css/style.css?v=20261224">
+  <link rel="stylesheet" href="./css/style.css?v=20261224-2">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 <body data-page="architecture">
@@ -178,7 +178,10 @@
 
 ## 5. 0717~0722 关键修改摘要
 
-> 此表截至 0722。后续组件见 [第 4 节](#toc-9)，各波次变更见[排障实录](./debug-log.html#toc-17)。
+0924 起，配置数据由[第一条 VFP 行](#toc-3)承载，帧内不再额外加行。后续组件见[第 4 节](#toc-9)，各波次变更见[排障实录](./debug-log.html#toc-17)。
+
+<details>
+<summary>0717 至 0722 的 10 项修改</summary>
 
 | 修改项 | 说明 | 侧 |
 |--------|------|----|
@@ -192,6 +195,8 @@
 | 无编码标记更正 | 按发送顺序读 = tag∈{0,63}；encode 头部二选一、tag 搜索跳过保留值 | <span class="badge badge-dv">DV 侧</span> |
 | **离线验证工具链扩展** | 新增 `check_rtl_tag.py`（替换点判定）、`decode_max.py`（层级分离）、`compare_pkt20.py`（收发对比） | <span class="badge badge-dv">DV 侧</span> |
 | **新增 tap / 日志** | `long_rtl_tag_debug.sv`（bind `decoder_7b`）→ `long_rtl_tag_lane0.md`（替换判定）+ `long_rtl_max_lane0.md`（max dump） | <span class="badge badge-dv">DV 侧</span> |
+
+</details>
   </script>
 
   <footer class="shell footer">
@@ -204,4 +209,4 @@
   <script src="./fx.js?v=11"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 18:51 -->
+<!-- ymzhu 2026-12-24 19:21 -->
