@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1642" height="504" viewBox="0 0 1642 504" role="img" aria-label="PHY bus skew · raw summary values">
+<style><![CDATA[
+.row{opacity:0;animation:arrive .42s ease forwards}
+.pulse{animation:signal 1.8s ease-in-out infinite}
+@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes signal{0%,100%{opacity:1}50%{opacity:.56}}
+@media(prefers-reduced-motion:reduce){.row,.pulse{animation:none!important;opacity:1!important}}
+]]></style>
+<rect width="1642" height="504" fill="#fffdf7"/>
+<rect width="1642" height="72" fill="#1c2534"/>
+<rect width="7" height="72" fill="#0e7490"/>
+<text x="24" y="30" fill="#fffdf7" font-family="Arial, Microsoft YaHei, sans-serif" font-size="21" font-weight="700">PHY bus skew · raw summary values</text>
+<text x="24" y="54" fill="#c7d2df" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13">TOSIGNOFF 1224 · PBA SUMMARY · ns</text>
+<rect y="72" width="1642" height="50" fill="#e8e4da"/>
+<text x="18" y="103" fill="#687386" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13" font-weight="700">SUMMARY GROUP</text>
+<text x="471.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">wc_cworst_125</text>
+<text x="594.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">wc_cbest_125</text>
+<text x="717.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">wc_typical_125</text>
+<text x="840.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">lt_cworst_m40</text>
+<text x="963.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">lt_cbest_m40</text>
+<text x="1086.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">lt_typical_m40</text>
+<text x="1209.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">ml_cbest_125</text>
+<text x="1332.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">tt_cworst_25</text>
+<text x="1455.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">tt_cbest_25</text>
+<text x="1578.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">tt_typical_25</text>
+<g class="row" style="animation-delay:0.000s"><rect x="0" y="122" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="122" width="5" height="38" fill="#b45309"/>
+<text x="18" y="147" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_rx0_00_max.rpt</text>
+<text class="pulse" x="471.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+2.430698</text>
+<text class="pulse" x="594.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+2.359874</text>
+<text class="pulse" x="717.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+2.370698</text>
+<text class="pulse" x="840.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+0.621224</text>
+<text class="pulse" x="963.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+0.646377</text>
+<text class="pulse" x="1086.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+0.616472</text>
+<text class="pulse" x="1209.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+0.955096</text>
+<text class="pulse" x="1332.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+1.131942</text>
+<text class="pulse" x="1455.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+1.131935</text>
+<text class="pulse" x="1578.5" y="147" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+1.111361</text>
+</g>
+<g class="row" style="animation-delay:0.018s"><rect x="0" y="160" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="160" width="5" height="38" fill="#b45309"/>
+<text x="18" y="185" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_rx0_00_min.rpt</text>
+<text class="pulse" x="471.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+0.408777</text>
+<text class="pulse" x="594.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+0.454220</text>
+<text class="pulse" x="717.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+0.455152</text>
+<text class="pulse" x="840.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+2.457376</text>
+<text class="pulse" x="963.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+2.415218</text>
+<text class="pulse" x="1086.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+2.384103</text>
+<text class="pulse" x="1209.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+2.009756</text>
+<text class="pulse" x="1332.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+1.894136</text>
+<text class="pulse" x="1455.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+1.872795</text>
+<text class="pulse" x="1578.5" y="185" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+1.903919</text>
+</g>
+<g class="row" style="animation-delay:0.036s"><rect x="0" y="198" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="198" width="5" height="38" fill="#b45309"/>
+<text x="18" y="223" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_sd_l_1p_clk_a.rpt</text>
+<text class="pulse" x="471.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.728425</text>
+<text class="pulse" x="594.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.013870</text>
+<text class="pulse" x="717.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.458005</text>
+<text class="pulse" x="840.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.074054</text>
+<text class="pulse" x="963.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.507693</text>
+<text class="pulse" x="1086.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.749203</text>
+<text class="pulse" x="1209.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.536016</text>
+<text class="pulse" x="1332.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.159903</text>
+<text class="pulse" x="1455.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.522733</text>
+<text class="pulse" x="1578.5" y="223" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.943591</text>
+</g>
+<g class="row" style="animation-delay:0.054s"><rect x="0" y="236" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="236" width="5" height="38" fill="#b45309"/>
+<text x="18" y="261" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_sd_l_1p_clk_b.rpt</text>
+<text class="pulse" x="471.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.175034</text>
+<text class="pulse" x="594.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+7.537179</text>
+<text class="pulse" x="717.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+7.935696</text>
+<text class="pulse" x="840.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.863689</text>
+<text class="pulse" x="963.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.327682</text>
+<text class="pulse" x="1086.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.543011</text>
+<text class="pulse" x="1209.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.323149</text>
+<text class="pulse" x="1332.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.850055</text>
+<text class="pulse" x="1455.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.260543</text>
+<text class="pulse" x="1578.5" y="261" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.656413</text>
+</g>
+<g class="row" style="animation-delay:0.072s"><rect x="0" y="274" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="274" width="5" height="38" fill="#b45309"/>
+<text x="18" y="299" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_sd_l_dplc_clk_a.rpt</text>
+<text class="pulse" x="471.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.728425</text>
+<text class="pulse" x="594.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.013870</text>
+<text class="pulse" x="717.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.458005</text>
+<text class="pulse" x="840.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.074054</text>
+<text class="pulse" x="963.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.507693</text>
+<text class="pulse" x="1086.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.749203</text>
+<text class="pulse" x="1209.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.536016</text>
+<text class="pulse" x="1332.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.159903</text>
+<text class="pulse" x="1455.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.522733</text>
+<text class="pulse" x="1578.5" y="299" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.943591</text>
+</g>
+<g class="row" style="animation-delay:0.090s"><rect x="0" y="312" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="312" width="5" height="38" fill="#b45309"/>
+<text x="18" y="337" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_sd_l_dplc_clk_b.rpt</text>
+<text class="pulse" x="471.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.006050</text>
+<text class="pulse" x="594.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+9.908323</text>
+<text class="pulse" x="717.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+9.963467</text>
+<text class="pulse" x="840.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.559222</text>
+<text class="pulse" x="963.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.480503</text>
+<text class="pulse" x="1086.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.457302</text>
+<text class="pulse" x="1209.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.010602</text>
+<text class="pulse" x="1332.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.879829</text>
+<text class="pulse" x="1455.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.796467</text>
+<text class="pulse" x="1578.5" y="337" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.848689</text>
+</g>
+<g class="row" style="animation-delay:0.108s"><rect x="0" y="350" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="350" width="5" height="38" fill="#b45309"/>
+<text x="18" y="375" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_sd_r_1p_clk_a.rpt</text>
+<text class="pulse" x="471.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.609319</text>
+<text class="pulse" x="594.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+7.821425</text>
+<text class="pulse" x="717.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.307467</text>
+<text class="pulse" x="840.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.022819</text>
+<text class="pulse" x="963.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.417332</text>
+<text class="pulse" x="1086.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.681574</text>
+<text class="pulse" x="1209.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.404532</text>
+<text class="pulse" x="1332.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.091590</text>
+<text class="pulse" x="1455.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.404386</text>
+<text class="pulse" x="1578.5" y="375" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.855136</text>
+</g>
+<g class="row" style="animation-delay:0.126s"><rect x="0" y="388" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="388" width="5" height="38" fill="#b45309"/>
+<text x="18" y="413" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_sd_r_1p_clk_b.rpt</text>
+<text class="pulse" x="471.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.023022</text>
+<text class="pulse" x="594.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+7.380589</text>
+<text class="pulse" x="717.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+7.803926</text>
+<text class="pulse" x="840.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.807838</text>
+<text class="pulse" x="963.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.267292</text>
+<text class="pulse" x="1086.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.492812</text>
+<text class="pulse" x="1209.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.235262</text>
+<text class="pulse" x="1332.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.770110</text>
+<text class="pulse" x="1455.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.175355</text>
+<text class="pulse" x="1578.5" y="413" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.586899</text>
+</g>
+<g class="row" style="animation-delay:0.144s"><rect x="0" y="426" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="426" width="5" height="38" fill="#b45309"/>
+<text x="18" y="451" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_sd_r_dplc_clk_a.rpt</text>
+<text class="pulse" x="471.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.609319</text>
+<text class="pulse" x="594.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+7.821425</text>
+<text class="pulse" x="717.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+8.307467</text>
+<text class="pulse" x="840.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.022819</text>
+<text class="pulse" x="963.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.417332</text>
+<text class="pulse" x="1086.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.681574</text>
+<text class="pulse" x="1209.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.404532</text>
+<text class="pulse" x="1332.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.091590</text>
+<text class="pulse" x="1455.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.404386</text>
+<text class="pulse" x="1578.5" y="451" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+10.855136</text>
+</g>
+<g class="row" style="animation-delay:0.162s"><rect x="0" y="464" width="1642" height="38" fill="#f1eee6"/>
+<rect x="0" y="464" width="5" height="38" fill="#b45309"/>
+<text x="18" y="489" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="700">report_timing_sd_r_dplc_clk_b.rpt</text>
+<text class="pulse" x="471.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+9.853498</text>
+<text class="pulse" x="594.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+9.751095</text>
+<text class="pulse" x="717.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+9.831081</text>
+<text class="pulse" x="840.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.503201</text>
+<text class="pulse" x="963.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.419880</text>
+<text class="pulse" x="1086.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+12.406930</text>
+<text class="pulse" x="1209.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.916809</text>
+<text class="pulse" x="1332.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.799609</text>
+<text class="pulse" x="1455.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.710926</text>
+<text class="pulse" x="1578.5" y="489" text-anchor="middle" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="700">+11.778908</text>
+</g>
+<line x1="410" y1="72" x2="410" y2="504" stroke="#ddd6c8"/>
+<line x1="410" y1="72" x2="410" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="533" y1="72" x2="533" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="656" y1="72" x2="656" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="779" y1="72" x2="779" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="902" y1="72" x2="902" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1025" y1="72" x2="1025" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1148" y1="72" x2="1148" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1271" y1="72" x2="1271" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1394" y1="72" x2="1394" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1517" y1="72" x2="1517" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1640" y1="72" x2="1640" y2="504" stroke="#ddd6c8" stroke-opacity=".72"/>
+<rect x="1" y="1" width="1640" height="502" fill="none" stroke="#ddd6c8"/>
+</svg>

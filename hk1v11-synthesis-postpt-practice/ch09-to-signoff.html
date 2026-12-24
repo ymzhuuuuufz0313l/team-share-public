@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>九、TO SIGNOFF · HK1V11 综合/签核流程实践</title>
-  <meta name="description" content="最终签核前的最后一道确认：APR 修改全部完成后重跑 postPT + run_summary，时序全部 ready 才进入 signoff。最新 2026-12-23 TOSIGNOFF PT run（1223）：PBA setup 400 违例全在 WC 三角、hold 0 违例但余量最薄 +0.000563 ns、DRV cap 10 + trans 12；GBA 口径 setup 518 / hold 6 并存，不构成放行结论。">
+  <meta name="description" content="最终签核前的最后一道确认：APR 修改全部完成后重跑 postPT + run_summary，时序全部 ready 才进入 signoff。最新 2026-12-24 TOSIGNOFF PT run（1224V0）：setup 1 条、hold 3 条，SD margin 160 点中 1 点越窗；RX_CLK 周期与 setup uncertainty 同轮调整，结果不构成放行结论。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
@@ -25,34 +25,34 @@
   <div class="container with-toc">
     <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
     <div class="content">
-      <!-- 最新 · 2026-12-23 TOSIGNOFF PT run（1223）实测（未放行；口径由负责人定） -->
-      <div class="section-title">最新 · 2026-12-23 TOSIGNOFF PT run（1223）实测（10 corner · PBA 逐路径口径）</div>
+      <!-- 最新 PT 回传摘要 · 1224V0 -->
+      <div class="section-title">最新 · 2026-12-24 TOSIGNOFF PT run（1224V0）实测（10 corner · PBA summary）</div>
       <div class="chapter-grid" style="margin-bottom: 12px;">
         <div class="chapter-card card-span card-hero card-center">
-          <div class="num">1223 · PACK_TAR_1223V3 · 数据源 <code>summary/latest/*.csv</code>（PBA）＋原包 native GBA 读数 · 服务器 2026-12-23 11:29～11:30 · 包内无 RUN_ID，不猜</div>
-          <div class="title" style="font-family: var(--font-mono); font-weight: 600; color: var(--warn);">PBA：setup 400 违例（全在 WC 三角）· hold 0 违例（余量最薄 +0.000563 ns）· DRV cap 10 + trans 12</div>
-          <div class="desc" style="margin-top: 8px;">GBA 原生口径并存：setup 518 违例 / hold 6 违例（lt_cbest 2、lt_typical 4）。全包无正式 TO 放行 / waiver 文件——以下为实测与违例现状，waive / 口径由负责人定；详见正文「最新实测」。</div>
+          <div class="num">1224V0 · PACK_TAR_1224V0 · summary/latest/*.csv（PBA） · pre-PT SDC 导出 13:58:36</div>
+          <div class="title" style="font-family: var(--font-mono); font-weight: 600; color: var(--bad); font-size: clamp(1.05rem, 2.1vw, 1.6rem);">setup 1 条 · hold 3 条 · SD margin 越窗 1 / 160</div>
+          <div class="desc" style="margin-top: 8px;">worst setup −9.573 ps · worst hold −7.006 ps · RX_CLK 3.81 → 4.23 ns · setup uncertainty 0.40 → 0.20 ns<br>约束变化已进入报告，setup 收敛不能单独归因于 RTL；当前结果未签核。<a href="#1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0">查看五张 summary 图与逐项分析</a></div>
         </div>
         <div class="chapter-card card-center card-mini">
-          <div class="num">setup · PBA（10 角）</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--warn);">400 条 · WC 三角</div>
-          <div class="desc">worst −0.389980（RX_CLK @wc_cworst_125）· 上一轮 375 条</div>
+          <div class="num">PHY bus skew · 100 个读数</div>
+          <div class="title" style="font-family: var(--font-mono); color: var(--ok);">最小值 +0.408777 ns</div>
+          <div class="desc">1223 min +0.023697 ns；此 CSV 没有判定窗口</div>
         </div>
         <div class="chapter-card card-center card-mini">
-          <div class="num">hold · PBA vs GBA</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--warn);">PBA 0 / GBA 6</div>
-          <div class="desc">PBA 最薄 +0.000563 @lt_typical_m40 · GBA 最差 −0.010694 @lt_cbest_m40</div>
+          <div class="num">SD margin · 160 个读数</div>
+          <div class="title" style="font-family: var(--font-mono); color: var(--bad);">越窗 1 个点</div>
+          <div class="desc">+4.130337 ns，超过 +4.1 ns 上界 30.337 ps</div>
         </div>
         <div class="chapter-card card-center card-mini">
           <div class="num">DRV · PBA summary</div>
           <div class="title" style="font-family: var(--font-mono); color: var(--warn);">cap 10 / trans 12</div>
-          <div class="desc">capacitance 10 角各 1 条 · transition 12 条 · 上一轮 cap 0 / trans 25</div>
+          <div class="desc">两项数量与 1223 相同</div>
         </div>
       </div>
 
       <article class="article loading" id="article"></article>
       <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-23</div>
+      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-24</div>
     </div>
   </div>
   <script type="text/template" id="md">
@@ -61,11 +61,115 @@
 
 &gt; 最终签核前的最后一道确认：APR 把全部内容修改完成后，**再跑一次 postPT + run_summary**，确认时序全部 ready，才进入 signoff。1V11 当前处于"约束迭代收敛期"，本章先落判读框架与当前实测基线。
 
-## 最新实测 · 2026-12-23 TOSIGNOFF PT run（1223）
+## 1. 最新实测 · 2026-12-24 TOSIGNOFF PT run（1224V0）
+
+> **本节范围**：PACK_TAR_1224V0 的 PT 回传与同代 pre-PT SDC。功耗结果没有在本包更新，仍以 [TOSIGNOFF 1223 历史页](./tosignoff-1223.html) 为准。所有 summary 图均直接读取本地回传 CSV，逐角读数保留原值。
+
+<div class="statbar">
+  <div class="stat"><div class="num">27 / 29</div><div class="lbl">generated clocks 有 setup / hold uncertainty</div></div>
+  <div class="stat"><div class="num">1</div><div class="lbl">SD margin 读数超出窗口</div></div>
+  <div class="stat"><div class="num">−9.573 ps</div><div class="lbl">最差 PBA setup slack</div></div>
+  <div class="stat"><div class="num">−7.006 ps</div><div class="lbl">最差 PBA hold slack</div></div>
+</div>
+
+### 1.1 本轮结论
+
+<div class="pcard danger">
+  <div class="prow"><span class="k">约束变化</span><span>RX_CLK 从 3.81 ns 改为 4.23 ns，setup uncertainty 从 0.40 ns 改为 0.20 ns。新增 54 条 generated-clock uncertainty 命令，覆盖 27 个时钟。</span></div>
+  <div class="prow"><span class="k">PHY / SD skew</span><span>PHY 最小 slack 从 0.023697 ns 升到 0.408777 ns。SD margin 有 1 / 160 个点越过窗口，最大值 4.130337 ns，高于 +4.1 ns 上限 30.337 ps。</span></div>
+  <div class="prow"><span class="k">签核判读</span><span>setup 从 400 条降至 summary 行 1 条，不能单独归因于 RTL 改善。周期放宽和 setup uncertainty 减小都会改变 slack。当前结果仍含 setup、hold、SD margin 问题，不能作为签核放行。</span></div>
+</div>
+
+### 1.2 约束对照
+
+| 项目 | 1223 pre-PT SDC | 1224V0 pre-PT SDC | 变化 |
+|---|---:|---:|---|
+| RX_CLK period | 3.81 ns | 4.23 ns | +0.42 ns |
+| RX_CLK setup uncertainty | 0.40 ns | 0.20 ns | −0.20 ns |
+| RX_CLK hold uncertainty | 0.15 ns | 0.15 ns | 不变 |
+| root clock | 3 个均覆盖 | 3 个均覆盖 | 不变 |
+| generated clock | 29 个均无显式 uncertainty | 27 / 29 个覆盖 setup + hold | 新增 54 条命令 |
+| 仍缺 uncertainty | 29 个 generated clock | `WCLK1_A_I2C`、`I2C_CLK_INV` | 两项待核 |
+
+1224 SDC 由 PrimeTime 于 **2026-12-24 13:58:36** 导出。PT 的 clock report 在 13:58:35 已显示 RX_CLK period 4.23 ns，时钟 uncertainty 汇总显示 RX_CLK setup 0.20 ns、hold 0.15 ns，27 个 generated clock 为 setup 0.20 ns、hold 0.15 ns。`OSC_CLK` 为 1.00 / 0.15 ns，`I2C_CLK` 为 2.00 / 0.15 ns。
+
+这说明 1224 的约束修订已进入本轮 PT 报告。`WCLK1_A_I2C` 与 `I2C_CLK_INV` 仍没有各自显式 uncertainty。它们是否影响具体路径，要结合时钟分组、例外和实际 timing path 判定，不能仅凭缺少命令断言所有相关路径都被乐观检查。
+
+#### 1.2.1 PT uncertainty 摘要与证据边界
+
+| PT `clock_skew` 摘要对象 | 数量 | 报告读数 |
+|---|---:|---|
+| Root clock | 3 | `RX_CLK` 0.20 / 0.15 ns；`OSC_CLK` 1.00 / 0.15 ns；`I2C_CLK` 2.00 / 0.15 ns（setup / hold） |
+| 有直接 uncertainty 的 generated clock | 27 | 每个对象 setup 0.20 ns、hold 0.15 ns |
+| 摘要未列出的 generated clock | 2 | `WCLK1_A_I2C`、`I2C_CLK_INV` |
+
+PT `wc_typical_125` 的 clock_skew 表共列出 30 个对象，即 3 个 root clock 与 27 个 generated clock。表中没有 `WCLK1_A_I2C` 和 `I2C_CLK_INV` 的行。**摘要没有列出这两个对象，不能据此说有效 uncertainty 为 0 ns。** post-CTS flow 从工作区外路径加载 SDC，本地材料无法确认远端文件是否为这两个对象补了约束；应以本轮实际加载的 post-CTS SDC 和端点路径报告复核。
+
+另有独立的 clock coverage 问题：`DCLK_DATA_DPLC` 支路没有在当前本地时钟模型中建立 generated clock，PT 报告列出 `U_DPLC_DATA_GEN` 下 259 个 register clock pins with no clock。这个漏钟问题需要先补齐 clock model，再评估该支路的 uncertainty，不与上面两个“摘要缺行”合并计算。
+
+### 1.3 PT summary 报告图
+
+图表直接读取 `SYNTHESIS/top/sta/post/pt/summary/latest/` 中的五份 CSV。角名与报告数值沿用 CSV，负 slack 或越窗格以红色标出。
+
+#### 1.3.1 Setup
+
+![1224V0 PBA setup summary，10 corners](./images/anim/71_signoff_setup_1224.svg?v=20261224V0r1)
+
+summary 行在 `wc_cworst_125` 记录 **1 条**，worst slack **−0.009573 ns**。分组行合计为 2 条。上一轮 summary 为 400 条、worst slack −0.389980 ns。两轮的 RX_CLK period 和 setup uncertainty 不同，因此这组数字不能直接视为 RTL 优化收益。
+
+#### 1.3.2 Hold
+
+![1224V0 PBA hold summary，10 corners](./images/anim/72_signoff_hold_1224.svg?v=20261224V0r1)
+
+summary 行在 `ml_cbest_125` 记录 **3 条**，worst slack **−0.007006 ns**。分组行合计为 5 条。与 1223 summary 的 0 条相比，本轮出现 hold 违例，需以实际路径和分组口径继续定位。
+
+#### 1.3.3 DRV
+
+![1224V0 capacitance 与 transition summary，10 corners](./images/anim/73_signoff_drv_1224.svg?v=20261224V0r1)
+
+capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮主要变化集中在 timing slack 与 skew 边界，DRV 计数没有变化。
+
+### 1.4 PHY 与 SD skew
+
+#### 1.4.1 PHY bus skew
+
+![1224V0 PHY bus skew summary，10 groups × 10 corners](./images/anim/74_signoff_phy_skew_1224.svg?v=20261224V0r1)
+
+100 个 slack 读数中最小值为 **0.408777 ns**，最大值为 **12.559222 ns**。1223 的最小值为 0.023697 ns。此 CSV 提供 slack 读数，本身没有可直接用于通过 / 失败判断的窗口字段，因此这里只比较数值，不据此宣告 PHY skew 签核通过。
+
+#### 1.4.2 SD bus skew margin
+
+![1224V0 SD bus skew margin，逐行规格窗口判定](./images/anim/75_signoff_sd_margin_1224.svg?v=20261224V0r1)
+
+16 行 × 10 corners 共 160 个 margin 读数。窗口取自 CSV 行标签：1P 族为 [−3.5, +3.5] ns，DPLC 族为 [−0.9, +4.1] ns。**159 / 160 在窗内，1 个越窗**。越窗项为 `sd_r_dplc_margin_b_max @ wc_cworst_125 = +4.130337 ns`，超过上限 +4.1 ns **0.030337 ns（30.337 ps）**。1223 为 0 / 160 越窗。
+
+### 1.5 结果解释与待办
+
+| 观察 | 证据 | 判读 |
+|---|---|---|
+| Setup 违例大幅减少 | 400 → summary 行 1，worst slack −0.389980 → −0.009573 ns | RX_CLK 周期增加 0.42 ns，setup uncertainty 减少 0.20 ns。必须把约束变化纳入归因，不能写成 RTL 单独改善。 |
+| Generated-clock uncertainty 覆盖改善 | 0 / 29 → 27 / 29 | 约束覆盖明显增加，但两只 clock 仍待核对。 |
+| Hold 新出现违例 | 0 → summary 行 3，worst slack −0.007006 ns | 对应 ML cold corner。summary 分组总数为 5，需沿路径分组定位差异。 |
+| SD margin 出窗 | 0 / 160 → 1 / 160 | `sd_r_dplc_margin_b_max` 越上界 30.337 ps，属于本轮明确的窗口违例。 |
+| DRV 计数持平 | cap 10、transition 12 | 与 1223 数量相同。 |
+
+当前可下的结论是：**这次约束补强确实被本轮 PT 读入，setup 余量显著收敛，但尚未形成完整签核状态。** 需要处理新增 hold 违例和 SD margin 出窗，并核实两个剩余 uncertainty 缺口对实际路径的影响。由于 period 与 setup uncertainty 同时改变，当前结果不能隔离成单一 RTL 因果结论。
+
+本页只记录回传报告与约束事实，不构成 waiver、风险接受或签核批准。功能与功耗基线参见 [TOSIGNOFF 1223 历史页](./tosignoff-1223.html)。
+
+### 1.6 证据路径
+
+- pre-PT SDC：`SYNTHESIS/top/sta/pre/sdc_pr/HK1V11_digital_top.tcl`，PrimeTime 导出时间 2026-12-24 13:58:36。
+- PT clock / constraint report：`SYNTHESIS/top/sta/pre/pt/pt_rpt/HK1V11_digital_top_timing.rpt`。
+- post-PT summary CSV：`SYNTHESIS/top/sta/post/pt/summary/latest/report_setup.csv`、`report_hold.csv`、`report_trans.csv`、`report_phy_busskew.csv`、`report_sd_busskew.csv`。
+- package：`PACK_TAR_1224V0`，PT 报告时间 2026-12-24 13:58～14:01。
+
+
+## 2. 最新实测 · 2026-12-23 TOSIGNOFF PT run（1223）
 
 > **口径定位**：本节为 2026-12-23 回传包 `PACK_TAR_1223V3` 的 post-route PT 实测（`SYNTHESIS/top/sta/post/pt/`，10 corner，PBA 数据源 `summary/latest/*.csv`；GBA 取自原包 `latest/log/report_global_timing.rpt`，只在原包、未入库）。上一轮 `20261218_0` 已原样轮转到各 `history/latest-before-20261223/`。
 
-### 最新 · PBA 逐路径实测（10 corner）
+### 2.1 PBA 逐路径实测（10 corner）
 
 | corner | setup WNS ns（路径组） | setup 违例 | hold WNS ns（路径组） | hold 违例 | DRV cap / trans |
 |---|---|---:|---|---:|---|
@@ -86,7 +190,7 @@
 - **计数口径**：签核计数用 `setup.rpt` 总行；`report_setup.csv` 分组行与总行有个位数出入（统计口径 / 阈值差），**以 CSV 原文为准、分组行不作加总**，逐条分布见 CSV。
 - **DRV**：capacitance / transition 违例逐角见上表；clock_period、pulse_width 0。
 
-### 与上一轮（20261218_0）对比读数
+### 2.2 与上一轮（20261218_0）对比读数
 
 | 指标（PBA，10 角合计） | 20261218_0（上一轮） | 2026-12-23 TOSIGNOFF（1223） | 读数 |
 |---|---|---|---|
@@ -97,7 +201,7 @@
 | DRV | cap 0 / trans 25 | cap 10 / trans 12 | capacitance 0→10（10 角各 1 条）；transition 25→12 |
 
 
-### PBA vs GBA：两套口径并存，不能混读
+### 2.3 PBA vs GBA：两套口径并存，不能混读
 
 - **PBA（path-based analysis）**：逐路径报告由 `../common/report_timing_prj.tcl` 以 `-pba_mode path` 生成，`summary/latest/*.csv` 从这些逐路径报告汇总。上面 10 corner 主表、上一轮对比、DRV 都是这套口径（已落盘、可逐文件复核）。
 - **GBA（graph-based analysis）**：PT 原生 `report_global_timing` / `report_constraint -all_violators`（`*.sum.rpt`）。本轮读数来自原包 `latest/log/report_global_timing.rpt`（只在原包、未入库；`rpt/summary/HK1V11_digital_top.sum.rpt` 同证）：
@@ -120,7 +224,7 @@
 
 > **红线声明（口径）**：全包无正式 TO 放行 / waiver 文件；本页只记录 1223 run 的实测与违例现状，不构成签核放行结论，是否 waive、采用 PBA 还是 GBA 口径由负责人定。两套口径下均仍有未清零项，PBA hold=0 仅指逐路径口径下 hold 违例计数为 0，不构成放行依据。
 
-## 1. 最终确认流程
+## 3. 最终确认流程
 
 ```mermaid
 flowchart LR
@@ -134,7 +238,7 @@ flowchart LR
 
 与指南站的差异：2M23 按模式拆 `latest_1p` / `latest_2p` 两套报告；**1V11 无 case、单套 latest**（两档速率共存于同一次 run，见 <a href="./ch06-postpt.html">六、POSTPT</a> §4.1）。
 
-## 2. merge csv 各看什么（1V11 的 summary/latest/）
+## 4. merge csv 各看什么（1V11 的 summary/latest/）
 
 | 文件 | 看什么 | ready 标准 |
 |------|--------|-----------|
@@ -146,19 +250,19 @@ flowchart LR
 
 残留违例必须**逐条能说清来历**：已豁免的要能对上 ip_cons 里的 mc / max_delay 条目，说不清的不能放行。
 
-## 3. 违例分级判读（三类）
+## 5. 违例分级判读（三类）
 
 1. **真时序违例**：同域单周期数据路径 → 交 APR 修线或设计打拍。实例：RX_CLK 组 50 条逐族判定（ch10 案例 14）——A1 族 24 条（已由 G13 打一拍解决）、B 族 16 条 negedge 半周期（设计评审可改 posedge）、A2 族 6 条（G13 侧已解决）、A3/A0 轻微随 APR。
 2. **准静态配置跨域**：`R_REG*_L_*` / `R_REG*_F_reg*` 配置写 → mc / 更具体的 max_delay 已收敛（G 系列 + G10，ch10 案例 2/8）。
 3. **报告假值**：哨兵值 / 探针失配 / 非法起点回退（ch10 案例 3/9）→ **修脚本，不是修时序**。
 
-## 4. IO buf type 确认
+## 6. IO buf type 确认
 
 5 个 csv 全部 ready 之后，还要确认 **IO 末级 buffer type** 是否符合预期——APR 修调 / ECO 后末级 buf 可能被换型，时序过不代表 buf 用对。
 
 1V11 脚本（`SYNTHESIS/top/sta/post/common/`）：`report_input_last_buf.tcl` / `report_output_last_buf.tcl`。判读方法（含 `NO_LOAD_CELL` / `NO_DRIVER_CELL` 例外端口的成因分析）见 <a href="../synthesis-integration-flow-guide/to-signoff.html" target="_blank">指南站同章 §3</a>——2M23 的实例教训（`set_case_analysis` 固化导致扇出被吸收）在 1V11 无 case 的设计下预期不出现，但判读方法相同。
 
-## 5. 交付前的最后清单
+## 7. 交付前的最后清单
 
 - [ ] 10 corner 全跑、run_summary 总表无新冒违例
 - [ ] setup：仅剩已定性项（真路径交 APR/设计、mc 豁免对得上 ip_cons 条目）
@@ -167,7 +271,7 @@ flowchart LR
 - [ ] unconstrained 清零、SEL=0
 - [ ] IO buf type 核对完成
 
-## 6. 交叉引用
+## 8. 交叉引用
 
 - 指南站同章：<a href="../synthesis-integration-flow-guide/to-signoff.html" target="_blank">SYN_FLOW_GUIDE · TO SIGNOFF</a>（五个 csv 报告实例 / IO buf type 判读全文）
 - 违例定性方法：<a href="./ch06-postpt.html">六、POSTPT</a>；逐族判定实例：<a href="./ch10-warstories.html">十、排障实录</a> 案例 14
@@ -178,4 +282,4 @@ flowchart LR
   <script src="./fx.js?v=12"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-23 16:43 -->
+<!-- ymzhu 2026-12-24 18:27 -->
