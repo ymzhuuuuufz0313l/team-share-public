@@ -382,6 +382,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 
 &gt; 最终签核前的最后一道确认：APR 把全部内容修改完成后，**再跑一次 postPT + run_summary**，确认时序全部 ready，才进入 signoff。
 
+KEY: <span class="badge badge-tx">签核前重点 check</span> **generated clock 的 uncertainty 不会从 master clock 自动继承。** 直接手写 `create_generated_clock` 的时钟若没有自己的 `set_clock_uncertainty`，PT 会按 uncertainty = 0 做 setup / hold 检查，余量偏乐观——五个 csv 全绿也不能代替这项检查。逐时钟核对方法与 HV2M23 本地复核见 <a href="#uncertainty">§4 generated clock uncertainty 覆盖</a>。
+
 ## 1. 最终确认流程
 
 约束迭代收敛（见 <a href="./pt-intro.html" target="_blank">POSTPT 页 §3.2</a>）之后，APR 工程师完成全部修调与 ECO。此时必须最后完整跑一轮确认：
@@ -507,6 +509,67 @@ BW_MODE_I   CLKBUFX8AS9      C_0__IOBUF           MULTI_LOAD(2)
 CSCL_I      APR_CDM          APR_CDM_3            MULTI_LOAD(2)
 CSCL_I      CLKBUFX8AS9      C_3__IOBUF           MULTI_LOAD(2)
 ```
+
+
+<a id="uncertainty"></a>
+## 4. 重点 check：generated clock uncertainty 覆盖
+
+TO SIGNOFF 的五个 csv 全绿，只说明**已进入计时分析的路径**通过；如果 generated clock 漏了 uncertainty，PT 会用默认 0 去算，结果偏乐观。这是约束完备性问题，签核前必须单独核对。
+
+### 4.1 为什么主时钟有、generated clock 却没有
+
+`set_clock_uncertainty` 按 clock object 生效，**不会从 master clock 自动继承**；每个 generated clock 都必须显式写自己的 setup / hold uncertainty。
+
+在 HV2M23 约束源头 `SYNTHESIS/common/ip_cons/HV2M23_digital_top.tcl` 中：
+
+- 10 个主时钟都经 `kv_clock` 创建，helper 内自动写 `set_clock_uncertainty -setup/-hold`；
+- 11 个 generated clock 里，只有 `RX0_CLK_DIV1P5_1P` 经 `kv_genclock` 创建（helper 自动写），其余 10 个是手写 `create_generated_clock`，后面没有 uncertainty 命令。
+
+```mermaid
+flowchart LR
+  A["约束源头 ip_cons"] --> B["kv_clock<br/>主时钟"]
+  A --> C["kv_genclock<br/>generated clock"]
+  A --> D["手写 create_generated_clock"]
+  B --> E["helper 自动写 setup/hold uncertainty"]
+  C --> E
+  D --> F["无 uncertainty 命令<br/>PT 默认按 0 检查"]
+  E --> G["PT 导出 SDC / post-CTS SDC"]
+  F --> G
+  G --> H{"逐 clock 核对<br/>setup/hold 都有值?"}
+  H -->|"有"| I["进入 TO SIGNOFF 判读"]
+  H -->|"缺失"| J["回源头补 helper 调用<br/>重生成 SDC → 重跑 PT"]
+```
+
+### 4.2 HV2M23 本地实测结果
+
+| 检查对象 | 本地证据 | 结果 |
+|----------|----------|------|
+| 规则默认值 | `SYNTHESIS/common/tcl_dir/common/kv_clkio.tcl` 第 3–6 行 | `setup_uncty 0.400`、`hold_uncty 0.150`；`kv_uncertainty` 在 PT 下取 max(周期×5%, margin)，上限 2.0 |
+| 约束源头 | `SYNTHESIS/common/ip_cons/HV2M23_digital_top.tcl` | 10 个 `kv_clock` + 10 个手写 `create_generated_clock` + 1 个 `kv_genclock`（`RX0_CLK_DIV1P5_1P`）；`CLKA_*` / `CLKB_*` 已注释、无 clock 对象 |
+| PT 导出 SDC | `SYNTHESIS/top/sta/pre/sdc_pr/HV2M23_digital_top.tcl`（`fc_pre` 同时钟段一致） | 10 个 root、11 个 generated clock；22 条 `set_clock_uncertainty` = 10 root + `RX0_CLK_DIV1P5_1P`（setup 1.008 / hold 0.15，本地 1P 快照） |
+| PT 实际加载日志 | `SYNTHESIS/top/sta/post/pt/tt_typical_25/latest_1p/pt.log` 第 1287 行加载 `HV2M23_digital_top_postcts.sdc`；`log/read_cons.log` 第 461–549 行 | 只回显 22 条 `set_clock_uncertainty`，覆盖同上；其余 generated clock 没有任何 uncertainty 设置 |
+
+缺 uncertainty 的 10 个 generated clock（PT 默认按 0 检查）：
+
+| # | clock | # | clock |
+|---|-------|---|-------|
+| 1 | `RX1_OD_CLK_DIV2` | 6 | `CLK_L1_ADJ_DTCTL_OD_DIV1P5` |
+| 2 | `CLK_L0_DTCTL_OD_DIV1P5` | 7 | `RX1_CLK_DIV1P5_ADJ` |
+| 3 | `CLK_L1_DTCTL_OD_DIV1P5` | 8 | `RX0_CLK_DIV1P5` |
+| 4 | `WCLK1_A_I2C` | 9 | `RX1_CLK_DIV1P5` |
+| 5 | `RX0_OD_CLK_DIV2` | 10 | `WCLK1_A_DCLK` |
+
+NOTE: 数值随配置变化。本地检出为 1P 快照：`RX0_CLK` 10.08 ns → setup 0.504；`RX0_CLK_DIV1P5_1P` = 10.08 × 2 × 5% = 1.008。2026-12-24 复核所引新版读数（`RX0_CLK` / `RX1_CLK` 均 0.855，`RX0_CLK_DIV1P5_1P` = 17.1 × 2 × 5% = 1.71）与 2P 配置（两个 root 均 17.1 ns）自洽，但该新 run 的 SDC / 日志不在本地，未独立核到行。两版共同可证：10 个 root 全覆盖；11 个 generated clock 只有 `RX0_CLK_DIV1P5_1P` 有；缺命令的 10 个名单与根因一致。
+
+WARNING: <span class="badge badge-tx">必须</span> 五个 csv 全 ready ≠ 约束完备。未设 uncertainty 的 generated clock 按 0 检查；是否改变违例读数，取决于该 clock 是否实际参与计时（是否被 false path / clock_groups 完全隔离）。必须补齐后重跑 PT 对比，不能只看表面绿灯放行。
+
+### 4.3 TO SIGNOFF 前怎么做
+
+1. **取全集**：从 final post-CTS SDC 或 PT `read_cons.log` 列出全部 `create_generated_clock` 名称，再列全部 `set_clock_uncertainty` 的目标 clock，逐个 generated clock 匹配；setup 与 hold 两项都必须有值。
+2. **回源头修**：让每个 generated clock 经 `kv_genclock` 或等价 helper，按自身周期显式写入 setup / hold uncertainty；不要只手改 `write_sdc` 产物，否则重新生成一次就丢。
+3. **重跑复核**：补齐后重跑 10 corner postPT + `run_summary`，对比 setup / hold / DRV 读数变化再进入签核。
+
+参考：uncertainty 的来源与放宽纪律见 <a href="./pt-intro.html" target="_blank">POSTPT 页 uncertainty 与放宽纪律</a>；约束迭代闭环见同页 §3.2。
 
 </script>
 

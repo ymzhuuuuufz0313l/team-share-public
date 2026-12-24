@@ -1099,6 +1099,30 @@
     "level": 3,
     "title": "3.1 报告实例与判读",
     "text": "当前实例统计（HV2M23 换 SVT 后，原始文件随报告归档）： | 报告 | 行数 | buf type 分布 | STATUS 分布 | |------|------|---------------|-------------| | inputportfirstbuftype.tsv | 104（52 端口） | 52 端口各 APRCDM + CLKBUFX8AS9 两行；无例外 | 104 × MULTILOAD(2) | | outputportlastbuftype.tsv | 476 | 476 × CLKBUFX8AS9；无例外 | 476 × OK | 当前归档实例无例外端口；若报告出现 NOLOADCELL / NODRIVERCELL 端口，需逐个确认是否符合预期，不能只看统计分布。 NOTE: NOLOADCELL / NODRIVERCELL 不是时序或连接错误，而是脚本 trace 不到 leaf cell 的标记——NOLOADCELL = 输入端口在网表中没有扇出到任何 leaf cell；NODRIVERCELL = 输出端口没有 leaf cell 驱动（被 tie 到常数）。历史上 2P 固化实例曾出现两个此类例外（当前归档实例无）：DPSELI 被 setcaseanalysis 固定（2P 模式），综合/APR 常量传播后 DPSELI 的扇出全部被吸收（→ NOLOADCELL），同时 reglanepdL1 的驱动门（DC 网表中为 NAND2B1X1AS9 U12 (.B2(NPDPHY0), .I1(DPSEL), .O(NPDPHY1))）退化为常数输出（→ NODRIVERCELL）。属 2P 固化的预期现象，确认无误即可。 WARNING: 换库前（LVT 时代）buf type 是 CLKBUFX8AL9，换 SVT 后变为 CLKBUFX8AS9（AL9→AS9，L=LVT / S=SVT 后缀）。看到 AL9 说明报告是换库前的旧版，需重新跑 postPT 确认。 原始文件： - inputportfirstbuftype.tsv - outputportlastbuftype.tsv 格式示例（input，TSV 四列：PORT / FIRSTCELLTYPE / FIRSTCELLINSTANCE / STATUS）： PORT FIRSTCELLTYPE FIRSTCELLINSTANCE STATUS BWMODEI APRCDM APRCDM0 MULTILOAD(2) BWMODEI CLKBUFX8AS9 C0IOBUF MULTILOAD(2) CSCLI APRCDM APRCDM3 MULTILOAD(2) CSCLI CLKBUFX8AS9 C3IOBUF MULTILOAD(2)"
+   },
+   {
+    "id": "sec-4",
+    "level": 2,
+    "title": "4. 重点 check：generated clock uncertainty 覆盖",
+    "text": "TO SIGNOFF 的五个 csv 全绿，只说明已进入计时分析的路径通过；如果 generated clock 漏了 uncertainty，PT 会用默认 0 去算，结果偏乐观。这是约束完备性问题，签核前必须单独核对。"
+   },
+   {
+    "id": "sec-5",
+    "level": 3,
+    "title": "4.1 为什么主时钟有、generated clock 却没有",
+    "text": "setclockuncertainty 按 clock object 生效，不会从 master clock 自动继承；每个 generated clock 都必须显式写自己的 setup / hold uncertainty。 在 HV2M23 约束源头 SYNTHESIS/common/ipcons/HV2M23digitaltop.tcl 中： - 10 个主时钟都经 kvclock 创建，helper 内自动写 setclockuncertainty -setup/-hold； - 11 个 generated clock 里，只有 RX0CLKDIV1P51P 经 kvgenclock 创建（helper 自动写），其余 10 个是手写 creategeneratedclock，后面没有 uncertainty 命令。 flowchart LR A[\"约束源头 ipcons\"] --> B[\"kvclock 主时钟\"] A --> C[\"kvgenclock generated clock\"] A --> D[\"手写 creategeneratedclock\"] B --> E[\"helper 自动写 setup/hold uncertainty\"] C --> E D --> F[\"无 uncertainty 命令 PT 默认按 0 检查\"] E --> G[\"PT 导出 SDC / post-CTS SDC\"] F --> G G --> H{\"逐 clock 核对 setup/hold 都有值?\"} H -->|\"有\"| I[\"进入 TO SIGNOFF 判读\"] H -->|\"缺失\"| J[\"回源头补 helper 调用 重生成 SDC → 重跑 PT\"]"
+   },
+   {
+    "id": "sec-6",
+    "level": 3,
+    "title": "4.2 HV2M23 本地实测结果",
+    "text": "| 检查对象 | 本地证据 | 结果 | |----------|----------|------| | 规则默认值 | SYNTHESIS/common/tcldir/common/kvclkio.tcl 第 3–6 行 | setupuncty 0.400、holduncty 0.150；kvuncertainty 在 PT 下取 max(周期×5%, margin)，上限 2.0 | | 约束源头 | SYNTHESIS/common/ipcons/HV2M23digitaltop.tcl | 10 个 kvclock + 10 个手写 creategeneratedclock + 1 个 kvgenclock（RX0CLKDIV1P51P）；CLKA / CLKB 已注释、无 clock 对象 | | PT 导出 SDC | SYNTHESIS/top/sta/pre/sdcpr/HV2M23digitaltop.tcl（fcpre 同时钟段一致） | 10 个 root、11 个 generated clock；22 条 setclockuncertainty = 10 root + RX0CLKDIV1P51P（setup 1.008 / hold 0.15，本地 1P 快照） | | PT 实际加载日志 | SYNTHESIS/top/sta/post/pt/tttypical25/latest1p/pt.log 第 1287 行加载 HV2M23digitaltoppostcts.sdc；log/readcons.log 第 461–549 行 | 只回显 22 条 setclockuncertainty，覆盖同上；其余 generated clock 没有任何 uncertainty 设置 | 缺 uncertainty 的 10 个 generated clock（PT 默认按 0 检查）： | # | clock | # | clock | |---|-------|---|-------| | 1 | RX1ODCLKDIV2 | 6 | CLKL1ADJDTCTLODDIV1P5 | | 2 | CLKL0DTCTLODDIV1P5 | 7 | RX1CLKDIV1P5ADJ | | 3 | CLKL1DTCTLODDIV1P5 | 8 | RX0CLKDIV1P5 | | 4 | WCLK1AI2C | 9 | RX1CLKDIV1P5 | | 5 | RX0ODCLKDIV2 | 10 | WCLK1ADCLK | NOTE: 数值随配置变化。本地检出为 1P 快照：RX0CLK 10.08 ns → setup 0.504；RX0CLKDIV1P51P = 10.08 × 2 × 5% = 1.008。2026-12-24 复核所引新版读数（RX0CLK / RX1CLK 均 0.855，RX0CLKDIV1P51P = 17.1 × 2 × 5% = 1.71）与 2P 配置（两个 root 均 17.1 ns）自洽，但该新 run 的 SDC / 日志不在本地，未独立核到行。两版共同可证：10 个 root 全覆盖；11 个 generated clock 只有 RX0CLKDIV1P51P 有；缺命令的 10 个名单与根因一致。 WARNING: 必须 五个 csv 全 ready ≠ 约束完备。未设 uncertainty 的 generated clock 按 0 检查；是否改变违例读数，取决于该 clock 是否实际参与计时（是否被 false path / clockgroups 完全隔离）。必须补齐后重跑 PT 对比，不能只看表面绿灯放行。"
+   },
+   {
+    "id": "sec-7",
+    "level": 3,
+    "title": "4.3 TO SIGNOFF 前怎么做",
+    "text": "1. 取全集：从 final post-CTS SDC 或 PT readcons.log 列出全部 creategeneratedclock 名称，再列全部 setclockuncertainty 的目标 clock，逐个 generated clock 匹配；setup 与 hold 两项都必须有值。 2. 回源头修：让每个 generated clock 经 kvgenclock 或等价 helper，按自身周期显式写入 setup / hold uncertainty；不要只手改 writesdc 产物，否则重新生成一次就丢。 3. 重跑复核：补齐后重跑 10 corner postPT + runsummary，对比 setup / hold / DRV 读数变化再进入签核。 参考：uncertainty 的来源与放宽纪律见 POSTPT 页 uncertainty 与放宽纪律 ；约束迭代闭环见同页 §3.2。"
    }
   ]
  },
