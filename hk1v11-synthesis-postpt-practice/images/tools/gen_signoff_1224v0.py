@@ -21,6 +21,10 @@ PAPER = "#fffdf7"
 INK = "#1c2534"
 TEAL = "#0e7490"
 TEAL_PALE = "#e4f1f2"
+BLUE = "#245fbe"
+BLUE_PALE = "#e8f1fd"
+GREEN = "#26734d"
+GREEN_PALE = "#e7f3e9"
 AMBER = "#b45309"
 RED = "#9b2c20"
 RED_PALE = "#fbe8e2"
@@ -40,7 +44,7 @@ def fmt(value: str) -> str:
         return value.strip() or "—"
 
 
-def paired_rows(filename: str) -> tuple[list[str], list[tuple[str, list[tuple[str, bool]]]]]:
+def paired_rows(filename: str) -> tuple[list[str], list[tuple[str, list[tuple[str, str]]]]]:
     rows = read_csv(DATA / filename)
     corners = [rows[0][i] for i in range(2, len(rows[0]), 2)]
     result = []
@@ -53,12 +57,13 @@ def paired_rows(filename: str) -> tuple[list[str], list[tuple[str, list[tuple[st
             count = int(float(row[1 + index * 2] or 0))
             value = float(row[2 + index * 2] or 0)
             display = fmt(str(value)) + (f"  ·{count}" if count else "")
-            cells.append((display, count > 0 or value < 0))
+            state = "bad" if count > 0 or value < 0 else "positive" if value > 0 else "zero"
+            cells.append((display, state))
         result.append((row[0].strip(), cells))
     return corners, result
 
 
-def plain_rows(filename: str, windowed: bool = False) -> tuple[list[str], list[tuple[str, list[tuple[str, bool]]]]]:
+def plain_rows(filename: str, windowed: bool = False) -> tuple[list[str], list[tuple[str, list[tuple[str, str]]]]]:
     rows = read_csv(DATA / filename)
     corners = [cell.strip() for cell in rows[0][1:11]]
     result = []
@@ -67,19 +72,22 @@ def plain_rows(filename: str, windowed: bool = False) -> tuple[list[str], list[t
             continue
         label = row[0].strip()
         window = re.search(r"\[\s*([-+\d.]+)\s*:\s*([-+\d.]+)\s*\]", label)
+        if windowed and not window:
+            continue
         cells = []
         for raw in row[1:11]:
             value = float(raw)
-            bad = False
             if window:
                 low, high = map(float, window.groups())
-                bad = value < low or value > high
-            cells.append((fmt(raw), bad))
+                state = "outside" if value < low or value > high else "within"
+            else:
+                state = "neutral"
+            cells.append((fmt(raw), state))
         result.append((label, cells))
     return corners, result
 
 
-def table_svg(title: str, subtitle: str, corners: list[str], rows: list[tuple[str, list[tuple[str, bool]]]], animated: bool) -> str:
+def table_svg(title: str, subtitle: str, corners: list[str], rows: list[tuple[str, list[tuple[str, str]]]], animated: bool, positive_blue: bool = False) -> str:
     width = LABEL_W + COL_W * len(corners) + 2
     height = TITLE_H + HEAD_H + ROW_H * len(rows) + 2
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title)}">']
@@ -110,16 +118,19 @@ def table_svg(title: str, subtitle: str, corners: list[str], rows: list[tuple[st
         if summary:
             out.append(f'<rect x="0" y="{y}" width="5" height="{ROW_H}" fill="{AMBER}"/>')
         out.append(f'<text x="18" y="{y + 25}" fill="{INK}" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="{700 if summary else 400}">{html.escape(label)}</text>')
-        for ci, (display, bad) in enumerate(cells):
+        for ci, (display, state) in enumerate(cells):
             x = LABEL_W + ci * COL_W
-            if bad:
-                out.append(f'<rect x="{x + 2}" y="{y + 3}" width="{COL_W - 4}" height="{ROW_H - 6}" rx="5" fill="{RED_PALE}"/>')
-            elif display in {"+0.000000", "0.000000"}:
-                out.append(f'<rect x="{x + 2}" y="{y + 3}" width="{COL_W - 4}" height="{ROW_H - 6}" rx="5" fill="{TEAL_PALE}"/>')
-            is_summary_flag = summary and (bad or display not in {"+0.000000", "0.000000"})
+            fills = {"bad": RED_PALE, "outside": RED_PALE, "within": GREEN_PALE}
+            if state == "positive" and positive_blue:
+                fills[state] = BLUE_PALE
+            elif state == "zero":
+                fills[state] = TEAL_PALE
+            if state in fills:
+                out.append(f'<rect x="{x + 2}" y="{y + 3}" width="{COL_W - 4}" height="{ROW_H - 6}" rx="5" fill="{fills[state]}"/>')
+            is_summary_flag = summary and (state in {"bad", "positive"} or display not in {"+0.000000", "0.000000"})
             pulse = ' class="pulse"' if animated and is_summary_flag else ""
-            color = RED if bad else (TEAL if display in {"+0.000000", "0.000000"} else INK)
-            out.append(f'<text{pulse} x="{x + COL_W / 2:.1f}" y="{y + 25}" text-anchor="middle" fill="{color}" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="{700 if bad or summary else 400}">{html.escape(display)}</text>')
+            color = RED if state in {"bad", "outside"} else GREEN if state == "within" else BLUE if state == "positive" and positive_blue else TEAL if state == "zero" else INK
+            out.append(f'<text{pulse} x="{x + COL_W / 2:.1f}" y="{y + 25}" text-anchor="middle" fill="{color}" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="{700 if state in {"bad", "outside"} or summary else 400}">{html.escape(display)}</text>')
         out.append("</g>")
     grid_top = TITLE_H
     out.append(f'<line x1="{LABEL_W}" y1="{grid_top}" x2="{LABEL_W}" y2="{height}" stroke="{LINE}"/>')
@@ -144,8 +155,9 @@ def render() -> dict[str, str]:
     specs = {**paired, **plain}
     result = {}
     for name, (title, subtitle, corners, rows) in specs.items():
-        result[f"svg/{name}"] = table_svg(title, subtitle, corners, rows, False)
-        result[f"anim/{name}"] = table_svg(title, subtitle, corners, rows, True)
+        positive_blue = name.startswith(("71_", "72_"))
+        result[f"svg/{name}"] = table_svg(title, subtitle, corners, rows, False, positive_blue)
+        result[f"anim/{name}"] = table_svg(title, subtitle, corners, rows, True, positive_blue)
     return result
 
 
@@ -188,4 +200,4 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-# ymzhu 2026-12-24 18:17
+# ymzhu 2026-12-24 18:37
