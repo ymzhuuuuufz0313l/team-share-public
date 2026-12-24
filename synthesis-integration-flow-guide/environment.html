@@ -173,9 +173,9 @@ TIP: 同一项目下的不同 IP 应尽量使用相同的 `CORNER` 和库配置�
 - 库名在 **`common_db.tcl`** 定义，LVT/SVT 靠库名 **L/S 后缀**区分：`M31HSSC900EL150**SL**`（LVT）、`M31HSSC900EL150**SS**`（SVT）。
 - 生效逻辑在 **`dont_use_all.tcl`**：`if {$LVT_EN==0}` 时 dont_use 掉 LVT cell，`if {$SVT_EN==0}` 时 dont_use 掉 SVT cell，从而只允许使用选定 VT 的 cell。
 
-![design.set 中 LVT_EN/SVT_EN 开关（LVT_EN 0 / SVT_EN 1，即用 SVT）](./image/24_design_set_vt.png)
+<p><img loading="lazy" decoding="async" width="487" height="274" src="./image/24_design_set_vt.png" alt="design.set 中 LVT_EN/SVT_EN 开关（LVT_EN 0 / SVT_EN 1，即用 SVT）"></p>
 
-![common_db.tcl 中 nexchip_145_9t 库定义（SL=LVT / SS=SVT）](./image/25_common_db_145.png)
+<p><img loading="lazy" decoding="async" width="1662" height="350" src="./image/25_common_db_145.png" alt="common_db.tcl 中 nexchip_145_9t 库定义（SL=LVT / SS=SVT）"></p>
 
 ---
 
@@ -213,10 +213,10 @@ KEY: filelist 拿错版本的后果极隐蔽——拿错版 filelist 做综合�
   </footer>
   <script src="./js/marked.min.js"></script>
   <script src="./glossary.js"></script>
-  <script src="./js/site.js?v=20261224b"></script>
+  <script src="./js/site.js?v=20261224c"></script>
   <script src="./js/lightbox.js?v=20261224b"></script>
   <script src="./search.js?v=20261224b"></script>
   <script src="./fx.js?v=13"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 20:21 -->
+<!-- ymzhu 2026-12-24 20:33 -->

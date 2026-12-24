@@ -59,7 +59,7 @@
   - switching power：`P = C · Vdd² · Fclock`——与频率、关断时的负载电容、电压平方成正比；
   - internal power：`P = tsc · Vdd · Ipeak · Fclock`——与频率、电流、电压成正比。
 
-![功耗的构成：静态功耗与动态功耗](./image/powerpro/slide_5.jpg)
+<p><img loading="lazy" decoding="async" width="1386" height="629" src="./image/powerpro/slide_5.jpg" alt="功耗的构成：静态功耗与动态功耗"></p>
 
 ### 1.2 评估工具对比
 
@@ -70,9 +70,9 @@
 | PowerPro（RTL level） | IP RTL 设计阶段 | IP level 由 IP owner；chip level 由专人 | RTL code、sdc、前仿波形 | 初步评估功耗并进行低功耗设计优化；与回片实测有一定差距 |
 | PowerPro（Gate level） | 设计后端 | whole chip，专人 | 同 PTPX | whole-chip 功耗，与 RTL level 及回片功耗对比 |
 
-![评估工具：RedHawk 与 PTPX](./image/powerpro/slide_6.jpg)
+<p><img loading="lazy" decoding="async" width="1368" height="639" src="./image/powerpro/slide_6.jpg" alt="评估工具：RedHawk 与 PTPX"></p>
 
-![评估工具：PowerPro RTL / Gate level](./image/powerpro/slide_7.jpg)
+<p><img loading="lazy" decoding="async" width="1143" height="647" src="./image/powerpro/slide_7.jpg" alt="评估工具：PowerPro RTL / Gate level"></p>
 
 ### 1.3 评估条件
 
@@ -81,7 +81,7 @@
 
 KEY: 务必确保实测功耗时的条件与评估功耗时的条件一致，否则对比无意义。
 
-![PowerPro 评估条件](./image/powerpro/slide_8.jpg)
+<p><img loading="lazy" decoding="async" width="1014" height="710" src="./image/powerpro/slide_8.jpg" alt="PowerPro 评估条件"></p>
 
 ---
 
@@ -97,7 +97,7 @@ PowerPro 已集成到 IP 综合环境，`gensyn` 生成环境时自动创建 pow
 | `script/` | 存放 vector 脚本 |
 | `run_power_opt` | powerpro 运行脚本 |
 
-![PowerPro 目录结构](./image/powerpro/slide_9.jpg)
+<p><img loading="lazy" decoding="async" width="920" height="540" src="./image/powerpro/slide_9.jpg" alt="PowerPro 目录结构"></p>
 
 ### 2.1 搭建步骤
 
@@ -119,7 +119,7 @@ set CLOCK_MCP_CASE_SDC  "./sdc/<ip>.sdc"     # IP 约束文件
 set CORNER  "tt_typical_85_setup"            # lib 无 85 度则用 125 度
 ```
 
-![搭建 PowerPro 环境（filelist / 波形 / design.set）](./image/powerpro/slide_10.jpg)
+<p><img loading="lazy" decoding="async" width="1185" height="706" src="./image/powerpro/slide_10.jpg" alt="搭建 PowerPro 环境（filelist / 波形 / design.set）"></p>
 
 5. **时钟约束**（在 `sdc/<ip>.sdc` 中增加）：
 
@@ -132,7 +132,7 @@ create_generated_clock [get_pins xxx/xxx] -name clk_name -source <reference_pin>
 
 6. **设置不优化的 module**：环境默认将 STD_IP 和 clk_cell 设为不优化；IP 有其他需求时在 `syn_<ip>/powerpro/script/user_config.tcl` 中追加，格式：`set_gray_box –module kv_sync_clkgated`。
 
-![搭建 PowerPro 环境（时钟约束 / gray box）](./image/powerpro/slide_11.jpg)
+<p><img loading="lazy" decoding="async" width="1155" height="709" src="./image/powerpro/slide_11.jpg" alt="搭建 PowerPro 环境（时钟约束 / gray box）"></p>
 
 ### 2.2 运行
 
@@ -145,7 +145,7 @@ python3 powerpro_chk.py report_info report_info2  # 生成 report_info2（末 3 
 show_analyzer                                 # ④ 启动图形化界面
 ```
 
-![运行 PowerPro](./image/powerpro/slide_12.jpg)
+<p><img loading="lazy" decoding="async" width="1085" height="711" src="./image/powerpro/slide_12.jpg" alt="运行 PowerPro"></p>
 
 ### 2.3 report 检查
 
@@ -153,23 +153,23 @@ show_analyzer                                 # ④ 启动图形化界面
 - 打开 `sa.log`，查看未反标的信号并清理；
 - 打开 `sa.log`，查看 `X` 态信号并清理。
 
-![report 检查实例：powerpro.log 反标率 / sa.log 未反标与 X 态](./image/powerpro/slide_13.jpg)
+<p><img loading="lazy" decoding="async" width="1482" height="798" src="./image/powerpro/slide_13.jpg" alt="report 检查实例：powerpro.log 反标率 / sa.log 未反标与 X 态"></p>
 
 - 查看 IP Efficiency：重点关注 Memory Gating Efficiency、CG Efficiency 与 Power Summary 各分组占比。
 
-![IP Efficiency 示例](./image/powerpro/slide_14.jpg)
+<p><img loading="lazy" decoding="async" width="1061" height="764" src="./image/powerpro/slide_14.jpg" alt="IP Efficiency 示例"></p>
 
 - observability 优化后的 efficiency：关注 CG Efficiency 提升与 Register Power Saved。
 
-![observability 优化后的 efficiency](./image/powerpro/slide_15.jpg)
+<p><img loading="lazy" decoding="async" width="1364" height="741" src="./image/powerpro/slide_15.jpg" alt="observability 优化后的 efficiency"></p>
 
 - Dashboard：总览 Design Statistics（Flop / Memory / CG Efficiency）、Design Power、Early Design Checks 与各类 Redundancy 计数。
 
-![PowerPro Dashboard](./image/powerpro/slide_16.jpg)
+<p><img loading="lazy" decoding="async" width="1077" height="753" src="./image/powerpro/slide_16.jpg" alt="PowerPro Dashboard"></p>
 
 - GUI 中还可以直接下钻：如 Dashboard → Memory Info 逐个看 memory 的 Leakage Power，左下角可 Export as PowerPro Command Line 把当前视图导出为命令行复现。
 
-![Dashboard：Memory Info 下钻与导出命令行](./image/powerpro/slide_20.jpg)
+<p><img loading="lazy" decoding="async" width="1175" height="827" src="./image/powerpro/slide_20.jpg" alt="Dashboard：Memory Info 下钻与导出命令行"></p>
 
 ### 2.4 常见问题
 
@@ -189,7 +189,7 @@ show_analyzer                                 # ④ 启动图形化界面
 
 6 组模式（1P/2P × normal/dplc/drdod，tt_typ 85°C）的 Total 功耗，数据源为各 `rep_dir_<mode>/hier_pwr_detail.csv` 底部 total 块：
 
-![PowerPro 6 组模式 Total 功耗](./image/40_powerpro_6mode.png)
+<p><img loading="lazy" decoding="async" width="1230" height="377" src="./image/40_powerpro_6mode.png" alt="PowerPro 6 组模式 Total 功耗"></p>
 
 - 趋势符合预期：1P < 2P，同 lane 下 normal < dplc < drdod
 - 功耗构成：寄存器 internal 占 ~2/3，时钟网络 ~18-20%，组合逻辑 ~12-16%（leakage 占比极小，SVT 库）
@@ -199,7 +199,7 @@ show_analyzer                                 # ④ 启动图形化界面
 
 按 LVT 同速率口径（1L 1.8G / 2L 0.9G）重跑 SVT 的 6 组 Total 功耗，数据源为 `rep_dir_1p_{normal,dplc,drdod}_1800 / rep_dir_2p_{normal,dplc,drdod}_0900` 的 `hier_pwr_detail.csv` total 块（同 §3 解析方式；0820 的 1.7G/1.6G 组同图对照，库/版本列区分）：
 
-![PowerPro 0826 六组（1.8G/0.9G）实测对照](./image/42_powerpro_6mode_0826.png)
+<p><img loading="lazy" decoding="async" width="1837" height="976" src="./image/42_powerpro_6mode_0826.png" alt="PowerPro 0826 六组（1.8G/0.9G）实测对照"></p>
 
 - 1L 1.8G：normal 11.387 / dplc 11.838 / drdod 11.836 mW（较 1.7G 的 10.54 升约 8%，符合频率 1.8/1.7 ≈ +6% 的量级）
 - 2L 0.9G：normal 6.399 / dplc 6.619 / drdod 7.427 mW（较 1.6G 的 12.66 降约 49%，符合 0.9/1.6 ≈ 频率减半的量级）
@@ -211,7 +211,7 @@ show_analyzer                                 # ④ 启动图形化界面
 
 四块合一：PowerPro 0720（LVT）/ 0820（SVT，当前）+ PTPX 0804（LVT）/ 0814（SVT，当前），Total 功耗对比，单位 mW（与 BE Review PPT v30 对比页同图）：
 
-![功耗对比全览（PowerPro / PTPX，LVT → SVT）](./image/power_compare_vertical.png)
+<p><img loading="lazy" decoding="async" width="819" height="858" src="./image/power_compare_vertical.png" alt="功耗对比全览（PowerPro / PTPX，LVT → SVT）"></p>
 
 - HV2M23(opt) 为优化版数据（APR 绕不出，未采用），仅供参考；
 - 同口径对比（1L normal）：SVT 10.54 mW 较 LVT 12.503 mW 下降；LVT 时期 opt 优化版曾做到 8.91 mW（APR 绕不出未采用）；
@@ -221,7 +221,7 @@ show_analyzer                                 # ④ 启动图形化界面
 
 将 §3.1 0826 六组与 SVT 0820（1.7G/1.6G）、LVT 0720（1.8G/0.9G）按 Total 汇总对比，便于查看同速率下的 SVT/LVT 差异与速率档位对功耗的影响：
 
-![PowerPro Total 对比（SVT 0826 / SVT 0820 / LVT 0720）](./image/43_powerpro_compare_0826.png)
+<p><img loading="lazy" decoding="async" width="1197" height="568" src="./image/43_powerpro_compare_0826.png" alt="PowerPro Total 对比（SVT 0826 / SVT 0820 / LVT 0720）"></p>
 
 - 同速率 1L 1.8G：SVT 0826 11.387 vs LVT 12.503 mW（SVT 低 ~9%）；2L 0.9G：SVT 0826 6.399 vs LVT 6.229 mW（基本相当）
 - 速率档位敏感性：1L 1.8G→0.9G（实际 2L 0.9G）功耗约减半，频率是主要因子
@@ -235,10 +235,10 @@ show_analyzer                                 # ④ 启动图形化界面
   </footer>
   <script src="./js/marked.min.js"></script>
   <script src="./glossary.js"></script>
-  <script src="./js/site.js?v=20261224b"></script>
+  <script src="./js/site.js?v=20261224c"></script>
   <script src="./js/lightbox.js?v=20261224b"></script>
   <script src="./search.js?v=20261224b"></script>
   <script src="./fx.js?v=13"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 20:21 -->
+<!-- ymzhu 2026-12-24 20:33 -->

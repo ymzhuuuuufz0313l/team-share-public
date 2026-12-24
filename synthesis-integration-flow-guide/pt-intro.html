@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./fx.css?v=11">
   <link rel="stylesheet" href="./css/style.css?v=20261224b">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
+  <script defer src="./js/mermaid.min.js"></script>
 </head>
 <body data-page="pt-intro">
   <a href="#main" class="skip">跳到正文</a>
@@ -110,7 +111,7 @@ prePT 阶段除了看时序违例，还要看**约束覆盖率**——报告 `pt
 
 报告有两版，注意区分（过滤清单定义在 `pt_report.tcl:10` 的 `COV_DISABLE`）：
 
-![coverage 报告的 -exclude_untested 过滤机制](./image/39_cov_filter.png)
+<p><img loading="lazy" decoding="async" width="1500" height="712" src="./image/39_cov_filter.png" alt="coverage 报告的 -exclude_untested 过滤机制"></p>
 
 - **汇总版**（`*_coverage.rpt`）：带 `-exclude_untested {constant_disabled mode_disabled user_disabled no_paths false_paths}` 过滤——被过滤的类不显示；但 `no_clock` / `no_startpoint_clock`（异步复位类）**不在过滤清单里**，仍会计入 Untested
 - **明细版**（`log/report_analysis_coverage.rpt`）：不带过滤的全量清单，用于逐条归因
@@ -142,7 +143,7 @@ Untested 归零的三类典型根因与处置（08/19 案例）：
 ## 3. prePT 产物：后仿 notimingcheck 配置
 prePT 报告除了看时序，还有一个重要下游用途：**给 gate-level 后仿生成 notimingcheck 名单**。
 
-![notimingcheck_DIG.cfg 实例](./image/06_notimingcheck_cfg.jpg)
+<p><img loading="lazy" decoding="async" width="1603" height="627" src="./image/06_notimingcheck_cfg.jpg" alt="notimingcheck_DIG.cfg 实例"></p>
 
 配置文件（真实路径）：
 
@@ -216,7 +217,7 @@ NOTE: 每个 corner 下的报告目录已拆为 `latest_1p`（1P 模式）与 `l
 - 打开 postPT 环境第一件事先改 top name；SDC / 网表路径可在配置中搜索 APR 对接工程师的标识快速定位（APR 网表路径固定），并确认路径为最新。
 - **分析中间版本（非 latest）时必须改 `pt_setup.tcl`**：`read_verilog` 默认指向 APR release 目录下的 `.../timing/latest/<TOP>.v.gz`——`latest` 是软链，永远指向最新一版；要复查某个历史/中间版本的时序，需要把路径从 `latest` 改成具体版本目录（spef 路径同理），否则会误分析到最新版。
 
-![分析中间版本时需修改 pt_setup.tcl 的 read_verilog 路径](./image/07_mid_version_pt_setup.jpg)
+<p><img loading="lazy" decoding="async" width="1853" height="821" src="./image/07_mid_version_pt_setup.jpg" alt="分析中间版本时需修改 pt_setup.tcl 的 read_verilog 路径"></p>
 
 该文件同时是 CORNER → RC_FILE → operating_conditions 的映射表（图中 `wc_cworst` / `wc_cbest` / `lt_cbest` / `lt_cworst` 各分支，`wcl_*` 整段注释保留），换库时按 foundry PVT 文档逐项更换，且 `set_operating_conditions` 必须与 `DataBase/Analog/DB` 下对应 `.lib` 一致（见前述注意事项）。
 - 附加自研脚本：抓 worst slack、批量跑 PT、跑完后 merge 结果。
@@ -230,7 +231,7 @@ KEY: corner 配置里有 dump SDF 开关（真实变量名是 corner_set.tcl 里
 
 **① 开 DUMP_SDF（PT 侧）**：到对应 corner 目录改 `corner_set.tcl`，把 `set DUMP_SDF 0` 改为 `1`：
 
-![corner_set.tcl 中需要设置 DUMP_SDF 为 1 的位置](./image/08_corner_set_dump_sdf.jpg)
+<p><img loading="lazy" decoding="async" width="585" height="351" src="./image/08_corner_set_dump_sdf.jpg" alt="corner_set.tcl 中需要设置 DUMP_SDF 为 1 的位置"></p>
 
 文件路径：`SYNTHESIS/top/sta/post/pt/<corner>/corner_set.tcl`。一般只跑三个 corner：`tt_typical_25`、`wc_cbest_125`、`lt_cbest_m40`。
 
@@ -242,7 +243,7 @@ KEY: corner 配置里有 dump SDF 开关（真实变量名是 corner_set.tcl 里
 
 **⑤ waves_dumper.sv 的 SDF 路径**：`DV_TCON_C/top/tests_netlist_post/<case>/waves_dumper.sv` 中，`ifdef SDF_TT / SDF_WC / SDF_BC` 三段各有一条 `$sdf_annotate`，SDF 路径写死在这里：
 
-![waves_dumper.sv 中修改 SDF 存放路径的位置](./image/09_wavedump_sdf_path.jpg)
+<p><img loading="lazy" decoding="async" width="2042" height="860" src="./image/09_wavedump_sdf_path.jpg" alt="waves_dumper.sv 中修改 SDF 存放路径的位置"></p>
 
 WARNING: SDF 存放路径一旦变化（换目录、换项目、换 top name），`waves_dumper.sv` 里三处 `$sdf_annotate` 路径必须同步修改，否则后仿反标不到 SDF、timing check 全失效。
 
@@ -267,9 +268,9 @@ case：`t_i2c_access_reg_wc` / `t_i2c_access_reg_bc`（I2C 前门访问寄存器
 | wc | **2.37 ns** |
 | bc | **0.913 ns** |
 
-![I2C SDA 延时链 wc 实测 2.37ns](./image/i2c_wc_delay_2p37.jpg)
+<p><img loading="lazy" decoding="async" width="1616" height="938" src="./image/i2c_wc_delay_2p37.jpg" alt="I2C SDA 延时链 wc 实测 2.37ns"></p>
 
-![I2C SDA 延时链 bc 实测 0.913ns](./image/i2c_bc_delay_0p913.jpg)
+<p><img loading="lazy" decoding="async" width="1475" height="912" src="./image/i2c_bc_delay_0p913.jpg" alt="I2C SDA 延时链 bc 实测 0.913ns"></p>
 
 用途：这两张图是 I2C 前门时序的设计边界证据——SDA 延时链在最快/最慢角下的实际延迟范围，供 I2C 时序设计与 review 引用。
 
@@ -467,15 +468,15 @@ post PT 10 个 corner 全部跑完后，执行 <a href="./script-dict.html#run_s
 - merge 总表：`report_setup.csv` / `report_hold.csv` / `report_trans.csv` / `report_phy_busskew.csv` / `report_sd_busskew.csv`
 - 总表结构：行 = clock 组，列 = 每个 corner 各两列（violation number、biggest violation），一眼看全 10 个 corner
 
-![POST PT run_summary 后的 merge 总表 report_setup.csv（2P）](./image/30_postpt_setup_2p.png)
+<p><img loading="lazy" decoding="async" width="2519" height="1169" src="./image/30_postpt_setup_2p.png" alt="POST PT run_summary 后的 merge 总表 report_setup.csv（2P）"></p>
 
-![POST PT run_summary 后的 merge 总表 report_setup.csv（1P）](./image/31_postpt_setup_1p.png)
+<p><img loading="lazy" decoding="async" width="2519" height="1169" src="./image/31_postpt_setup_1p.png" alt="POST PT run_summary 后的 merge 总表 report_setup.csv（1P）"></p>
 
 第一步·找目标：在 merge 总表里扫 **violation number ≠ 0 或 biggest violation 为负** 的 clock 组，这些就是要处理的违例。**最新版本（8/17）1P / 2P 两套总表 violation number 已全部为 0、无负 slack**（此前 1P 曾有 `LENB_R` output delay 违例 `−0.225507`，经 setcase 修复后已消除，详见 <a href="./to-signoff.html" target="_blank">TO SIGNOFF 页</a>）。未来若出现新违例，仍按此方法定位。
 
 找到目标后到**对应 corner 目录**看具体报告定位路径。示例：总表里 `wc_cbest_125` 的 `CLK_L0_DTCTL_OD_DIV1P5` 组有 5 条 violation（biggest −0.0499），打开 `SYNTHESIS/top/sta/post/pt/wc_cbest_125/latest_2p/rpt/setup/report_timing_setup.rpt`，按 slack 排序找到 VIOLATED 路径，看清 Startpoint / Endpoint / Path Group：
 
-![wc_cbest corner 出问题路径的定位示例（历史版本演示方法）](./image/12_ccbest_corner_path.jpg)
+<p><img loading="lazy" decoding="async" width="1608" height="1136" src="./image/12_ccbest_corner_path.jpg" alt="wc_cbest corner 出问题路径的定位示例（历史版本演示方法）"></p>
 
 （上例：Startpoint `LC_CSPIF_L0/DIOH_DCLK_reg`（RX0_OD_CLK_DIV2）→ Endpoint `DTCTL_L0/EN1_L_reg`（CLK_L0_DTCTL_OD_DIV1P5），slack (VIOLATED) = −0.049949。每个 corner 的 `latest_1p` / `latest_2p` 下按 `rpt/setup` / `rpt/hold` / `rpt/skew` / `rpt/trans` 分目录，各 clock 组单独一份 report_timing 文件。）
 
@@ -514,7 +515,7 @@ flowchart LR
 
 dco 落点实例（真实文件）：`SYNTHESIS/common/ip_cons/HV2M23_digital_top.tcl`——上一节说的「改 dco」改的就是它（prePT 时由 `pt_setup.tcl` source 进来）。
 
-![dco 文件 ip_cons/HV2M23_digital_top.tcl 中的 set_false_path 实例](./image/13_digital_top_tcl.jpg)
+<p><img loading="lazy" decoding="async" width="1907" height="571" src="./image/13_digital_top_tcl.jpg" alt="dco 文件 ip_cons/HV2M23_digital_top.tcl 中的 set_false_path 实例"></p>
 
 图中可以看到 merge 总表里那批修不掉的违例，最终都落成这个文件里的一条条 `set_false_path`：
 
@@ -533,7 +534,7 @@ NOTE: 上图与上面的分类是**历史版本 dco 状态**（多条 `set_false
 
 dco 里历史追加的条目很多，但**当前语法生效的仅 1 条**：
 
-![ip_cons/HV2M23_digital_top.tcl:862 — 当前唯一生效的 set_false_path](./image/41_false_path_current.png)
+<p><img loading="lazy" decoding="async" width="1385" height="426" src="./image/41_false_path_current.png" alt="ip_cons/HV2M23_digital_top.tcl:862 — 当前唯一生效的 set_false_path"></p>
 
 - 覆盖：准静态配置位 `R_REG_0[7]`（CPU 初始化写一次，运行中不变）→ `DTCTL_COMB/C258~C261` 门控 AND2 的 EN pin，共 4 条；
 - 为什么只能 false path：门控检查沿由门控时钟波形推导、无 capture 沿可搬 → multicycle 实测无效；`set_disable_clock_gating_check` 是属性、`write_sdc` 不导出 → postPT 收不到；false path 按端点匹配且为标准约束可导出 = 唯一可行解；
@@ -589,7 +590,7 @@ input delay 约束有专门文件，与 dco 同目录、随约束一起被 sourc
 SYNTHESIS/common/ip_cons/input_delay.tcl
 ```
 
-![input_delay.tcl 位置与内容实例](./image/14_input_delay.jpg)
+<p><img loading="lazy" decoding="async" width="1163" height="1012" src="./image/14_input_delay.jpg" alt="input_delay.tcl 位置与内容实例"></p>
 
 文件头的编写方法（三条，照做即可）：
 
@@ -656,7 +657,7 @@ NOTE: "最严标准原则"——多个 mode 共用一个 check 点时按最严�
 - 相比其他项目（有要求 4 GHz 的），当前项目约束偏保守（over constraint）。
 - 另有一条慢 clock（教学示例，端口名 `CLKA_L`）周期约 15 ns（会议经验值；包内最接近的慢时钟是 RX1_CLK 备选 17.1ns，当前注释保留）。
 
-![clk_period.tcl：MARGIN 0.80/1.00、DPSEL_I=0（1P）、RX0 10.08ns / RX1 17.1ns、展频 1.05 注释](./image/26_clk_period.png)
+<p><img loading="lazy" decoding="async" width="1359" height="882" src="./image/26_clk_period.png" alt="clk_period.tcl：MARGIN 0.80/1.00、DPSEL_I=0（1P）、RX0 10.08ns / RX1 17.1ns、展频 1.05 注释"></p>
 
 <div class="metric-grid">
   <div class="metric-card">
@@ -731,7 +732,7 @@ skew 规格来自规格方 / 模拟方：目标 ±3.5 ns。
 
 完整的 skew 规格推导如下图：15 ns 周期前后各留 4 ns，中间 7 ns 窗口即 ±3.5；clock 本身带 +2.5 偏移，所以最终 **skew 规格 = +2.5 ±3.5 = [-1, +6]**——左边界 +6（data 最迟）、右边界 −1（data 最早）。这就是 `merge_sd_busskew.pl` 输出的 margin 标注规格 **[-1:6]** 的出处（见 <a href="./script-dict.html#merge_pl" target="_blank">脚本字典</a>）。
 
-![SD BUS SKEW 时序规格推导](./image/15_sd_bus_skew_spec.jpg)
+<p><img loading="lazy" decoding="async" width="482" height="593" src="./image/15_sd_bus_skew_spec.jpg" alt="SD BUS SKEW 时序规格推导"></p>
 
 ### 9.2 修调策略：先 data 后 clock，推 clock 为主
 
@@ -769,7 +770,7 @@ trace 方法：从输出端往里走，逐级看每个控制信号要不要 chec
 SYNTHESIS/top/sta/post/common/report_timing_skew_sd.tcl
 ```
 
-![SD skew 报告脚本 report_timing_skew_sd.tcl 实例](./image/16_timing_skew_sd.jpg)
+<p><img loading="lazy" decoding="async" width="2028" height="881" src="./image/16_timing_skew_sd.jpg" alt="SD skew 报告脚本 report_timing_skew_sd.tcl 实例"></p>
 
 内容结构（对照截图）：
 
@@ -941,7 +942,7 @@ python pack_tar.py SYNTHESIS hdl DV_TCON_C   # 多目录一起打包
 
 **改了什么**：本项目已完成 **LVT → SVT 换库**，`report_vt_cell_usage` 报告显示 **`SVT 100%`**：
 
-![综合报告 Threshold Voltage Group Report：SVT 100%（cell 数 7655、面积 167727.28；出处 `server-reports/HV2M23_digital_top.rpt`:15329/434）](./image/27_svt_100.png)
+<p><img loading="lazy" decoding="async" width="1214" height="692" src="./image/27_svt_100.png" alt="综合报告 Threshold Voltage Group Report：SVT 100%（cell 数 7655、面积 167727.28；出处 `server-reports/HV2M23_digital_top.rpt`:15329/434）"></p>
 
 换库涉及的文件链：
 
@@ -960,11 +961,10 @@ python pack_tar.py SYNTHESIS hdl DV_TCON_C   # 多目录一起打包
   </footer>
   <script src="./js/marked.min.js"></script>
   <script src="./glossary.js"></script>
-  <script src="./js/mermaid.min.js"></script>
-  <script src="./js/site.js?v=20261224b"></script>
+  <script src="./js/site.js?v=20261224c"></script>
   <script src="./js/lightbox.js?v=20261224b"></script>
   <script src="./search.js?v=20261224b"></script>
   <script src="./fx.js?v=13"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 20:21 -->
+<!-- ymzhu 2026-12-24 20:33 -->

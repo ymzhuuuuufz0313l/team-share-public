@@ -113,7 +113,7 @@ bsub -Ip fsdb2vcd chip_tb_top_000.fsdb -bt 452us -et 467us -o four_line.dump
 
 **② 修改 PTPX 路径下 `px_cfg.tcl` 的 `ip0_vcd` 指向这个 dump 文件**（同时核对 `verilog_file` / `sdc_file` / `spef_dir` / `ip0_inst` / `ip0_strip` 均指向对应 release 路径）：
 
-![px_cfg.tcl 中 ip0_vcd 指向 four-line dump 文件](./image/17_px_cfg_ip0_vcd.jpg)
+<p><img loading="lazy" decoding="async" width="1029" height="1143" src="./image/17_px_cfg_ip0_vcd.jpg" alt="px_cfg.tcl 中 ip0_vcd 指向 four-line dump 文件"></p>
 
 如图：`set ip0_vcd "<sim_root>/<user>/HV2M23/TOP_NETLIST_POST_TCON_C/four_line_fre1p8_2lane_tt_0729v0.dump"`；`power_mode` 用 `time_based`（按时间窗分析），`use_vcd_saif` 用 `vcd`。
 
@@ -131,7 +131,7 @@ run_ptpx
 
 功耗报告实例：左侧 `rep_dir_<corner>/` 下生成 `*_power.rpt`、`*_toggle_rate_detail.rpt` 及各项日志；右侧 `*_power.rpt` 的 Hierarchy 表中，顶层（如 `HV2M23_digital_top`）一行的 **Total Power** 列即为全芯片总功耗（图中 `1.43e-02 W`，占比 100%），其下各行为子模块/实例的功耗拆分。
 
-![PTPX 功耗报告实例：TOTAL POWER 位置（HV2M23 0812 版）](./image/32_ptpx_power_rpt.png)
+<p><img loading="lazy" decoding="async" width="1187" height="464" src="./image/32_ptpx_power_rpt.png" alt="PTPX 功耗报告实例：TOTAL POWER 位置（HV2M23 0812 版）"></p>
 
 打开<a href="./server-reports/HV2M23_digital_top.rpt" target="_blank" rel="noopener">完整功耗报告</a>，在 Hierarchy 表顶层行读取 **Total Power**。下表的配置名可直接打开对应的 PTPX 原始报告。
 
@@ -166,7 +166,7 @@ HV2M23_digital_top        1.17e-02  2.58e-03  1.76e-06  1.43e-02  100.0
 | `2lane_descramble8b_1106` | - | - | - | **15.2 mW** | descramble 8b（2lane 1.6G；细分待补） |
 | `2lane_descramble24b_1106` | - | - | - | **14.7 mW** | descramble 24b（2lane 1.6G；细分待补） |
 
-![PTPX 功耗对比（SVT，1106，descramble 2lane 1.6G）](./image/power_compare_descramble_1106.png)
+<p><img loading="lazy" decoding="async" width="1415" height="388" src="./image/power_compare_descramble_1106.png" alt="PTPX 功耗对比（SVT，1106，descramble 2lane 1.6G）"></p>
 
 > 数值单一事实源：`image/tools/data/descramble_power.json`（本表格与对比图均由它渲染）。 原始 PTPX 报告未随站点归档（`source_status: missing`，server-reports/power/px_85c_random/ 下无 descramble 报告目录），此处只保留实测数值与出处标记，不做溯源补全。 24b 首跑波形速率不对，已作废（曾误测 8.57 mW），1106 复跑定稿 14.7 mW。 对比同代 2lane 1.6G 四线显示 case（rep_dir_2lane_fre1p6_tt_0812 系列）Total Power 区间（15.5~17.9 mW），descramble 负载略低。
 
@@ -176,7 +176,7 @@ HV2M23_digital_top        1.17e-02  2.58e-03  1.76e-06  1.43e-02  100.0
 
 四块合一：PowerPro 0720（LVT）/ 0820（SVT，当前）+ PTPX 0804（LVT）/ 0814（SVT，当前），签核级 Total 功耗对比，单位 mW（与 BE Review PPT v30 对比页同图）：
 
-![功耗对比全览（PowerPro / PTPX，LVT → SVT）](./image/power_compare_vertical.png)
+<p><img loading="lazy" decoding="async" width="819" height="858" src="./image/power_compare_vertical.png" alt="功耗对比全览（PowerPro / PTPX，LVT → SVT）"></p>
 
 - HV2M23 SVT 当前值与本章 §2.3 的 0812 六组实测一致（1L 14.3 / 15.0 / 15.0、2L 15.5 / 16.1 / 17.9 mW）；1106 新增 descramble 2lane 1.6G 实测（24b 14.7 / 8b 15.2 / noscramble 13.3 mW，见 §2.3 descramble 对比图）；
 - 造图脚本：`HV2M23/back_ppt/gen_power_compare_vertical.py`（数据源为 0720~0814 报表 Excel 汇总，与 BE Review PPT v30 对比页同源同图）。
@@ -189,10 +189,10 @@ HV2M23_digital_top        1.17e-02  2.58e-03  1.76e-06  1.43e-02  100.0
   </footer>
   <script src="./js/marked.min.js"></script>
   <script src="./glossary.js"></script>
-  <script src="./js/site.js?v=20261224b"></script>
+  <script src="./js/site.js?v=20261224c"></script>
   <script src="./js/lightbox.js?v=20261224b"></script>
   <script src="./search.js?v=20261224b"></script>
   <script src="./fx.js?v=13"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 20:21 -->
+<!-- ymzhu 2026-12-24 20:33 -->

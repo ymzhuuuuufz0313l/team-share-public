@@ -381,7 +381,14 @@
       const legend = $('.cmd-legend', article);
       if (legend) ($('h1 + p', article) || $('h1', article)).after(legend);
       const blocks = article.querySelectorAll('pre > code.language-mermaid');
-      if (!blocks.length || typeof mermaid === 'undefined') return;
+      if (!blocks.length) return;
+      if (typeof mermaid === 'undefined') {
+        blocks.forEach(code => {
+          code.parentElement.hidden = false;
+          formatCode(code.parentElement);
+        });
+        return;
+      }
       blocks.forEach(code => {
         const div = document.createElement('div');
         div.className = 'mermaid';
@@ -465,7 +472,11 @@
       box.closest('li').classList.add('task');
     }
     $$('table', article).filter(table => !table.closest('#clock-audit')).forEach(formatTable);
-    $$('pre', article).filter(pre => !window.mermaid || !$('.language-mermaid', pre)).forEach(formatCode);
+    for (const pre of $$('pre', article)) {
+      // The deferred chart library must not block the text, navigation or search.
+      if ($('.language-mermaid', pre)) pre.hidden = true;
+      else formatCode(pre);
+    }
     enableChecklist(article);
     initialiseClockAudit();
     settleChapter(article);
@@ -476,4 +487,4 @@
   if (directory) overview();
   else if (current >= 0) renderChapter();
 })();
-/* ymzhu 2026-12-24 20:21 */
+/* ymzhu 2026-12-24 20:33 */
