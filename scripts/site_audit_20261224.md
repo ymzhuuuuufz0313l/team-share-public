@@ -53,4 +53,12 @@ python scripts/check_article.py hk1v11-lc-cpuwr-history
 python scripts/check_fx_clip.py hk1v11-lc-cpuwr-history/fx.css
 ```
 
-<!-- ymzhu 2026-12-24 19:40 -->
+## 统一导航 chrome 复核
+
+- 共享 x.js 已统一生成品牌图标、LC_CPUWR / 1216v1 标识、搜索入口和动效开关。
+- 桌面端导航保持单行，移动端导航内容内部滚动且页面无横向溢出。
+- 搜索按钮、键盘 / 快捷键、1216 查询均已在本地浏览器实测，返回 3 个匹配章节。
+- 
+ode --check fx.js、check_article.py（18 页）、alidate_kit_v4.py（14/14）、check_anim_pairs.py、check_fx_clip.py 和 gen_chip_sel_map.py --check 均通过。
+
+<!-- ymzhu 2026-12-24 19:58 -->

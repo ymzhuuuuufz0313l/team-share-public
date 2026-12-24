@@ -44,6 +44,89 @@
     btn.className = 'navbar-motion';
   }
 
+  /* ===================== 1.5. 统一站点 chrome（品牌 / 搜索 / 工具区） =====================
+     参考 420b verification 的成熟导航结构，所有 LC_CPUWR 页面共享同一套可访问入口。 */
+  var SITE_CHAPTERS = [
+    ['首页', 'index.html', 'LC_CPUWR 1216v1'],
+    ['引言与归档体系', 'intro.html', '模块定位 目录 归档规则'],
+    ['寄存器图解', 'diagrams.html', '1216v1 CHIP_SEL 位段 全景图'],
+    ['核心变更时间线', 'timeline.html', '版本 0612 1216v1 变更'],
+    ['校验和机制演进', 'checksum.html', 'checksum NG Unlock 首帧'],
+    ['寄存器映射与命名', 'regmap.html', '地址 位段 chip_sel'],
+    ['寄存器规格交叉验证', 'register-research.html', 'RTL Excel 地址映射'],
+    ['验证同步与 Checker', 'verification.html', 'checker case 验证'],
+    ['当前状态与后续', 'status.html', '当前基线 待办'],
+    ['1104 服务器同步', 'sync-1104.html', '1104 1104v1'],
+    ['1106 服务器同步', 'sync-1106.html', '1106 1106v1'],
+    ['1106v2 全链更新', 'sync-1106v2.html', '1106v2 历史'],
+    ['复位规格与当前例外', 'reset-spec.html', '复位 unlock reset PORSD'],
+    ['NG Unlock 专题', 'ngunlock.html', 'NG_UNLOCK_ERR 提案']
+  ];
+
+  function enhanceBrand() {
+    var brand = document.querySelector('.navbar-brand');
+    if (!brand || brand.dataset.chromeReady === '1') return;
+    brand.dataset.chromeReady = '1';
+    brand.setAttribute('aria-label', 'HK1V11 LC_CPUWR 1216v1 首页');
+    brand.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20h5V10h6v12h6V12h5"></path></svg><span class="brand-name">LC_CPUWR</span><span class="brand-rev">1216v1</span>';
+  }
+
+  function ensureTools() {
+    var navbar = document.querySelector('.navbar');
+    var inner = document.querySelector('.navbar-inner');
+    if (!navbar || !inner) return;
+    var tools = inner.querySelector('.nav-tools');
+    if (!tools) {
+      tools = document.createElement('div');
+      tools.className = 'nav-tools';
+      inner.appendChild(tools);
+    }
+    if (!tools.querySelector('.lc-search')) {
+      var search = document.createElement('button');
+      search.type = 'button';
+      search.className = 'lc-search';
+      search.setAttribute('aria-haspopup', 'dialog');
+      search.setAttribute('aria-label', '搜索章节');
+      search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><path d="m15 15 5 5"></path></svg><span>搜索章节</span><kbd>/</kbd>';
+      tools.appendChild(search);
+    }
+    if (btn && !btn.parentNode) tools.appendChild(btn);
+    return tools;
+  }
+
+  function initChapterSearch() {
+    var trigger = document.querySelector('.lc-search');
+    if (!trigger || trigger.dataset.ready === '1') return;
+    trigger.dataset.ready = '1';
+    var dialog = document.createElement('dialog');
+    dialog.className = 'lc-search-dialog';
+    dialog.setAttribute('aria-label', '搜索章节');
+    dialog.innerHTML = '<form method="dialog"><input type="search" placeholder="输入章节名或关键词，如 1216v1" aria-label="章节名或关键词"><button type="button" aria-label="关闭搜索">×</button></form><div class="lc-search-results" role="listbox"></div>';
+    document.body.appendChild(dialog);
+    var field = dialog.querySelector('input');
+    var results = dialog.querySelector('.lc-search-results');
+    function update() {
+      var query = field.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      var matches = SITE_CHAPTERS.filter(function (item) {
+        var haystack = item.join(' ').toLowerCase();
+        return !query.length || query.every(function (q) { return haystack.indexOf(q) !== -1; });
+      });
+      results.innerHTML = matches.map(function (item) {
+        return '<a href="./' + item[1] + '"><span class="search-index">' + String(SITE_CHAPTERS.indexOf(item) + 1).padStart(2, '0') + '</span><span><strong>' + item[0] + '</strong><small>' + item[2] + '</small></span></a>';
+      }).join('') || '<p role="status">没有匹配的章节，请换一个关键词。</p>';
+    }
+    function openSearch() { field.value = ''; update(); dialog.showModal(); field.focus(); }
+    trigger.addEventListener('click', openSearch);
+    field.addEventListener('input', update);
+    dialog.querySelector('button').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (event) { if (event.target === dialog || event.target.closest('a')) dialog.close(); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || dialog.open) return;
+      if (event.target.matches('input, textarea, [contenteditable]')) return;
+      event.preventDefault(); openSearch();
+    });
+  }
+
   /* ===================== 2. SVG img 零重载交换 + 布局锁定 + same-src 重播（v4 契约） =====================
      全站统一 /anim/ 目录约定：页面默认引用动画版；静态模式 = 路径去掉 /anim/ 段。
      首次交换前把原始 src 记入 img.dataset.fxAnim，回程动效模式原样恢复
@@ -384,6 +467,20 @@
 
   /* ===================== 8. 初始化（body 末尾；marked.parse 已同步完成） ===================== */
   function init() {
+    enhanceBrand();
+    ensureTools();
+    initChapterSearch();
+    if (btn && !btn.parentNode) {
+      var fallbackNav = document.querySelector('.navbar');
+      if (fallbackNav) {
+        try { if (getComputedStyle(fallbackNav).position === 'static') fallbackNav.style.position = 'relative'; } catch (e) {}
+        btn.classList.add('navbar-abs');
+        fallbackNav.appendChild(btn);
+      } else {
+        btn.className = 'float-motion';
+        document.body.appendChild(btn);
+      }
+    }
     heroH1 = document.querySelector('.hero h1');
     if (heroH1) {
       heroHTML = heroH1.innerHTML;
@@ -418,24 +515,6 @@
     statHTML = statEls.map(function (v) { return v.innerHTML; });
 
     document.body.appendChild(progress);
-    if (btn && !btn.parentNode) {
-      var nav = document.querySelector('.navbar');
-      var links = document.querySelector('.navbar-links');
-      var rowLinks = false;
-      if (links) {
-        try { rowLinks = /row/.test(getComputedStyle(links).flexDirection || ''); } catch (e) {}
-      }
-      if (rowLinks) {
-        links.appendChild(btn);              /* 横向导航：内联胶囊 */
-      } else if (nav) {
-        try { if (getComputedStyle(nav).position === 'static') nav.style.position = 'relative'; } catch (e) {}
-        btn.classList.add('navbar-abs');     /* 纵向/下拉式导航：绝对定位于导航条右缘 */
-        nav.appendChild(btn);
-      } else {
-        btn.className = 'float-motion';      /* 无导航条兜底：右上角固定 */
-        document.body.appendChild(btn);
-      }
-    }
     /* 站点已有自带返回顶部（如 #toTop）时跳过，避免双按钮 */
     if (!document.getElementById('toTop')) {
       document.body.appendChild(topBtn);
@@ -463,4 +542,4 @@
   }
 })();
 
-// ymzhu 2026-12-24 18:40
+// ymzhu 2026-12-24 19:50
