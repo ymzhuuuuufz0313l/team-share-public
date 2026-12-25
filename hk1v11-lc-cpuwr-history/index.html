@@ -1,544 +1,356 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>HK1V11 LC_CPUWR 代码修改全记录</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HK1V11 LC_CPUWR 1216v1 寄存器接口、复位域、校验和与版本演进档案。">
+  <title>HK1V11 LC_CPUWR 1216v1 寄存器接口档案</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./fx.css?v=16">
   <style>
     :root {
       --bg: #f4f1ea;
       --surface: #fffdf7;
       --text: #1c2534;
-      --muted: #667180;
+      --muted: #5b6675;
       --accent: #b45309;
-      --accent-strong: #92400e;
-      --ink: #0d1526;
-      --ink-2: #131f38;
+      --accent-soft: #f7e8d4;
       --line: #ddd6c8;
       --chip: #efe9db;
-      --shadow: 0 12px 32px rgba(28, 37, 52, 0.10);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e1420;
-        --surface: #161f31;
-        --text: #e9e5d9;
-        --muted: #9aa4b5;
-        --accent: #f0a137;
-        --accent-strong: #f6b95c;
-        --line: #2b3852;
-        --chip: #1e2a44;
-        --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      }
+      --teal: #0e7490;
+      --ink: #0d1526;
+      --ink-2: #131f38;
+      --gold: #f0a137;
+      --serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+      --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", Consolas, monospace;
+      --shadow: 0 12px 32px rgba(28,37,52,.10);
+      --bar: 66px;
+      --gutter: clamp(20px, 5.5vw, 86px);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+    html { scroll-padding-top: calc(var(--bar) + 24px); }
+    body.home420 {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
+      font: 16px/1.75 var(--sans);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
-    .mono { font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace; }
+    body.home420 a { color: inherit; text-decoration: none; }
+    body.home420 button { font: inherit; color: inherit; }
+    body.home420 .shell { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+    body.home420 .navbar { position: sticky; top: 0; z-index: 100; background: var(--surface); box-shadow: inset 0 -1px var(--line); }
+    body.home420 .navbar-inner { display: flex; align-items: center; flex-wrap: nowrap; width: min(1180px, 100% - 2 * var(--gutter)); min-height: var(--bar); margin-inline: auto; gap: clamp(20px, 3.5vw, 56px); }
+    body.home420 .navbar-brand { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; font: 600 18px/1 var(--font-mono); letter-spacing: .025em; color: var(--text); }
+    body.home420 .navbar-brand svg { width: 32px; height: 32px; padding: 5px; color: var(--gold); background: var(--ink); border-radius: 7px; stroke: currentColor; stroke-width: 2.1; fill: none; }
+    body.home420 .navbar-links { display: flex; align-items: stretch; gap: clamp(15px, 2vw, 30px); height: var(--bar); min-width: 0; flex: 1; flex-wrap: nowrap !important; }
+    body.home420 .navbar-links > a, body.home420 .nav-drop > button { position: relative; display: flex; align-items: center; height: 100%; padding: 0; border: 0; background: none; font-size: 14px; color: var(--text); white-space: nowrap; cursor: pointer; }
+    body.home420 .navbar-links > a:hover, body.home420 .nav-drop > button:hover, body.home420 .nav-drop.open > button { color: var(--accent); }
+    body.home420 .navbar-links > a.active::after, body.home420 .nav-drop.active-parent > button::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); }
+    body.home420 .nav-drop { position: relative; display: flex; align-items: stretch; }
+    body.home420 .nav-drop > button::after { content: ""; width: 6px; height: 6px; margin: -4px 0 0 10px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .18s ease; }
+    body.home420 .nav-drop.open > button::after { transform: translateY(3px) rotate(225deg); }
+    body.home420 .nav-drop-menu { display: none; position: absolute; top: calc(100% - 2px); left: -18px; min-width: 220px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+    body.home420 .nav-drop.open .nav-drop-menu { display: block; }
+    body.home420 .nav-drop-menu a { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 6px; font-size: 14px; }
+    body.home420 .nav-drop-menu a:hover { color: var(--accent); background: var(--accent-soft); }
+    body.home420 .nav-drop-menu .index-no { color: var(--accent); font: 500 13px/1.5 var(--font-mono); }
+    body.home420 .nav-tools { display: flex; align-items: center; gap: 14px; margin-left: auto; flex: 0 0 auto; }
 
-    /* ---------- navbar ---------- */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-    }
-    .navbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .navbar-brand {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      white-space: nowrap;
-      text-decoration: none;
-    }
-    .navbar-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow: visible; /* 2026-11-09 fix: overflow-x:auto clipped the absolute dropdown menu (nav-drop-menu never showed) */
-      flex: 1;
-      flex-wrap: wrap; /* narrow-screen fallback: wrap rows instead of clipping */
-    }
-    .navbar-links a {
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      color: var(--text);
-      white-space: nowrap;
-      text-decoration: none;
-      transition: background 0.15s, color 0.15s;
-    }
-    .navbar-links a:hover { background: var(--chip); }
-    .navbar-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
-    /* ---------- nav dropdown (2026-11-09, practice-site hybrid dropdown pattern) ---------- */
-    .nav-drop { position: relative; display: flex; }
-    .nav-drop-btn .caret {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 12px;
-      opacity: 0.85;
-      transition: transform 0.15s ease;
-      cursor: pointer;
-    }
-    .nav-drop:hover .caret, .nav-drop:focus-within .caret, .nav-drop.open .caret { transform: rotate(180deg); }
-    .nav-drop.active-parent > .nav-drop-btn { background: var(--accent); color: #fff; font-weight: 600; }
-    .nav-drop-menu {
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      z-index: 1000;
-      min-width: 150px;
-      padding: 6px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-4px);
-      transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
-    }
-    .nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu, .nav-drop.open .nav-drop-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-    .nav-drop-menu a { display: block; padding: 6px 10px; border-radius: 5px; font-size: 13px; }
-    @media (max-width: 640px) {
-      .navbar-inner { padding: 8px 14px; gap: 10px; }
-      .navbar-links a { font-size: 12.5px; padding: 4px 8px; }
-    }
+    body.home420 .hero { position: relative; isolation: isolate; overflow: hidden; color: #fffdf7; background: linear-gradient(110deg, var(--ink), var(--ink-2)); }
+    body.home420 .hero-inner { position: relative; display: grid; grid-template-columns: 1.07fr 1fr; align-items: center; gap: 7%; padding: 68px 0 114px; }
+    body.home420 .hero-copy { min-width: 0; }
+    body.home420 .kicker { display: flex; align-items: center; gap: 13px; color: var(--gold); font: 600 13px/1.6 var(--font-mono); letter-spacing: .08em; }
+    body.home420 .kicker::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+    body.home420 .kicker span { opacity: .55; }
+    body.home420 .hero h1 { margin: 16px 0; color: #fffdf7; font: 900 clamp(36px, 4.2vw, 58px)/1.3 var(--serif); letter-spacing: -.04em; }
+    body.home420 .hero h1 .thin { color: var(--gold); font-family: var(--font-mono); font-weight: 600; letter-spacing: -.065em; }
+    body.home420 .hero p { max-width: 34em; margin: 0; color: rgba(255,253,247,.78); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.9; }
+    body.home420 .hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 28px; }
+    body.home420 .hero-actions a { display: inline-flex; align-items: center; gap: 13px; font-size: 14px; font-weight: 600; }
+    body.home420 .hero-actions .start { min-height: 46px; padding: 0 21px; border-radius: 6px; background: var(--gold); color: var(--ink); }
+    body.home420 .hero-actions .start:hover { background: #f7e8d4; }
+    body.home420 .hero-actions .secondary { padding: 9px 0; color: #fffdf7; }
+    body.home420 .hero-actions .secondary:hover { color: var(--gold); }
+    body.home420 .hero-actions span { font: 21px/1 var(--font-mono); transition: transform .18s ease; }
+    body.home420 .hero-actions a:hover span { transform: translateX(4px); }
+    body.home420 .register-preview { display: block; width: 100%; max-width: 500px; margin-left: auto; color: #e9e5d9; }
+    body.home420 .register-preview .preview-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 11px; font: 500 15px/1.5 var(--font-mono); }
+    body.home420 .register-preview .preview-head strong { color: var(--gold); font-weight: 600; }
+    body.home420 .register-preview .preview-frame { position: relative; padding: 9px; background: rgba(255,253,247,.08); border: 1px solid rgba(255,253,247,.28); border-radius: 10px; box-shadow: 0 18px 45px rgba(0,0,0,.22); }
+    body.home420 .register-preview img { display: block; width: 100%; aspect-ratio: 1200 / 690; object-fit: cover; border-radius: 5px; background: var(--bg); }
+    body.home420 .register-preview .preview-caption { display: flex; justify-content: space-between; gap: 10px; padding: 10px 2px 0; color: rgba(255,253,247,.68); font-size: 12px; }
 
-    /* ---------- hero ---------- */
-    .hero {
-      position: relative;
-      background:
-        radial-gradient(900px 320px at 85% -10%, rgba(240, 161, 55, 0.14), transparent 60%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 56px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 56px),
-        linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
-      color: #ece7d9;
-      overflow: hidden;
-    }
-    .hero-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 84px 24px 72px;
-      position: relative;
-    }
-    .hero .kicker {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      color: #f0a137;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .hero .kicker::before {
-      content: "";
-      display: inline-block;
-      width: 34px;
-      height: 2px;
-      background: #f0a137;
-    }
-    .hero h1 {
-      font-family: "Noto Serif SC", "Songti SC", serif;
-      font-weight: 900;
-      font-size: clamp(34px, 5.2vw, 56px);
-      line-height: 1.18;
-      margin: 0 0 18px;
-      letter-spacing: 0.01em;
-      color: #f7f3e8;
-    }
-    .hero h1 .thin { color: #f0a137; }
-    .hero .lead {
-      font-size: 17px;
-      color: rgba(236, 231, 217, 0.82);
-      max-width: 560px;
-      margin: 0 0 34px;
-    }
-    .hero .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 26px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 12.5px;
-      color: rgba(236, 231, 217, 0.55);
-      margin-bottom: 26px;
-    }
-    .hero .meta b { color: rgba(236, 231, 217, 0.9); font-weight: 500; }
-    .hero .hero-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 18px;
-      border: 1px solid rgba(240, 161, 55, 0.45);
-      border-radius: 10px;
-      background: rgba(240, 161, 55, 0.10);
-      font-size: 14px;
-      color: rgba(236, 231, 217, 0.88);
-    }
-    .hero .hero-hint a { color: #f0a137; text-decoration: none; font-weight: 600; }
-    .hero .hero-hint a:hover { text-decoration: underline; }
-    .hero .hero-hint .arrow { color: rgba(240, 161, 55, 0.7); }
-    .hero .reg {
-      position: absolute;
-      right: 24px;
-      top: 84px;
-      text-align: right;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      color: rgba(236, 231, 217, 0.35);
-      font-size: 12px;
-      line-height: 1.9;
-      user-select: none;
-    }
-    .hero .reg .ver {
-      display: block;
-      font-size: 44px;
-      font-weight: 600;
-      color: rgba(240, 161, 55, 0.85);
-      line-height: 1.1;
+    body.home420 .metrics { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; margin-top: -52px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+    body.home420 .metric { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); min-height: 96px; padding: 0 clamp(20px, 2.6vw, 40px); }
+    body.home420 .metric + .metric { border-left: 1px solid var(--line); }
+    body.home420 .metric strong { font: 600 clamp(30px, 2.85vw, 41px)/1.18 var(--font-mono); letter-spacing: -.055em; }
+    body.home420 .metric:nth-child(2) strong { color: var(--teal); }
+    body.home420 .metric:nth-child(3) strong { color: var(--accent); }
+    body.home420 .metric span { font-size: 15px; font-weight: 600; }
+    body.home420 .metric small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 400; }
+
+    body.home420 .home-grid { display: grid; grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr); gap: 6%; margin: 55px auto 72px; }
+    body.home420 .section-title { display: flex; align-items: center; gap: 17px; margin: 0 0 23px; font: 900 26px/1.45 var(--serif); }
+    body.home420 .section-title::before { content: ""; width: 31px; height: 3px; background: var(--accent); }
+    body.home420 .section-title::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    body.home420 .chapter-group + .chapter-group { margin-top: 30px; }
+    body.home420 .chapter-group h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 7px; color: var(--accent); font-size: 14px; font-weight: 600; }
+    body.home420 .chapter-group h3::before { content: ""; width: 3px; height: 13px; background: currentColor; }
+    body.home420 .chapter-group a { display: grid; grid-template-columns: 36px minmax(11em, .94fr) 1.25fr 24px; align-items: center; gap: 13px; min-height: 62px; padding: 11px 5px; border-bottom: 1px solid var(--line); }
+    body.home420 .chapter-group a:hover { color: var(--accent); background: var(--surface); }
+    body.home420 .chapter-group .index-no { color: var(--muted); font: 500 14px/1.5 var(--font-mono); }
+    body.home420 .chapter-group strong { font-size: 16px; font-weight: 600; }
+    body.home420 .chapter-group .summary { color: var(--muted); font-size: 14px; }
+    body.home420 .chapter-group .go { color: var(--muted); font: 21px/1 var(--font-mono); transition: transform .18s ease; }
+    body.home420 .chapter-group a:hover .go { color: var(--accent); transform: translateX(4px); }
+
+    body.home420 .plate { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    body.home420 [role="tablist"] { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+    body.home420 [role="tab"] { position: relative; padding: 13px 0; color: var(--muted); font-size: 14px; }
+    body.home420 [role="tab"]:hover { color: var(--accent); }
+    body.home420 [role="tab"][aria-selected="true"] { color: var(--accent); font-weight: 600; }
+    body.home420 [role="tab"][aria-selected="true"]::after { content: ""; position: absolute; inset: auto 18% -1px; height: 2px; background: currentColor; }
+    body.home420 .plate figure { margin: 0; padding: 14px; }
+    body.home420 .plate img { display: block; width: 100%; aspect-ratio: 1200 / 690; object-fit: contain; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+    body.home420 .plate img, body.home420 .register-preview img { cursor: zoom-in; }
+    body.home420 .lightbox { position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; padding: 5vh 5vw; background: rgba(13,21,38,.82); }
+    body.home420 .lightbox.active { display: flex; }
+    body.home420 .lightbox img { max-width: 90vw; max-height: 86vh; width: auto; height: auto; object-fit: contain; border: 1px solid rgba(255,253,247,.28); border-radius: 8px; background: var(--bg); box-shadow: 0 20px 70px rgba(0,0,0,.36); cursor: grab; }
+    body.home420 .lightbox .lightbox-close { position: absolute; top: 20px; right: 24px; width: 42px; height: 42px; border: 1px solid rgba(255,253,247,.35); border-radius: 50%; color: #fffdf7; background: rgba(13,21,38,.45); font-size: 28px; line-height: 1; }
+    body.home420 .lightbox .lightbox-close:hover { color: var(--gold); border-color: var(--gold); }
+    body.home420 .plate figcaption { margin-top: 9px; color: var(--muted); font-size: 12.5px; }
+    body.home420 .updates { margin-top: 38px; }
+    body.home420 .updates ol { margin: 0; padding: 0; list-style: none; }
+    body.home420 .updates li { position: relative; margin-left: 4px; padding: 0 0 25px 22px; border-left: 1px solid var(--line); }
+    body.home420 .updates li::before { content: ""; position: absolute; top: 5px; left: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    body.home420 .updates li:last-child { padding-bottom: 0; border-color: transparent; }
+    body.home420 .updates time { display: block; color: var(--muted); font: 13px/1.5 var(--font-mono); }
+    body.home420 .updates a { display: inline-block; margin-top: 6px; font-weight: 600; }
+    body.home420 .updates a:hover { color: var(--accent); }
+    body.home420 .updates p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+    body.home420 .baseline-note { margin-top: 21px; padding: 15px 18px; border-left: 3px solid var(--accent); background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    body.home420 .baseline-note strong { color: var(--text); }
+    body.home420 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 24px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font: 12px/1.7 var(--font-mono); }
+    body.home420 .footer b { color: var(--text); font-weight: 500; }
+    @media (max-width: 900px) {
+      body.home420 .navbar-inner { gap: 18px; }
+      body.home420 .navbar-links { gap: 13px; }
+      body.home420 .navbar-links > a, body.home420 .nav-drop > button { font-size: 13px; }
+      body.home420 .home-grid { grid-template-columns: 1fr; gap: 52px; }
+      body.home420 .home-aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 30px; align-items: start; }
+      body.home420 .updates { margin-top: 0; }
     }
     @media (max-width: 720px) {
-      .hero-inner { padding: 56px 20px 48px; }
-      .hero .reg { display: none; }
-    }
-
-    /* ---------- body layout ---------- */
-    .container { max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; }
-
-    /* latest version strip */
-    .latest {
-      display: flex;
-      gap: 22px;
-      align-items: stretch;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      border-radius: 14px;
-      padding: 22px 26px;
-      box-shadow: var(--shadow);
-      margin-top: -58px;
-      position: relative;
-      z-index: 2;
-    }
-    .latest .badge {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-width: 108px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--chip);
-      font-family: "IBM Plex Mono", Consolas, monospace;
-    }
-    .latest .badge .tag { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
-    .latest .badge .num { font-size: 22px; font-weight: 600; color: var(--accent); }
-    .latest .body { flex: 1; min-width: 0; }
-    .latest .body .t { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
-    .latest .body ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
-    .latest .body li { margin: 3px 0; }
-    .latest .more {
-      flex-shrink: 0;
-      align-self: center;
-      font-size: 13.5px;
-      color: var(--accent);
-      text-decoration: none;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-    .latest .more:hover { text-decoration: underline; }
-    code {
-      background: var(--chip);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 13px;
-      color: var(--accent-strong);
-    }
-    @media (max-width: 720px) {
-      .latest { flex-direction: column; gap: 12px; margin-top: -32px; }
-      .latest .badge { flex-direction: row; gap: 10px; min-width: 0; }
-      .latest .more { align-self: flex-start; }
-    }
-
-    /* stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin: 26px 0 8px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-    .stat .v {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .stat .v em { font-style: normal; font-size: 13px; color: var(--accent); margin-left: 2px; }
-    .stat .k { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-
-    /* chapter grid */
-    .section-title {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin: 40px 0 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-    .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .chapter-card {
-      position: relative;
-      display: block;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 20px 18px;
-      color: var(--text);
-      text-decoration: none;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-    }
-    .chapter-card::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--accent);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .chapter-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-      border-color: var(--accent);
-    }
-    .chapter-card:hover::before { opacity: 1; }
-    .chapter-card .num {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .chapter-card .title { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
-    .chapter-card .desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
-    .chapter-card .star {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 20px;
-      padding: 1px 8px;
-      margin-left: 6px;
-      vertical-align: 2px;
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      margin-top: 56px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 12px;
-      letter-spacing: 0.06em;
+      body.home420 .navbar-inner { width: calc(100% - 28px); gap: 10px; overflow: hidden; }
+      body.home420 .navbar-brand { gap: 6px; font-size: 14px; }
+      body.home420 .navbar-brand svg { width: 27px; height: 27px; }
+      body.home420 .navbar-links { gap: 12px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+      body.home420 .navbar-links::-webkit-scrollbar { display: none; }
+      body.home420 .navbar-links > a, body.home420 .nav-drop > button { font-size: 12px; }
+      body.home420 .nav-drop-menu { position: fixed; top: var(--bar); left: 14px; right: 14px; }
+      body.home420 .hero-inner { grid-template-columns: 1fr; padding: 54px 0 92px; }
+      body.home420 .register-preview { max-width: none; margin-top: 20px; }
+      body.home420 .metrics { grid-template-columns: 1fr; margin-top: -36px; }
+      body.home420 .metric { min-height: 78px; }
+      body.home420 .metric + .metric { border-left: 0; border-top: 1px solid var(--line); }
+      body.home420 .home-grid { margin-top: 43px; }
+      body.home420 .home-aside { display: block; }
+      body.home420 .updates { margin-top: 40px; }
+      body.home420 .chapter-group a { grid-template-columns: 30px minmax(0, 1fr) 24px; }
+      body.home420 .chapter-group .summary { grid-column: 2; grid-row: 2; }
+      body.home420 .chapter-group .go { grid-column: 3; grid-row: 1 / span 2; }
     }
   </style>
-  <link rel="stylesheet" href="./fx.css?v=14">
 </head>
-<body>
-  <nav class="navbar">
+<body class="home420">
+  <a class="skip" href="#main">跳到正文</a>
+  <nav class="navbar" aria-label="主导航">
     <div class="navbar-inner">
-      <a class="navbar-brand" href="./">LC_CPUWR</a>
-      <div class="navbar-links" id="navbar-links"></div>
+      <a class="navbar-brand" href="./index.html" aria-label="HK1V11 LC_CPUWR 首页">LC_CPUWR</a>
+      <div class="navbar-links" id="navbar-links">
+        <a href="./index.html" class="active" aria-current="page">首页</a>
+        <div class="nav-drop active-parent">
+          <button type="button" aria-expanded="false">当前基线</button>
+          <div class="nav-drop-menu">
+            <a href="./diagrams.html"><span class="index-no">01</span><span>寄存器图解</span></a>
+            <a href="./status.html"><span class="index-no">02</span><span>当前状态与后续</span></a>
+            <a href="./reset-spec.html"><span class="index-no">03</span><span>复位规格</span></a>
+          </div>
+        </div>
+        <div class="nav-drop">
+          <button type="button" aria-expanded="false">寄存器与规格</button>
+          <div class="nav-drop-menu">
+            <a href="./regmap.html"><span class="index-no">04</span><span>寄存器映射</span></a>
+            <a href="./register-research.html"><span class="index-no">05</span><span>规格交叉验证</span></a>
+            <a href="./checksum.html"><span class="index-no">06</span><span>校验和机制</span></a>
+          </div>
+        </div>
+        <div class="nav-drop">
+          <button type="button" aria-expanded="false">版本与验证</button>
+          <div class="nav-drop-menu">
+            <a href="./timeline.html"><span class="index-no">07</span><span>核心变更时间线</span></a>
+            <a href="./verification.html"><span class="index-no">08</span><span>验证同步</span></a>
+            <a href="./sync-1104.html"><span class="index-no">09</span><span>1104 同步</span></a>
+            <a href="./sync-1106.html"><span class="index-no">10</span><span>1106 同步</span></a>
+            <a href="./sync-1106v2.html"><span class="index-no">11</span><span>1106v2 全链</span></a>
+            <a href="./ngunlock.html"><span class="index-no">12</span><span>NG Unlock 专题</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-tools"><button type="button" id="motionToggle" class="navbar-motion" aria-pressed="true" aria-label="页面动效">动效</button></div>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="kicker">HK1V11 · TCON · CPU 写寄存器接口</div>
-      <h1>LC_CPUWR<br>寄存器接口<span class="thin">演进档案</span></h1>
-      <p class="lead">从寄存器定义、复位域到 RTL 落地，按版本梳理关键变更与核对依据。当前规格基线为 1216v1。</p>
-      <div class="meta">
-        <span>AUTHOR <b>ymzhuuuu</b></span>
-        <span>SPAN <b>2026-04 → 2026-12</b></span>
-        <span>ARCHIVE <b>LC_CPUWR_history</b></span>
+  <main id="main">
+    <header class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <div class="kicker">HK1V11 <span>/</span> TCON <span>/</span> LC_CPUWR</div>
+          <h1><span class="thin">1216v1</span> 寄存器接口演进档案</h1>
+          <p>把寄存器定义、复位域、checksum 保护和 RTL 落地放进同一条可追溯路径。当前首页只保留读者进入站点所需的判断信息，详细依据进入对应章节。</p>
+          <div class="hero-actions">
+            <a class="start" href="./diagrams.html">查看当前寄存器图解 <span aria-hidden="true">→</span></a>
+            <a class="secondary" href="./timeline.html">查看核心变更时间线 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <a class="register-preview" href="./diagrams.html" aria-label="查看 1216v1 寄存器更新图解">
+          <div class="preview-head"><strong>1216v1</strong><span>REGISTER UPDATE / 2026-12-16</span></div>
+          <div class="preview-frame">
+            <img src="./images/anim/register_update_1216v1.svg?v=16" alt="1216v1 寄存器表变更对照图">
+            <div class="preview-caption"><span>RSTN / CHECKSUM / CHIP_SEL</span><span>当前采纳版</span></div>
+          </div>
+        </a>
       </div>
-      <div class="hero-hint">
-        <span>⭐</span>
-        <span>推荐阅读：先 <a href="./intro.html">引言</a> 了解归档体系 <span class="arrow">→</span> 再到 <a href="./diagrams.html">寄存器图解</a> 看六张全景图建立整体印象 <span class="arrow">→</span> 其余章节按需查阅</span>
-      </div>
-      <div class="reg">
-        CURRENT
-        <span class="ver">1216v1</span>
-        REV 2026-12-16
+    </header>
+
+    <div class="shell">
+      <section class="metrics" aria-label="档案概况">
+        <a class="metric" href="./diagrams.html"><strong>13</strong><span>章节页面<small>图解、规格、验证与历史</small></span></a>
+        <a class="metric" href="./status.html"><strong>1216v1</strong><span>当前寄存器基线<small>2026-12-16 · 以主表和 RTL 为准</small></span></a>
+        <a class="metric" href="./reset-spec.html"><strong>18</strong><span>unlock reset 例外<small>含 0X28[6] 与 0X2C 冲突注记</small></span></a>
+      </section>
+
+      <div class="home-grid">
+        <section id="chapters" aria-labelledby="chapters-title">
+          <h2 class="section-title" id="chapters-title">章节目录</h2>
+          <div class="chapter-group">
+            <h3>当前基线</h3>
+            <a href="./diagrams.html"><span class="index-no">01</span><strong>寄存器图解</strong><span class="summary">1216v1 地址空间与 CHIP_SEL 全景</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./status.html"><span class="index-no">02</span><strong>当前状态与后续</strong><span class="summary">现行结论、限制与下一步</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./reset-spec.html"><span class="index-no">03</span><strong>复位规格</strong><span class="summary">RSTN、PORSD 与 18 项例外</span><span class="go" aria-hidden="true">→</span></a>
+          </div>
+          <div class="chapter-group">
+            <h3>寄存器与规格</h3>
+            <a href="./regmap.html"><span class="index-no">04</span><strong>寄存器映射</strong><span class="summary">地址、位段与命名规范化</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./register-research.html"><span class="index-no">05</span><strong>规格交叉验证</strong><span class="summary">RTL、Excel 与地址映射三方核对</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./checksum.html"><span class="index-no">06</span><strong>校验和机制</strong><span class="summary">双段 checksum、NG Unlock 与首帧保护</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./intro.html"><span class="index-no">07</span><strong>引言与归档体系</strong><span class="summary">模块定位、目录结构与版本口径</span><span class="go" aria-hidden="true">→</span></a>
+          </div>
+          <div class="chapter-group">
+            <h3>版本与验证</h3>
+            <a href="./timeline.html"><span class="index-no">08</span><strong>核心变更时间线</strong><span class="summary">从 0612 基线到 1216v1</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./verification.html"><span class="index-no">09</span><strong>验证同步</strong><span class="summary">checker、case 与环境同步</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./sync-1104.html"><span class="index-no">10</span><strong>1104 服务器同步</strong><span class="summary">1104 → 1104v1 三件套迭代</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./sync-1106.html"><span class="index-no">11</span><strong>1106 服务器同步</strong><span class="summary">1106v1 三件套与环境收敛</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./sync-1106v2.html"><span class="index-no">12</span><strong>1106v2 全链更新</strong><span class="summary">历史版本，当前基线见状态页</span><span class="go" aria-hidden="true">→</span></a>
+            <a href="./ngunlock.html"><span class="index-no">13</span><strong>NG Unlock 专题</strong><span class="summary">现行方案与未上线提案</span><span class="go" aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <aside class="home-aside">
+          <section class="gallery" aria-labelledby="gallery-title">
+            <h2 class="section-title" id="gallery-title">图解速览</h2>
+            <div class="plate">
+              <div role="tablist" aria-label="选择寄存器图解">
+                <button role="tab" aria-selected="true" id="tab-update" aria-controls="diagram-update">1216v1 更新</button>
+                <button role="tab" aria-selected="false" id="tab-chip0" aria-controls="diagram-chip0" tabindex="-1">CHIP_SEL=0</button>
+                <button role="tab" aria-selected="false" id="tab-chip1" aria-controls="diagram-chip1" tabindex="-1">CHIP_SEL=1</button>
+              </div>
+              <figure id="diagram-update" role="tabpanel" aria-labelledby="tab-update">
+                <img src="./images/anim/register_update_1216v1.svg?v=16" alt="1216v1 寄存器表变更对照图">
+                <figcaption>两项复位域调整、一项 checksum 保护字段，以及 0X28[6] / 0X2C 地址冲突。</figcaption>
+              </figure>
+              <figure id="diagram-chip0" role="tabpanel" aria-labelledby="tab-chip0" hidden>
+                <img src="./images/anim/chip_sel0_register_map.svg?v=16" alt="CHIP_SEL=0 寄存器映射图">
+                <figcaption>CHIP_SEL=0 的现行寄存器地址与位段。</figcaption>
+              </figure>
+              <figure id="diagram-chip1" role="tabpanel" aria-labelledby="tab-chip1" hidden>
+                <img src="./images/anim/chip_sel1_register_map.svg?v=16" alt="CHIP_SEL=1 寄存器映射图">
+                <figcaption>CHIP_SEL=1 的现行寄存器地址与位段。</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="updates" aria-labelledby="updates-title">
+            <h2 class="section-title" id="updates-title">版本进展</h2>
+            <ol>
+              <li><time datetime="2026-12-16">2026-12-16</time><a href="./diagrams.html">1216v1 寄存器和复位域更新 ↗</a><p>主表与 RTL 统一按 <code>VBK_EN_SEL1 = 0X28[6]</code> 展示，工作簿例外清单的 <code>0X2C</code> 作为冲突保留。</p></li>
+              <li><time datetime="2026-11-11">2026-11-11</time><a href="./checksum.html">VSYNC_SEL 纳入 checksum 保护 ↗</a><p>当前 checksum 字段口径在校验和章节集中说明。</p></li>
+              <li><time datetime="2026-11-06">2026-11-06</time><a href="./sync-1106v2.html">1106v2 全链更新 ↗</a><p>历史版本按折叠内容保留，现行结论以状态页为准。</p></li>
+            </ol>
+            <div class="baseline-note"><strong>读图口径</strong>　首页只展示当前采纳版和必要冲突。旧版图、过程日志与扩展说明进入对应章节，历史标记默认折叠。</div>
+          </section>
+        </aside>
       </div>
     </div>
-  </header>
+  </main>
 
-  <div class="container">
-    <div class="latest">
-      <div class="badge">
-        <span class="tag">LATEST</span>
-        <span class="num">1216v1</span>
-      </div>
-      <div class="body">
-        <div class="t">1216v1 · 2026-12-16 寄存器表与复位域更新</div>
-        <ul>
-          <li><code>VBK_EN_SEL1</code> 新增于 <code>0X28[6]</code>，只在 <code>CHIP_SEL=1</code> 生效，并归入 RSTN 复位域</li>
-          <li><code>VBK_EN</code> <code>0X1F[1]</code> 归入 RSTN 复位域；字段写入与 checksum 路径保持原样</li>
-          <li><code>VSYNC_SEL</code> <code>0X06[0]</code> 列入 checksum 保护字段。工作簿例外清单把 <code>VBK_EN_SEL1</code> 地址写成 <code>0X2C</code>，与主表及 RTL 的 <code>0X28[6]</code> 不一致</li>
-        </ul>
-      </div>
-      <a class="more" href="./diagrams.html">查看 1216v1 位段图与复位说明 →</a>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="v">13</div><div class="k">章节页面</div></div>
-      <div class="stat"><div class="v">50</div><div class="k">版本记录（0612 → 1216v1）</div></div>
-      <div class="stat"><div class="v">3</div><div class="k">道验收关（iverilog / review / trace）</div></div>
-      <div class="stat"><div class="v">06-15</div><div class="k">归档体系建立</div></div>
-    </div>
-
-    <div class="section-title">章节索引</div>
-    <div class="chapter-grid">
-      <a class="chapter-card" href="./intro.html"><div class="num">01</div><div class="title">引言与归档体系</div><div class="desc">模块定位、目录结构与归档规则</div></a>
-      <a class="chapter-card" href="./diagrams.html"><div class="num">02</div><div class="title">寄存器图解 Sheet<span class="star">1216v1</span></div><div class="desc">查看 1216v1 地址空间与 CHIP_SEL 差异全景，历史图版按需展开</div></a>
-      <a class="chapter-card" href="./timeline.html"><div class="num">03</div><div class="title">核心变更时间线</div><div class="desc">从 0612 基线重构到 1027v1 khead_20b_sel 输出端口</div></a>
-      <a class="chapter-card" href="./checksum.html"><div class="num">04</div><div class="title">校验和机制演进</div><div class="desc">双段 checksum、NG Unlock、Seg2 删除、1023v1 首帧/幻影防护（1027v1 机制不变）</div></a>
-      <a class="chapter-card" href="./regmap.html"><div class="num">05</div><div class="title">寄存器映射与命名规范化</div><div class="desc">位段迁移、chip_sel 默认值、十进制命名、1022v1 rbc 回退、1023v1 SCS_PKT_HALF、1027v1 khead_20b_sel</div></a>
-      <a class="chapter-card" href="./register-research.html"><div class="num">06</div><div class="title">寄存器规格交叉验证</div><div class="desc">RTL / Excel / 地址映射三方核对、属性总表</div></a>
-      <a class="chapter-card" href="./verification.html"><div class="num">07</div><div class="title">验证同步与 Checker 统一</div><div class="desc">checker 迁移、case 同步、仿真计划</div></a>
-      <a class="chapter-card" href="./status.html"><div class="num">08</div><div class="title">当前状态与后续</div><div class="desc">1216v1 当前基线、18 项 unlock reset 例外、checksum 与待办状态</div></a>
-      <a class="chapter-card" href="./sync-1104.html"><div class="num">09</div><div class="title">1104 服务器同步 → 1104v1 迭代</div><div class="desc">1104 服务器同步（5 差异全采、未升号）+ 1104v1 三件套升版：四项移址 / 0x08 默认 0x30 / 旧位回 Reserved / LINK_CONFIG_CTRL 首次加版本头（三关全过）</div></a>
-      <a class="chapter-card" href="./sync-1106.html"><div class="num">10</div><div class="title">1106 服务器同步 → 1106v1</div><div class="desc">1106 服务器回传包批准覆盖 + 三件套升 1106v1：SMART_CS 恒直出 / VPS_EN_0 新端口 / khead 消费链 [2:0] 收窄 / env_cfg 19 hunk（10 corner 验证收敛）</div></a>
-      <a class="chapter-card" href="./sync-1106v2.html"><div class="num">11</div><div class="title">1106v2 · 20261106 全链更新<span class="star">历史</span></div><div class="desc">20261106 新表全链更新与 1106v3/v4 后续修复；当前寄存器基线见状态页和寄存器图解</div></a>
-      <a class="chapter-card" href="./reset-spec.html"><div class="num">12</div><div class="title">复位规格与当前例外 · 1216v1</div><div class="desc">1216v1 新增两项 unlock reset 例外；查看 18 项总表、checksum 与 PORSD 口径</div></a>
-      <a class="chapter-card" href="./ngunlock.html"><div class="num">13</div><div class="title">NG Unlock 专题图解<span class="star">提案</span></div><div class="desc">现行 1216v1 旧 one-shot 两图 vs 2026-12-18 提案：只报错不直写、sticky NG_UNLOCK_ERR、reset owner 建议（提案未上线，4 张原图）</div></a>
-    </div>
-
-    <div class="footer">SHARED FROM TEAM KNOWLEDGE BASE</div>
-  </div>
+  <footer class="shell footer"><span>HK1V11 · LC_CPUWR · ymzhuuuu</span><span>当前基线 <b>1216v1</b> · 2026-12-16</span></footer>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button type="button" class="lightbox-close" aria-label="关闭图片预览">×</button><img src="" alt=""></div>
 
   <script>
-    const chapters = [
-      ['index', '首页'],
-      ['intro', '引言'],
-      ['diagrams', '图解'],
-      ['timeline', '时间线'],
-      ['checksum', '校验和'],
-      ['regmap', '寄存器'],
-      ['register-research', '交叉验证'],
-      ['verification', '验证'],
-      ['status', '后续'],
-      { label: '同步与规格', href: 'sync-1106v2.html', children: [
-        ['sync-1104', '1104同步'],
-        ['sync-1106', '1106同步'],
-        ['sync-1106v2', '1106v2全链'],
-        ['reset-spec', '复位规格']
-      ] }
-    ];
-    const currentPath = location.pathname.split('/').pop() || 'index.html';
-    const linksContainer = document.getElementById('navbar-links');
-    function navFile(slug) { return slug === 'index' ? 'index.html' : slug + '.html'; }
-    function isActive(slug) { return currentPath === navFile(slug) || currentPath.endsWith('/' + navFile(slug)) || (currentPath === '' && slug === 'index'); }
-    chapters.forEach(item => {
-      if (Array.isArray(item)) {
-        const a = document.createElement('a');
-        a.href = item[0] === 'index' ? './' : './' + item[0] + '.html';
-        a.textContent = item[1];
-        if (isActive(item[0])) a.classList.add('active');
-        linksContainer.appendChild(a);
-      } else {
-        const wrap = document.createElement('div');
-        wrap.className = 'nav-drop';
-        const btn = document.createElement('a');
-        btn.className = 'nav-drop-btn';
-        btn.href = './' + item.href;
-        btn.innerHTML = item.label + ' <span class="caret" role="button" tabindex="0" aria-expanded="false" aria-label="展开子菜单">▾</span>';
-        const menu = document.createElement('div');
-        menu.className = 'nav-drop-menu';
-        let childActive = false;
-        item.children.forEach(([slug, label]) => {
-          const a = document.createElement('a');
-          a.href = slug === 'index' ? './' : './' + slug + '.html';
-          a.textContent = label;
-          if (isActive(slug)) { a.classList.add('active'); childActive = true; }
-          menu.appendChild(a);
+    (() => {
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const select = tab => {
+        tabs.forEach(item => {
+          const on = item === tab;
+          item.setAttribute('aria-selected', on);
+          item.tabIndex = on ? 0 : -1;
+          document.getElementById(item.getAttribute('aria-controls')).hidden = !on;
         });
-        if (childActive) wrap.classList.add('active-parent');
-        const caret = btn.querySelector('.caret');
-        caret.addEventListener('click', e => {
-          e.preventDefault(); e.stopPropagation();
-          const open = wrap.classList.toggle('open');
-          caret.setAttribute('aria-expanded', String(open));
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', event => {
+          const end = tabs.length - 1;
+          const next = { ArrowLeft: index ? index - 1 : end, ArrowRight: index === end ? 0 : index + 1, Home: 0, End: end }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          select(tabs[next]);
+          tabs[next].focus();
         });
-        caret.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); caret.click(); }
-        });
-        wrap.appendChild(btn);
-        wrap.appendChild(menu);
-        linksContainer.appendChild(wrap);
-      }
-    });
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.nav-drop.open').forEach(w => {
-        w.classList.remove('open');
-        const c = w.querySelector('.caret');
-        if (c) c.setAttribute('aria-expanded', 'false');
       });
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') document.querySelectorAll('.nav-drop.open').forEach(w => w.classList.remove('open'));
-    });
+      const drops = [...document.querySelectorAll('.nav-drop')];
+      const closeDrops = () => drops.forEach(drop => { drop.classList.remove('open'); drop.querySelector('button').setAttribute('aria-expanded', 'false'); });
+      drops.forEach(drop => {
+        const button = drop.querySelector('button');
+        button.addEventListener('click', event => {
+          event.stopPropagation();
+          const open = !drop.classList.contains('open');
+          closeDrops();
+          drop.classList.toggle('open', open);
+          button.setAttribute('aria-expanded', String(open));
+        });
+        drop.addEventListener('mouseenter', () => { if (matchMedia('(min-width: 721px)').matches) { closeDrops(); drop.classList.add('open'); button.setAttribute('aria-expanded', 'true'); } });
+      });
+      document.addEventListener('click', closeDrops);
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDrops(); });
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = lightbox.querySelector('img');
+      const closeLightbox = () => { lightbox.classList.remove('active'); lightbox.setAttribute('aria-hidden', 'true'); lightboxImg.removeAttribute('src'); document.body.style.overflow = ''; };
+      document.querySelectorAll('.register-preview img, .plate img').forEach(img => img.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); lightboxImg.src = img.currentSrc || img.src; lightboxImg.alt = img.alt; lightbox.classList.add('active'); lightbox.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }));
+      lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox(); });
+    })();
   </script>
-  <script src="./fx.js?v=13"></script>
+  <script src="./fx.js?v=15"></script>
 </body>
 </html>
-
-<!-- ymzhu 2026-12-24 20:08 -->
+<!-- ymzhu 2026-12-25 02:05 -->

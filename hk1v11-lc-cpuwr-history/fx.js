@@ -63,6 +63,120 @@
     ['NG Unlock 专题', 'ngunlock.html', 'NG_UNLOCK_ERR 提案']
   ];
 
+  /* 站点级分组导航。所有章节页与首页共用这套分组，避免首页与正文页出现两套导航口径。 */
+  var SITE_GROUPS = [
+    {
+      label: '当前基线',
+      items: [
+        ['diagrams.html', '寄存器图解'],
+        ['status.html', '当前状态与后续'],
+        ['reset-spec.html', '复位规格']
+      ]
+    },
+    {
+      label: '寄存器与规格',
+      items: [
+        ['regmap.html', '寄存器映射'],
+        ['register-research.html', '规格交叉验证'],
+        ['checksum.html', '校验和机制'],
+        ['intro.html', '引言与归档体系']
+      ]
+    },
+    {
+      label: '版本与验证',
+      items: [
+        ['timeline.html', '核心变更时间线'],
+        ['verification.html', '验证同步'],
+        ['sync-1104.html', '1104 同步'],
+        ['sync-1106.html', '1106 同步'],
+        ['sync-1106v2.html', '1106v2 全链'],
+        ['ngunlock.html', 'NG Unlock 专题']
+      ]
+    }
+  ];
+
+  function currentPageFile() {
+    return (location.pathname.split('/').pop() || 'index.html').split('?')[0] || 'index.html';
+  }
+
+  function buildGroupedNav() {
+    var links = document.getElementById('navbar-links');
+    if (!links || links.dataset.groupedNav === '1') return;
+    links.dataset.groupedNav = '1';
+    links.innerHTML = '';
+
+    var current = currentPageFile();
+    var home = document.createElement('a');
+    home.href = './index.html';
+    home.textContent = '首页';
+    if (current === 'index.html') {
+      home.classList.add('active');
+      home.setAttribute('aria-current', 'page');
+    }
+    links.appendChild(home);
+
+    SITE_GROUPS.forEach(function (group) {
+      var wrap = document.createElement('div');
+      wrap.className = 'nav-drop';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'nav-drop-btn';
+      button.setAttribute('aria-expanded', 'false');
+      button.innerHTML = '<span>' + group.label + '</span><span class="caret" aria-hidden="true">⌄</span>';
+      var menu = document.createElement('div');
+      menu.className = 'nav-drop-menu';
+      menu.setAttribute('role', 'menu');
+      var hasActive = false;
+
+      group.items.forEach(function (item, index) {
+        var link = document.createElement('a');
+        link.href = './' + item[0];
+        link.textContent = item[1];
+        link.setAttribute('role', 'menuitem');
+        link.dataset.navIndex = String(index + 1).padStart(2, '0');
+        if (current === item[0]) {
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'page');
+          hasActive = true;
+        }
+        menu.appendChild(link);
+      });
+
+      if (hasActive) wrap.classList.add('active-parent');
+      button.addEventListener('click', function (event) {
+        event.stopPropagation();
+        var open = wrap.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+        document.querySelectorAll('.nav-drop.open').forEach(function (other) {
+          if (other !== wrap) {
+            other.classList.remove('open');
+            var otherButton = other.querySelector('.nav-drop-btn');
+            if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+      wrap.appendChild(button);
+      wrap.appendChild(menu);
+      links.appendChild(wrap);
+    });
+
+    document.addEventListener('click', function () {
+      document.querySelectorAll('.nav-drop.open').forEach(function (wrap) {
+        wrap.classList.remove('open');
+        var button = wrap.querySelector('.nav-drop-btn');
+        if (button) button.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('.nav-drop.open').forEach(function (wrap) {
+        wrap.classList.remove('open');
+        var button = wrap.querySelector('.nav-drop-btn');
+        if (button) button.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
   function enhanceBrand() {
     var brand = document.querySelector('.navbar-brand');
     if (!brand || brand.dataset.chromeReady === '1') return;
@@ -467,6 +581,7 @@
 
   /* ===================== 8. 初始化（body 末尾；marked.parse 已同步完成） ===================== */
   function init() {
+    buildGroupedNav();
     enhanceBrand();
     ensureTools();
     initChapterSearch();
@@ -542,4 +657,4 @@
   }
 })();
 
-// ymzhu 2026-12-24 20:08
+// ymzhu 2026-12-25 02:05

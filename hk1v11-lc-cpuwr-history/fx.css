@@ -361,6 +361,81 @@ html.fx-on .flow.fx-r.fx-in .farrow {
 .navbar-inner { min-height: 52px; }
 .navbar-links { flex-wrap: nowrap !important; min-width: 0; gap: 2px !important; }
 .navbar-links > a, .navbar-links .nav-drop-btn { padding-left: 7px !important; padding-right: 7px !important; font-size: 12.5px !important; }
+.navbar-links .nav-drop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text, #1c2534);
+  cursor: pointer;
+  white-space: nowrap;
+  font: inherit;
+}
+.navbar-links .nav-drop-btn .caret {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 1;
+  opacity: .72;
+  transition: transform .18s ease;
+}
+.navbar-links .nav-drop.open .nav-drop-btn .caret { transform: rotate(180deg); }
+.navbar-links .nav-drop > .nav-drop-btn:hover,
+.navbar-links .nav-drop.open > .nav-drop-btn { color: var(--accent, #b45309); }
+body:not(.home420) .navbar-links .nav-drop.active-parent > .nav-drop-btn {
+  color: #fff;
+  background: var(--accent, #b45309);
+  border-radius: 6px;
+  font-weight: 600;
+}
+body.home420 .navbar-links .nav-drop.active-parent > .nav-drop-btn {
+  color: var(--text, #1c2534);
+  background: transparent;
+  font-weight: 400;
+}
+.navbar-links .nav-drop-menu a { position: relative; }
+.navbar-links .nav-drop-menu a::before {
+  content: attr(data-nav-index);
+  display: inline-block;
+  width: 22px;
+  margin-right: 8px;
+  color: var(--accent, #b45309);
+  font: 500 11px/1.5 var(--font-mono, ui-monospace, monospace);
+  opacity: .9;
+}
+.navbar-links .nav-drop-menu a.active { color: var(--accent, #b45309); background: var(--accent-soft, #f7e8d4); font-weight: 600; }
+
+/* Desktop navigation uses visible group segments so the chapter taxonomy reads at a glance. */
+@media (min-width: 721px) {
+  .navbar-links {
+    gap: 6px !important;
+    height: 38px;
+    padding: 3px 5px;
+    border: 1px solid var(--line, #ddd6c8);
+    border-radius: 10px;
+    background: rgba(244, 241, 234, .72);
+  }
+  .navbar-links > a,
+  .navbar-links > .nav-drop {
+    height: 30px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+  }
+  .navbar-links > a { padding-inline: 10px !important; }
+  .navbar-links > .nav-drop { padding-inline: 2px; }
+  .navbar-links > .nav-drop.active-parent,
+  .navbar-links > .nav-drop:hover,
+  .navbar-links > .nav-drop:focus-within {
+    border-color: var(--line, #ddd6c8);
+    background: var(--surface, #fffdf7);
+  }
+  .navbar-links > .nav-drop.active-parent { border-color: color-mix(in srgb, var(--accent, #b45309) 45%, var(--line, #ddd6c8)); }
+  .navbar-links > .nav-drop > .nav-drop-btn { padding-inline: 9px !important; font-size: 12.5px !important; letter-spacing: .015em; }
+  .navbar-links > a[aria-current="page"] { background: var(--accent-soft, #f7e8d4); }
+  .navbar-links > a:not([aria-current="page"]):hover { background: var(--surface, #fffdf7); }
+}
+
 .navbar-brand {
   display: inline-flex !important;
   align-items: center;
@@ -446,4 +521,8 @@ html.fx-on .flow.fx-r.fx-in .farrow {
   .container.with-toc .article { padding: 32px 24px; border-radius: 14px; }
 }
 
-/* ymzhu 2026-12-24 20:07 */
+@media (max-width: 720px) {
+  .navbar-links { border: 0; border-radius: 0; padding: 0; background: transparent; }
+  .navbar-links > a, .navbar-links > .nav-drop { height: auto; border: 0; border-radius: 0; padding-inline: 0; background: transparent; }
+}
+/* ymzhu 2026-12-25 02:13 */

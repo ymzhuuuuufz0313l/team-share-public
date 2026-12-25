@@ -55,17 +55,28 @@ python scripts/check_fx_clip.py hk1v11-lc-cpuwr-history/fx.css
 
 ## 统一导航 chrome 复核
 
-- 共享 x.js 已统一生成品牌图标、LC_CPUWR / 1216v1 标识、搜索入口和动效开关。
+- 共享 fx.js 已统一生成品牌图标、LC_CPUWR / 1216v1 标识、搜索入口和动效开关。
 - 桌面端导航保持单行，移动端导航内容内部滚动且页面无横向溢出。
 - 搜索按钮、键盘 / 快捷键、1216 查询均已在本地浏览器实测，返回 3 个匹配章节。
-- 
-ode --check fx.js、check_article.py（18 页）、alidate_kit_v4.py（14/14）、check_anim_pairs.py、check_fx_clip.py 和 gen_chip_sel_map.py --check 均通过。
+- `node --check fx.js`、`check_article.py`（18 页）、`validate_kit_v4.py`（14/14）、`check_anim_pairs.py`、`check_fx_clip.py` 和 `gen_chip_sel_map.py --check` 均通过。
 
 ## 420b 风格迁移复核
 
 - 章节页继续采用 420b 的暖纸色背景、轻网格、悬浮目录和克制边界。
 - 章节正文面改为半透明暖纸面、轻边框和较轻阴影，标题改用中文衬线字体，保持寄存器内容不变。
-- 本地浏览器复核 egister-research.html，目录、正文、表格和导航均正常显示。
+- 本地浏览器复核 register-research.html，目录、正文、表格和导航均正常显示。
 - 站点检查继续保持 18 页 PASS、图形 14/14 PASS、动静图配对 PASS。
+## 2026-12-25 顶部导航分组统一
 
-<!-- ymzhu 2026-12-24 20:09 -->
+- 发现旧版正文页仍由内嵌脚本生成“平铺导航 + 同步与规格”单一下拉，首页与正文页的导航结构不一致。
+- `hk1v11-lc-cpuwr-history/fx.js` 现统一生成三组导航：当前基线、寄存器与规格、版本与验证；首页保持直接入口。
+- 所有 18 个 HTML 页面同步提升 `fx.css` / `fx.js` 缓存版本，避免发布后继续命中旧导航脚本。
+- 浏览器复核 `reset-spec.html` 与 `index.html`，分组展开、当前组高亮、搜索入口、动效开关和首页 420B 首屏均正常。
+
+## 2026-12-25 顶部导航可见分组增强
+
+- 420B 站点原本已有三组下拉逻辑，但桌面端组间边界较弱，容易被看成一排普通链接。
+- `hk1v11-longcode-420b-verification/css/style.css` 与 `hk1v11-lc-cpuwr-history/fx.css` 增加可见分组段落、当前组边框、首页入口底色和键盘焦点状态；移动端保持抽屉式菜单，不增加横向溢出。
+- 420B 站点 12 个页面同步更新 `style.css?v=20261225-1`，并复核三组导航、搜索入口、动效开关和正文页当前组高亮。
+- 最终检查：两个站点 `check_article.py` 均 PASS，动画静态配对 `97/97`，420B 动静图校验 `13/13`，两个 `fx.css` 的 `check_fx_clip.py` 均 PASS，两个 `fx.js` 均通过 `node --check`。
+<!-- ymzhu 2026-12-25 02:19 -->

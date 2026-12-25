@@ -169,6 +169,37 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; }
 #motionToggle::after { content: "动效"; font: 500 13px var(--sans); }
 .navbar #motionToggle:hover { color: var(--accent); }
 .nav-toggle, .toc-toggle, .toc-close { display: none; }
+
+/* Desktop navigation uses visible group segments so the chapter taxonomy reads at a glance. */
+@media (min-width: 851px) {
+  .navbar-links {
+    gap: 6px;
+    height: 38px;
+    padding: 3px 5px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(244, 241, 234, .72);
+  }
+  .navbar-links > .home-link,
+  .navbar-links > .group {
+    height: 30px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+  }
+  .navbar-links > .home-link { padding-inline: 10px; }
+  .navbar-links > .group { padding-inline: 2px; }
+  .navbar-links > .group.current,
+  .navbar-links > .group:hover,
+  .navbar-links > .group:focus-within {
+    border-color: var(--line);
+    background: var(--surface);
+  }
+  .navbar-links > .group.current { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .navbar-links > .group > button { padding-inline: 9px; font-size: 12.5px; letter-spacing: .015em; }
+  .navbar-links > .home-link[aria-current] { background: var(--accent-soft); }
+  .navbar-links > .home-link:not([aria-current]):hover { background: var(--surface); }
+}
+
 dialog { background: var(--surface); color: var(--text); border: 0; padding: 0; box-shadow: var(--shadow); }
 dialog::backdrop { background: rgba(13,21,38,.62); }
 .search { width: min(510px, 92vw); margin: 12vh auto auto; border-radius: 12px; }
@@ -791,4 +822,8 @@ body[data-page="phases"] .fbox b { grid-row: 1/3; }
   .table-wrap, .table-wrap table { overflow: visible; font-size: 10pt; max-height: none; }
   .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
-/* ymzhu 2026-12-24 19:31 */
+@media (max-width: 850px) {
+  .navbar-links { border: 0; border-radius: 0; padding: 8px var(--gutter) 20px; background: var(--surface); }
+  .navbar-links > .home-link, .navbar-links > .group { height: auto; border: 0; border-radius: 0; padding-inline: 0; background: transparent; }
+}
+/* ymzhu 2026-12-25 02:13 */
