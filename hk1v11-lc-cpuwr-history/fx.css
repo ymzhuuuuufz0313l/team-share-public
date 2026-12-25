@@ -525,4 +525,78 @@ body.home420 .navbar-links .nav-drop.active-parent > .nav-drop-btn {
   .navbar-links { border: 0; border-radius: 0; padding: 0; background: transparent; }
   .navbar-links > a, .navbar-links > .nav-drop { height: auto; border: 0; border-radius: 0; padding-inline: 0; background: transparent; }
 }
-/* ymzhu 2026-12-25 02:13 */
+/* ===== 21. 统一导航对齐与无障碍跳过链接 ===== */
+.skip {
+  position: absolute;
+  left: -10000px;
+  top: 8px;
+  z-index: 300;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 5px;
+  background: var(--surface, #fffdf7);
+  color: var(--text, #1c2534);
+  white-space: nowrap;
+}
+.skip:focus {
+  left: 16px;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--line, #ddd6c8);
+  box-shadow: var(--shadow, 0 12px 32px rgba(28,37,52,.10));
+}
+
+@media (min-width: 721px) {
+  body.home420 .navbar-links {
+    align-items: center;
+    height: 38px;
+  }
+  body.home420 .navbar-links > a,
+  body.home420 .navbar-links > .nav-drop {
+    height: 30px;
+    min-height: 30px;
+    align-self: center;
+  }
+  body.home420 .navbar-links > a {
+    display: flex;
+    align-items: center;
+  }
+  body.home420 .navbar-links > .nav-drop > .nav-drop-btn {
+    height: 30px;
+    min-height: 30px;
+  }
+}
+
+/* 内页正文按 420b 阅读层收束，保留表格、图表与历史折叠内容的原功能。 */
+.container.with-toc .article > h1 {
+  max-width: 18em;
+  margin-bottom: 18px;
+}
+.container.with-toc .article > blockquote:first-of-type,
+.container.with-toc .article > p:first-of-type {
+  max-width: 46em;
+}
+.container.with-toc .article details {
+  margin: 18px 0 24px;
+  padding: 0 16px;
+  border: 1px solid var(--line, #ddd6c8);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface, #fffdf7) 76%, var(--bg, #f4f1ea));
+}
+.container.with-toc .article details summary {
+  padding: 11px 0;
+  cursor: pointer;
+  color: var(--text, #1c2534);
+  font-weight: 600;
+}
+.container.with-toc .article details[open] summary {
+  border-bottom: 1px solid var(--line, #ddd6c8);
+}
+.container.with-toc .article details > :last-child {
+  margin-bottom: 16px;
+}
+
+/* ymzhu 2026-12-25 11:15 */
