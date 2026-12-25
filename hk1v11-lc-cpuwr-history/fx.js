@@ -204,6 +204,27 @@
       search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><path d="m15 15 5 5"></path></svg><span>搜索章节</span><kbd>/</kbd>';
       tools.appendChild(search);
     }
+    var links = document.getElementById('navbar-links');
+    if (links && !tools.querySelector('.nav-toggle')) {
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'nav-toggle';
+      toggle.setAttribute('aria-controls', 'navbar-links');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', '打开章节导航');
+      toggle.innerHTML = '<span aria-hidden="true">☰</span>';
+      tools.appendChild(toggle);
+      toggle.addEventListener('click', function () {
+        var open = !links.classList.contains('visible');
+        links.classList.toggle('visible', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        links.classList.remove('visible');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    }
     if (btn && !btn.parentNode) tools.appendChild(btn);
     return tools;
   }
@@ -239,6 +260,48 @@
       if (event.target.matches('input, textarea, [contenteditable]')) return;
       event.preventDefault(); openSearch();
     });
+  }
+
+  /* 统一旧版 LC_CPUWR 页的阅读壳层。正文仍由各页自己的 Markdown 提供，
+     这里只补新版 Skill 要求的章节信息、结论导语和窄屏抽屉入口。 */
+  function enhanceReadingShell() {
+    var container = document.querySelector('.container.with-toc');
+    var article = document.getElementById('article');
+    if (!container || !article) return;
+    document.body.dataset.page = currentPageFile().replace(/\.html$/, '') || 'index';
+    var title = article.querySelector('h1');
+    if (title && !article.querySelector('.reading-kicker')) {
+      var kicker = document.createElement('div');
+      kicker.className = 'reading-kicker';
+      kicker.innerHTML = '<span>LC_CPUWR</span><b>/</b><span>章节阅读</span>';
+      article.insertBefore(kicker, title);
+    }
+    if (title && title.nextElementSibling && /^(BLOCKQUOTE|P)$/.test(title.nextElementSibling.tagName)) {
+      title.nextElementSibling.classList.add('reading-lead');
+    }
+    var toc = document.getElementById('toc-wrapper');
+    if (toc && !toc.querySelector('.toc-mobile-head')) {
+      var head = document.createElement('div');
+      head.className = 'toc-mobile-head';
+      head.innerHTML = '<strong>本页目录</strong><button type="button" aria-label="关闭本页目录">×</button>';
+      toc.insertBefore(head, toc.firstChild);
+      head.querySelector('button').addEventListener('click', function () {
+        toc.classList.remove('visible');
+      });
+    }
+    if (toc && !document.querySelector('.toc-toggle')) {
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'toc-toggle';
+      toggle.textContent = '本页目录';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', function () {
+        var open = !toc.classList.contains('visible');
+        toc.classList.toggle('visible', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      container.parentNode.insertBefore(toggle, container);
+    }
   }
 
   /* ===================== 2. SVG img 零重载交换 + 布局锁定 + same-src 重播（v4 契约） =====================
@@ -585,6 +648,7 @@
     enhanceBrand();
     ensureTools();
     initChapterSearch();
+    enhanceReadingShell();
     if (btn && !btn.parentNode) {
       var fallbackNav = document.querySelector('.navbar');
       if (fallbackNav) {
@@ -657,4 +721,4 @@
   }
 })();
 
-// ymzhu 2026-12-25 02:05
+// ymzhu 2026-12-25 11:48

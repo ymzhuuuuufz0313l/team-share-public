@@ -599,4 +599,139 @@ body.home420 .navbar-links .nav-drop.active-parent > .nav-drop-btn {
   margin-bottom: 16px;
 }
 
-/* ymzhu 2026-12-25 11:15 */
+/* 2026-12-25 blueprint-ui-style alignment for LC_CPUWR reading pages */
+.reading-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+  color: var(--accent, #b45309);
+  font: 600 12px/1.6 var(--font-mono, monospace);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.reading-kicker::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+.reading-kicker b { color: var(--muted, #667180); font-weight: 400; }
+.container.with-toc .article h1 {
+  max-width: 19em;
+  margin: 8px 0 16px;
+  color: var(--text, #1c2534);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 900;
+  letter-spacing: -.035em;
+}
+.container.with-toc .article h1 + .reading-lead,
+.container.with-toc .article h1 + blockquote,
+.container.with-toc .article h1 + p {
+  max-width: 46em;
+  color: var(--muted, #667180);
+  font-size: 17px;
+  line-height: 1.9;
+}
+.container.with-toc .article h1 + blockquote,
+.container.with-toc .article h1 + .reading-lead {
+  margin-block: 15px 22px;
+  border-left-width: 3px;
+  background: transparent;
+  padding: 0 0 0 18px;
+  border-radius: 0;
+}
+.container.with-toc .article h2 {
+  padding-top: 27px;
+  border-top: 1px solid var(--line, #ddd6c8);
+  border-bottom: 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 900;
+}
+.container.with-toc .article figure,
+.container.with-toc .article table,
+.container.with-toc .article pre {
+  max-width: 100%;
+}
+.toc-mobile-head { display: none; }
+.toc-toggle { display: none; }
+.nav-toggle { display: none; }
+@media (max-width: 850px) {
+  .navbar { position: sticky; }
+  .navbar-inner { position: relative; min-height: 58px; padding: 0 14px; }
+  .navbar-links {
+    display: none;
+    position: absolute;
+    z-index: 120;
+    top: 100%; left: 0; right: 0;
+    max-height: calc(100dvh - 58px);
+    overflow-y: auto;
+    padding: 10px 16px 18px;
+    background: var(--surface, #fffdf7);
+    border-top: 1px solid var(--line, #ddd6c8);
+    box-shadow: var(--shadow, 0 12px 32px rgba(28,37,52,.10));
+  }
+  .navbar-links.visible { display: block; }
+  .navbar-links > a, .navbar-links > .nav-drop { display: block; height: auto; }
+  .navbar-links > a { padding: 10px 4px; }
+  .nav-drop { border-top: 1px solid var(--line, #ddd6c8); }
+  .nav-drop-btn { display: flex !important; width: 100%; justify-content: space-between; padding: 10px 4px !important; }
+  .nav-drop-menu, .nav-drop.open .nav-drop-menu { position: static; display: block; min-width: 0; padding: 0 0 8px 12px; border: 0; box-shadow: none; background: transparent; }
+  .nav-drop-menu a { display: block; padding: 8px 4px; }
+  .nav-toggle { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line, #ddd6c8); border-radius: 6px; color: var(--text, #1c2534); font-size: 18px; }
+  .nav-tools { gap: 8px; }
+  .container.with-toc { padding-top: 24px; }
+  .toc-toggle { display: inline-flex; align-items: center; gap: 8px; margin: 16px 16px 0; padding: 8px 12px; border: 1px solid var(--line, #ddd6c8); border-radius: 6px; background: var(--surface, #fffdf7); color: var(--accent, #b45309); font-size: 13px; }
+  .container.with-toc .toc-wrapper { display: none; position: fixed; z-index: 220; inset: 58px auto 0 0; width: min(320px, 86vw); max-height: none; padding: 18px; overflow: auto; background: var(--surface, #fffdf7); border-right: 1px solid var(--line, #ddd6c8); box-shadow: 12px 0 32px rgba(13,21,38,.16); }
+  .container.with-toc .toc-wrapper.visible { display: flex; }
+  .toc-mobile-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font: 900 20px/1.5 "Noto Serif SC", serif; }
+  .toc-mobile-head button { width: 30px; height: 30px; border: 1px solid var(--line, #ddd6c8); border-radius: 50%; font-size: 20px; }
+}
+@media (prefers-color-scheme: dark) {
+  .container.with-toc .article h1 { color: var(--text, #e9e5d9); }
+}
+/* ===== 22. 首页导航高优先级对齐补丁 ===== */
+/* index.html 的首页专用内嵌规则晚于共享 CSS，使用更高选择器优先级确保入口与分组同高。 */
+@media (min-width: 721px) {
+  html body.home420 .navbar-links {
+    align-items: center;
+    height: 38px;
+    padding: 3px 5px;
+    border: 1px solid var(--line, #ddd6c8);
+    border-radius: 10px;
+    background: rgba(244, 241, 234, .72);
+    gap: 6px !important;
+  }
+  html body.home420 .navbar-links > a,
+  html body.home420 .navbar-links > .nav-drop {
+    height: 30px;
+    min-height: 30px;
+    align-self: center;
+    border: 1px solid transparent;
+    border-radius: 7px;
+  }
+  html body.home420 .navbar-links > a {
+    display: flex;
+    align-items: center;
+    padding-inline: 10px !important;
+  }
+  html body.home420 .navbar-links > .nav-drop {
+    padding-inline: 2px;
+  }
+  html body.home420 .navbar-links > .nav-drop > .nav-drop-btn {
+    height: 30px;
+    min-height: 30px;
+    padding-inline: 9px !important;
+    font-size: 12.5px !important;
+    letter-spacing: .015em;
+  }
+  html body.home420 .navbar-links > a[aria-current="page"] {
+    background: var(--accent-soft, #f7e8d4);
+  }
+  html body.home420 .navbar-links > .nav-drop.active-parent,
+  html body.home420 .navbar-links > .nav-drop:hover,
+  html body.home420 .navbar-links > .nav-drop:focus-within {
+    border-color: var(--line, #ddd6c8);
+    background: var(--surface, #fffdf7);
+  }
+  html body.home420 .navbar-links > .nav-drop.active-parent {
+    border-color: color-mix(in srgb, var(--accent, #b45309) 45%, var(--line, #ddd6c8));
+  }
+}
+
+/* ymzhu 2026-12-25 11:48 */
