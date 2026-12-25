@@ -10,26 +10,32 @@
   <meta name="description" content="本章收录 PowerPro 低功耗评估的方法论框架（功耗构成、评估工具、环境搭建、report 检查），并记录 1V11 的实测：RTL level 前仿功耗已跑通（t_8b1la…">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/style.css?v=20261225b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./js/marked.min.js"></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
-    </div>
-  </nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+<body data-page="ch08-powerpro">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
-      <article class="article loading" id="article"></article>
-      <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-24</div>
+      <div id="chapter-label" class="kicker"></div>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <span>内容更新 2026-12-24</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
   <script type="text/template" id="md">
 
 # 八、PowerPro 功耗评估
@@ -361,9 +367,11 @@ WARNING: PowerPro 读取的 RTL 必须是可综合代码，无法综合会 inter
 - 指南站同章：<a href="../synthesis-integration-flow-guide/powerpro.html" target="_blank">SYN_FLOW_GUIDE · PowerPro 功耗评估</a>（培训课件全记录 / HV2M23 六组实测 / 常见问题 9 条）
 - PTPX 侧：<a href="./ch07-memory-power.html">七、Memory 与功耗</a>
 </script>
+  <script src="./js/navigation.js?v=20261225b"></script>
+  <script src="./js/site.js?v=20261225b"></script>
   <script src="./js/lightbox.js"></script>
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=12"></script>
+  <script src="./search.js?v=20261225b"></script>
+  <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 16:26 -->
+<!-- ymzhu 2026-12-25 10:57 -->

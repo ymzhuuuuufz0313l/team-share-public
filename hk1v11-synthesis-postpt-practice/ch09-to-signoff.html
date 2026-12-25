@@ -10,30 +10,24 @@
   <meta name="description" content="最终签核前的最后一道确认：APR 修改全部完成后重跑 postPT + run_summary，时序全部 ready 才进入 signoff。最新 2026-12-24 TOSIGNOFF PT run（1224V0）：setup 1 条、hold 3 条，SD margin 160 点中 1 点越窗；RX_CLK 周期与 setup uncertainty 同轮调整，结果不构成放行结论。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/style.css?v=20261225b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./js/marked.min.js"></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
-  <style>
-    .article details.signoff-figure-note { margin: 14px 0 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-    .article details.signoff-figure-note summary { padding: 10px 14px; cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 600; list-style: none; }
-    .article details.signoff-figure-note summary::-webkit-details-marker { display: none; }
-    .article details.signoff-figure-note summary::before { content: "▸"; margin-right: 8px; color: var(--accent); }
-    .article details.signoff-figure-note[open] summary::before { content: "▾"; }
-    .article details.signoff-figure-note[open] summary { border-bottom: 1px solid var(--line); color: var(--text); }
-    .article details.signoff-figure-note > p { margin: 0; padding: 12px 16px 14px; }
-  </style>
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
-    </div>
-  </nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+<body data-page="ch09-to-signoff">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
+      <div id="chapter-label" class="kicker"></div>
+      <div class="highlights">
       <!-- 最新 PT 回传摘要 · 1224V0 -->
       <div class="section-title">最新 · 2026-12-24 TOSIGNOFF PT run（1224V0）实测（10 corner · PBA summary）</div>
       <div class="chapter-grid" style="margin-bottom: 12px;">
@@ -58,12 +52,16 @@
           <div class="desc">两项数量与 1223 相同</div>
         </div>
       </div>
-
-      <article class="article loading" id="article"></article>
-      <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-24</div>
+      </div>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <span>内容更新 2026-12-24</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
   <script type="text/template" id="md">
 
 # 九、TO SIGNOFF
@@ -212,7 +210,7 @@ capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮�
 - package：`PACK_TAR_1224V0`，PT 报告时间 2026-12-24 13:58～14:01。
 
 
-## 2. 最新实测 · 2026-12-23 TOSIGNOFF PT run（1223）
+## 2. 历史实测 · 2026-12-23 TOSIGNOFF PT run（1223）
 
 > **口径定位**：本节为 2026-12-23 回传包 `PACK_TAR_1223V3` 的 post-route PT 实测（`SYNTHESIS/top/sta/post/pt/`，10 corner，PBA 数据源 `summary/latest/*.csv`；GBA 取自原包 `latest/log/report_global_timing.rpt`，只在原包、未入库）。上一轮 `20261218_0` 已原样轮转到各 `history/latest-before-20261223/`。
 
@@ -323,10 +321,12 @@ flowchart LR
 - 指南站同章：<a href="../synthesis-integration-flow-guide/to-signoff.html" target="_blank">SYN_FLOW_GUIDE · TO SIGNOFF</a>（五个 csv 报告实例 / IO buf type 判读全文）
 - 违例定性方法：<a href="./ch06-postpt.html">六、POSTPT</a>；逐族判定实例：<a href="./ch10-warstories.html">十、排障实录</a> 案例 14
 </script>
+  <script src="./js/navigation.js?v=20261225b"></script>
   <script src="./js/mermaid.min.js"></script>
+  <script src="./js/site.js?v=20261225b"></script>
   <script src="./js/lightbox.js"></script>
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=12"></script>
+  <script src="./search.js?v=20261225b"></script>
+  <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 20:29 -->
+<!-- ymzhu 2026-12-25 10:57 -->

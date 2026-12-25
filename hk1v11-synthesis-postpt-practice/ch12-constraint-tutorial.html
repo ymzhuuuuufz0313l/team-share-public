@@ -10,21 +10,25 @@
   <meta name="description" content="个人学习资料 · 数字后端 / STA 约束工程 · 面向刚接触时序约束的小白">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/style.css?v=20261225b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./js/marked.min.js"></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
-    </div>
-  </nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+<body data-page="ch12-constraint-tutorial">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
+      <div id="chapter-label" class="kicker"></div>
+      <details class="highlights">
+        <summary>数据率换算与多周期约束配对</summary>
       <!-- 速查卡：数据率↔时钟换算三因子 -->
       <div class="section-title">速查 · 数据率↔时钟换算三因子（别混）</div>
       <div class="chapter-grid" style="margin-bottom: 12px;">
@@ -82,14 +86,18 @@
           <div class="desc">寄存器名被 write_sdc 冻成 pin 名 → SEL-004 丢弃</div>
         </div>
       </div>
-
-      <article class="article loading" id="article"></article>
-      <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-10-19</div>
+      </details>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <span>内容更新 2026-10-19</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
   <script type="text/template" id="md">
-# 十二、时序约束入门教学 · 用 HK1V11 真实约束讲"为什么这么设 / 为什么不能那样设"
+# 十二、时序约束入门教学
 
 > 个人学习资料 · 数字后端 / STA 约束工程 · 面向刚接触时序约束的小白
 > 本章每一条约束都锚定 HK1V11 真实的 `ip_cons`（`SYNTHESIS/common/ip_cons/HK1V11_digital_top.tcl`）与 RTL 模块/信号，不编造、不套模板。方法论总纲见 ch06（POSTPT），排障案例见 ch10 / ch11；本章不重复流程，只把"约束本身"讲透。
@@ -919,7 +927,7 @@ report_exceptions -type delay_max
 
 ---
 
-## 13. 工具命名与 pattern 匹配：reg[n] vs _reg_n_，pattern 必须 get_cells 验证
+## 13. 工具命名与 pattern 匹配：reg[n] vs `_reg_n_`，pattern 必须 get_cells 验证
 
 > **一句话**：同一颗触发器，**DC elaborate 阶段叫 `reg[2]`（方括号），映射后网表叫 `_reg_2_`（下划线）**；跨工具 pattern 用 `reg*`（不带下划线）两种通吃，bit-exact 的精确名（`reg[2]`）只能放 `pt_shell` 分支，否则 DC 报 `CMD-036 Can't find objects`。**任何 pattern 都要用 `get_cells` 实测匹配，不靠肉眼。**
 
@@ -1181,8 +1189,11 @@ report_min_pulse_width [get_clocks DCLK_DATA_LONG]
 | `修改记录/skew_sd_busskew_minus900_rootcause_20260916.md` | skew/busskew 报告 "-900 哨兵" 根因与修复（第 15.4 块） |
 
   </script>
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./js/navigation.js?v=20261225b"></script>
+  <script src="./js/site.js?v=20261225b"></script>
+  <script src="./js/lightbox.js"></script>
+  <script src="./search.js?v=20261225b"></script>
+  <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-02 19:20 -->
+<!-- ymzhu 2026-12-25 10:57 -->

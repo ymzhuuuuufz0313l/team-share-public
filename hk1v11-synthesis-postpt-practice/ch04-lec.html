@@ -10,21 +10,25 @@
   <meta name="description" content="综合完成后，必须通过 LEC 验证综合后的网表与 RTL 功能一致——LEC 通过后才允许 netlist 进 APR / 签核。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/style.css?v=20261225b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./js/marked.min.js"></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
-    </div>
-  </nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+<body data-page="ch04-lec">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
+      <div id="chapter-label" class="kicker"></div>
+      <details class="highlights">
+        <summary>三个 IP 的 LEC 比对结果</summary>
       <!-- LEC 实测总览（0908 跑 · 1015 代复核一致 · 三 IP 全 PASS） -->
       <div class="section-title">聚合 · 1V11 三 IP LEC（综合后节点 RTL ↔ Gate 网表）</div>
       <div class="chapter-grid" style="margin-bottom: 12px;">
@@ -53,12 +57,16 @@
         <div style="font-family: var(--font-mono); font-size: 15px; text-align: center; margin-bottom: 10px;">digital_top 对账：2792 映射（54 PI + 287 PO + 2448 DFF + 3 DLAT）→ <b style="color: var(--accent);">2738</b> 比较点全 EQ</div>
         <div style="font-size: 12px; color: var(--muted); text-align: center;">NON-EQ 0 · Aborted 0 · Uncompared 0 · 不可达率 golden 7% / revised 3% · 数据源 <span class="mono">rep_dir/lec.log</span>（0908 跑，1015 代复核一致）</div>
       </div>
-
-      <article class="article loading" id="article"></article>
-      <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-10-19</div>
+      </details>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <span>内容更新 2026-10-19</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
   <script type="text/template" id="md">
 
 # 四、LEC 验证
@@ -110,8 +118,11 @@ KEY: 网表换版（如 A→B）时 LEC 要重做，约束兼容性也要重查�
 - 指南站同章：<a href="../synthesis-integration-flow-guide/lec.html" target="_blank">SYN_FLOW_GUIDE · 形式验证（LEC）</a>（通过标准全文 / Genus 加速选项 EC_R2V_EN）
 - 下一环：<a href="./ch05-apr-signoff.html">五、APR SIGNOFF</a>
 </script>
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./js/navigation.js?v=20261225b"></script>
+  <script src="./js/site.js?v=20261225b"></script>
+  <script src="./js/lightbox.js"></script>
+  <script src="./search.js?v=20261225b"></script>
+  <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-02 19:20 -->
+<!-- ymzhu 2026-12-25 10:57 -->

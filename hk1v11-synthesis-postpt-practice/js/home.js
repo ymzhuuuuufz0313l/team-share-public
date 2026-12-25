@@ -1,96 +1,8 @@
-/* The chapter list stays usable offline and supplies the navigation menus. */
+/* Homepage figure tabs and gallery. */
 (() => {
   'use strict';
   const $ = (selector, node = document) => node.querySelector(selector);
   const $$ = (selector, node = document) => [...node.querySelectorAll(selector)];
-  const nav = $('#nav-links');
-  const menu = $('.nav-toggle');
-  const mobile = matchMedia('(max-width: 850px)');
-
-  $$('#directory .chapter-group').forEach((group, i) => {
-    const links = $$('a', group).map(row => {
-      const link = row.cloneNode(false);
-      link.append($('.index-no', row).cloneNode(true), $('strong', row).textContent);
-      return link;
-    });
-    const box = document.createElement('div');
-    box.className = 'group';
-    box.innerHTML = `<button type="button" aria-expanded="false" aria-controls="group-${i}">
-      ${$('h3', group).textContent}<span aria-hidden="true"></span></button>
-      <div id="group-${i}" class="dropdown"></div>`;
-    $('.dropdown', box).append(...links);
-    nav.append(box);
-  });
-
-  const menus = $$('.group', nav);
-  let pinned = null;
-  function openGroup(active = null, pin = false) {
-    pinned = pin ? active : null;
-    for (const box of menus) {
-      box.classList.toggle('open', box === active);
-      $('button', box).setAttribute('aria-expanded', box === active || mobile.matches);
-    }
-  }
-
-  function setDrawer(open = false) {
-    openGroup();
-    nav.classList.toggle('visible', open);
-    menu.setAttribute('aria-expanded', open);
-  }
-
-  for (const box of menus) {
-    const button = $('button', box);
-    box.addEventListener('pointerenter', event => {
-      if (!mobile.matches && !pinned && event.pointerType === 'mouse') openGroup(box);
-    });
-    box.addEventListener('pointerleave', () => {
-      if (!pinned && !box.contains(document.activeElement)) openGroup();
-    });
-    button.addEventListener('click', () => {
-      if (!mobile.matches) openGroup(box === pinned ? null : box, true);
-    });
-    button.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-      event.preventDefault();
-      openGroup(box, true);
-      $$('a', box).at(event.key === 'ArrowDown' ? 0 : -1).focus();
-    });
-    box.addEventListener('keydown', event => {
-      if (mobile.matches || !event.target.closest('a')) return;
-      const items = $$('a', box);
-      const i = items.indexOf(document.activeElement);
-      const next = {ArrowUp: i - 1, ArrowDown: (i + 1) % items.length, Home: 0, End: -1}[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      items.at(next).focus();
-    });
-    box.addEventListener('focusout', event => {
-      if (box.contains(event.relatedTarget) || !box.classList.contains('open')) return;
-      openGroup();
-    });
-  }
-
-  menu.addEventListener('click', () => {
-    const expand = !nav.classList.contains('visible');
-    setDrawer(expand);
-    if (expand) $('.home-link').focus({preventScroll: true});
-  });
-  document.addEventListener('click', event => {
-    if (!event.target.closest('.group > button, .nav-toggle')) setDrawer();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || $('dialog[open]')) return;
-    if (nav.classList.contains('visible')) menu.focus();
-    else $('.group.open button')?.focus();
-    setDrawer();
-  });
-  function adaptMenu() {
-    setDrawer();
-    for (const box of menus) $('button', box).disabled = mobile.matches;
-  }
-  mobile.addEventListener('change', adaptMenu);
-  adaptMenu();
-
   function overview() {
     const tabs = $$('[role="tab"]');
     function select(tab) {
@@ -269,4 +181,4 @@
     image.addEventListener(type, e => points.delete(e.pointerId));
   }
 })();
-/* ymzhu 2026-12-25 10:04 */
+/* ymzhu 2026-12-25 10:57 */

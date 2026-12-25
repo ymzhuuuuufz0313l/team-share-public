@@ -10,26 +10,32 @@
   <meta name="description" content="本章是 1V11 的 DC 综合实践，与指南站同章结构对齐：UPF 与 Driver 类项目一样不做；重点在约束文件的多工具分支纪律与 don't touch。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/style.css?v=20261225b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./js/marked.min.js"></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
-    </div>
-  </nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+<body data-page="ch03-synthesis">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
-      <article class="article loading" id="article"></article>
-      <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-10-19</div>
+      <div id="chapter-label" class="kicker"></div>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <span>内容更新 2026-10-19</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
   <script type="text/template" id="md">
 
 # 三、综合
@@ -155,8 +161,11 @@ margin 口径：1V11 沿用 `MARGIN 0.80`（DC）/ `1.00`（PT），"对自己�
 - 相关排障：<a href="./ch10-warstories.html">十、排障实录</a> 案例 4（双分支）/ 案例 5（改名残留）/ 案例 7（网表 A/B）/ 案例 8（max_delay 优先级）
 - 下一环：<a href="./ch04-lec.html">四、LEC 验证</a>
 </script>
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./js/navigation.js?v=20261225b"></script>
+  <script src="./js/site.js?v=20261225b"></script>
+  <script src="./js/lightbox.js"></script>
+  <script src="./search.js?v=20261225b"></script>
+  <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-02 19:20 -->
+<!-- ymzhu 2026-12-25 10:57 -->

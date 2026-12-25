@@ -7,24 +7,28 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>五、APR SIGNOFF · HK1V11 综合/签核流程实践</title>
-  <meta name="description" content="综合和 LEC 通过后，进入 signoff、时序分析和 APR 交付阶段。本章是 1V11 实际跑通版本，与指南站同章（&lt;a href=../synthesis-integra…">
+  <meta name="description" content="核对综合与 LEC 结果、APR 交付物、postcts.sdc 和时序分析的输入文件。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/style.css?v=20261225b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./js/marked.min.js"></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
-    </div>
-  </nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+<body data-page="ch05-apr-signoff">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
+      <div id="chapter-label" class="kicker"></div>
+      <details class="highlights">
+        <summary>1008 首轮签核与 hold 违例分布</summary>
       <div class="section-title" style="margin-top: 0;">对比 · 1008 APR post-PT 首轮 signoff（10 corner 全跑）</div>
       <div class="chapter-grid" style="margin-bottom: 28px;">
         <div class="chapter-card card-span card-hero card-center">
@@ -77,12 +81,16 @@
           <div class="desc">worst −1.82 · MULTI_R_CNT→shadow latch</div>
         </div>
       </div>
-
-      <article class="article loading" id="article"></article>
-      <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-10-19</div>
+      </details>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <span>内容更新 2026-10-19</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
   <script type="text/template" id="md">
 # 五、APR SIGNOFF（Signoff、时序与流程依赖）
 
@@ -202,9 +210,12 @@ flowchart TD
 - 时序方法细节：<a href="./ch06-postpt.html">六、POSTPT</a>
 - 本轮实战排障：<a href="./ch10-warstories.html">十、排障实录</a>（约束链断裂 / write_sdc 静默失败 / 网表-RTL 名字错位三连）
   </script>
+  <script src="./js/navigation.js?v=20261225b"></script>
   <script src="./js/mermaid.min.js"></script>
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./js/site.js?v=20261225b"></script>
+  <script src="./js/lightbox.js"></script>
+  <script src="./search.js?v=20261225b"></script>
+  <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-02 19:20 -->
+<!-- ymzhu 2026-12-25 10:57 -->

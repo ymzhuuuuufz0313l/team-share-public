@@ -10,21 +10,25 @@
   <meta name="description" content="个人学习资料 · 数字后端流程入门 · 面向刚接触后端流程的小白">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/style.css?v=20261225b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./js/marked.min.js"></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
-    </div>
-  </nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+<body data-page="ch13-toolchain-map">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
+      <div id="chapter-label" class="kicker"></div>
+      <details class="highlights">
+        <summary>约束从脚本到报告的传递过程</summary>
       <!-- 速查卡：约束传递链关键产物 -->
       <div class="section-title">速查 · 约束传递链（改任何一环，后面全不可信）</div>
       <div class="chapter-grid" style="margin-bottom: 12px;">
@@ -52,14 +56,18 @@
       <div class="chapter-card" style="padding: 14px 18px; margin-bottom: 28px">
         <div style="font-family: var(--font-mono); font-size: 14px; text-align: center; color: var(--muted);">自检：grep "Created by PrimeTime write_sdc on" read_cons.log（时间戳早于你的改动 = 旧代）· SEL-004 计数（静默丢弃）· report_exceptions applied 标志</div>
       </div>
-
-      <article class="article loading" id="article"></article>
-      <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-10-20</div>
+      </details>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <span>内容更新 2026-10-20</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
   <script type="text/template" id="md">
-# 十三、目录结构与工具链教学 · 用 HK1V11 真实目录讲"每个工具吃什么、吐什么、怎么连"
+# 十三、目录结构与工具链教学
 
 > 个人学习资料 · 数字后端流程入门 · 面向刚接触后端流程的小白
 > 本章以 HK1V11 工作区（`E:\project\HK1V11`）的**真实目录结构**为锚点，把"每个工具阶段的输入 → 脚本 → 产物 → 连到下一阶段"讲清楚。
@@ -1428,8 +1436,11 @@ SYNTHESIS FLOW  ver.2.1
 ```
 
   </script>
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./js/navigation.js?v=20261225b"></script>
+  <script src="./js/site.js?v=20261225b"></script>
+  <script src="./js/lightbox.js"></script>
+  <script src="./search.js?v=20261225b"></script>
+  <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-17 19:21 -->
+<!-- ymzhu 2026-12-25 10:57 -->

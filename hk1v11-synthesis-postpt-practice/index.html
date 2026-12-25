@@ -8,30 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./fx.css?v=12">
-  <link rel="stylesheet" href="./css/home.css?v=20261225a">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/home.css?v=20261225b">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 <body data-page="index">
   <a href="#main" class="skip">跳到正文</a>
-  <nav class="navbar" aria-label="主导航">
-    <div class="shell navbar-inner">
-      <a class="brand" href="./index.html" aria-label="HK1V11 综合与签核实践首页">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20h5V10h6v12h6V12h5"/></svg>
-        HK1V11 <span>Signoff</span>
-      </a>
-      <div class="navbar-links" id="nav-links">
-        <a href="./index.html" class="home-link" aria-current="page">首页</a>
-      </div>
-      <div class="nav-tools">
-        <button type="button" class="find" data-search aria-keyshortcuts="/ Control+k Meta+k" aria-haspopup="dialog" aria-label="搜索全站">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
-          <span>搜索全站</span><kbd>/</kbd>
-        </button>
-        <button type="button" id="motionToggle" class="navbar-motion" aria-pressed="true" aria-label="页面动效" title="切换动效与静态模式">动效</button>
-        <button type="button" class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="章节导航"><span></span></button>
-      </div>
-    </div>
-  </nav>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
   <main id="main">
     <header class="hero">
       <div class="shell hero-inner">
@@ -85,104 +68,7 @@
       <div class="home-grid">
         <section id="chapters" aria-labelledby="chapters-title">
           <h2 class="section-title" id="chapters-title">章节目录</h2>
-          <div id="directory">
-            <section class="chapter-group">
-              <h3>综合与验证</h3>
-              <a href="./ch01-env.html">
-                <span class="index-no">01</span><strong>环境与配置</strong>
-                <span class="summary">配置 design.set、工艺库和分析角</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch02-rtl-check.html">
-                <span class="index-no">02</span><strong>RTL 检查</strong>
-                <span class="summary">用 CKF 和 nLint 检查连接与语法</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch03-synthesis.html">
-                <span class="index-no">03</span><strong>综合</strong>
-                <span class="summary">核对 DC 和 PT 的约束分支</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch04-lec.html">
-                <span class="index-no">04</span><strong>LEC 验证</strong>
-                <span class="summary">检查网表与 RTL 的逻辑等价性</span><span class="go" aria-hidden="true">→</span>
-              </a>
-            </section>
-            <section class="chapter-group">
-              <h3>时序与功耗</h3>
-              <a href="./ch05-apr-signoff.html">
-                <span class="index-no">05</span><strong>APR SIGNOFF</strong>
-                <span class="summary">核对网表、postcts.sdc 和 SPEF</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch06-postpt.html">
-                <span class="index-no">06</span><strong>POSTPT</strong>
-                <span class="summary">沿时钟树读懂余量与时钟偏差</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch07-memory-power.html">
-                <span class="index-no">07</span><strong>Memory 与功耗</strong>
-                <span class="summary">生成 mem_wrap，运行 PTPX 仿真</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch08-powerpro.html">
-                <span class="index-no">08</span><strong>PowerPro 功耗评估</strong>
-                <span class="summary">按测试图案对比 RTL 功耗</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch09-to-signoff.html">
-                <span class="index-no">09</span><strong>TO SIGNOFF</strong>
-                <span class="summary">复核 PT 汇总、时钟约束与偏差窗口</span><span class="go" aria-hidden="true">→</span>
-              </a>
-            </section>
-            <section class="chapter-group">
-              <h3>排障与复盘</h3>
-              <a href="./ch10-warstories.html">
-                <span class="index-no">10</span><strong>排障实录</strong>
-                <span class="summary">从 21 个案例追查约束失效的原因</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch11-violation-atlas.html">
-                <span class="index-no">11</span><strong>违例归因</strong>
-                <span class="summary">逐条分析约束收窄后的 482 条违例</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch12-constraint-tutorial.html">
-                <span class="index-no">12</span><strong>时序约束入门</strong>
-                <span class="summary">判断多周期路径与跨时钟域例外</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch13-toolchain-map.html">
-                <span class="index-no">13</span><strong>目录与工具链</strong>
-                <span class="summary">追踪脚本输入、输出和报告版本</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch14-violation-disposition.html">
-                <span class="index-no">14</span><strong>违例分组处置</strong>
-                <span class="summary">对照 RTL 和约束决定如何修复</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch15-memory-jogger.html">
-                <span class="index-no">15</span><strong>G13 打拍记录</strong>
-                <span class="summary">回看长码、短码分支的修改和回归</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch16-dc1004-review.html">
-                <span class="index-no">16</span><strong>1004 DC 复核</strong>
-                <span class="summary">追查 setup 违例从 452 条降至 11 条的原因</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch17-rtl-1006-sync.html">
-                <span class="index-no">17</span><strong>1006 RTL 同步</strong>
-                <span class="summary">核对源码清单与综合使用的版本</span><span class="go" aria-hidden="true">→</span>
-              </a>
-            </section>
-            <section class="chapter-group">
-              <h3>时钟专题</h3>
-              <a href="./ch18-skew.html">
-                <span class="index-no">18</span><strong>Clock Skew 原理与实测</strong>
-                <span class="summary">从采样边沿读到 skew 报告</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch19-skew-audit.html">
-                <span class="index-no">19</span><strong>Skew 报告复核</strong>
-                <span class="summary">复查 10 月 15 日的探针和读数</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch20-half-cycle-mutual-blocking.html">
-                <span class="index-no">20</span><strong>半周期路径</strong>
-                <span class="summary">分析 setup 与 hold 互相制约的原因</span><span class="go" aria-hidden="true">→</span>
-              </a>
-              <a href="./ch21-skew-probe-audit.html">
-                <span class="index-no">21</span><strong>Skew 探针更正</strong>
-                <span class="summary">定位 DPLC CLKB 假出窗的原因</span><span class="go" aria-hidden="true">→</span>
-              </a>
-            </section>
-          </div>
+          <div id="directory"></div>
           <a class="case-index" href="./cases.html">实战与复盘索引 <span aria-hidden="true">→</span></a>
         </section>
         <aside class="home-aside">
@@ -330,9 +216,10 @@
     <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
     <a href="#chapters">章节目录 ↑</a>
   </footer>
-  <script src="./search.js?v=20261225a"></script>
+  <script src="./js/navigation.js?v=20261225b"></script>
+  <script src="./search.js?v=20261225b"></script>
   <script src="./fx.js?v=20261225a"></script>
-  <script src="./js/home.js?v=20261225a"></script>
+  <script src="./js/home.js?v=20261225b"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-25 10:04 -->
+<!-- ymzhu 2026-12-25 10:57 -->

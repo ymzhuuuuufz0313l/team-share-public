@@ -7,30 +7,38 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>六、POSTPT · HK1V11 综合/签核流程实践</title>
-  <meta name="description" content="本篇覆盖 prePT / postPT 的运行与配置、1V11 的约束链与约束体系、skew 方法论与报告解读。方法论总纲见 &lt;a href=../synthesis-integ…">
+  <meta name="description" content="沿 1V11 的约束链查看 prePT、postPT、门级逻辑时钟树、时钟偏差和 PrimeTime 报告。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/style.css?v=20261225b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./js/marked.min.js"></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
-    </div>
-  </nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+<body data-page="ch06-postpt">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
-      <div class="section-title">最新 · 2026-12-23 TOSIGNOFF PT run（1223）· 10 corner（PBA 逐路径口径）</div>
+      <div id="chapter-label" class="kicker"></div>
+      <div class="shortcuts">
+        <a href="#91-1V11-的-PT-逻辑时钟树">查看门级时钟树 →</a>
+        <a href="./ch09-to-signoff.html#12-约束对照">1224V0 约束对照 →</a>
+      </div>
+      <details class="highlights">
+        <summary>历史记录 · 1223 实测与 1008 约束修复</summary>
+      <div class="section-title">历史 · 2026-12-23 TOSIGNOFF PT run（1223）· 10 corner（PBA 逐路径口径）</div>
       <div class="chapter-grid" style="margin-bottom: 12px;">
         <div class="chapter-card card-span card-hero card-center">
           <div class="num">1223 · PACK_TAR_1223V3 · post-route PT · 10 corner 全量 · 包内无 RUN_ID，不猜</div>
           <div class="title" style="font-family: var(--font-mono); font-weight: 600; color: var(--warn);">PBA：setup 400 违例（全在 WC 三角）· hold 0 违例（最薄 +0.000563 ns）· DRV cap 10 + trans 12</div>
-          <div class="desc" style="margin-top: 10px; font-size: 14px;">GBA 原生口径并存：setup 518 违例 / hold 6 违例（lt_cbest 2、lt_typical 4）。全包无正式 TO 放行 / waiver 文件——以下为实测与违例现状，不构成签核放行结论；详见 <a href="./ch09-to-signoff.html">ch09 最新实测</a>。</div>
+          <div class="desc" style="margin-top: 10px; font-size: 14px;">GBA 原生口径并存：setup 518 违例 / hold 6 违例（lt_cbest 2、lt_typical 4）。全包无正式 TO 放行 / waiver 文件——以下为实测与违例现状，不构成签核放行结论；详见 <a href="./ch09-to-signoff.html#2-历史实测--2026-12-23-TOSIGNOFF-PT-run1223">ch09 的 1223 实测</a>。</div>
         </div>
         <div class="chapter-card card-center card-mini">
           <div class="num">setup · PBA（10 角）</div>
@@ -49,10 +57,10 @@
         </div>
       </div>
       <div class="chapter-card" style="padding: 14px 18px; margin-bottom: 28px">
-        <div style="font-family: var(--font-mono); font-size: 13px; text-align: center; margin-bottom: 8px;">数据源：PACK_TAR_1223V3 · <code>summary/latest/report_{setup,hold,trans}.csv</code>（PBA）＋ 原包 <code>latest/log/report_global_timing.rpt</code>（GBA，未入库） · 全套表图 <a href="./ch09-to-signoff.html">ch09 最新实测</a> · 违例归属 <a href="./ch14-violation-disposition.html">ch14 §6</a></div>
+        <div style="font-family: var(--font-mono); font-size: 13px; text-align: center; margin-bottom: 8px;">数据源：PACK_TAR_1223V3 · <code>summary/latest/report_{setup,hold,trans}.csv</code>（PBA）＋ 原包 <code>latest/log/report_global_timing.rpt</code>（GBA，未入库） · 全套表图 <a href="./ch09-to-signoff.html#2-历史实测--2026-12-23-TOSIGNOFF-PT-run1223">ch09 的 1223 实测</a> · 违例归属 <a href="./ch14-violation-disposition.html">ch14 §6</a></div>
         <div style="font-size: 12px; color: var(--muted); text-align: center;">PBA 与 GBA 两套口径并存、条数与 slack 不可互换；本轮 PBA hold=0 不等于全口径清零（GBA hold 6 条）。</div>
       </div>
-      <div class="section-title">上一代 · 1008 V1→V3 约束修复效果（历史基线）</div>
+      <div class="section-title">历史 · 1008 V1→V3 约束修复效果（历史基线）</div>
       <div class="chapter-grid" style="margin-bottom: 12px;">
         <div class="chapter-card card-span card-hero card-center">
           <div class="num">1008 post-PT · V1(10:51) → V3(15:19) · 同网表 · 9 角可比</div>
@@ -84,16 +92,21 @@
         <div style="font-family: var(--font-mono); font-size: 13px; text-align: center; margin-bottom: 8px;">数据源：1008 代 post-PT · V1 rpt Oct 8 10:51 / V3 sum.rpt Oct 8 15:19 · <code>HK1V11_postpt_1008_对比评估.md</code> + <code>script/_syn_1008v3_评估报告.md</code></div>
         <div style="font-size: 12px; color: var(--muted); text-align: center;">⚠️ 与 1004 DC run（rep_dir_1003，setup 452→11）是不同工具不同 run，不可混标</div>
       </div>
-      <article class="article loading" id="article"></article>
-      <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-12-24</div>
+      </details>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <span>内容更新 2026-12-24</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
   <script type="text/template" id="md">
 
-# 六、POSTPT：PrimeTime 时序分析方法论（1V11 实跑版）
+# 六、POSTPT：PrimeTime 时序分析方法论
 
-&gt; 本篇覆盖 prePT / postPT 的运行与配置、1V11 的约束链与约束体系、skew 方法论与报告解读。方法论总纲见 <a href="../synthesis-integration-flow-guide/pt-intro.html" target="_blank">SYN_FLOW_GUIDE · POSTPT</a>（STA 基础 / uncertainty 纪律 / SDF 生成 / 约束迭代闭环），本章不重复，只补 1V11 的实测与差异。本章排障案例最多——ch10 案例 1/2/3/5/9 都发生在这一环。
+> prePT 在交付 APR 前检查网表和约束，postPT 在布线后复核时序。本章沿着 1V11 的约束链，说明怎样检查时钟树、skew 和报告。基础流程见 [POSTPT 指南](../synthesis-integration-flow-guide/pt-intro.html)，排障见[案例 1、2、3、5、9](./ch10-warstories.html)。
 
 ## 1. prePT / postPT 在流程中的位置
 
@@ -187,9 +200,9 @@ dplc skew 行全空的根因：**SDC 引用了 0917V1 RTL 的 cell 名，但当�
 
 `report_timing_skew_sd.tcl`：时钟组 `-max_path 2000 -nworst 1000 -slack_lesser_than 50`（端口已有 max_delay 14，slack ≈ 8.7 < 50 全打印）；每组第一条 `>` 新建、其余 `>>` 追加。`-slack_lesser_than` 阈值按分析目的定，不是抄参数（指南站 §4.5 的迭代纪律全文适用）。
 
-### 5.5 1223 TOSIGNOFF 实测现状（2026-12-23 最新基线）
+### 5.5 1223 TOSIGNOFF 实测现状（2026-12-23 历史基线）
 
-> 2026-12-23 TOSIGNOFF PT run（`PACK_TAR_1223V3`，10 corner 全量；包内无 `RUN_ID`，不猜）。全套表图与口径见 <a href="./ch09-to-signoff.html">ch09 最新实测</a>，违例归属见 <a href="./ch14-violation-disposition.html">ch14 §6</a>。
+> 2026-12-23 TOSIGNOFF PT run（`PACK_TAR_1223V3`，10 corner 全量；包内无 `RUN_ID`，不猜）。全套表图与口径见 <a href="./ch09-to-signoff.html#2-历史实测--2026-12-23-TOSIGNOFF-PT-run1223">ch09 的 1223 实测</a>，违例归属见 <a href="./ch14-violation-disposition.html">ch14 §6</a>。
 
 - **PBA 逐路径（`summary/latest/*.csv`）**：setup **400 条**，全在 WC 三个慢角（wc_cworst 108 / wc_cbest 156 / wc_typical 136），worst **−0.389980**（RX_CLK @wc_cworst_125）；hold **0 违例**，最小正余量 **+0.000563 ns**（OSC_CLK @lt_typical_m40，仅 0.563 ps）；DRV **cap 10 + trans 12**（clock_period / pulse_width 0）。
 - **GBA 原生（原包 `latest/log/report_global_timing.rpt`，只在原包、未入库）**：setup **518 条**，全局最差 −0.465738 @wc_cbest_125；hold **6 条**（lt_cbest 2 条 −0.010694、lt_typical 4 条 −0.005025），全局最差 −0.010694。
@@ -296,10 +309,12 @@ Balance 的实质：**离源近的树枝多绕几级缓冲、离源远的少绕�
 - 本章排障案例：<a href="./ch10-warstories.html">十、排障实录</a> 案例 1 / 2 / 3 / 5 / 8 / 9 / 13 / 14
 - 交付纪律：<a href="./ch05-apr-signoff.html">五、APR SIGNOFF</a>；签核判读：<a href="./ch09-to-signoff.html">九、TO SIGNOFF</a>
 </script>
+  <script src="./js/navigation.js?v=20261225b"></script>
   <script src="./js/mermaid.min.js"></script>
+  <script src="./js/site.js?v=20261225b"></script>
   <script src="./js/lightbox.js"></script>
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=12"></script>
+  <script src="./search.js?v=20261225b"></script>
+  <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 20:29 -->
+<!-- ymzhu 2026-12-25 10:57 -->

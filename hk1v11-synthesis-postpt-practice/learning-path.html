@@ -7,24 +7,27 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>学习路径 · HK1V11 综合/签核流程实践</title>
-  <meta name="description" content="本站 21 页分两层：一~九章是流程骨架（位置、检查点、交付物），十~十八章是实录与教学（排障、归因、约束、skew）。新读者不要从头硬啃——按本页顺序走，每一步都知道读它解决什…">
+  <meta name="description" content="按七个步骤学习 HK1V11 综合与签核流程，再选读时钟、约束与排障专题。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/common.css?v=20261225b">
+  <link rel="stylesheet" href="./css/style.css?v=20261225b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./js/marked.min.js"></script>
-  <link rel="stylesheet" href="./fx.css?v=10">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_FLOW_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
-    </div>
-  </nav>
-  <div class="container with-toc">
-    <aside class="toc-wrapper"><div class="toc" id="toc"></div></aside>
+<body data-page="learning-path">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航"><a class="shell home-link" href="./index.html">HK1V11 综合与签核实践</a></nav>
+  <main id="main" class="shell reading">
+    <aside class="toc-wrapper" id="toc-wrapper">
+      <div class="toc-header"><a href="#main">本页目录</a><button type="button" class="toc-close" aria-label="关闭本页目录">×</button></div>
+      <nav class="toc" id="toc" aria-label="本页目录"></nav>
+    </aside>
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-wrapper">本页目录</button>
     <div class="content">
+      <div id="chapter-label" class="kicker"></div>
+      <div class="highlights">
       <!-- 学习路径 · 8 步入口卡（UI 审 t58：新读者第一眼即得全路径） -->
       <div class="section-title">路径 · 主线 7 步 + 进阶选读</div>
       <div class="chapter-grid" style="margin-bottom: 28px;">
@@ -69,16 +72,20 @@
           <div class="desc">ch11 归因 · ch12 教学 · ch18 skew · ch10 故事 · ch13 地图</div>
         </a>
       </div>
-
-      <article class="article loading" id="article"></article>
-      <div class="page-nav" id="page-nav"></div>
-      <div class="footer">HK1V11 SYNTHESIS / SIGNOFF PRACTICE · AUTHOR ymzhuuuu · UPDATED 2026-10-13</div>
+      </div>
+      <article class="article" id="article"></article>
+      <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
     </div>
-  </div>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <span>内容更新 2026-10-13</span>
+    <a href="./index.html#chapters">章节目录 ↑</a>
+  </footer>
   <script type="text/template" id="md">
 # 学习路径 · 新读者按序上手
 
-> 本站 21 页分两层：**一~九章是流程骨架**（位置、检查点、交付物），**十~十八章是实录与教学**（排障、归因、约束、skew）。新读者不要从头硬啃——按本页顺序走，每一步都知道"读它解决什么问题"。
+> 先按前七步走完从环境配置到违例处置的主线，再按需要选读时钟、约束和排障专题。
 
 建议节奏：第 1→7 步是主线，走完即掌握 1V11 签核交付全流程；第 8 步进阶三本按兴趣选读。遇到不懂的术语/脚本，用右上角 **搜索（Ctrl K）** 全站检索。
 
@@ -136,8 +143,11 @@
 - 流程骨架细节：[ch01](./ch01-env.html) ~ [ch09](./ch09-to-signoff.html)
 - 排障实录案例库：[ch10](./ch10-warstories.html)
   </script>
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=11"></script>
+  <script src="./js/navigation.js?v=20261225b"></script>
+  <script src="./js/site.js?v=20261225b"></script>
+  <script src="./js/lightbox.js"></script>
+  <script src="./search.js?v=20261225b"></script>
+  <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-11-02 19:20 -->
+<!-- ymzhu 2026-12-25 10:57 -->
