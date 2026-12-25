@@ -82,6 +82,14 @@
         </a>`).join('')}</section>`);
     }
   });
+  if (directory) {
+    const utility = Object.entries(otherPages).map(([key, item]) => `<a href="${item.href}">
+      <span class="index-no">↗</span><strong>${item.title}</strong>
+      <span class="summary">从独立入口继续阅读</span><span class="go" aria-hidden="true">→</span>
+    </a>`).join('');
+    directory.insertAdjacentHTML('beforeend', `<section class="chapter-group home-utility">
+      <h3>独立入口</h3>${utility}</section>`);
+  }
 
   const menus = $$('.group', nav);
   let pinned = null;
@@ -175,3 +183,4 @@
     <a class="next" href="${next.href}"><small>${next.num ? (chapter ? '下一章' : '前往') : '返回'} →</small><strong>${next.title}</strong></a>`;
 })();
 /* ymzhu 2026-12-25 10:57 */
+/* ymzhu 2026-12-25 11:40 */

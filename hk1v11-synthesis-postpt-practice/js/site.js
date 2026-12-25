@@ -11,7 +11,7 @@
     if (title) {
       title.textContent = title.textContent.replace(/^[一二三四五六七八九十]+、/, '');
       const lead = title.nextElementSibling;
-      if (lead?.matches('blockquote')) lead.classList.add('intro');
+      if (lead?.matches('blockquote, p')) lead.classList.add('intro');
       const after = lead?.matches('blockquote, p') ? lead : title;
       after.after(...$$('.content > .shortcuts, .content > .highlights'));
     }
@@ -264,3 +264,4 @@
   window.addEventListener('load', followHash, {once: true});
 })();
 /* ymzhu 2026-12-25 10:57 */
+/* ymzhu 2026-12-25 11:40 */

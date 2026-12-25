@@ -113,6 +113,9 @@ html:not(.fx-on) .hero::before {
 .go { font: 21px/1 var(--font-mono); color: var(--muted); transition: transform var(--t-med); }
 .chapter-group a:hover { color: var(--accent); background: var(--surface); }
 .chapter-group a:hover .go { color: var(--accent); transform: translateX(4px); }
+.home-utility { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); }
+.home-utility a { min-height: 54px; }
+.home-utility .summary { font-size: 13px; }
 .plate { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 [role="tablist"] { display: grid; grid-template-columns: repeat(3,1fr); border-bottom: 1px solid var(--line); }
 [role="tab"] { padding: 13px 0; font: 500 14px var(--sans); color: var(--muted); position: relative; }
@@ -293,3 +296,4 @@ html:not(.fx-on) .hero::before {
   h2, h3 { break-after: avoid; }
 }
 /* ymzhu 2026-12-25 10:57 */
+/* ymzhu 2026-12-25 11:40 */
