@@ -1,678 +1,338 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HK1V11 综合与签核实践，按流程查阅 21 章。对照门级逻辑时钟树、PT 报告与 SD 偏差窗口，复核 1224V0 的签核问题。">
   <title>HK1V11 综合 / 签核流程实践记录</title>
-  <meta name="description" content="HK1V11 综合 / 签核流程实践记录">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
-  <style>
-    :root {
-      --bg: #f4f1ea;
-      --surface: #fffdf7;
-      --text: #1c2534;
-      --muted: #667180;
-      --accent: #b45309;
-      --accent-strong: #92400e;
-      --accent-soft: #f7e8d4;
-      --ink: #0d1526;
-      --ink-2: #131f38;
-      --line: #ddd6c8;
-      --chip: #efe9db;
-      --shadow: 0 12px 32px rgba(28, 37, 52, 0.10);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e1420;
-        --surface: #161f31;
-        --text: #e9e5d9;
-        --muted: #9aa4b5;
-        --accent: #f0a137;
-        --accent-strong: #f6b95c;
-        --accent-soft: #3a2f1a;
-        --line: #2b3852;
-        --chip: #1e2a44;
-        --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
-    }
-    .mono { font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace; }
-
-    /* ---------- navbar（两行下拉导航完全继承 css/style.css，与所有章节页一致） ---------- */
-
-    /* ---------- hero ---------- */
-    .hero {
-      position: relative;
-      background:
-        radial-gradient(900px 320px at 85% -10%, rgba(240, 161, 55, 0.14), transparent 60%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 56px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 56px),
-        linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
-      color: #ece7d9;
-      overflow: hidden;
-    }
-    .hero-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 84px 24px 72px;
-      position: relative;
-    }
-    .hero .kicker {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      color: #f0a137;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .hero .kicker::before {
-      content: "";
-      display: inline-block;
-      width: 34px;
-      height: 2px;
-      background: #f0a137;
-    }
-    .hero h1 {
-      font-family: "Noto Serif SC", "Songti SC", serif;
-      font-weight: 900;
-      font-size: clamp(34px, 5.2vw, 56px);
-      line-height: 1.18;
-      margin: 0 0 18px;
-      letter-spacing: 0.01em;
-      color: #f7f3e8;
-    }
-    .hero h1 .thin { color: #f0a137; }
-    .hero .lead {
-      font-size: 17px;
-      color: rgba(236, 231, 217, 0.82);
-      max-width: 560px;
-      margin: 0 0 34px;
-    }
-    .hero .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 26px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 12.5px;
-      color: rgba(236, 231, 217, 0.55);
-      margin-bottom: 26px;
-    }
-    .hero .meta b { color: rgba(236, 231, 217, 0.9); font-weight: 500; }
-    .hero .hero-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 18px;
-      border: 1px solid rgba(240, 161, 55, 0.45);
-      border-radius: 10px;
-      background: rgba(240, 161, 55, 0.10);
-      font-size: 14px;
-      color: rgba(236, 231, 217, 0.88);
-    }
-    .hero .hero-hint a { color: #f0a137; text-decoration: none; font-weight: 600; }
-    .hero .hero-hint a:hover { text-decoration: underline; }
-    .hero .hero-hint .arrow { color: rgba(240, 161, 55, 0.7); }
-    .hero .reg {
-      position: absolute;
-      right: 24px;
-      top: 84px;
-      text-align: right;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      color: rgba(236, 231, 217, 0.35);
-      font-size: 12px;
-      line-height: 1.9;
-      user-select: none;
-    }
-    .hero .reg .ver {
-      display: block;
-      font-size: 44px;
-      font-weight: 600;
-      color: rgba(240, 161, 55, 0.85);
-      line-height: 1.1;
-    }
-    @media (max-width: 720px) {
-      .hero-inner { padding: 56px 20px 48px; }
-      .hero .reg { display: none; }
-    }
-
-    /* ---------- body layout ---------- */
-    .container { max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; }
-
-    /* latest strip */
-    .latest {
-      display: flex;
-      gap: 22px;
-      align-items: stretch;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      border-radius: 14px;
-      padding: 22px 26px;
-      box-shadow: var(--shadow);
-      margin-top: -58px;
-      position: relative;
-      z-index: 2;
-    }
-    .latest .badge {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-width: 108px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--chip);
-      font-family: "IBM Plex Mono", Consolas, monospace;
-    }
-    .latest .badge .tag { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
-    .latest .badge .num { font-size: 22px; font-weight: 600; color: var(--accent); }
-    .latest .body { flex: 1; min-width: 0; }
-    .latest .body .t { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
-    .latest .body ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
-    .latest .body li { margin: 3px 0; }
-    .latest .more {
-      flex-shrink: 0;
-      align-self: center;
-      font-size: 13.5px;
-      color: var(--accent);
-      text-decoration: none;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-    .latest .more:hover { text-decoration: underline; }
-    code {
-      background: var(--chip);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 13px;
-      color: var(--accent-strong);
-    }
-    @media (max-width: 720px) {
-      .latest { flex-direction: column; gap: 12px; margin-top: -32px; }
-      .latest .badge { flex-direction: row; gap: 10px; min-width: 0; }
-      .latest .more { align-self: flex-start; }
-    }
-
-    /* stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin: 26px 0 8px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-    .stat .v {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .stat .v em { font-style: normal; font-size: 13px; color: var(--accent); margin-left: 2px; }
-    .stat .k { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-
-    /* section title + chapter grid */
-    .section-title {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin: 40px 0 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-    .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .chapter-card {
-      position: relative;
-      display: block;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 20px 18px;
-      color: var(--text);
-      text-decoration: none;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-    }
-    .chapter-card::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--accent);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .chapter-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-      border-color: var(--accent);
-    }
-    .chapter-card:hover::before { opacity: 1; }
-    .chapter-card .num {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .chapter-card .title { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
-    .chapter-card .desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
-    .chapter-card .star {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 20px;
-      padding: 1px 8px;
-      margin-left: 6px;
-      vertical-align: 2px;
-    }
-    /* 非正式章节卡（实战复盘 / 个人学习资料两类）：无编号，虚线边框区分 */
-    .grid-sep {
-      grid-column: 1 / -1;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .grid-sep::before { content: ""; width: 24px; height: 1px; background: var(--line); }
-    .chapter-card.study { border-style: dashed; background: transparent; }
-    .chapter-card.study .tag-study {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 1px 8px;
-      margin-bottom: 10px;
-    }
-    /* 实战复盘卡：日期徽标，按时间线组织，新报告按日期往后追加 */
-    .chapter-card .date-pill {
-      display: inline-block;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 20px;
-      padding: 1px 8px;
-      margin-left: 6px;
-      vertical-align: 2px;
-    }
-
-    /* flow overview (copied from synthesis-integration-flow-guide design system) */
-    .flow { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; margin: 18px 0; }
-    .fbox { flex: 1; min-width: 210px; border: 1.5px solid var(--accent); border-radius: 12px; padding: 14px 16px; background: var(--accent-soft); font-size: 14.5px; }
-    .fbox b { color: var(--accent); }
-    .farrow { align-self: center; font-size: 26px; color: var(--accent); font-weight: 800; }
-
-    /* conclusion panel */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 18px 22px;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-    .panel b { color: var(--text); }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      margin-top: 56px;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-    .study-footnote {
-      text-align: center;
-      margin-top: 22px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .study-footnote a {
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px dotted var(--line);
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .study-footnote a:hover { color: var(--accent); border-color: var(--accent); }
-    .study-footnote .sep { margin: 0 10px; color: var(--line); }
-  </style>
-  <link rel="stylesheet" href="./fx.css?v=10">
+  <link rel="stylesheet" href="./fx.css?v=12">
+  <link rel="stylesheet" href="./css/home.css?v=20261225a">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap" media="print" onload="this.media='all'">
 </head>
-<body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="navbar-brand" href="./">HK1V11_PRACTICE</a>
-      <div class="navbar-links" id="navbar-links"></div>
+<body data-page="index">
+  <a href="#main" class="skip">跳到正文</a>
+  <nav class="navbar" aria-label="主导航">
+    <div class="shell navbar-inner">
+      <a class="brand" href="./index.html" aria-label="HK1V11 综合与签核实践首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20h5V10h6v12h6V12h5"/></svg>
+        HK1V11 <span>Signoff</span>
+      </a>
+      <div class="navbar-links" id="nav-links">
+        <a href="./index.html" class="home-link" aria-current="page">首页</a>
+      </div>
+      <div class="nav-tools">
+        <button type="button" class="find" data-search aria-keyshortcuts="/ Control+k Meta+k" aria-haspopup="dialog" aria-label="搜索全站">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+          <span>搜索全站</span><kbd>/</kbd>
+        </button>
+        <button type="button" id="motionToggle" class="navbar-motion" aria-pressed="true" aria-label="页面动效" title="切换动效与静态模式">动效</button>
+        <button type="button" class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="章节导航"><span></span></button>
+      </div>
     </div>
   </nav>
-
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="kicker">HK1V11 · SYNTHESIS / SIGNOFF · PRACTICE</div>
-      <h1>综合 / 签核流程<br>实践<span class="thin">记录</span></h1>
-      <p class="lead">一到九章搭 1V11 自己的流程骨架：位置、检查点、交付物；十~十八章是实录与判读核心——排障实录、违例图谱、约束教学、skew 教程与逐组处置。</p>
-      <div class="meta">
-        <span>AUTHOR <b>ymzhuuuu</b></span>
-        <span>PROJECT <b>HK1V11</b></span>
-        <span>SPAN <b>0916~1224</b></span>
+  <main id="main">
+    <header class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <div class="kicker">DC → PT <span>/</span> 1224V0 <span>/</span> <time datetime="2026-12-24">2026-12-24</time></div>
+          <h1><span class="thin">HK1V11</span> 综合与签核实践</h1>
+          <p>从 RTL 检查到签核复盘，跟着网表和约束的交付流程，查阅脚本、报告和排障案例。</p>
+          <div class="hero-actions">
+            <a class="start" href="./learning-path.html">从学习路径开始 <span aria-hidden="true">→</span></a>
+            <a class="secondary" href="./ch09-to-signoff.html#1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0">查看签核复盘 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <a class="block-map" href="./ch09-to-signoff.html#12-约束对照">
+          <div class="map-heading"><span>uncertainty 直接约束覆盖</span><small>setup + hold</small></div>
+          <div class="clock-band">
+            <span>主时钟</span>
+            <svg class="signal" viewBox="0 0 290 34" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 32H12V2H64V32H109V2H161V32H206V2H258V32H290"/>
+            </svg>
+            <strong>3<small> / 3</small></strong>
+          </div>
+          <div class="clock-band">
+            <span>派生时钟</span>
+            <svg class="signal" viewBox="0 0 290 34" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id="clock" patternUnits="userSpaceOnUse" width="10" height="34">
+                  <path d="M0 32H2V2H7V32H10"/>
+                </pattern>
+              </defs>
+              <rect width="270" height="34" fill="url(#clock)"/>
+              <path class="gap" d="M270 32H272V2H277V32H282V2H287V32H290"/>
+            </svg>
+            <strong>27<small> / 29</small></strong>
+          </div>
+          <div class="map-legend"><span>两项齐全</span><span>摘要未列</span><b>逐项核对 ↗</b></div>
+        </a>
       </div>
-      <div class="hero-hint">
-        <span>⭐</span>
-        <span>新读者先走 <a href="./learning-path.html">学习路径</a> 按序上手 <span class="arrow">→</span> 再直奔 <a href="./ch10-warstories.html">第十章 排障实录</a> 看二十一段真实案例</span>
+    </header>
+    <div class="shell">
+      <section class="metrics" aria-label="实践记录概览">
+        <a href="#chapters" class="metric">
+          <strong>21</strong><span>实践章节<small>按流程和主题查阅</small></span>
+        </a>
+        <a href="./ch06-postpt.html#91-1V11-的-PT-逻辑时钟树" class="metric">
+          <strong>32</strong><span>PT 时钟对象<small>3 个主时钟，29 个派生时钟</small></span>
+        </a>
+        <a href="./ch09-to-signoff.html#13-PT-summary-报告图" class="metric">
+          <strong>10</strong><span>签核分析角<small>PBA 汇总仍有 1 条 setup、3 条 hold 违例</small></span>
+        </a>
+      </section>
+      <div class="home-grid">
+        <section id="chapters" aria-labelledby="chapters-title">
+          <h2 class="section-title" id="chapters-title">章节目录</h2>
+          <div id="directory">
+            <section class="chapter-group">
+              <h3>综合与验证</h3>
+              <a href="./ch01-env.html">
+                <span class="index-no">01</span><strong>环境与配置</strong>
+                <span class="summary">配置 design.set、工艺库和分析角</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch02-rtl-check.html">
+                <span class="index-no">02</span><strong>RTL 检查</strong>
+                <span class="summary">用 CKF 和 nLint 检查连接与语法</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch03-synthesis.html">
+                <span class="index-no">03</span><strong>综合</strong>
+                <span class="summary">核对 DC 和 PT 的约束分支</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch04-lec.html">
+                <span class="index-no">04</span><strong>LEC 验证</strong>
+                <span class="summary">检查网表与 RTL 的逻辑等价性</span><span class="go" aria-hidden="true">→</span>
+              </a>
+            </section>
+            <section class="chapter-group">
+              <h3>时序与功耗</h3>
+              <a href="./ch05-apr-signoff.html">
+                <span class="index-no">05</span><strong>APR SIGNOFF</strong>
+                <span class="summary">核对网表、postcts.sdc 和 SPEF</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch06-postpt.html">
+                <span class="index-no">06</span><strong>POSTPT</strong>
+                <span class="summary">沿时钟树读懂余量与时钟偏差</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch07-memory-power.html">
+                <span class="index-no">07</span><strong>Memory 与功耗</strong>
+                <span class="summary">生成 mem_wrap，运行 PTPX 仿真</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch08-powerpro.html">
+                <span class="index-no">08</span><strong>PowerPro 功耗评估</strong>
+                <span class="summary">按测试图案对比 RTL 功耗</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch09-to-signoff.html">
+                <span class="index-no">09</span><strong>TO SIGNOFF</strong>
+                <span class="summary">复核 PT 汇总、时钟约束与偏差窗口</span><span class="go" aria-hidden="true">→</span>
+              </a>
+            </section>
+            <section class="chapter-group">
+              <h3>排障与复盘</h3>
+              <a href="./ch10-warstories.html">
+                <span class="index-no">10</span><strong>排障实录</strong>
+                <span class="summary">从 21 个案例追查约束失效的原因</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch11-violation-atlas.html">
+                <span class="index-no">11</span><strong>违例归因</strong>
+                <span class="summary">逐条分析约束收窄后的 482 条违例</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch12-constraint-tutorial.html">
+                <span class="index-no">12</span><strong>时序约束入门</strong>
+                <span class="summary">判断多周期路径与跨时钟域例外</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch13-toolchain-map.html">
+                <span class="index-no">13</span><strong>目录与工具链</strong>
+                <span class="summary">追踪脚本输入、输出和报告版本</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch14-violation-disposition.html">
+                <span class="index-no">14</span><strong>违例分组处置</strong>
+                <span class="summary">对照 RTL 和约束决定如何修复</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch15-memory-jogger.html">
+                <span class="index-no">15</span><strong>G13 打拍记录</strong>
+                <span class="summary">回看长码、短码分支的修改和回归</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch16-dc1004-review.html">
+                <span class="index-no">16</span><strong>1004 DC 复核</strong>
+                <span class="summary">追查 setup 违例从 452 条降至 11 条的原因</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch17-rtl-1006-sync.html">
+                <span class="index-no">17</span><strong>1006 RTL 同步</strong>
+                <span class="summary">核对源码清单与综合使用的版本</span><span class="go" aria-hidden="true">→</span>
+              </a>
+            </section>
+            <section class="chapter-group">
+              <h3>时钟专题</h3>
+              <a href="./ch18-skew.html">
+                <span class="index-no">18</span><strong>Clock Skew 原理与实测</strong>
+                <span class="summary">从采样边沿读到 skew 报告</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch19-skew-audit.html">
+                <span class="index-no">19</span><strong>Skew 报告复核</strong>
+                <span class="summary">复查 10 月 15 日的探针和读数</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch20-half-cycle-mutual-blocking.html">
+                <span class="index-no">20</span><strong>半周期路径</strong>
+                <span class="summary">分析 setup 与 hold 互相制约的原因</span><span class="go" aria-hidden="true">→</span>
+              </a>
+              <a href="./ch21-skew-probe-audit.html">
+                <span class="index-no">21</span><strong>Skew 探针更正</strong>
+                <span class="summary">定位 DPLC CLKB 假出窗的原因</span><span class="go" aria-hidden="true">→</span>
+              </a>
+            </section>
+          </div>
+          <a class="case-index" href="./cases.html">实战与复盘索引 <span aria-hidden="true">→</span></a>
+        </section>
+        <aside class="home-aside">
+          <section class="gallery" aria-labelledby="gallery-title">
+            <h2 class="section-title" id="gallery-title">图解速览</h2>
+            <div class="plate">
+              <div role="tablist" aria-label="选择图解">
+                <button role="tab" aria-selected="true" id="tab-tree" aria-controls="diagram-tree">时钟树</button>
+                <button role="tab" aria-selected="false" id="tab-setup" aria-controls="diagram-setup" tabindex="-1">Setup 余量</button>
+                <button role="tab" aria-selected="false" id="tab-skew" aria-controls="diagram-skew" tabindex="-1">SD 偏差</button>
+              </div>
+              <figure id="diagram-tree" role="tabpanel" aria-labelledby="tab-tree">
+                <img src="./images/anim/clock_tree_overview.svg?v=20261225a" width="3744" height="2021" alt="HK1V11 门级逻辑时钟树与 32 个 PT 时钟的直接约束覆盖">
+                <img src="./images/anim/segment_i2c_osc.svg?v=20261225a" width="1252" height="642" alt="I2C 与 OSC 支路，PT 摘要未列出 WCLK1_A_I2C 和 I2C_CLK_INV 的直接 uncertainty">
+                <figcaption><a href="./ch09-to-signoff.html#12-约束对照">核对两路 I2C 派生时钟的 uncertainty <span>→</span></a></figcaption>
+              </figure>
+              <figure id="diagram-setup" role="tabpanel" aria-labelledby="tab-setup" hidden>
+                <img src="./images/anim/71_signoff_setup_1224.svg?v=20261225a" width="1642" height="1454" alt="1224V0 十个分析角的 PBA setup 汇总">
+                <figcaption><a href="./ch09-to-signoff.html#13-PT-summary-报告图">查看最差 setup 余量 −9.573 ps 所在的分析角 <span>→</span></a></figcaption>
+              </figure>
+              <figure id="diagram-skew" role="tabpanel" aria-labelledby="tab-skew" hidden>
+                <img src="./images/anim/75_signoff_sd_margin_1224.svg?v=20261225a" width="1642" height="732" alt="1224V0 SD 总线 160 个偏差读数与规格窗口">
+                <figcaption><a href="./ch09-to-signoff.html#14-PHY-与-SD-skew">定位超过 SD 窗口上限 30.337 ps 的读数 <span>→</span></a></figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="updates" aria-labelledby="updates-title">
+            <h2 class="section-title" id="updates-title">项目时间线</h2>
+            <ol>
+              <li>
+                <time datetime="2026-12-24">2026-12-24 · 1224V0</time>
+                <a href="./ch09-to-signoff.html#11-本轮结论">PT 复核仍有签核问题 <span>↗</span></a>
+                <p>PBA 汇总有 1 条 setup 和 3 条 hold 违例，SD 偏差 160 个读数中有 1 个越窗，尚不能签核放行。</p>
+              </li>
+              <li>
+                <time datetime="2026-12-24">2026-12-24 · 15:28:31</time>
+                <a href="./ch06-postpt.html#91-1V11-的-PT-逻辑时钟树">两路 I2C 派生时钟待核对 <span>↗</span></a>
+                <p>PT 摘要未列出 WCLK1_A_I2C 和 I2C_CLK_INV 的直接 uncertainty。DPLC 的 259 个 no_clock 引脚需另行排查。</p>
+              </li>
+              <li>
+                <time datetime="2026-12-23">2026-12-23 · 1223</time>
+                <a href="./tosignoff-1223.html">留存时序与功耗对照数据 <span>↗</span></a>
+                <p>对照 PBA 与 GBA 两套报告，按编码方式和测试图案比较功耗。1224V0 未更新功耗数据。</p>
+              </li>
+              <li>
+                <time datetime="2026-10-28">2026-10-28</time>
+                <a href="./ch21-skew-probe-audit.html">更正 DPLC CLKB 的越窗判断 <span>↗</span></a>
+                <p>原探针少写了一层路径，误读了数据延迟。修正探针后，各分析角均在窗口内。</p>
+              </li>
+              <li>
+                <time datetime="2026-10-04">2026-10-04</time>
+                <a href="./ch16-dc1004-review.html">DC 复核剩余 11 条 setup 违例 <span>↗</span></a>
+                <p>对照基线的 452 条违例，逐组确认修改效果和剩余路径。</p>
+              </li>
+            </ol>
+            <a class="history-link" href="#history">查看历次运行与处置记录 <span>↓</span></a>
+          </section>
+          <section class="related" aria-labelledby="related-title">
+            <h2 class="section-title" id="related-title">相关系列</h2>
+            <a href="../synthesis-integration-flow-guide/index.html">HV2M23 综合与集成签核流程手册 <span>↗</span></a>
+            <a href="../advanced-design/index.html">模式相关时序约束的拆与合 <span>↗</span></a>
+            <a href="../fusion-compiler-migration/index.html">Fusion Compiler 引入评估实录 <span>↗</span></a>
+          </section>
+        </aside>
       </div>
-      <div class="reg">
-        CURRENT
-        <span class="ver">1224V0</span>
-        REV 2026-12-24
-      </div>
+      <details id="history">
+        <summary>状态跟踪总账 <span>2026 年 9 月至 12 月</span></summary>
+        <div class="st-details">
+          <details>
+            <summary><span class="st-date">1224V0</span> PT 约束变化与签核复盘</summary>
+            <div class="st-body">
+              <p>RX_CLK 周期从 3.81 ns 调至 4.23 ns，setup uncertainty 从 0.40 ns 调至 0.20 ns。两项都会影响余量，不能只凭 setup 数量下降判定 RTL 改善。</p>
+              <p>PBA 汇总的最差 setup 为 −9.573 ps，最差 hold 为 −7.006 ps。电容违例 10 条，转换时间违例 12 条。PHY 最小余量为 0.408777 ns，SD 有一个读数为 4.130337 ns，超过 4.1 ns 上限。</p>
+              <p>查看 <a href="./ch09-to-signoff.html#1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0">TO SIGNOFF 实测</a>。功耗沿用 1223 的 <a href="./ch07-memory-power.html">PTPX</a> 和 <a href="./ch08-powerpro.html">PowerPro</a> 记录。</p>
+            </div>
+          </details>
+          <details>
+            <summary>约束从综合到签核的传递过程</summary>
+            <div class="st-body">
+              <p>先用 CKF 和 nLint 检查 RTL。DC 读取 ip_cons 生成网表和 SDC，pre-PT 用 write_sdc 导出 sdc_pr。APR 完成 CTS 后发布 postcts.sdc、网表和 SPEF，POSTPT 运行 10 个分析角，再由 run_summary 合并 skew 与时序报告。</p>
+              <p>若约束没有生效，沿上述顺序检查版本和传递路径，并核对 read_tcl.log 与 read_cons.log 中的 SEL-004/005 告警。详见 <a href="./ch13-toolchain-map.html">目录与工具链</a>。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="st-date">1223</span> TO SIGNOFF 的 PT 实测、功耗收益与签核红线</summary>
+            <div class="st-body"><b>1223 TOSIGNOFF</b>：PACK_TAR_1223V3（服务器 2026-12-23，10 corner，包内无 RUN_ID，不猜）。PBA 逐路径 setup 400 条全在 WC 三角（worst −0.389980 RX_CLK @wc_cworst_125）、hold 0 条（最小正余量 +0.000563 ns @lt_typical_m40）、DRV cap 10 + trans 12；GBA 原生 setup 518 / hold 6。上一轮 20261218_0 的 PBA 375/72 仅作对比基线，非当前值。全包无正式 TO 放行 / waiver，不构成放行结论。详见 <a href="./tosignoff-1223.html">1223 实测</a> · <a href="./ch14-violation-disposition.html">ch14 §6</a>。</div>
+          </details>
+          <details>
+            <summary><span class="st-date">1028</span> — skew 探针审计更正：DPLC CLKB 假出窗（探针污染），10-09 核验 −6.42 撤回</summary>
+            <div class="st-body"><b>skew 探针污染定案</b>：<code>report_timing_skew_sd.tcl:157</code> dplc clk_b 探针少写 <code>CLKMUX2X2/</code> 层 → UITE-416 → catch-all，56 条 WCLK1 数据路径冒充时钟到达；1028 真值 margin_b 全角在窗（l −0.744 / r −0.817，r 余 0.083）；1008 真值 l −1.762/r −0.978 确真出窗、1028 已修复；margin_a「出窗」= 窗口标签口径（a 侧适用性无规格依据）；rx0_00 max/min = 两类路径最差 slack 非 skew；io 行缺失 = SDA_OE 无 output delay。审计文档 HK1V11 仓库 <code>docs/HK1V11_skew_probe_audit_20261028.md</code>，四面板动画图已入 ch19。</div>
+          </details>
+          <details>
+            <summary><span class="st-date">1008~1013</span> — 1008 签核收敛：约束三笔 V3 实证 + skew 链路修复 + set_sense 记录 + BKDU 决策</summary>
+            <div class="st-body"><b>1008 签核收敛</b>：约束三笔（FLAG_1H mc / K1 latch/E / WCLK1_A_I2C async）V3 run 实证 setup 119→87、hold 7563→242；skew 探针修复 + 新窗 ±3.5/−0.9~+4.1；<code>set_sense -stop_propagation -type clock</code> 实测闭环；BKDU bkdu_sync 拍板不实施、移交 owner。详见 <a href="./ch14-violation-disposition.html">ch14 §5.3/§5.4</a> / <a href="./ch18-skew.html">ch18</a>。</div>
+          </details>
+          <details>
+            <summary><span class="st-date">1006</span> — 1006V0 RTL 整树同步：包≡1003 编译版（四路 97.1% 零孤儿），整树替换完成</summary>
+            <div class="st-body"><b>1006V0 RTL 整树同步</b>：四路交叉 + K3 终审判定包≡1003 编译版（81/81 清单 + 541 基名零孤儿 + 97.1% 覆盖率），整树替换 commit <code>7dad5525</code>（38 文件），452→11 结论直接继承；遗留 5 项。详见 <a href="./ch17-rtl-1006-sync.html">ch17 · RTL 1006 整树同步</a>。</div>
+          </details>
+          <details>
+            <summary><span class="st-date">1004</span> — 1004V0 DC 复核（rep_dir_1003）：违例 452→11，六判据 4✅ 2⚠️</summary>
+            <div class="st-body"><b>1004V0 DC 复核</b>：1003 run vs 基线全量比对——<b>setup 违例 452→11（−97.6%）、worst −1.45→−0.01</b>；六判据 4✅ 2⚠️（G13 清零/cpuwr 全消/DPLC/SEL-004/总量过，BKDU 口径与 BOE 域迁移待裁决）；残留 11 条全为 −0.01 量级。详见 <a href="./ch16-dc1004-review.html">ch16 · 1004 DC 复核</a>。</div>
+          </details>
+          <details>
+            <summary><span class="st-date">0929-30</span> — G13 打一拍（SHORT+LONG）终版落地 + 放量回归</summary>
+            <div class="st-body"><b>G13 打一拍两分支终版落地 + 服务器回归闭环</b>：SHORT 59/60 基线转绿、LONG v4.1 52/52 + 放量 369/382 后波形暴露装载拍回归，<b>v4.2 <code>3d51348b</code> 终态收口</b>（差分 TB +1 等价、对抗评审 PASS）；剩 upsize X4 与下次 DC run 56 条清零验收。全档详见 <a href="./ch15-memory-jogger.html">ch15《记忆唤醒》</a></div>
+          </details>
+          <details>
+            <summary><span class="st-date">0929</span> — 窄约束四方全量审查（15 建议 + 7 拍板待 ymzhu）</summary>
+            <div class="st-body"><b>0929 窄约束四方全量审查（3×GLM-5.3 + Qwen 独立 408 bit 逐 bit，commit 672c3f11）</b>：一致率 <b>94.1%</b>（384/408，24 bit 分歧 RTL 实证裁决）；<b>需加 94 / 不需 170 / 不能 1（仅 BKDU）/ N-A 143</b>。实锤真漏 4 项：<b>08_F[7:6]</b>→ANCTL SCHOP（与已罩 04_F[7:5] 同门控）、<b>06_F[1]/[5]</b>→DTCTL DB0-5_pre（PIX_CLK 锥）、<b>46_F[3]</b> 全票漏、<b>40_F[2] DPLT40 端点失配</b>（PT 将 no-match=签核阻塞）；30_F 误报已纠正。15 建议 + 7 拍板待 ymzhu（_narrow_full_consensus.md）</div>
+          </details>
+          <details>
+            <summary><span class="st-date">0928</span> — 收窄暴露终局：9 分区整组回归宽 mc（remove 10→1）</summary>
+            <div class="st-body"><b>0928 终局（commit 6b5a2394 + 769b213f + 664acef2）</b>：9 分区（R_REG00_L + R_REG33/34/40/41/46/47/56/57_F）经逐 bit 翻案后<b>整组回归 cpuwr_reg_grp 宽 mc</b>——remove 10→<b>1</b>（仅 R_REG03_L-BKDU），AABB/UTC/R_REG47_F/FSYNC 四组窄 mc 块全删、G14 退役；320 bit 全量复审全绿（❌=0）。详见 <a href="./ch14-violation-disposition.html">ch14 · 违例分组处置</a></div>
+          </details>
+          <details>
+            <summary><span class="st-date">0928</span> — UTC 29 条 mc 闭环（双判据：时序版 + 钳死结构）</summary>
+            <div class="st-body"><b>0928 UTC 29 条 mc 闭环（commit 1c447cd1）——收窄暴露 89 条仅剩 BKDU 24 条待 RTL</b>：bit-exact 5 bit（R_REG57_F[1] 6 / R_REG33_F[4] 4 / R_REG33_F[6] 8 / R_REG56_F[3] 5 / R_REG56_F[1] 6，<code>-to RX_CLK</code>，R_MON_DC_VOL 未验不罩）；判据=非末拍写入 + 计数器钳死结构。详见 <a href="./ch14-violation-disposition.html">ch14 · 违例分组处置</a></div>
+          </details>
+          <details>
+            <summary><span class="st-date">0928</span> — R_REG47_F 13 条 mc 闭环（全局 WNS −1.45 消失）</summary>
+            <div class="st-body"><b>0928 R_REG47_F 13 条 mc 闭环（全局 WNS −1.45 消失）</b>：HIZ_MIN_SEL 3 条（−1.45）+ LD_D_OPT 10 条（−0.65），mc2/1（<code>-to RX_CLK</code>，<code>-from {R_REG47_F_reg_1_ R_REG47_F_reg_7_}</code>）。方法论：<b>"配置末尾写+立马生效"不能 mc（BKDU 反例）；"配置中段写+消费者后级激活/帧相位门控"可以 mc</b>。详见 <a href="./ch14-violation-disposition.html">ch14 · 违例分组处置</a></div>
+          </details>
+          <details>
+            <summary><span class="st-date">0928</span> — 482 条违例归因定案（五模型交叉 + G13 重分类修订）</summary>
+            <div class="st-body"><b>482 条违例归因定案</b>（5 模型 × 2 批独立全量）：<b>106 收窄暴露</b>（worst RX_CLK <b>−1.45</b> = R_REG47_F HIZ_MIN→TP）+ <b>335 真实</b>（WCLK1 139 + RX 139 + PIX_DATA 23 + DTCTL 门控 30）+ <b>41 从未约束</b>（G13 pattern 未命中 _D1）。结论：收窄是有意收紧而非 bug。<b>0928 复审修订</b>：G13 56 条重分类为<b>真实数据通路</b>（DATA_POINT_LAT/_D1 非准静态，❌ 不可 mc）。详见 <a href="./ch11-violation-atlas.html">ch11 · 违例归因</a> / <a href="./ch14-violation-disposition.html">ch14</a></div>
+          </details>
+          <details>
+            <summary><span class="st-date">0928</span> — 代际验证纪律（PT 旧代基线警示）</summary>
+            <div class="st-body"><b>代际验证纪律定案</b>：PT（09-21 15:24）早于新 DC（09-22 14:22，svn.info 锚点）→ 现 PT 数字是<b>旧代基线</b>，新约束真实 STA 图景待下一轮 PT；robocopy 重置时间戳，代际判定用报告头 Date / write_sdc 时间戳 / dc.log 标记串三方对齐。详见 <a href="./ch13-toolchain-map.html">ch13 §10.2 代际验证法</a></div>
+          </details>
+          <details>
+            <summary><span class="st-date">0928</span> — 三个学习页上线（ch11/ch12/ch13）</summary>
+            <div class="st-body"><b>三个学习页上线</b>：ch11 违例归因实战（逐路径精读）、ch12 时序约束入门教学（为什么这么设/不能那样设）、ch13 目录结构与工具链（每个工具吃什么/吐什么/脚本包括什么）；K3-256K 严格 review 修订 26 处 + 补证 5 处</div>
+          </details>
+          <details>
+            <summary><span class="st-date">0924</span> — 逐 bit 处置定案（BKDU 24 条待 RTL 两级同步器）</summary>
+            <div class="st-body"><b>0924 逐 bit 处置定案</b>：BKDU（R_REG03_L[2]/G1G2）确认<b>不能恢复</b>（24 条活路径 −0.16、R_BKDU 裸跨域 = 真实 CDC 风险，修复 = RTL 两级同步器非 waiver）；AABB（R_REG40_F[0:1]）确认一次性 I2C 初始化配置，<b>mc2/1（-to RX_CLK）已加</b>，21 条 HSR/STB/SCHOP 端点闭环；<b>0928 VPS_EN_0[6] 追加进 mc</b>（仅初始化写、前提 R_BKDU=0，消费者仅 STB_PE_DLY 拍装载）——R_REG40_F 分区 23 条全闭环。详见 <a href="./ch14-violation-disposition.html">ch14 · 违例分组处置</a></div>
+          </details>
+        </div>
+      </details>
     </div>
-  </header>
-
-  <div class="container">
-    <div class="latest">
-      <!-- LATEST 卡维护规则：时间线每条只写一句话（标题+一句话结论+详情页链接）；完整证据链/commit/判据写入页面底部「状态跟踪总账」对应 details 块（新增主题加块，勿回填时间线） -->
-      <div class="badge">
-        <span class="tag">LATEST</span>
-        <span class="num">1224V0</span>
-      </div>
-      <div class="body">
-        <div class="t">1224V0 TOSIGNOFF · 约束补强已进 PT，hold 与 SD skew 仍有边界项</div>
-        <ul>
-          <li><b>约束对照</b>——RX_CLK 3.81 → 4.23 ns，setup uncertainty 0.40 → 0.20 ns；27 / 29 generated clock 有 setup / hold uncertainty（<a href="./ch09-to-signoff.html#1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0">TO SIGNOFF 1224V0 实测图集</a>）</li>
-          <li><b>PT summary</b>——PBA setup summary 1 条、worst −0.009573 ns；hold 3 条、worst −0.007006 ns；cap 10、transition 12</li>
-          <li><b>skew 窗口</b>——SD margin 160 点中 1 点越窗，+4.130337 ns 超 +4.1 ns 上限 30.337 ps；PHY 最小 slack 0.408777 ns</li>
-          <li><b>签核口径</b>——约束同时改变了周期与 uncertainty，setup 收敛不能单独归因于 RTL 改善；本轮报告没有签核放行依据</li>
-          <li><b>1223 代功耗</b>——PowerPro / PTPX Run 代 1223；TOSIGNOFF 长短编码 × 测试图案 24 档与 1V11 vs 1V22 对比图已更新（<a href="./ch07-memory-power.html">ch07</a> · <a href="./ch08-powerpro.html">ch08</a>）</li>
-          <li><b>违例现状</b>——1223 逐路径违例归属与红线见 <a href="./ch14-violation-disposition.html">ch14 §6</a>；PBA hold=0 不等于全口径清零（GBA hold 6）</li>
-          <li><b>1028 skew 探针审计更正</b>——DPLC CLKB「真违例 −6.42」撤回：探针少写一层 → UITE-416 → 数据路径冒充时钟，真值全角在窗（<a href="./ch21-skew-probe-audit.html">ch21 定案全文</a> · ch18/ch19 更正）</li>
-        </ul>
-      </div>
-      <a class="more" href="./ch09-to-signoff.html#1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0">TO SIGNOFF 1224V0 运行复盘 →</a>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="v">21</div><div class="k">页面（九骨架 + 实录 + 复盘教学 + 速查）</div></div>
-      <div class="stat"><div class="v">21</div><div class="k">排障案例</div></div>
-      <div class="stat"><div class="v">6</div><div class="k">轮 mc 收敛</div></div>
-      <div class="stat"><div class="v">10<em>-13</em></div><div class="k">最近入库</div></div>
-    </div>
-
-    <div class="section-title">章节索引 · 按流程顺序</div>
-    <div class="chapter-grid">
-      <a class="chapter-card" href="./learning-path.html">
-        <div class="num">〇</div>
-        <div class="title">学习路径<span class="star">先读</span></div>
-        <div class="desc">新读者按序上手：环境 → 检查 → 综合 → LEC → PT → 签核 → 处置 → 进阶</div>
-      </a>
-      <a class="chapter-card" href="./ch01-env.html">
-        <div class="num">一</div>
-        <div class="title">环境与配置</div>
-        <div class="desc">design.set 三处口径、common_db 库配置、corner 开关</div>
-      </a>
-      <a class="chapter-card" href="./ch02-rtl-check.html">
-        <div class="num">二</div>
-        <div class="title">RTL 检查</div>
-        <div class="desc">CKF 连接性检查、nLint 语法检查与 waive 清单</div>
-      </a>
-      <a class="chapter-card" href="./ch03-synthesis.html">
-        <div class="num">三</div>
-        <div class="title">综合</div>
-        <div class="desc">DC 约束的 dc_shell / pt_shell 双分支、dont_use、compile</div>
-      </a>
-      <a class="chapter-card" href="./ch04-lec.html">
-        <div class="num">四</div>
-        <div class="title">LEC 验证</div>
-        <div class="desc">形式验证节点与一致性检查</div>
-      </a>
-      <a class="chapter-card" href="./ch05-apr-signoff.html">
-        <div class="num">五</div>
-        <div class="title">APR SIGNOFF</div>
-        <div class="desc">DataBase 发布物（postcts.sdc / 网表 / spef）与交付检查</div>
-      </a>
-      <a class="chapter-card" href="./ch06-postpt.html">
-        <div class="num">六</div>
-        <div class="title">POSTPT</div>
-        <div class="desc">约束链三文件、10 corner 运行、skew 报告链</div>
-      </a>
-      <a class="chapter-card" href="./ch07-memory-power.html">
-        <div class="num">七</div>
-        <div class="title">Memory 与功耗</div>
-        <div class="desc">Memory 生成、mem_wrap、PTPX 功耗仿真</div>
-      </a>
-      <a class="chapter-card" href="./ch08-powerpro.html">
-        <div class="num">八</div>
-        <div class="title">PowerPro 功耗评估</div>
-        <div class="desc">评估环境与 report 检查</div>
-      </a>
-      <a class="chapter-card" href="./ch09-to-signoff.html">
-        <div class="num">九</div>
-        <div class="title">TO SIGNOFF</div>
-        <div class="desc">summary CSV、check_timing、违例分组怎么读</div>
-      </a>
-      <a class="chapter-card" href="./ch10-warstories.html">
-        <div class="num">十</div>
-        <div class="title">问题解决心路历程<span class="star">有货</span></div>
-        <div class="desc">二十一段真实排障：约束链认知坑、-0.588 跨域 mc 缺口、skew -900、DC 双分支陷阱、网表 A/B 审判、max_delay 优先级、-900 定案、MPW 规格、DPLC_CASE 速率开关、跨网表 SEL-004 三真凶、毯子收窄、525M what-if</div>
-      </a>
-      <a class="chapter-card" href="./cases.html">
-        <div class="num">十一</div>
-        <div class="title">实战与复盘</div>
-        <div class="desc">快速跳转：排障实录 / 记忆唤醒 G13 全档 / 违例归因 / 违例分组 / 1004 DC 复核 / 约束入门 / 工具链</div>
-      </a>
-
-      <div class="grid-sep">实战复盘 · 按时间线（带日期的版本实操，新报告按日期往后追加）</div>
-      <a class="chapter-card study" href="./ch11-violation-atlas.html">
-        <div class="tag-study">实</div>
-        <div class="title">违例归因实战<span class="date-pill">0922</span></div>
-        <div class="desc">0922 约束收窄 vs DC 违例逐路径精读：五模型交叉核对、逐跳归因、三分类、12 条心法</div>
-      </a>
-      <a class="chapter-card study" href="./ch14-violation-disposition.html">
-        <div class="tag-study">实</div>
-        <div class="title">违例分组处置<span class="date-pill">0922→0928</span></div>
-        <div class="desc">新旧约束逐组对照 + 精确 file:line 索引（约束 / RTL / DC 报告行号），0922 收窄 482 条逐组归因，K3 审查修订</div>
-      </a>
-      <a class="chapter-card study" href="./ch16-dc1004-review.html">
-        <div class="tag-study">实</div>
-        <div class="title">1004 DC 复核·四模型交叉<span class="date-pill">1004</span></div>
-        <div class="desc">1004V0 复核 rep_dir_1003 vs 基线：setup 违例 452→11（−97.6%）、worst −1.45→−0.01，六判据共识 + 残留 11 条与全量扫描新发现</div>
-      </a>
-      <a class="chapter-card study" href="./ch17-rtl-1006-sync.html">
-        <div class="tag-study">实</div>
-        <div class="title">RTL 1006 整树同步·符合性终判<span class="date-pill">1006</span></div>
-        <div class="desc">四路实证包≡1003 编译版后整树替换：97.1% 覆盖率、541 基名零孤儿、三项仲裁推翻</div>
-      </a>
-      <a class="chapter-card study" href="./ch09-to-signoff.html#1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0">
-        <div class="tag-study">实</div>
-        <div class="title">TO SIGNOFF 1224V0<span class="date-pill">1224</span></div>
-        <div class="desc">约束代际对照、PT summary 五张图、generated-clock uncertainty、PHY / SD skew 窗口复盘</div>
-      </a>
-      <a class="chapter-card study" href="./tosignoff-1223.html">
-        <div class="tag-study">实</div>
-        <div class="title">TOSIGNOFF 1223（历史）<span class="date-pill">1223</span></div>
-        <div class="desc">历史运行现状：PBA/GBA 双口径时序、25 case 功耗收益与签核红线</div>
-      </a>
-
-      <div class="grid-sep">个人学习资料 · 非正式章节（无时效）</div>
-      <a class="chapter-card study" href="./ch12-constraint-tutorial.html">
-        <div class="tag-study">学</div>
-        <div class="title">时序约束入门教学</div>
-        <div class="desc">从真实 ip_cons 讲"为什么这么设 / 为什么不能那样设"：multicycle、CDC、skew、生效链，小白版</div>
-      </a>
-      <a class="chapter-card study" href="./ch13-toolchain-map.html">
-        <div class="tag-study">学</div>
-        <div class="title">目录结构与工具链</div>
-        <div class="desc">lint / DC / LEC / PowerPro / PT 每个工具吃什么、吐什么、脚本包括什么、怎么连</div>
-      </a>
-      <a class="chapter-card study" href="./ch18-skew.html">
-        <div class="tag-study">学</div>
-        <div class="title">Clock Skew 从原理到实战</div>
-        <div class="desc">发令枪比喻 → setup/hold 记账 → 三层代码（约束/探针/解析哨兵）→ 报表按图索骥 → 999 事件与 6.40ns 包络五案例，小白自学版</div>
-      </a>
-    </div>
-
-    <div class="section-title">1V11 流程骨架</div>
-    <div class="flow">
-      <div class="fbox"><b>RTL / CKF / nLint</b><br>RTL 检查与可综合性清理</div>
-      <div class="farrow">→</div>
-      <div class="fbox"><b>DC 综合</b><br>ip_cons 约束（dc_shell 分支）→ netlist + SDC</div>
-      <div class="farrow">→</div>
-      <div class="fbox"><b>pre-PT</b><br>读 ip_cons（pt_shell 分支）→ write_sdc → sdc_pr</div>
-      <div class="farrow">→</div>
-      <div class="fbox"><b>APR / DataBase</b><br>吃 sdc_pr 做 CTS → 发布 postcts.sdc / 网表 / spef</div>
-      <div class="farrow">→</div>
-      <div class="fbox"><b>POSTPT</b><br>10 corner：read_cons（SEL 自检）→ 时序 → skew 报告链</div>
-      <div class="farrow">→</div>
-      <div class="fbox"><b>run_summary</b><br>get/merge busskew → summary CSV → 签核判读</div>
-    </div>
-
-    <div class="section-title">一句话结论</div>
-    <div class="panel">
-      约束的生效路径是一条链：<b>ip_cons → pre-PT write_sdc → APR → postcts.sdc → POSTPT</b>。任何"改了没生效"，先沿这条链找断点；改完之后，用 <b>read_tcl.log / read_cons.log 的 SEL-004/005 计数</b>做回归自检——零告警才代表约束真的落到了网表上。
-    </div>
-
-    <div class="section-title">相关系列</div>
-    <div class="chapter-grid">
-      <a class="chapter-card" href="../synthesis-integration-flow-guide/">
-        <div class="num">G</div>
-        <div class="title">Synthesis &amp; Integration Flow 指南</div>
-        <div class="desc">流程基线：环境配置、脚本字典、LEC、PT 签核与功耗分析</div>
-      </a>
-      <a class="chapter-card" href="../advanced-design/">
-        <div class="num">S1</div>
-        <div class="title">模式相关时序约束的拆与合</div>
-        <div class="desc">Advanced Design Lab Series 01：1P/2P 双模式芯片的 STA 进阶方法论</div>
-      </a>
-      <a class="chapter-card" href="../fusion-compiler-migration/">
-        <div class="num">S2</div>
-        <div class="title">Fusion Compiler 引入评估实录</div>
-        <div class="desc">在 DC 流程基线上平行引入 FC：两天从踩坑到 LEC 验收通过</div>
-      </a>
-    </div>
-
-
-    <div class="section-title">状态跟踪总账</div>
-    <p style="margin:0 0 14px;color:#666;font-size:14px;">时间线只留一句话；总账每条 1-2 行结论 + 详情页链接，完整证据链以详情页为单一出处。</p>
-    <style>
-      .st-details details{border:1px solid #e3e6ea;border-radius:8px;margin:0 0 10px;background:#fff;}
-      .st-details summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px;color:#24486e;background:#f5f7fa;border-radius:8px;list-style:none;}
-      .st-details summary::-webkit-details-marker{display:none;}
-      .st-details summary::before{content:"▸ ";color:#5b7da3;}
-      .st-details details[open] summary::before{content:"▾ ";}
-      .st-details .st-body{padding:10px 16px 12px;font-size:13px;line-height:1.75;color:#333;}
-      .st-details .st-date{color:#8aa0b8;font-weight:400;font-size:12px;}
-    </style>
-    <div class="st-details">
-    <details>
-      <summary>✅ <span class="st-date">1223</span> — TOSIGNOFF 1223：PT 实测、功耗收益与签核红线</summary>
-      <div class="st-body"><b>1223 TOSIGNOFF</b>：PACK_TAR_1223V3（服务器 2026-12-23，10 corner，包内无 RUN_ID，不猜）。PBA 逐路径 setup 400 条全在 WC 三角（worst −0.389980 RX_CLK @wc_cworst_125）、hold 0 条（最小正余量 +0.000563 ns @lt_typical_m40）、DRV cap 10 + trans 12；GBA 原生 setup 518 / hold 6。上一轮 20261218_0 的 PBA 375/72 仅作对比基线，非当前值。全包无正式 TO 放行 / waiver，不构成放行结论。详见 <a href="./ch09-to-signoff.html">ch09 最新实测</a> · <a href="./ch14-violation-disposition.html">ch14 §6</a> · <a href="./tosignoff-1223.html">TOSIGNOFF 1223</a>。</div>
-    </details>
-
-
-    <details>
-      <summary>⚠️ <span class="st-date">1028</span> — skew 探针审计更正：DPLC CLKB 假出窗（探针污染），10-09 核验 −6.42 撤回</summary>
-      <div class="st-body"><b>skew 探针污染定案</b>：`report_timing_skew_sd.tcl:157` dplc clk_b 探针少写 <code>CLKMUX2X2/</code> 层 → UITE-416 → catch-all，56 条 WCLK1 数据路径冒充时钟到达；1028 真值 margin_b 全角在窗（l −0.744 / r −0.817，r 余 0.083）；1008 真值 l −1.762/r −0.978 确真出窗、1028 已修复；margin_a「出窗」= 窗口标签口径（a 侧适用性无规格依据）；rx0_00 max/min = 两类路径最差 slack 非 skew；io 行缺失 = SDA_OE 无 output delay。审计文档 HK1V11 仓库 <code>docs/HK1V11_skew_probe_audit_20261028.md</code>，四面板动画图已入 ch19。</div>
-    </details>
-
-    <details>
-      <summary>🟢 <span class="st-date">1008~1013</span> — 1008 签核收敛：约束三笔 V3 实证 + skew 链路修复 + set_sense 记录 + BKDU 决策</summary>
-      <div class="st-body"><b>1008 签核收敛</b>：约束三笔（FLAG_1H mc / K1 latch/E / WCLK1_A_I2C async）V3 run 实证 setup 119→87、hold 7563→242；skew 探针修复 + 新窗 ±3.5/−0.9~+4.1；<code>set_sense -stop_propagation -type clock</code> 实测闭环；BKDU bkdu_sync 拍板不实施、移交 owner。详见 <a href="./ch14-violation-disposition.html">ch14 §5.3/§5.4</a> / <a href="./ch18-skew.html">ch18</a>。</div>
-    </details>
-    <details>
-      <summary>🟢 <span class="st-date">1006</span> — 1006V0 RTL 整树同步：包≡1003 编译版（四路 97.1% 零孤儿），整树替换完成</summary>
-      <div class="st-body"><b>1006V0 RTL 整树同步</b>：四路交叉 + K3 终审判定包≡1003 编译版（81/81 清单 + 541 基名零孤儿 + 97.1% 覆盖率），整树替换 commit `7dad5525`（38 文件），452→11 结论直接继承；遗留 5 项。详见 <a href="./ch17-rtl-1006-sync.html">ch17 · RTL 1006 整树同步</a>。</div>
-    </details>
-    <details>
-      <summary>🟢 <span class="st-date">1004</span> — 1004V0 DC 复核（rep_dir_1003）：违例 452→11，六判据 4✅ 2⚠️</summary>
-      <div class="st-body"><b>1004V0 DC 复核</b>：1003 run vs 基线全量比对——<b>setup 违例 452→11（−97.6%）、worst −1.45→−0.01</b>；六判据 4✅ 2⚠️（G13 清零/cpuwr 全消/DPLC/SEL-004/总量过，BKDU 口径与 BOE 域迁移待裁决）；残留 11 条全为 −0.01 量级。详见 <a href="./ch16-dc1004-review.html">ch16 · 1004 DC 复核</a>。</div>
-    </details>
-    <details>
-      <summary>🔄 <span class="st-date">0929-30</span> — G13 打一拍（SHORT+LONG）终版落地 + 放量回归</summary>
-      <div class="st-body"><b>G13 打一拍两分支终版落地 + 服务器回归闭环</b>：SHORT 59/60 基线转绿、LONG v4.1 52/52 + 放量 369/382 后波形暴露装载拍回归，<b>v4.2 `3d51348b` 终态收口</b>（差分 TB +1 等价、对抗评审 PASS）；剩 upsize X4 与下次 DC run 56 条清零验收。全档详见 <a href="./ch15-memory-jogger.html">ch15《记忆唤醒》</a></div>
-    </details>
-    <details>
-      <summary>🟡 <span class="st-date">0929</span> — 窄约束四方全量审查（15 建议 + 7 拍板待 ymzhu）</summary>
-      <div class="st-body"><b>0929 窄约束四方全量审查（3×GLM-5.3 + Qwen 独立 408 bit 逐 bit，commit 672c3f11）</b>：一致率 <b>94.1%</b>（384/408，24 bit 分歧 RTL 实证裁决）；<b>需加 94 / 不需 170 / 不能 1（仅 BKDU）/ N-A 143</b>。实锤真漏 4 项：<b>08_F[7:6]</b>→ANCTL SCHOP（与已罩 04_F[7:5] 同门控）、<b>06_F[1]/[5]</b>→DTCTL DB0-5_pre（PIX_CLK 锥）、<b>46_F[3]</b> 全票漏、<b>40_F[2] DPLT40 端点失配</b>（PT 将 no-match=签核阻塞）；30_F 误报已纠正。15 建议 + 7 拍板待 ymzhu（_narrow_full_consensus.md）</div>
-    </details>
-    <details>
-      <summary>✅ <span class="st-date">0928</span> — 收窄暴露终局：9 分区整组回归宽 mc（remove 10→1）</summary>
-      <div class="st-body"><b>0928 终局（commit 6b5a2394 + 769b213f + 664acef2）</b>：9 分区（R_REG00_L + R_REG33/34/40/41/46/47/56/57_F）经逐 bit 翻案后<b>整组回归 cpuwr_reg_grp 宽 mc</b>——remove 10→<b>1</b>（仅 R_REG03_L-BKDU），AABB/UTC/R_REG47_F/FSYNC 四组窄 mc 块全删、G14 退役；320 bit 全量复审全绿（❌=0）。详见 <a href="./ch14-violation-disposition.html">ch14 · 违例分组处置</a></div>
-    </details>
-    <details>
-      <summary>✅ <span class="st-date">0928</span> — UTC 29 条 mc 闭环（双判据：时序版 + 钳死结构）</summary>
-      <div class="st-body"><b>0928 UTC 29 条 mc 闭环（commit 1c447cd1）——收窄暴露 89 条仅剩 BKDU 24 条待 RTL</b>：bit-exact 5 bit（R_REG57_F[1] 6 / R_REG33_F[4] 4 / R_REG33_F[6] 8 / R_REG56_F[3] 5 / R_REG56_F[1] 6，`-to RX_CLK`，R_MON_DC_VOL 未验不罩）；判据=非末拍写入 + 计数器钳死结构。详见 <a href="./ch14-violation-disposition.html">ch14 · 违例分组处置</a></div>
-    </details>
-    <details>
-      <summary>✅ <span class="st-date">0928</span> — R_REG47_F 13 条 mc 闭环（全局 WNS −1.45 消失）</summary>
-      <div class="st-body"><b>0928 R_REG47_F 13 条 mc 闭环（全局 WNS −1.45 消失）</b>：HIZ_MIN_SEL 3 条（−1.45）+ LD_D_OPT 10 条（−0.65），mc2/1（`-to RX_CLK`，`-from {R_REG47_F_reg_1_ R_REG47_F_reg_7_}`）。方法论：<b>"配置末尾写+立马生效"不能 mc（BKDU 反例）；"配置中段写+消费者后级激活/帧相位门控"可以 mc</b>。详见 <a href="./ch14-violation-disposition.html">ch14 · 违例分组处置</a></div>
-    </details>
-    <details>
-      <summary>✅ <span class="st-date">0928</span> — 482 条违例归因定案（五模型交叉 + G13 重分类修订）</summary>
-      <div class="st-body"><b>482 条违例归因定案</b>（5 模型 × 2 批独立全量）：<b>106 收窄暴露</b>（worst RX_CLK <b>−1.45</b> = R_REG47_F HIZ_MIN→TP）+ <b>335 真实</b>（WCLK1 139 + RX 139 + PIX_DATA 23 + DTCTL 门控 30）+ <b>41 从未约束</b>（G13 pattern 未命中 _D1）。结论：收窄是有意收紧而非 bug。<b>0928 复审修订</b>：G13 56 条重分类为<b>真实数据通路</b>（DATA_POINT_LAT/_D1 非准静态，❌ 不可 mc）。详见 <a href="./ch11-violation-atlas.html">ch11 · 违例归因</a> / <a href="./ch14-violation-disposition.html">ch14</a></div>
-    </details>
-    <details>
-      <summary>⚠️ <span class="st-date">0928</span> — 代际验证纪律（PT 旧代基线警示）</summary>
-      <div class="st-body"><b>代际验证纪律定案</b>：PT（09-21 15:24）早于新 DC（09-22 14:22，svn.info 锚点）→ 现 PT 数字是<b>旧代基线</b>，新约束真实 STA 图景待下一轮 PT；robocopy 重置时间戳，代际判定用报告头 Date / write_sdc 时间戳 / dc.log 标记串三方对齐。详见 <a href="./ch13-toolchain-map.html">ch13 §10.2 代际验证法</a></div>
-    </details>
-    <details>
-      <summary>✅ <span class="st-date">0928</span> — 三个学习页上线（ch11/ch12/ch13）</summary>
-      <div class="st-body"><b>三个学习页上线</b>（非正式章节，首页网格"学"徽章）：ch11 违例归因实战（逐路径精读）、ch12 时序约束入门教学（为什么这么设/不能那样设）、ch13 目录结构与工具链（每个工具吃什么/吐什么/脚本包括什么）；K3-256K 严格 review 修订 26 处 + 补证 5 处</div>
-    </details>
-    <details>
-      <summary>🔄 <span class="st-date">0924</span> — 逐 bit 处置定案（BKDU 24 条待 RTL 两级同步器）</summary>
-      <div class="st-body"><b>0924 逐 bit 处置定案</b>：BKDU（R_REG03_L[2]/G1G2）确认<b>不能恢复</b>（24 条活路径 −0.16、R_BKDU 裸跨域 = 真实 CDC 风险，修复 = RTL 两级同步器非 waiver）；AABB（R_REG40_F[0:1]）确认一次性 I2C 初始化配置，<b>mc2/1（-to RX_CLK）已加</b>，21 条 HSR/STB/SCHOP 端点闭环；<b>0928 VPS_EN_0[6] 追加进 mc</b>（仅初始化写、前提 R_BKDU=0，消费者仅 STB_PE_DLY 拍装载）——R_REG40_F 分区 23 条全闭环。详见 <a href="./ch14-violation-disposition.html">ch14 · 违例分组处置</a></div>
-    </details>
-    </div>
-
-    <div class="footer">SHARED FROM TEAM KNOWLEDGE BASE</div>
-  </div>
-
-  <script src="./js/site.js?v=3"></script>
-  <script src="./fx.js?v=12"></script>
+  </main>
+  <footer class="shell footer">
+    <span>HK1V11 · 综合与签核实践 · ymzhuuuu</span>
+    <a href="#chapters">章节目录 ↑</a>
+  </footer>
+  <script src="./search.js?v=20261225a"></script>
+  <script src="./fx.js?v=20261225a"></script>
+  <script src="./js/home.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-24 19:29 -->
+<!-- ymzhu 2026-12-25 10:04 -->

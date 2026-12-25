@@ -31,7 +31,7 @@
   opacity: 0; visibility: hidden;
   transition: opacity .18s ease, visibility .18s ease;
 }
-.search-overlay.active { opacity: 1; visibility: visible; }
+.search-overlay.active { opacity: 1; visibility: visible; transition-property: opacity; }
 .search-modal {
   width: min(640px, 92vw); max-height: 70vh;
   display: flex; flex-direction: column;
@@ -46,12 +46,12 @@
 }
 .search-input-row svg { flex-shrink: 0; color: var(--muted); }
 #search-input {
-  flex: 1; border: none; outline: none; background: transparent;
+  flex: 1; min-width: 0; border: none; outline: none; background: transparent;
   color: var(--text); font-size: 16px; font-family: inherit;
 }
 #search-input::placeholder { color: var(--muted); }
 .search-kbd-hint {
-  font-size: 11px; color: var(--muted);
+  cursor: pointer; background: transparent; font-size: 11px; color: var(--muted);
   border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px;
   white-space: nowrap;
 }
@@ -112,21 +112,24 @@
     var host = document.querySelector('.nav-tools') || document.querySelector('.nav-row-main') || document.querySelector('.navbar-inner');
     if (!host) return;
 
-    var btn = document.createElement('button');
-    btn.className = 'search-btn';
-    btn.type = 'button';
-    btn.innerHTML = '<span>搜索</span><kbd>Ctrl K</kbd>';
+    var btn = host.querySelector('[data-search]');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.className = 'search-btn';
+      btn.type = 'button';
+      btn.innerHTML = '<span>搜索</span><kbd>Ctrl K</kbd>';
+      host.appendChild(btn);
+    }
     btn.addEventListener('click', openSearch);
-    host.appendChild(btn);
 
     var overlay = document.createElement('div');
     overlay.className = 'search-overlay';
     overlay.innerHTML =
-      '<div class="search-modal">' +
+      '<div class="search-modal" role="dialog" aria-label="搜索全站">' +
         '<div class="search-input-row">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-          '<input id="search-input" type="text" placeholder="输入关键字检索全部页面…" autocomplete="off">' +
-          '<span class="search-kbd-hint">Esc 关闭</span>' +
+          '<input id="search-input" aria-label="关键词" type="text" placeholder="输入关键字检索全部页面…" autocomplete="off">' +
+          '<button type="button" class="search-kbd-hint">Esc 关闭</button>' +
         '</div>' +
         '<div class="search-results" id="search-results"></div>' +
         '<div class="search-footer"><span>↑↓ 选择</span><span>Enter 跳转</span><span>Esc 关闭</span></div>' +
@@ -137,6 +140,7 @@
       if (e.target === overlay) closeSearch();
     });
 
+    overlay.querySelector('.search-kbd-hint').addEventListener('click', closeSearch);
     var input = overlay.querySelector('#search-input');
     input.addEventListener('input', function () { render(this.value); });
     input.addEventListener('keydown', onInputKey);
@@ -144,7 +148,7 @@
 
   /* ---------------- State ---------------- */
   var INDEX = null;
-  var overlayEl, inputEl, resultsEl;
+  var overlayEl, inputEl, resultsEl, returnFocus;
   var items = [];
   var selected = -1;
   var breathNodes = null;
@@ -197,6 +201,7 @@
     overlayEl = document.querySelector('.search-overlay');
     inputEl = overlayEl.querySelector('#search-input');
     resultsEl = overlayEl.querySelector('#search-results');
+    if (!overlayEl.classList.contains('active')) returnFocus = document.activeElement;
     overlayEl.classList.add('active');
     document.body.style.overflow = 'hidden';
     // Restore last keyword so the user can continue where they left off.
@@ -217,13 +222,15 @@
         }
       }
     });
-    setTimeout(function () { inputEl.focus(); inputEl.select(); }, 30);
+    inputEl.focus();
+    inputEl.select();
   }
 
   function closeSearch() {
-    if (!overlayEl) return;
+    if (!overlayEl || !overlayEl.classList.contains('active')) return;
     overlayEl.classList.remove('active');
     document.body.style.overflow = '';
+    if (returnFocus) returnFocus.focus({ preventScroll: true });
     selected = -1;
   }
 
@@ -300,7 +307,7 @@
   }
 
   function render(keyword) {
-    if (!resultsEl) return;
+    if (!resultsEl || !INDEX) return;
     var keywords = keyword.trim().split(/\s+/).filter(Boolean);
     if (!keywords.length) {
       resultsEl.innerHTML = '<div class="search-empty">输入关键字开始检索（支持空格分隔多个关键字）</div>';
@@ -427,6 +434,7 @@
 
   /* ---------------- Shortcuts ---------------- */
   document.addEventListener('keydown', function (e) {
+    if (document.querySelector('dialog[open]')) return;
     var tag = (e.target.tagName || '').toLowerCase();
     var typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -443,7 +451,7 @@
   /* ---------------- Boot ---------------- */
   // On landing with a #sec-N hash (from a cross-page jump), flash the target.
   window.addEventListener('load', function () {
-    if (location.hash) {
+    if (location.hash && document.body.dataset.page !== 'index') {
       var el = document.getElementById(location.hash.slice(1));
       if (el) setTimeout(function () { flashHighlightWhenSettled(el); }, 400);
     }
@@ -455,4 +463,4 @@
     inject();
   }
 })();
-// ymzhu 2026-12-24 19:24
+/* ymzhu 2026-12-25 10:06 */

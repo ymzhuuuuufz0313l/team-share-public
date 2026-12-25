@@ -45,7 +45,7 @@
   }
 
   /* ===================== 2. SVG img 零重载交换 + 布局锁定 + same-src 重播（v4 契约） =====================
-     全站统一 /anim/ 目录约定：页面默认引用动画版；静态模式 = 路径去掉 /anim/ 段。
+     Map images/anim/ to images/svg/ and keep the legacy anim/ layout for older diagrams.
      首次交换前把原始 src 记入 img.dataset.fxAnim，回程动效模式原样恢复
      （修复 v2 缺陷：静态→动效时把 images/anim/ 错重建为 ./anim/ 导致断图）。
      无 /anim/ 的单文件图（无静态对照）两模式原样保留。
@@ -62,8 +62,8 @@
     return Array.prototype.filter.call(document.querySelectorAll('img'), isSvgImg);
   }
   function staticSrcOf(str) {
-    /* 去掉 src 中的 /anim/ 段（anim/foo.svg → ./foo.svg；images/anim/foo.svg → images/foo.svg）；无 /anim/ 原样返回 */
     var s2 = (str || '').split('?')[0];
+    if (/(^|\/)images\/anim\//.test(s2)) return s2.replace('images/anim/', 'images/svg/');
     var idx = s2.indexOf('/anim/');
     if (idx === -1) return s2;
     var prefix = s2.slice(0, idx).replace(/\/+$/, '');
@@ -449,4 +449,4 @@
   }
 })();
 
-/* ymzhu 2026-11-02 22:35 */
+/* ymzhu 2026-12-25 10:04 */
