@@ -29,7 +29,7 @@
       <div id="chapter-label" class="kicker"></div>
       <div class="highlights">
       <div class="section-title">最新 · 1228V2 post-PT 实测（16:31，T/6 临时覆盖）</div>
-      <p><strong>十角 setup / hold 报告无违例；剩余 transition 11 条、脉宽 102 条。</strong> <a href="#1-1228V2-最新-post-PT-结果">查看本轮图表与未决事项</a></p>
+      <p><strong>十角 setup / hold 报告无违例；transition 11 条，Monitor / TESTO 脉宽本轮已豁免（原报 102 条）。</strong> <a href="#1-1228V2-最新-post-PT-结果">查看本轮图表与处置结果</a></p>
       </div>
       <article class="article" id="article"></article>
       <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
@@ -99,7 +99,7 @@ PHY 汇总 100 个值全正，最小 **+0.630809 ns**，不把正值一概当作
 
 - **Max transition 11 条**：三 WC 从 V0 的 5/3/3 降到 V2 的 1/1/1，8 条 Monitor 支路记录已不再报，并非 waiver。10 条剩余记录都在同一 `AVSS`，另 1 条在 ML `M_BCC_I` 下游反相器输入（限值 0.998594 ns、边沿 1.004620 ns，超 6.026 ps），已反馈 APR。T/6 不会放宽数据引脚的库限值。
 - **Max-cap 10 条 / 1 个引脚 `AVSS`；min-cap 3,461 条 / 424 个不同引脚**：大部分电容及 AVSS transition 当前倾向不处理，仍需确认，不是已批准豁免。WC cbest 的 398 是单角 min-cap，不是全角数。
-- **Pulse width 102 条 / 38 个不同引脚**：WC cbest / cworst / typical 分别 38 / 28 / 36，最差 slack −0.871411 / −0.628040 / −0.721677 ns；98 条低脉宽、4 条高脉宽。都关联 `SD_CLK_INV_DPLC_LONG` 的 Monitor → TESTO 支路，其中 42 条在 `LC_MONBLOCK` 内，其余 60 条在下游 `LINK_MISC`、IOBUF 与顶层 TESTO。10 角报告中这些违例点不包含功能寄存器 CK，但不能据此证明功能覆盖完整。新版汇总与 V2 原报一致，旧版的 0 是漏计。**是否豁免仍未决定。**
+- **Pulse width 102 条 / 38 个不同引脚**：WC cbest / cworst / typical 分别 38 / 28 / 36，最差 slack −0.871411 / −0.628040 / −0.721677 ns；98 条低脉宽、4 条高脉宽。都关联 `SD_CLK_INV_DPLC_LONG` 的 Monitor → TESTO 支路，其中 42 条在 `LC_MONBLOCK` 内，其余 60 条在下游 `LINK_MISC`、IOBUF 与顶层 TESTO。10 角报告中这些违例点不包含功能寄存器 CK，但不能据此证明功能覆盖完整。新版汇总与 V2 原报一致，旧版的 0 是漏计。**本轮已豁免**：仅限 1228V2 已识别的 Monitor → TESTO 观测支路，不阻挡本轮 TO；保留 102 条原始记录，不等于检查过关。
 
 <details>
 <summary>展开：Capacitance 检查为什么不是 Transition？</summary>
@@ -111,11 +111,11 @@ PHY 汇总 100 个值全正，最小 **+0.630809 ns**，不把正值一概当作
 <details>
 <summary>展开：脉宽为何会算出负数？TESTO 什么时候受影响？</summary>
 
-脉宽是信号保持高或低的时间，不是边沿翻转本身的时间；占空比 50% 时才等于周期一半。最差 WC cbest 的 `LINK_MISC/U7/O`，下降沿打开低电平窗口，下一上升沿关闭窗口；按最坏延迟和修正，PT 算出的关闭时刻早于打开时刻，所以低脉宽为 −0.141411 ns。硅上不会出现负时间；该结果表示不能保证达到要求的 0.730 ns，差 0.871411 ns。若 DPLC LONG 的测试依赖 `TESTO_O1～O4` 逐脉冲计数、测频或占空比，则可能漏采；否则由 DFT/测试确认真实用途后再评估。详见 [案例 10](./ch10-warstories.html#10-案例-10mpw-规格与pulse-是不是时钟周期的一半)。
+脉宽是信号保持高或低的时间，不是边沿翻转本身的时间；占空比 50% 时才等于周期一半。最差 WC cbest 的 `LINK_MISC/U7/O`，下降沿打开低电平窗口，下一上升沿关闭窗口；按最坏延迟和修正，PT 算出的关闭时刻早于打开时刻，所以低脉宽为 −0.141411 ns。硅上不会出现负时间；该结果表示不能保证达到要求的 0.730 ns，差 0.871411 ns。这次接受的是 Monitor → TESTO 的观测支路违例，不是功能时钟或所有脉宽检查的通用豁免。如果后续 DPLC LONG 测试新增对 `TESTO_O1～O4` 逐脉冲计数、测频或占空比的依赖，应重新评估。详见 [案例 10](./ch10-warstories.html#10-案例-10mpw-规格与pulse-是不是时钟周期的一半)。
 
 </details>
 
-本页仅记录本轮数据与处理状态，不构成 TO 放行。
+脉宽项已作上述限定范围的处置；本页不代表整芯片 TO 已获批准。
 
 ## 2. 历史实测 · 2026-12-24 TOSIGNOFF PT run（1224V0）
 
@@ -396,4 +396,4 @@ flowchart LR
   <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-28 18:30 -->
+<!-- ymzhu 2026-12-28 18:46 -->
