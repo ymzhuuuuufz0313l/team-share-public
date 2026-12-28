@@ -357,7 +357,7 @@
       letter-spacing: 0.06em;
     }
   </style>
-  <link rel="stylesheet" href="./fx.css?v=19">
+  <link rel="stylesheet" href="./fx.css?v=20">
 </head>
 <body>
   <nav class="navbar">
@@ -432,33 +432,7 @@
     <div class="footer">SHARED FROM TEAM KNOWLEDGE BASE</div>
   </div>
 
-  <script>
-    const chapters = [
-      ['index', '首页'],
-      ['intro', '引言'],
-      ['diagrams', '图解'],
-      ['timeline', '时间线'],
-      ['checksum', '校验和'],
-      ['regmap', '寄存器'],
-      ['register-research', '交叉验证'],
-      ['verification', '验证'],
-      ['status', '后续']
-    ];
-    const currentPath = location.pathname.split('/').pop() || 'index.html';
-    const linksContainer = document.getElementById('navbar-links');
-    chapters.forEach(([slug, label]) => {
-      const href = slug === 'index' ? './' : `./${slug}.html`;
-      const filename = slug === 'index' ? 'index.html' : `${slug}.html`;
-      const a = document.createElement('a');
-      a.href = href;
-      a.textContent = label;
-      if (currentPath === filename || currentPath.endsWith('/' + filename) || (currentPath === '' && slug === 'index')) {
-        a.classList.add('active');
-      }
-      linksContainer.appendChild(a);
-    });
-  </script>
-  <script src="./fx.js?v=17"></script>
+  <script src="./fx.js?v=18"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-28 10:07 -->
+<!-- ymzhu 2026-12-28 11:10 -->

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./fx.css?v=19">
+  <link rel="stylesheet" href="./fx.css?v=20">
   <style>
     :root {
       --bg: #f4f1ea;
@@ -298,21 +298,6 @@
           tabs[next].focus();
         });
       });
-      const drops = [...document.querySelectorAll('.nav-drop')];
-      const closeDrops = () => drops.forEach(drop => { drop.classList.remove('open'); drop.querySelector('button').setAttribute('aria-expanded', 'false'); });
-      drops.forEach(drop => {
-        const button = drop.querySelector('button');
-        button.addEventListener('click', event => {
-          event.stopPropagation();
-          const open = !drop.classList.contains('open');
-          closeDrops();
-          drop.classList.toggle('open', open);
-          button.setAttribute('aria-expanded', String(open));
-        });
-        drop.addEventListener('mouseenter', () => { if (matchMedia('(min-width: 721px)').matches) { closeDrops(); drop.classList.add('open'); button.setAttribute('aria-expanded', 'true'); } });
-      });
-      document.addEventListener('click', closeDrops);
-      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDrops(); });
 
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = lightbox.querySelector('img');
@@ -323,7 +308,7 @@
       document.addEventListener('keydown', event => { if (event.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox(); });
     })();
   </script>
-  <script src="./fx.js?v=17"></script>
+  <script src="./fx.js?v=18"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-28 10:07 -->
+<!-- ymzhu 2026-12-28 11:10 -->

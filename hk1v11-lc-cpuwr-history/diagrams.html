@@ -310,7 +310,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="./fx.css?v=19">
+  <link rel="stylesheet" href="./fx.css?v=20">
 </head>
 <body>
   <nav class="navbar">
@@ -442,77 +442,6 @@ SPEC 中「I2C_EN=1 时所有寄存器不做 unlock reset」的 RTL 路径为：
       art.appendChild(tip);
       art.appendChild(pre);
     })();
-const chapters = [
-      ['index', '首页'],
-      ['intro', '引言'],
-      ['diagrams', '图解'],
-      ['timeline', '时间线'],
-      ['checksum', '校验和'],
-      ['regmap', '寄存器'],
-      ['register-research', '交叉验证'],
-      ['verification', '验证'],
-      ['status', '后续'],
-      { label: '同步与规格', href: 'sync-1106v2.html', children: [
-        ['sync-1104', '1104同步'],
-        ['sync-1106', '1106同步'],
-        ['sync-1106v2', '1106v2全链'],
-        ['reset-spec', '复位规格']
-      ] }
-    ];
-    const currentPath = location.pathname.split('/').pop() || 'index.html';
-    const linksContainer = document.getElementById('navbar-links');
-    function navFile(slug) { return slug === 'index' ? 'index.html' : slug + '.html'; }
-    function isActive(slug) { return currentPath === navFile(slug) || currentPath.endsWith('/' + navFile(slug)) || (currentPath === '' && slug === 'index'); }
-    chapters.forEach(item => {
-      if (Array.isArray(item)) {
-        const a = document.createElement('a');
-        a.href = item[0] === 'index' ? './' : './' + item[0] + '.html';
-        a.textContent = item[1];
-        if (isActive(item[0])) a.classList.add('active');
-        linksContainer.appendChild(a);
-      } else {
-        const wrap = document.createElement('div');
-        wrap.className = 'nav-drop';
-        const btn = document.createElement('a');
-        btn.className = 'nav-drop-btn';
-        btn.href = './' + item.href;
-        btn.innerHTML = item.label + ' <span class="caret" role="button" tabindex="0" aria-expanded="false" aria-label="展开子菜单">▾</span>';
-        const menu = document.createElement('div');
-        menu.className = 'nav-drop-menu';
-        let childActive = false;
-        item.children.forEach(([slug, label]) => {
-          const a = document.createElement('a');
-          a.href = slug === 'index' ? './' : './' + slug + '.html';
-          a.textContent = label;
-          if (isActive(slug)) { a.classList.add('active'); childActive = true; }
-          menu.appendChild(a);
-        });
-        if (childActive) wrap.classList.add('active-parent');
-        const caret = btn.querySelector('.caret');
-        caret.addEventListener('click', e => {
-          e.preventDefault(); e.stopPropagation();
-          const open = wrap.classList.toggle('open');
-          caret.setAttribute('aria-expanded', String(open));
-        });
-        caret.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); caret.click(); }
-        });
-        wrap.appendChild(btn);
-        wrap.appendChild(menu);
-        linksContainer.appendChild(wrap);
-      }
-    });
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.nav-drop.open').forEach(w => {
-        w.classList.remove('open');
-        const c = w.querySelector('.caret');
-        if (c) c.setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') document.querySelectorAll('.nav-drop.open').forEach(w => w.classList.remove('open'));
-    });
-
     // Left-side diagram navigation: show one section at a time, plus an "all" option
     // 本页正文无 h3、左侧为分节切换按钮，h2/h3 折叠 JS 不适用；折叠样式（.toc-arrow 等）与全站共享，便于日后改回标准 TOC。
     function buildDiagramSections() {
@@ -646,7 +575,7 @@ const chapters = [
     window.addEventListener('mouseup', () => { isDragging = false; lightboxImg.classList.remove('grabbing'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
-  <script src="./fx.js?v=17"></script>
+  <script src="./fx.js?v=18"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-28 10:07 -->
+<!-- ymzhu 2026-12-28 11:10 -->

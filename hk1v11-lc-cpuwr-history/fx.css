@@ -407,6 +407,7 @@ html.fx-on .flow.fx-r.fx-in .farrow {
 .navbar-links > a:is(.active, :hover),
 .navbar-links .nav-drop:is(.active-parent, .open) > button,
 .navbar-links .nav-drop > button:hover { color: var(--accent); background: transparent; font-weight: 500; }
+  .navbar-links .nav-drop.active-parent > .nav-drop-btn { font-weight: 600; }
 .navbar-links > a.active::after, .nav-drop.active-parent > button::after {
   content: "";
   position: absolute;
@@ -514,18 +515,18 @@ html.fx-on .flow.fx-r.fx-in .farrow {
 /* ===== 20. 420b 纸面阅读层（章节页） ===== */
 .container.with-toc { gap: clamp(24px, 4vw, 48px); padding-top: 42px; }
 .container.with-toc .toc {
-  background: rgba(255, 253, 247, .68);
-  border-color: rgba(221, 214, 200, .78);
-  box-shadow: 0 8px 24px rgba(28, 37, 52, .06);
-  backdrop-filter: blur(4px);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 .container.with-toc .article {
-  background: rgba(255, 253, 247, .86);
-  border: 1px solid rgba(221, 214, 200, .78);
-  border-radius: 16px;
-  padding: clamp(42px, 5vw, 58px) clamp(28px, 5vw, 64px);
-  box-shadow: 0 12px 32px rgba(28, 37, 52, .08);
-  backdrop-filter: blur(4px);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 .container.with-toc .article h1 {
   color: var(--text, #1c2534);
@@ -539,12 +540,10 @@ html.fx-on .flow.fx-r.fx-in .farrow {
   letter-spacing: -.02em;
 }
 @media (prefers-color-scheme: dark) {
-  .container.with-toc .toc { background: rgba(22, 31, 49, .72); border-color: rgba(43, 56, 82, .86); }
-  .container.with-toc .article { background: rgba(22, 31, 49, .86); border-color: rgba(43, 56, 82, .86); }
+  .container.with-toc .toc, .container.with-toc .article { background: transparent; }
 }
 @media (max-width: 640px) {
   .container.with-toc { padding-top: 24px; }
-  .container.with-toc .article { padding: 32px 24px; border-radius: 14px; }
 }
 
 /* ===== 21. 统一导航对齐与无障碍跳过链接 ===== */
@@ -740,4 +739,22 @@ html.fx-on .flow.fx-r.fx-in .farrow {
 @media (prefers-color-scheme: dark) {
   .container.with-toc .article h1 { color: var(--text, #e9e5d9); }
 }
-/* ymzhu 2026-12-28 10:18 */
+/* Shared paper canvas and open navigation alignment, 2026-12-28 */
+@media (min-width: 851px) {
+  .navbar-links { gap: clamp(15px, 2vw, 30px); }
+  .navbar-links > .nav-drop.active-parent > .nav-drop-btn { color: var(--accent); background: transparent; }
+}
+html:not(.fx-on) body:not(.home420) { background-color: #f4f1ea; }
+@media (prefers-color-scheme: dark) {
+  html:not(.fx-on) body:not(.home420), html.fx-on body:not(.home420) { background-color: #0e1420; }
+}
+.container.with-toc, .container.with-toc .content, .container.with-toc .article { background: transparent; }
+@media (max-width: 850px) {
+  .navbar-inner { overflow: visible; }
+  .nav-toggle { flex: 0 0 36px; }
+  .navbar-links { z-index: 120; }
+  .container.with-toc .toc-wrapper.visible { display: flex; flex-direction: column; }
+}
+.navbar-links > a:focus-visible, .nav-drop > .nav-drop-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ymzhu 2026-12-28 10:58 */

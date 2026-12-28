@@ -124,6 +124,7 @@
       button.type = 'button';
       button.className = 'nav-drop-btn';
       button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-haspopup', 'true');
       button.innerHTML = '<span>' + group.label + '</span><span class="caret" aria-hidden="true"></span>';
       var menu = document.createElement('div');
       menu.className = 'nav-drop-menu';
@@ -151,7 +152,7 @@
     });
   }
 
-  // Desktop groups open on hover and stay open on click. Mobile lists every chapter.
+  // Desktop groups support hover, click pinning and keyboard travel. Mobile lists every chapter.
   function bindNav(links, toggle) {
     var mobile = matchMedia('(max-width: 850px)');
     var groups = links.querySelectorAll('.nav-drop');
@@ -169,6 +170,7 @@
       links.classList.toggle('visible', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? '关闭章节导航' : '打开章节导航');
+      document.body.classList.toggle('nav-drawer-open', open);
     }
     groups.forEach(function (group) {
       var button = group.querySelector('button');
@@ -183,13 +185,23 @@
         if (!mobile.matches) openGroup(group === pinned ? null : group, true);
       });
       group.addEventListener('keydown', function (event) {
-        if (mobile.matches || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
+        if (mobile.matches) return;
+        var groupIndex = Array.prototype.indexOf.call(groups, group);
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          var step = event.key === 'ArrowRight' ? 1 : -1;
+          var targetGroup = groups[(groupIndex + step + groups.length) % groups.length];
+          openGroup(targetGroup, true);
+          targetGroup.querySelector('.nav-drop-btn').focus();
+          return;
+        }
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
         event.preventDefault();
         var items = Array.from(group.querySelectorAll('a'));
         var index = items.indexOf(document.activeElement);
-        var next = event.key === 'ArrowDown' ? index + 1 : (index <= 0 ? items.length - 1 : index - 1);
+        var next = event.key === 'ArrowDown' ? (index < 0 ? 0 : (index + 1) % items.length) : (index <= 0 ? items.length - 1 : index - 1);
         openGroup(group, true);
-        items[next % items.length].focus();
+        items[next].focus();
       });
       group.addEventListener('focusout', function (event) {
         if (!group.contains(event.relatedTarget) && group.classList.contains('open')) openGroup();
@@ -214,7 +226,7 @@
     });
     function adapt() {
       setDrawer(false);
-      groups.forEach(function (group) { group.querySelector('button').disabled = mobile.matches; });
+      groups.forEach(function (group) { group.querySelector('button').disabled = false; });
     }
     mobile.addEventListener('change', adapt);
     adapt();
@@ -249,7 +261,7 @@
     }
     if (btn) tools.appendChild(btn);
     var links = document.getElementById('navbar-links');
-    if (links && !tools.querySelector('.nav-toggle')) {
+    if (links && !inner.querySelector('.nav-toggle')) {
       var toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.className = 'nav-toggle';
@@ -257,7 +269,7 @@
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', '打开章节导航');
       toggle.innerHTML = '<span aria-hidden="true">☰</span>';
-      tools.appendChild(toggle);
+      inner.insertBefore(toggle, tools);
       bindNav(links, toggle);
     }
     return tools;
@@ -305,9 +317,23 @@
     document.body.dataset.page = currentPageFile().replace(/\.html$/, '') || 'index';
     var title = article.querySelector('h1');
     if (title && !article.querySelector('.reading-kicker')) {
+      var titleMatch = title.textContent.trim().match(/^([^、\s]+)[、.．]\s*(.*)$/);
       var kicker = document.createElement('div');
       kicker.className = 'reading-kicker';
-      kicker.innerHTML = '<span>LC_CPUWR</span><b>/</b><span>章节阅读</span>';
+      if (titleMatch) {
+        var number = document.createElement('span');
+        number.textContent = titleMatch[1];
+        var chapterName = titleMatch[2].split(/[·：:]/)[0].trim();
+        var name = document.createElement('span');
+        name.textContent = chapterName;
+        kicker.appendChild(number);
+        var separator = document.createElement('b');
+        separator.textContent = '/';
+        kicker.appendChild(separator);
+        kicker.appendChild(name);
+      } else {
+        kicker.textContent = (SITE_CHAPTERS.filter(function (item) { return item[1] === currentPageFile(); })[0] || ['', title.textContent.trim()])[0];
+      }
       article.insertBefore(kicker, title);
     }
     if (title && title.nextElementSibling && /^(BLOCKQUOTE|P)$/.test(title.nextElementSibling.tagName)) {
@@ -321,27 +347,56 @@
       scroller.appendChild(table);
     });
     var toc = document.getElementById('toc-wrapper');
+    var tocToggle;
+    function closeToc() {
+      if (!toc) return;
+      toc.classList.remove('visible');
+      if (tocToggle) tocToggle.setAttribute('aria-expanded', 'false');
+    }
     if (toc && !toc.querySelector('.toc-mobile-head')) {
       var head = document.createElement('div');
       head.className = 'toc-mobile-head';
       head.innerHTML = '<strong>本页目录</strong><button type="button" aria-label="关闭本页目录">×</button>';
       toc.insertBefore(head, toc.firstChild);
       head.querySelector('button').addEventListener('click', function () {
-        toc.classList.remove('visible');
+        closeToc();
       });
     }
     if (toc && !document.querySelector('.toc-toggle')) {
-      var toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'toc-toggle';
-      toggle.textContent = '本页目录';
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.addEventListener('click', function () {
+      tocToggle = document.createElement('button');
+      tocToggle.type = 'button';
+      tocToggle.className = 'toc-toggle';
+      tocToggle.textContent = '本页目录';
+      tocToggle.setAttribute('aria-expanded', 'false');
+      tocToggle.setAttribute('aria-controls', 'toc-wrapper');
+      tocToggle.addEventListener('click', function () {
         var open = !toc.classList.contains('visible');
+        if (open) {
+          var navLinks = document.getElementById('navbar-links');
+          var navToggle = document.querySelector('.nav-toggle');
+          if (navLinks) navLinks.classList.remove('visible');
+          if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('nav-drawer-open');
+        }
         toc.classList.toggle('visible', open);
-        toggle.setAttribute('aria-expanded', String(open));
+        tocToggle.setAttribute('aria-expanded', String(open));
       });
-      container.parentNode.insertBefore(toggle, container);
+      container.parentNode.insertBefore(tocToggle, container);
+    }
+    if (toc && !tocToggle) tocToggle = document.querySelector('.toc-toggle');
+    if (toc) {
+      toc.addEventListener('click', function (event) {
+        if (event.target.closest('a') && matchMedia('(max-width: 850px)').matches) closeToc();
+      });
+      document.addEventListener('click', function (event) {
+        if (toc.classList.contains('visible') && !toc.contains(event.target) && !(tocToggle && tocToggle.contains(event.target))) closeToc();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && toc.classList.contains('visible')) {
+          closeToc();
+          if (tocToggle) tocToggle.focus();
+        }
+      });
     }
   }
 
@@ -762,4 +817,4 @@
   }
 })();
 
-// ymzhu 2026-12-28 10:18
+// ymzhu 2026-12-28 11:14
