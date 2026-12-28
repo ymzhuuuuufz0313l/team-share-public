@@ -105,76 +105,119 @@
     links.dataset.groupedNav = '1';
     links.innerHTML = '';
 
-    var current = currentPageFile();
+    var file = currentPageFile();
+    var current = file.replace(/_\d{8}\.html$/, '.html');
+    var currentType = current === file ? 'page' : 'location';
     var home = document.createElement('a');
     home.href = './index.html';
     home.textContent = '首页';
     if (current === 'index.html') {
       home.classList.add('active');
-      home.setAttribute('aria-current', 'page');
+      home.setAttribute('aria-current', currentType);
     }
     links.appendChild(home);
 
-    SITE_GROUPS.forEach(function (group) {
+    SITE_GROUPS.forEach(function (group, groupIndex) {
       var wrap = document.createElement('div');
       wrap.className = 'nav-drop';
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'nav-drop-btn';
       button.setAttribute('aria-expanded', 'false');
-      button.innerHTML = '<span>' + group.label + '</span><span class="caret" aria-hidden="true">⌄</span>';
+      button.innerHTML = '<span>' + group.label + '</span><span class="caret" aria-hidden="true"></span>';
       var menu = document.createElement('div');
       menu.className = 'nav-drop-menu';
-      menu.setAttribute('role', 'menu');
+      menu.id = 'lc-group-' + groupIndex;
+      button.setAttribute('aria-controls', menu.id);
       var hasActive = false;
 
       group.items.forEach(function (item, index) {
         var link = document.createElement('a');
         link.href = './' + item[0];
         link.textContent = item[1];
-        link.setAttribute('role', 'menuitem');
         link.dataset.navIndex = String(index + 1).padStart(2, '0');
         if (current === item[0]) {
           link.classList.add('active');
-          link.setAttribute('aria-current', 'page');
+          link.setAttribute('aria-current', currentType);
           hasActive = true;
         }
         menu.appendChild(link);
       });
 
       if (hasActive) wrap.classList.add('active-parent');
-      button.addEventListener('click', function (event) {
-        event.stopPropagation();
-        var open = wrap.classList.toggle('open');
-        button.setAttribute('aria-expanded', String(open));
-        document.querySelectorAll('.nav-drop.open').forEach(function (other) {
-          if (other !== wrap) {
-            other.classList.remove('open');
-            var otherButton = other.querySelector('.nav-drop-btn');
-            if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
-          }
-        });
-      });
       wrap.appendChild(button);
       wrap.appendChild(menu);
       links.appendChild(wrap);
     });
+  }
 
-    document.addEventListener('click', function () {
-      document.querySelectorAll('.nav-drop.open').forEach(function (wrap) {
-        wrap.classList.remove('open');
-        var button = wrap.querySelector('.nav-drop-btn');
-        if (button) button.setAttribute('aria-expanded', 'false');
+  // Desktop groups open on hover and stay open on click. Mobile lists every chapter.
+  function bindNav(links, toggle) {
+    var mobile = matchMedia('(max-width: 850px)');
+    var groups = links.querySelectorAll('.nav-drop');
+    var pinned = null;
+    function openGroup(active, pin) {
+      pinned = pin ? active : null;
+      groups.forEach(function (group) {
+        group.classList.toggle('open', group === active);
+        var button = group.querySelector('button');
+        button.setAttribute('aria-expanded', String(mobile.matches || group === active));
       });
+    }
+    function setDrawer(open) {
+      openGroup();
+      links.classList.toggle('visible', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '关闭章节导航' : '打开章节导航');
+    }
+    groups.forEach(function (group) {
+      var button = group.querySelector('button');
+      group.addEventListener('pointerenter', function (event) {
+        if (!mobile.matches && !pinned && event.pointerType === 'mouse') openGroup(group);
+      });
+      group.addEventListener('pointerleave', function () {
+        if (!pinned && !group.contains(document.activeElement)) openGroup();
+      });
+      button.addEventListener('click', function (event) {
+        event.stopPropagation();
+        if (!mobile.matches) openGroup(group === pinned ? null : group, true);
+      });
+      group.addEventListener('keydown', function (event) {
+        if (mobile.matches || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
+        event.preventDefault();
+        var items = Array.from(group.querySelectorAll('a'));
+        var index = items.indexOf(document.activeElement);
+        var next = event.key === 'ArrowDown' ? index + 1 : (index <= 0 ? items.length - 1 : index - 1);
+        openGroup(group, true);
+        items[next % items.length].focus();
+      });
+      group.addEventListener('focusout', function (event) {
+        if (!group.contains(event.relatedTarget) && group.classList.contains('open')) openGroup();
+      });
+    });
+    toggle.addEventListener('click', function () {
+      var open = !links.classList.contains('visible');
+      setDrawer(open);
+      if (open) links.querySelector('a').focus({ preventScroll: true });
+    });
+    document.addEventListener('click', function (event) {
+      if (!toggle.contains(event.target) && !links.contains(event.target)) setDrawer(false);
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key !== 'Escape') return;
-      document.querySelectorAll('.nav-drop.open').forEach(function (wrap) {
-        wrap.classList.remove('open');
-        var button = wrap.querySelector('.nav-drop-btn');
-        if (button) button.setAttribute('aria-expanded', 'false');
-      });
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      if (links.classList.contains('visible')) toggle.focus();
+      else {
+        var active = links.querySelector('button[aria-expanded="true"]:enabled');
+        if (active) active.focus();
+      }
+      setDrawer(false);
     });
+    function adapt() {
+      setDrawer(false);
+      groups.forEach(function (group) { group.querySelector('button').disabled = mobile.matches; });
+    }
+    mobile.addEventListener('change', adapt);
+    adapt();
   }
 
   function enhanceBrand() {
@@ -204,6 +247,7 @@
       search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><path d="m15 15 5 5"></path></svg><span>搜索章节</span><kbd>/</kbd>';
       tools.appendChild(search);
     }
+    if (btn) tools.appendChild(btn);
     var links = document.getElementById('navbar-links');
     if (links && !tools.querySelector('.nav-toggle')) {
       var toggle = document.createElement('button');
@@ -214,18 +258,8 @@
       toggle.setAttribute('aria-label', '打开章节导航');
       toggle.innerHTML = '<span aria-hidden="true">☰</span>';
       tools.appendChild(toggle);
-      toggle.addEventListener('click', function () {
-        var open = !links.classList.contains('visible');
-        links.classList.toggle('visible', open);
-        toggle.setAttribute('aria-expanded', String(open));
-      });
-      document.addEventListener('keydown', function (event) {
-        if (event.key !== 'Escape') return;
-        links.classList.remove('visible');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      bindNav(links, toggle);
     }
-    if (btn && !btn.parentNode) tools.appendChild(btn);
     return tools;
   }
 
@@ -279,6 +313,13 @@
     if (title && title.nextElementSibling && /^(BLOCKQUOTE|P)$/.test(title.nextElementSibling.tagName)) {
       title.nextElementSibling.classList.add('reading-lead');
     }
+    article.querySelectorAll('table').forEach(function (table) {
+      if (table.closest('.table-scroll')) return;
+      var scroller = document.createElement('div');
+      scroller.className = 'table-scroll';
+      table.before(scroller);
+      scroller.appendChild(table);
+    });
     var toc = document.getElementById('toc-wrapper');
     if (toc && !toc.querySelector('.toc-mobile-head')) {
       var head = document.createElement('div');
@@ -627,7 +668,7 @@
     root.classList.toggle('fx-on', mode === 'anim');
     root.classList.toggle('page-static', mode === 'static');
     if (btn) {
-      btn.textContent = mode === 'anim' ? '\ud83c\udfac 动效' : '\ud83d\uDDBC 静态';
+      btn.textContent = '动效';
       btn.setAttribute('aria-pressed', mode === 'anim' ? 'true' : 'false');
     }
     applySvg();
@@ -721,4 +762,4 @@
   }
 })();
 
-// ymzhu 2026-12-25 11:48
+// ymzhu 2026-12-28 10:18
