@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>九、TO SIGNOFF · HK1V11 综合/签核流程实践</title>
-  <meta name="description" content="2026-12-28 postPT 1228V0 基线与临时 T/6 对照：基线 setup/hold 实测无已报违例但仍有 untested；T/6 对照 WC transition 为 1/1/1，仅余 AVSS，脉宽待 DFT/测试确认，不构成 TO 放行。">
+  <meta name="description" content="1228V2 十角 post-PT 实测：T/6 临时覆盖、setup/hold、skew、transition、电容和脉宽结果。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./fx.css?v=12">
@@ -28,30 +28,8 @@
     <div class="content">
       <div id="chapter-label" class="kicker"></div>
       <div class="highlights">
-      <!-- 最新 postPT 基线与临时对照 · 1228V0 -->
-      <div class="section-title">最新 · 2026-12-28 postPT 1228V0（正式基线）＋ T/6 临时对照（非 release）</div>
-      <div class="chapter-grid" style="margin-bottom: 12px;">
-        <div class="chapter-card card-span card-hero card-center">
-          <div class="num">1228V0 · postPT history/20261228_3 · SI OFF · 正式 release 仍为 0.6 设置</div>
-          <div class="title" style="font-family: var(--font-mono); font-weight: 600; color: var(--warn); font-size: clamp(1.05rem, 2.1vw, 1.6rem);">setup / hold 无已报违例 · 仍有 untested · 不等于 TO 放行</div>
-          <div class="desc" style="margin-top: 8px;">10 角 PHY/SD 读数在窗；慢钟 setup 仍有 1 / 2 ns 例外。另有 12/28 16:31 后用户提供的临时 T/6 对照实测：WC transition 3/5/3 → 1/1/1，仅剩 AVSS；不是正式 release，也不是正式签核。<a href="#1-2026-12-28-1228v0基线与临时t6对照">查看最新证据与处置边界</a></div>
-        </div>
-        <div class="chapter-card card-center card-mini">
-          <div class="num">1228V0 · PHY / SD</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--ok);">100 / 160 在窗</div>
-          <div class="desc">PHY 100 值全正；SD 160 点全在窗</div>
-        </div>
-        <div class="chapter-card card-center card-mini">
-          <div class="num">T/6 临时对照 · WC transition</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--ok);">1 / 1 / 1</div>
-          <div class="desc">正式基线为 3 / 5 / 3；对照仅余 AVSS</div>
-        </div>
-        <div class="chapter-card card-center card-mini">
-          <div class="num">Pulse width · WC 三角</div>
-          <div class="title" style="font-family: var(--font-mono); color: var(--bad);">38 / 28 / 36</div>
-          <div class="desc">最差 −0.871411 / −0.628040 / −0.721677 ns</div>
-        </div>
-      </div>
+      <div class="section-title">最新 · 1228V2 post-PT 实测（16:31，T/6 临时覆盖）</div>
+      <p><strong>十角 setup / hold 报告无违例；剩余 transition 11 条、脉宽 102 条。</strong> <a href="#1-1228V2-最新-post-PT-结果">查看本轮图表与未决事项</a></p>
       </div>
       <article class="article" id="article"></article>
       <nav class="page-nav" id="page-nav" aria-label="相邻章节"></nav>
@@ -66,66 +44,78 @@
 
 # 九、TO SIGNOFF
 
-> 最终签核前的最后一道确认：APR 把全部内容修改完成后，**再跑一次 postPT + run_summary**，逐项确认时序与约束覆盖，才进入 signoff。下面以 2026-12-28 1228V0 postPT 为正式基线；用户提供的 T/6 临时对照另行标注，不冒充 release 或正式 TO 结果。
+> 最新来源：`PACK_TAR_1228V2`，服务器十角 post-PT `20261228_4`（约 16:31），汇总 `20261228_3`。V2 包不含各角 `latest/log/`，以本轮 `pt.log`、原始 `rpt` 与 CSV 为证据，不引用工作区遗留的旧日志作 V2 结论。
 
-> **证据口径**：1228V0 为 12/28 postPT 正式基线；setup/hold 报告没有已打印违例，但仍有 `untested` 检查。`OSC_CLK` / `I2C_CLK` setup uncertainty 仍分别为 1 / 2 ns。后续 T/6 对照是临时条件下的实测，不等于正式 release、waive 或 TO 放行。
+## 1. 1228V2 最新 post-PT 结果
 
-## 1. 2026-12-28 1228V0 基线与临时 T/6 对照
+### 1.1 十角时序与约束
 
-### 1.1 正式 postPT 基线（SI OFF）
+本轮 **SI OFF**。`pt.log` 记录 release SDC 读入后对 RX/OSC/I2C 根时钟施加 T/6 clock-path transition 覆盖（0.705 / 3.333 / 83.333 ns），未替换全设计和库限值。**这是服务器本轮实际运行设置，不代表 release SDC 已永久改为 T/6。** RX_CLK `rx0_00` 原报显示 setup/hold uncertainty 为 100 ps，input delay 为 +0.300 / −0.300 ns。OSC_CLK / I2C_CLK 的 setup 路径仍分别扣 1 / 2 ns。
 
-| 项目 | 1228V0 实测 | 判读边界 |
-|---|---:|---|
-| Setup / hold | 10 角 global timing 均写明无已报违例 | 有未测试检查；如 wc_cworst_125 有 10 个 setup、522 个 hold checks 标为 `untested`，不能说覆盖完整 |
-| PHY skew | 100 / 100 slack 为正，最小 +0.630809 ns | CSV 没有可直接判定的规格窗口，不单凭正值宣布通过 |
-| SD skew | 160 / 160 在各自窗口内 | 仅指本轮报告窗口判定 |
-| SI / uncertainty | `SI_CHECK=0`；大多数报告路径显示 setup / hold 100 ps | `OSC_CLK` setup 仍 1 ns，`I2C_CLK` setup 仍 2 ns；100 ps 不是所有时钟的实际值 |
+| Corner | Setup 汇总 slack (ns) | Hold 汇总 slack (ns) | Max transition 条数 | Pulse width 条数 |
+|---|---:|---:|---:|---:|
+| `wc_cworst_125` | 0.131988 | 0.342284 | 1 | 28 |
+| `wc_cbest_125` | 0.090492 | 0.317144 | 1 | 38 |
+| `wc_typical_125` | 0.194687 | 0.333404 | 1 | 36 |
+| `lt_cworst_m40` | — | 0.049036 | 1 | 0 |
+| `lt_cbest_m40` | — | 0.047691 | 1 | 0 |
+| `lt_typical_m40` | — | 0.050581 | 1 | 0 |
+| `ml_cbest_125` | — | 0.084155 | 2 | 0 |
+| `tt_cworst_25` | — | 0.132148 | 1 | 0 |
+| `tt_cbest_25` | — | 0.132250 | 1 | 0 |
+| `tt_typical_25` | — | 0.132026 | 1 | 0 |
 
-本轮还报告 max/min capacitance、max transition 和 clock-tree pulse-width 违例，因此不能概括为“时序都 ready”。
+十角 setup/hold 的汇总违例数均为 0；setup 汇总行无读数的角用 **—** 表示，原 CSV 占位 0 不是零裕量。已打印的最小 setup slack 为 **+0.090492 ns**（WC cbest），最小 hold slack 为 **+0.047691 ns**（LT cbest）。无违例不等于无未测试检查，例如 WC cworst coverage 中 hold 仍有 522 项 untested。
 
-### 1.2 用户提供的 postPT 后 T/6 临时对照（不是正式 release）
+### 1.2 本轮六张报告图
 
-用户提供的截图记录服务器 12/28 16:31 之后的临时 T/6 对照实测。它是对照条件下已运行的 PT 结果，不是预测；但**不是正式 release / 正式 signoff**，不可回写成 1228V0 正式基线，也不构成接受或豁免。
+**PBA Setup**
 
-| 类别 | 正式基线 1228V0 | 临时 T/6 对照 | 判读 |
-|---|---:|---:|---|
-| WC 三角 max transition | wc_cworst / wc_cbest / wc_typical = 5 / 3 / 3 | 1 / 1 / 1 | 内部 8 条对照中不再报告；AVSS 仍在。不能称为 waive |
-| ml_cbest 内部 BCC pin | `M_BCC_I` 输入 pin 1 条 | 仍 1 条 | lib default 0.998594 ns，实测 1.004620 ns，超 6.026 ps；是功能数据输入，仍需处理/确认使用条件 |
-| lt / tt transition | 各角 1 条 | lt / tt 各 1 条 | 仍存在；全 10 角对照共 11 条，其中 AVSS 1 条 |
-| Clock-tree pulse width | WC 三角 38 / 28 / 36 | 38 / 28 / 36 | 数量未变；最差分别 −0.871411 / −0.628040 / −0.721677 ns，修复汇总后已核验 |
-| Setup / hold | global timing 无已报违例 | 对照截图无报告违例 | 仅表示报告未列违例，不代表覆盖完整或 TO 放行 |
+![1228V2 PBA Setup](./images/anim/71_signoff_setup_1228V2.svg?v=20261228V2)
 
-对照显示 WC 内部 transition 从 3 / 5 / 3 降至每角仅 1 条，剩余 AVSS；它没有消除 BCC 数据输入问题，也没有改变正式 release 当前仍为 0.6 的事实。各类 cap 与 AVSS transition 暂不处理是处置倾向而非正式 waiver；8 条在对照中不再报告也不是 waiver。
+**PBA Hold**
 
-### 1.3 白话解释：max / min capacitance（默认折叠）
+![1228V2 PBA Hold](./images/anim/72_signoff_hold_1228V2.svg?v=20261228V2)
+
+**DRV（max-cap、transition、pulse width；不含 min-cap）**
+
+![1228V2 DRV（max-cap、transition、pulse width；不含 min-cap）](./images/anim/73_signoff_drv_1228V2.svg?v=20261228V2)
+
+**PHY skew 原始汇总**
+
+![1228V2 PHY skew 原始汇总](./images/anim/74_signoff_phy_skew_1228V2.svg?v=20261228V2)
+
+**SD skew 规格窗**
+
+![1228V2 SD skew 规格窗](./images/anim/75_signoff_sd_margin_1228V2.svg?v=20261228V2)
+
+**RX_CLK 采样沿位移容限**
+
+![1228V2 RX_CLK 采样沿位移容限](./images/anim/76_signoff_shift_window_1228V2.svg?v=20261228V2)
+
+PHY 汇总 100 个值全正，最小 **+0.630809 ns**，不把正值一概当作规格窗判定；SD 160 个 margin 全在各自窗口，最紧点离边界 **104.709 ps**（WC cworst 左侧 DPLC margin A min）。RX_CLK 采样沿图由同批 `rx0_00_max/min` 的 input delay 和 uncertainty 换算，十角最小左右容限为 **1.030809 / 1.301761 ns**；不是 PHY/SD 规格通过判定。
+
+### 1.3 剩余违例与处置
+
+- **Max transition 11 条**：三 WC 从 V0 的 5/3/3 降到 V2 的 1/1/1，8 条 Monitor 支路记录已不再报，并非 waiver。10 条剩余记录都在同一 `AVSS`，另 1 条在 ML `M_BCC_I` 下游反相器输入（限值 0.998594 ns、边沿 1.004620 ns，超 6.026 ps），已反馈 APR。T/6 不会放宽数据引脚的库限值。
+- **Max-cap 10 条 / 1 个引脚 `AVSS`；min-cap 3,461 条 / 424 个不同引脚**：大部分电容及 AVSS transition 当前倾向不处理，仍需确认，不是已批准豁免。WC cbest 的 398 是单角 min-cap，不是全角数。
+- **Pulse width 102 条 / 38 个不同引脚**：WC cbest / cworst / typical 分别 38 / 28 / 36，最差 slack −0.871411 / −0.628040 / −0.721677 ns；98 条低脉宽、4 条高脉宽。都关联 `SD_CLK_INV_DPLC_LONG` 的 Monitor → TESTO 支路，其中 42 条在 `LC_MONBLOCK` 内，其余 60 条在下游 `LINK_MISC`、IOBUF 与顶层 TESTO。10 角报告中这些违例点不包含功能寄存器 CK，但不能据此证明功能覆盖完整。新版汇总与 V2 原报一致，旧版的 0 是漏计。**是否豁免仍未决定。**
 
 <details>
-<summary>展开：电容违例表示什么，为什么不能直接当成 TO 放行</summary>
+<summary>展开：Capacitance 检查为什么不是 Transition？</summary>
 
-电容可以粗略理解为一根线要推动的“负担”。max capacitance 是负担超过单元或约束允许上限；min capacitance 则是负担低于某些检查的下限。它们不是 setup/hold 到达时间，也不能把其 slack 当成 ns。
-
-1228V0 原始报告跨角有 max cap 10 条（每角 1 条，AVSS）和 min cap 3461 条；这些是跨角重复记录，不等于独立引脚数。398 仅属于 `wc_cbest_125`，两个零负载候选不能推广到其它角。部分 cap 与 AVSS transition 暂不处理是当前倾向，不是正式豁免；需物理/模拟与签核负责人确认建模适用性和处置条件。即使暂不修，也不能据此宣告 TO 放行。
+电容（pF）表示输出驱动的负载；transition（ns）是单次翻转所用的时间。max-cap 只报 `AVSS`，应由物理/模拟负责人确认普通数字规则是否适用。min-cap 的两个零显示值候选 `U1400/S`、`U1424/S` 需核实无功能扇出，不能推广到其余 422 个引脚。报告的零是模型显示值，不是测量证明。
 
 </details>
 
-### 1.4 白话解释：pulse width（默认折叠）
-
 <details>
-<summary>展开：脉宽违例代表什么，TESTO 是否可豁免仍待确认</summary>
+<summary>展开：脉宽为何会算出负数？TESTO 什么时候受影响？</summary>
 
-Pulse width（脉宽）看时钟高电平或低电平能否维持足够长，不是“数据到得晚了多少”。报告出现负 slack，表示按当前最坏边沿及延迟，工具无法保证最低脉冲宽度要求；不是现实中出现负长度脉冲，也不自动证明内部功能寄存器丢脉冲。
-
-102 条跨角记录集中在 WC 三角的 `SD_CLK_INV_DPLC_LONG` 监控/测试分支。若 DPLC LONG 下 `TESTO_O1～O4` 必须逐脉冲输出供量产或调试计数、测频/占空比，最小脉宽可能影响外部采集；若测试只读静态状态，影响条件不同。需 DFT/测试负责人确认是否要数脉冲及测试依赖；是否豁免目前未定。不得仅凭端口名、T/6 或功能时序通过而批准 waiver / TO。
+脉宽是信号保持高或低的时间，不是边沿翻转本身的时间；占空比 50% 时才等于周期一半。最差 WC cbest 的 `LINK_MISC/U7/O`，下降沿打开低电平窗口，下一上升沿关闭窗口；按最坏延迟和修正，PT 算出的关闭时刻早于打开时刻，所以低脉宽为 −0.141411 ns。硅上不会出现负时间；该结果表示不能保证达到要求的 0.730 ns，差 0.871411 ns。若 DPLC LONG 的测试依赖 `TESTO_O1～O4` 逐脉冲计数、测频或占空比，则可能漏采；否则由 DFT/测试确认真实用途后再评估。详见 [案例 10](./ch10-warstories.html#10-案例-10mpw-规格与pulse-是不是时钟周期的一半)。
 
 </details>
 
-### 1.5 本轮结论与待确认
-
-- **正式基线**：1228V0 SI OFF；已打印的 setup/hold 无违例，PHY/SD 读数在上述范围，但有 `untested`，不能概括为全部覆盖通过。
-- **临时对照**：T/6 对照为实际运行结果，WC transition 变为 1 / 1 / 1、剩余 AVSS；正式 release 仍为 0.6，不把临时对照当正式签核或 waiver。
-- **BCC**：`M_BCC_I` 是功能数据输入；ml_cbest pin 超限 6.026 ps，需要确认输入稳定条件及处理方式。
-- **Pulse width**：102 条集中在 WC 三角测试/监控支路，数量修复汇总后已核验。DFT/测试须确认 DPLC LONG 下 `TESTO_O1～O4` 是否必须数脉冲，再决定处置；当前不下豁免结论。
-- **Cap / AVSS**：暂不处理只是当前倾向，仍须责任方确认，不等于豁免。
+本页仅记录本轮数据与处理状态，不构成 TO 放行。
 
 ## 2. 历史实测 · 2026-12-24 TOSIGNOFF PT run（1224V0）
 
@@ -149,7 +139,7 @@ Pulse width（脉宽）看时钟高电平或低电平能否维持足够长，不
   <div class="stat"><div class="num">−7.006 ps</div><div class="lbl">最差 PBA hold slack</div></div>
 </div>
 
-### 1.1 本轮结论
+### 2.1 本轮结论
 
 <div class="pcard danger">
   <div class="prow"><span class="k">约束变化</span><span>RX_CLK 从 3.81 ns 改为 4.23 ns，setup uncertainty 从 0.40 ns 改为 0.20 ns。新增 54 条 generated-clock uncertainty 命令，覆盖 27 个时钟。</span></div>
@@ -157,7 +147,7 @@ Pulse width（脉宽）看时钟高电平或低电平能否维持足够长，不
   <div class="prow"><span class="k">签核判读</span><span>setup 从 400 条降至 summary 行 1 条，不能单独归因于 RTL 改善。周期放宽和 setup uncertainty 减小都会改变 slack。当前结果仍含 setup、hold、SD margin 问题，不能作为签核放行。</span></div>
 </div>
 
-### 1.2 约束对照
+### 2.2 约束对照
 
 | 项目 | 1223 pre-PT SDC | 1224V0 pre-PT SDC | 变化 |
 |---|---:|---:|---|
@@ -205,7 +195,7 @@ PT `wc_typical_125` 的 clock_skew 表共列出 30 个对象，即 3 个 root cl
 <img src="./images/anim/segment_dtctl_macro.svg" alt="DTCTL 门控与时钟选择连接到 MACRO_TOP_1V11 四个时钟输入" loading="lazy" decoding="async">
 </details>
 
-### 1.3 PT summary 报告图
+### 2.3 PT summary 报告图
 
 图表直接读取 `SYNTHESIS/top/sta/post/pt/summary/latest/` 中的五份 CSV。角名与报告数值沿用 CSV，负 slack 或越窗格以红色标出。
 
@@ -229,7 +219,7 @@ summary 行在 `ml_cbest_125` 记录 **3 条**，worst slack **−0.007006 ns**�
 
 capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮主要变化集中在 timing slack 与 skew 边界，DRV 计数没有变化。
 
-### 1.4 PHY 与 SD skew
+### 2.4 PHY 与 SD skew
 
 #### 1.4.1 PHY bus skew
 
@@ -258,7 +248,7 @@ capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮�
 
 </details>
 
-### 1.5 结果解释与待办
+### 2.5 结果解释与待办
 
 | 观察 | 证据 | 判读 |
 |---|---|---|
@@ -272,7 +262,7 @@ capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮�
 
 本页只记录回传报告与约束事实，不构成 waiver、风险接受或签核批准。功能与功耗基线参见 [TOSIGNOFF 1223 历史页](./tosignoff-1223.html)。
 
-### 1.6 证据路径
+### 2.6 证据路径
 
 - pre-PT SDC：`SYNTHESIS/top/sta/pre/sdc_pr/HK1V11_digital_top.tcl`，PrimeTime 导出时间 2026-12-24 13:58:36。
 - PT clock / constraint report：`SYNTHESIS/top/sta/pre/pt/pt_rpt/HK1V11_digital_top_timing.rpt`。
@@ -289,7 +279,7 @@ capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮�
 
 > **口径定位**：本节为 2026-12-23 回传包 `PACK_TAR_1223V3` 的 post-route PT 实测（`SYNTHESIS/top/sta/post/pt/`，10 corner，PBA 数据源 `summary/latest/*.csv`；GBA 取自原包 `latest/log/report_global_timing.rpt`，只在原包、未入库）。上一轮 `20261218_0` 已原样轮转到各 `history/latest-before-20261223/`。
 
-### 2.1 PBA 逐路径实测（10 corner）
+### 3.1 PBA 逐路径实测（10 corner）
 
 | corner | setup WNS ns（路径组） | setup 违例 | hold WNS ns（路径组） | hold 违例 | DRV cap / trans |
 |---|---|---:|---|---:|---|
@@ -310,7 +300,7 @@ capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮�
 - **计数口径**：签核计数用 `setup.rpt` 总行；`report_setup.csv` 分组行与总行有个位数出入（统计口径 / 阈值差），**以 CSV 原文为准、分组行不作加总**，逐条分布见 CSV。
 - **DRV**：capacitance / transition 违例逐角见上表；clock_period、pulse_width 0。
 
-### 2.2 与上一轮（20261218_0）对比读数
+### 3.2 与上一轮（20261218_0）对比读数
 
 | 指标（PBA，10 角合计） | 20261218_0（上一轮） | 2026-12-23 TOSIGNOFF（1223） | 读数 |
 |---|---|---|---|
@@ -321,7 +311,7 @@ capacitance **10 条**、transition **12 条**，与 1223 数量相同。本轮�
 | DRV | cap 0 / trans 25 | cap 10 / trans 12 | capacitance 0→10（10 角各 1 条）；transition 25→12 |
 
 
-### 2.3 PBA vs GBA：两套口径并存，不能混读
+### 3.3 PBA vs GBA：两套口径并存，不能混读
 
 - **PBA（path-based analysis）**：逐路径报告由 `../common/report_timing_prj.tcl` 以 `-pba_mode path` 生成，`summary/latest/*.csv` 从这些逐路径报告汇总。上面 10 corner 主表、上一轮对比、DRV 都是这套口径（已落盘、可逐文件复核）。
 - **GBA（graph-based analysis）**：PT 原生 `report_global_timing` / `report_constraint -all_violators`（`*.sum.rpt`）。本轮读数来自原包 `latest/log/report_global_timing.rpt`（只在原包、未入库；`rpt/summary/HK1V11_digital_top.sum.rpt` 同证）：
@@ -406,4 +396,4 @@ flowchart LR
   <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-28 17:07 -->
+<!-- ymzhu 2026-12-28 18:30 -->
