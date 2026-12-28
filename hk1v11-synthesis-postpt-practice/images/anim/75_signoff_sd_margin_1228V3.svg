@@ -1,0 +1,407 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1642" height="732" viewBox="0 0 1642 732" role="img" aria-label="SD bus skew · margin against limits">
+<style><![CDATA[
+.row{opacity:0;animation:arrive .42s ease forwards}
+.pulse{animation:signal 1.8s ease-in-out infinite}
+@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes signal{0%,100%{opacity:1}50%{opacity:.56}}
+@media(prefers-reduced-motion:reduce){.row,.pulse{animation:none!important;opacity:1!important}}
+]]></style>
+<rect width="1642" height="732" fill="#fffdf7"/>
+<rect width="1642" height="72" fill="#1c2534"/>
+<rect width="7" height="72" fill="#0e7490"/>
+<text x="24" y="30" fill="#fffdf7" font-family="Arial, Microsoft YaHei, sans-serif" font-size="21" font-weight="700">SD bus skew · margin against limits</text>
+<text x="24" y="54" fill="#c7d2df" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13">TOSIGNOFF 1228V3 · PBA SUMMARY · ns · red cells are outside the row window</text>
+<rect y="72" width="1642" height="50" fill="#e8e4da"/>
+<text x="18" y="103" fill="#687386" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13" font-weight="700">SUMMARY GROUP</text>
+<text x="471.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">wc_cworst_125</text>
+<text x="594.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">wc_cbest_125</text>
+<text x="717.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">wc_typical_125</text>
+<text x="840.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">lt_cworst_m40</text>
+<text x="963.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">lt_cbest_m40</text>
+<text x="1086.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">lt_typical_m40</text>
+<text x="1209.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">ml_cbest_125</text>
+<text x="1332.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">tt_cworst_25</text>
+<text x="1455.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">tt_cbest_25</text>
+<text x="1578.5" y="103" text-anchor="middle" fill="#1c2534" font-family="Arial, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">tt_typical_25</text>
+<g class="row" style="animation-delay:0.000s"><rect x="0" y="122" width="1642" height="38" fill="#fffdf7"/>
+<text x="18" y="147" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_l_1p_margin_a_max : [-3.5:+3.5]</text>
+<rect x="412" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.397893</text>
+<rect x="535" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.717386</text>
+<rect x="658" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.517383</text>
+<rect x="781" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.845715</text>
+<rect x="904" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.046643</text>
+<rect x="1027" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.903930</text>
+<rect x="1150" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.505755</text>
+<rect x="1273" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.245156</text>
+<rect x="1396" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.477081</text>
+<rect x="1519" y="125" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="147" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.329396</text>
+</g>
+<g class="row" style="animation-delay:0.018s"><rect x="0" y="160" width="1642" height="38" fill="#f8f6f0"/>
+<text x="18" y="185" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_l_1p_margin_a_min : [-3.5:+3.5]</text>
+<rect x="412" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.795291</text>
+<rect x="535" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.784891</text>
+<rect x="658" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.792322</text>
+<rect x="781" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.249774</text>
+<rect x="904" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.340923</text>
+<rect x="1027" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.304583</text>
+<rect x="1150" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.467508</text>
+<rect x="1273" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.380353</text>
+<rect x="1396" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.439006</text>
+<rect x="1519" y="163" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="185" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.387951</text>
+</g>
+<g class="row" style="animation-delay:0.036s"><rect x="0" y="198" width="1642" height="38" fill="#fffdf7"/>
+<text x="18" y="223" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_r_1p_margin_a_max : [-3.5:+3.5]</text>
+<rect x="412" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.576622</text>
+<rect x="535" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.107584</text>
+<rect x="658" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.347549</text>
+<rect x="781" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.882259</text>
+<rect x="904" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.620590</text>
+<rect x="1027" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.739102</text>
+<rect x="1150" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.816007</text>
+<rect x="1273" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.311665</text>
+<rect x="1396" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.986960</text>
+<rect x="1519" y="201" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="223" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.155842</text>
+</g>
+<g class="row" style="animation-delay:0.054s"><rect x="0" y="236" width="1642" height="38" fill="#f8f6f0"/>
+<text x="18" y="261" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_r_1p_margin_a_min : [-3.5:+3.5]</text>
+<rect x="412" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.336357</text>
+<rect x="535" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.672677</text>
+<rect x="658" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.484809</text>
+<rect x="781" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.073073</text>
+<rect x="904" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.459199</text>
+<rect x="1027" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.212100</text>
+<rect x="1150" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.658984</text>
+<rect x="1273" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.127760</text>
+<rect x="1396" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.460399</text>
+<rect x="1519" y="239" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="261" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.239231</text>
+</g>
+<g class="row" style="animation-delay:0.072s"><rect x="0" y="274" width="1642" height="38" fill="#fffdf7"/>
+<text x="18" y="299" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_l_1p_margin_b_max : [-3.5:+3.5]</text>
+<rect x="412" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.686178</text>
+<rect x="535" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.217182</text>
+<rect x="658" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.889222</text>
+<rect x="781" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.306320</text>
+<rect x="904" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.711271</text>
+<rect x="1027" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.413881</text>
+<rect x="1150" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.049277</text>
+<rect x="1273" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.416794</text>
+<rect x="1396" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.865263</text>
+<rect x="1519" y="277" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="299" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.560663</text>
+</g>
+<g class="row" style="animation-delay:0.090s"><rect x="0" y="312" width="1642" height="38" fill="#f8f6f0"/>
+<text x="18" y="337" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_l_1p_margin_b_min : [-3.5:+3.5]</text>
+<rect x="412" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-1.298556</text>
+<rect x="535" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-1.427311</text>
+<rect x="658" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-1.342612</text>
+<rect x="781" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.462280</text>
+<rect x="904" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.607812</text>
+<rect x="1027" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.555486</text>
+<rect x="1150" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.798225</text>
+<rect x="1273" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.682659</text>
+<rect x="1396" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.815503</text>
+<rect x="1519" y="315" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="337" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.729977</text>
+</g>
+<g class="row" style="animation-delay:0.108s"><rect x="0" y="350" width="1642" height="38" fill="#fffdf7"/>
+<text x="18" y="375" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_r_1p_margin_b_max : [-3.5:+3.5]</text>
+<rect x="412" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.641852</text>
+<rect x="535" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.084025</text>
+<rect x="658" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.835364</text>
+<rect x="781" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.244430</text>
+<rect x="904" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.508442</text>
+<rect x="1027" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.335732</text>
+<rect x="1150" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.745638</text>
+<rect x="1273" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.342865</text>
+<rect x="1396" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.657695</text>
+<rect x="1519" y="353" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="375" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.477363</text>
+</g>
+<g class="row" style="animation-delay:0.126s"><rect x="0" y="388" width="1642" height="38" fill="#f8f6f0"/>
+<text x="18" y="413" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_r_1p_margin_b_min : [-3.5:+3.5]</text>
+<rect x="412" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-1.603948</text>
+<rect x="535" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-1.894574</text>
+<rect x="658" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-1.709634</text>
+<rect x="781" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.595463</text>
+<rect x="904" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.850527</text>
+<rect x="1027" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.737021</text>
+<rect x="1150" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-1.140122</text>
+<rect x="1273" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.858882</text>
+<rect x="1396" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-1.119724</text>
+<rect x="1519" y="391" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="413" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.955059</text>
+</g>
+<g class="row" style="animation-delay:0.144s"><rect x="0" y="426" width="1642" height="38" fill="#fffdf7"/>
+<text x="18" y="451" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_l_dplc_margin_a_max : [-0.9:+4.1]</text>
+<rect x="412" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.397893</text>
+<rect x="535" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.717386</text>
+<rect x="658" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.517383</text>
+<rect x="781" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.845715</text>
+<rect x="904" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.046643</text>
+<rect x="1027" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.903930</text>
+<rect x="1150" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.505755</text>
+<rect x="1273" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.245156</text>
+<rect x="1396" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.477081</text>
+<rect x="1519" y="429" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="451" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.329396</text>
+</g>
+<g class="row" style="animation-delay:0.162s"><rect x="0" y="464" width="1642" height="38" fill="#f8f6f0"/>
+<text x="18" y="489" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_l_dplc_margin_a_min : [-0.9:+4.1]</text>
+<rect x="412" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.795291</text>
+<rect x="535" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.784891</text>
+<rect x="658" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.792322</text>
+<rect x="781" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.249774</text>
+<rect x="904" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.340923</text>
+<rect x="1027" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.304583</text>
+<rect x="1150" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.467508</text>
+<rect x="1273" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.380353</text>
+<rect x="1396" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.439006</text>
+<rect x="1519" y="467" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="489" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.387951</text>
+</g>
+<g class="row" style="animation-delay:0.180s"><rect x="0" y="502" width="1642" height="38" fill="#fffdf7"/>
+<text x="18" y="527" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_r_dplc_margin_a_max : [-0.9:+4.1]</text>
+<rect x="412" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.576622</text>
+<rect x="535" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.107584</text>
+<rect x="658" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.347549</text>
+<rect x="781" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.882259</text>
+<rect x="904" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.620590</text>
+<rect x="1027" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.739102</text>
+<rect x="1150" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.816007</text>
+<rect x="1273" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.311665</text>
+<rect x="1396" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.986960</text>
+<rect x="1519" y="505" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="527" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.155842</text>
+</g>
+<g class="row" style="animation-delay:0.198s"><rect x="0" y="540" width="1642" height="38" fill="#f8f6f0"/>
+<text x="18" y="565" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_r_dplc_margin_a_min : [-0.9:+4.1]</text>
+<rect x="412" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.336357</text>
+<rect x="535" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.672677</text>
+<rect x="658" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.484809</text>
+<rect x="781" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.073073</text>
+<rect x="904" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.459199</text>
+<rect x="1027" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.212100</text>
+<rect x="1150" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.658984</text>
+<rect x="1273" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.127760</text>
+<rect x="1396" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.460399</text>
+<rect x="1519" y="543" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="565" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">-0.239231</text>
+</g>
+<g class="row" style="animation-delay:0.216s"><rect x="0" y="578" width="1642" height="38" fill="#fffdf7"/>
+<text x="18" y="603" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_l_dplc_margin_b_max : [-0.9:+4.1]</text>
+<rect x="412" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.573854</text>
+<rect x="535" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+3.090323</text>
+<rect x="658" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.760840</text>
+<rect x="781" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.006407</text>
+<rect x="904" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.419188</text>
+<rect x="1027" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.149600</text>
+<rect x="1150" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.954789</text>
+<rect x="1273" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.446094</text>
+<rect x="1396" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.897980</text>
+<rect x="1519" y="581" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="603" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.585931</text>
+</g>
+<g class="row" style="animation-delay:0.234s"><rect x="0" y="616" width="1642" height="38" fill="#f8f6f0"/>
+<text x="18" y="641" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_l_dplc_margin_b_min : [-0.9:+4.1]</text>
+<rect x="412" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.526168</text>
+<rect x="535" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.835487</text>
+<rect x="658" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.654510</text>
+<rect x="781" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.245346</text>
+<rect x="904" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.432270</text>
+<rect x="1027" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.319564</text>
+<rect x="1150" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.617579</text>
+<rect x="1273" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.344864</text>
+<rect x="1396" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.571209</text>
+<rect x="1519" y="619" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="641" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.436866</text>
+</g>
+<g class="row" style="animation-delay:0.252s"><rect x="0" y="654" width="1642" height="38" fill="#fffdf7"/>
+<text x="18" y="679" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_r_dplc_margin_b_max : [-0.9:+4.1]</text>
+<rect x="412" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.530031</text>
+<rect x="535" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.957829</text>
+<rect x="658" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+2.707459</text>
+<rect x="781" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.944685</text>
+<rect x="904" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.215114</text>
+<rect x="1027" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.071612</text>
+<rect x="1150" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.652661</text>
+<rect x="1273" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.372435</text>
+<rect x="1396" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.690817</text>
+<rect x="1519" y="657" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="679" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+1.502884</text>
+</g>
+<g class="row" style="animation-delay:0.270s"><rect x="0" y="692" width="1642" height="38" fill="#f8f6f0"/>
+<text x="18" y="717" fill="#1c2534" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" font-weight="400">sd_r_dplc_margin_b_min : [-0.9:+4.1]</text>
+<rect x="412" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="471.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.220394</text>
+<rect x="535" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="594.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.367648</text>
+<rect x="658" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="717.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.287129</text>
+<rect x="781" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="840.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.112050</text>
+<rect x="904" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="963.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.189298</text>
+<rect x="1027" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1086.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.137908</text>
+<rect x="1150" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1209.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.275313</text>
+<rect x="1273" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1332.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.168446</text>
+<rect x="1396" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1455.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.266632</text>
+<rect x="1519" y="695" width="119" height="32" rx="5" fill="#e8f1fd"/>
+<text x="1578.5" y="717" text-anchor="middle" fill="#245fbe" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" font-weight="400">+0.211601</text>
+</g>
+<line x1="410" y1="72" x2="410" y2="732" stroke="#ddd6c8"/>
+<line x1="410" y1="72" x2="410" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="533" y1="72" x2="533" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="656" y1="72" x2="656" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="779" y1="72" x2="779" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="902" y1="72" x2="902" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1025" y1="72" x2="1025" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1148" y1="72" x2="1148" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1271" y1="72" x2="1271" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1394" y1="72" x2="1394" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1517" y1="72" x2="1517" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<line x1="1640" y1="72" x2="1640" y2="732" stroke="#ddd6c8" stroke-opacity=".72"/>
+<rect x="1" y="1" width="1640" height="730" fill="none" stroke="#ddd6c8"/>
+</svg>
