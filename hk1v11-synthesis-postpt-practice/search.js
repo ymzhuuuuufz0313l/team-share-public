@@ -182,13 +182,13 @@
     // Try loading the inlined index first, fall back to fetch when served over http.
     return new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = './search-index.js?v=20261225b';
+      s.src = './search-index.js?v=20261228si';
       s.onload = function () {
         INDEX = window.SEARCH_INDEX || [];
         resolve(INDEX);
       };
       s.onerror = function () {
-        fetch('./search-index.json?v=20261225b')
+        fetch('./search-index.json?v=20261228si')
           .then(function (r) { return r.json(); })
           .then(function (data) { INDEX = data; resolve(INDEX); })
           .catch(function () { INDEX = []; resolve(INDEX); });
@@ -463,4 +463,4 @@
     inject();
   }
 })();
-/* ymzhu 2026-12-25 10:57 */
+/* ymzhu 2026-12-28 14:48 */

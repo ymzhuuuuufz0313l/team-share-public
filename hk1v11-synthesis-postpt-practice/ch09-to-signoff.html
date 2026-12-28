@@ -68,7 +68,17 @@
 
 &gt; 最终签核前的最后一道确认：APR 把全部内容修改完成后，**再跑一次 postPT + run_summary**，确认时序全部 ready，才进入 signoff。1V11 当前处于"约束迭代收敛期"，本章先落判读框架与当前实测基线。
 
+> **2026-12-28 签核标准更新**：服务器已调整为 SI 关闭，Setup 和 Hold 的 uncertainty 均为 100 ps。新报告尚未回传，下面的 1224V0 图表是旧基线，不能当作新标准的签核结果。
+
 ## 1. 最新实测 · 2026-12-24 TOSIGNOFF PT run（1224V0）
+
+| 新批次回传后检查 | 目标 | 核验依据 |
+|---|---|---|
+| SI | 关闭 | 同批运行日志中 `si_enable_analysis` 为 `false`，SPEF 正常标注 |
+| Setup | 100 ps | max 路径与时钟关系覆盖 |
+| Hold | 100 ps | min 路径与时钟关系覆盖 |
+
+先核对运行编号和上述条件，再比较 WNS、TNS 和违例端点数。[第 06 章 §3.5：参考表与现行标准的区别](./ch06-postpt.html#35-怎样读参考签核表)。
 
 > **本节范围**：PACK_TAR_1224V0 的 PT 回传与同代 pre-PT SDC。功耗结果没有在本包更新，仍以 [TOSIGNOFF 1223 历史页](./tosignoff-1223.html) 为准。所有 summary 图均直接读取本地回传 CSV，逐角读数保留原值。
 
@@ -325,8 +335,8 @@ flowchart LR
   <script src="./js/mermaid.min.js"></script>
   <script src="./js/site.js?v=20261225b"></script>
   <script src="./js/lightbox.js"></script>
-  <script src="./search.js?v=20261225b"></script>
+  <script src="./search.js?v=20261228si"></script>
   <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-25 10:57 -->
+<!-- ymzhu 2026-12-28 14:48 -->

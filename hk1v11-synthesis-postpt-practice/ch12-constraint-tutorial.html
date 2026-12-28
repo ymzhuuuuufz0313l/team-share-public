@@ -357,11 +357,13 @@ set DPLC_CLKP      [expr  6.35*$MARGIN	   ]
 
 ### 3.3 clock uncertainty（时钟不确定度）
 
+> **2026-12-28 起，HK1V11 post-PT 按 SI 关闭、Setup 和 Hold 各 100 ps 检查。** 服务器已调整，报告待回传。100 ps 是固定时钟裕量，不是实测串扰，也不等于时钟路径 5% OCV。以下包装函数及 70 ps Hold 参数为旧版示例，不作为新配置依据。见[第 06 章 §3.7 核验方法](./ch06-postpt.html#37-如何确认-SI-真的关闭)。
+
 `set_clock_uncertainty` 表达的是：时钟沿**不是精确的**，有 jitter / skew / OCV，给 setup 和 hold 各留一点。
 
 - 它对 **setup** 是"再扣一点"（更严），对 **hold** 是"加一点"（同样更严）。
 - **本项目的 uncertainty 不是"没设"，而是藏在 `kv_clock` / `kv_genclock` 包装里自动设的**（`kv_clkio.tcl:101-102`）：每次 `kv_clock` 都执行 `set_clock_uncertainty -setup [kv_uncertainty $period $setup_uncty]` 和 `-hold $hold_uncty`。
-- 数值（`kv_clkio.tcl:3-6`）：DC 阶段 `setup_uncty=0.400`、`hold_uncty=0.150`；POSTPT 走 `kv_clkio_postpt.tcl:3-6`：`setup_uncty=0.10`、`hold_uncty=0.07`。
+- 历史版本数值（`kv_clkio.tcl:3-6`）：DC 阶段 `setup_uncty=0.400`、`hold_uncty=0.150`；POSTPT 走 `kv_clkio_postpt.tcl:3-6`：`setup_uncty=0.10`、`hold_uncty=0.07`。
 - `kv_uncertainty` proc（`kv_clkio.tcl:39-69`）还有一个 PT 专用规则：pt_shell 下取 `max(5% × period, margin)`、封顶 2.0ns——所以慢时钟（I2C 500ns）在 PT 里 uncertainty 会被按比例放大。
 - 真实的 clock skew 数据则要靠 **CTS 之后**（APR，本地不可见）才进网表，POSTPT 里通过 `set_propagated_clock [all_clocks]` + SPEF 体现（第 15 块）。
 
@@ -1192,8 +1194,8 @@ report_min_pulse_width [get_clocks DCLK_DATA_LONG]
   <script src="./js/navigation.js?v=20261225b"></script>
   <script src="./js/site.js?v=20261225b"></script>
   <script src="./js/lightbox.js"></script>
-  <script src="./search.js?v=20261225b"></script>
+  <script src="./search.js?v=20261228si"></script>
   <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-25 10:57 -->
+<!-- ymzhu 2026-12-28 14:48 -->

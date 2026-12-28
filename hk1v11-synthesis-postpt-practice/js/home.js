@@ -39,10 +39,7 @@
   const images = [...document.querySelectorAll('.plate img')];
   if (!images.length) return;
 
-  const dialog = document.createElement('dialog');
-  dialog.id = 'lightbox';
-  dialog.className = 'viewer';
-  dialog.setAttribute('aria-labelledby', 'figure-name');
+  const dialog = document.getElementById('lightbox');
   dialog.innerHTML = `<header><span id="figure-name" aria-live="polite"></span>
     <button type="button" class="close" aria-label="关闭大图" title="关闭 (Esc)" autofocus>×</button></header>
     <div class="stage"><img id="lightbox-img" alt="" draggable="false"></div>
@@ -54,7 +51,6 @@
       <button type="button" class="plus" aria-label="放大" title="放大 (+)">+</button>
       <button type="button" class="next" aria-label="下一张图" title="下一张 (→)">›</button>
     </footer>`;
-  document.body.append(dialog);
   const find = selector => dialog.querySelector(selector);
   const stage = find('.stage');
   const image = find('img');
@@ -181,4 +177,4 @@
     image.addEventListener(type, e => points.delete(e.pointerId));
   }
 })();
-/* ymzhu 2026-12-25 10:57 */
+/* ymzhu 2026-12-28 14:52 */

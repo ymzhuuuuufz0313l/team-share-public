@@ -273,6 +273,54 @@
     "text": "- run_pt：RUN_ID=YYYYMMDD_N → history/ /{log,rpt,whole_session} → latest 软链（与指南站 §9.1 的 history/latest 改造一致）。 - 10 corner 全量跑（无 wcl / 无 bc）：wc_cworst_125 / wc_cbest_125 / wc_typical_125 / lt_cworst_m40 / lt_cbest_m40 / lt_typical_m40 / ml_cbest_125 / tt_cworst_25 / tt_cbest_25 / tt_typical_25。 - corner 定义与 PVT 含义、DUMP_SDF 互斥分支的坑（忘改回 0 → latest 指向只产 SDF 的空 run）→ 见指南站 §4§5，1V11 机制相同。"
    },
    {
+    "id": "31-现行标准SI-关闭Setup-和-Hold-各留-100-ps",
+    "level": 3,
+    "title": "3.1 现行标准：SI 关闭，Setup 和 Hold 各留 100 ps",
+    "text": "> 2026-12-28 项目更新：服务器已按新标准调整，脚本和报告尚未回传。下表是下一批 post-PT 的核对依据，不是实测结果。12 月 24 日的报告不能证明新标准已通过。 | 检查 | SI 串扰时序分析 | Clock uncertainty | 报告怎么看 | |---|---|---:|---| | Setup（建立） | 关 | 100 ps | 数据最晚允许到达的时间提前 0.100 ns | | Hold（保持） | 关 | 100 ps | 数据最早允许变化的时间推迟 0.100 ns | 两个 100 ps 分属两种检查，不在同一条检查上相加。 若先前不计裕量时，某条 Setup 路径有 80 ps 余量，其他条件不变，加入 100 ps 后就剩 −20 ps。关 SI 仍要读 SPEF，计算布线电阻、电容带来的延时。"
+   },
+   {
+    "id": "32-PVT-和-RC-决定分析环境",
+    "level": 3,
+    "title": "3.2 PVT 和 RC 决定分析环境",
+    "text": "先看单元库的工艺、电压、温度（PVT），再看走线寄生参数（RC）。以 wc_cworst_125 为例，wc 和 125 描述慢工艺高温环境，cworst 标识走线抽取条件。目录名不包含 SI 开关，也不说明预留了多少时间。 | 参考表器件角 | 工艺 | 电压 | 温度 | |---|---|---|---:| | WC | SS 慢 | 0.9 × VDD | 125 ℃ | | TC | TT 典型 | VDD | 25 ℃ | | LT | FF 快 | 1.1 × VDD | −40 ℃ | | ML | FF 快 | 1.1 × VDD | 125 ℃ |"
+   },
+   {
+    "id": "33-SI-与串扰为什么邻线会改变延时",
+    "level": 3,
+    "title": "3.3 SI 与串扰：为什么邻线会改变延时？",
+    "text": "SI 是 Signal Integrity（信号完整性）。两根靠近的金属线之间有耦合电容。寄存器要采样的数据线 B 是受扰线（victim），相邻的 A 是干扰线（aggressor）。两者翻转的时间窗口重叠时，A 可能改变 B 到达接收端的时间。 | A 与 B 的动作 | B 可能出现的变化 | 假设时钟不变，先查什么 | |---|---|---| | A 下降，B 上升 | B 上升变慢，数据晚到 | Setup：还能赶上采样边沿吗？ | | A、B 同时上升 | B 上升变快，数据早到 | Hold：旧数据能保持足够久吗？ | | A 翻转，B 本应静止 | B 出现毛刺 | 单独查串扰噪声，时序报告不能代替噪声检查 | 前两种叫串扰延时（Crosstalk Delay）。发射和捕获时钟也会受扰，因此要看完整路径，不能只凭数据线翻转方向判断 Slack。关 SI 只是停止计算邻线动态翻转的影响，物理耦合仍然存在。"
+   },
+   {
+    "id": "34-SIOCV-和-Uncertainty-的区别",
+    "level": 3,
+    "title": "3.4 SI、OCV 和 Uncertainty 的区别",
+    "text": "- SI 根据耦合和翻转时间窗口计算延时变化。不同路径可能变快，也可能变慢。 - OCV 考虑片上局部差异。以时钟路径乘 1.05 为例，2 ns 增加 100 ps，4 ns 增加 200 ps。 - Uncertainty 按时钟关系预留时间。现行 100 ps 不随上述路径长度翻倍，也不代表实测串扰就是 100 ps。"
+   },
+   {
+    "id": "35-怎样读参考签核表",
+    "level": 3,
+    "title": "3.5 怎样读参考签核表",
+    "text": "原表的 X 按该项关闭理解。本项目采用其中 SI 关闭、裕量 100 ps 的条件。以下保留原表的其他组合供理解，不据此推断服务器的 Corner 清单或 OCV 配置。 | 检查 | 库 / RC | 原表时钟降额 | 裕量 | SI | 与现行标准的关系 | |---|---|---|---:|---|---| | Setup | WC / Cmax | 无 | 100 ps | 关 | SI 和裕量一致 | | Setup | WC / Cmax | 无 | 0 ps | 开 | 仅供参考 | | Hold | WC / Cmax | 无 | 100 ps | 关 | SI 和裕量一致 | | Hold | TC / Ctyp | 无 | 100 ps | 关 | SI 和裕量一致 | | Hold | LT / Cmin | 5% | 0 ps | 关 | 仅供参考 | | Hold | LT / Cmin | 无 | 100 ps | 关 | SI 和裕量一致 | | Hold | ML / Cmin | 无 | 100 ps | 关 | SI 和裕量一致 | | Hold | LT / Cmin | 无 | 0 ps | 开 | 仅供参考 | LT / Cmin 出现三次，是因为原表分别考察时钟降额、固定裕量和动态串扰。核对 Cmax、Ctyp、Cmin 时应看实际 SPEF 抽取定义，不能只按文件名认定映射。"
+   },
+   {
+    "id": "36-历史基线12-月-24-日的-10-个-Corner",
+    "level": 3,
+    "title": "3.6 历史基线：12 月 24 日的 10 个 Corner",
+    "text": "2026-12-24 回传的 10 组 latest/pt.log 都记录了 SI_CHECK=1。以 wc_cworst_125 为例，日志第 170–190 行显示进入 si_enable_analysis true 分支并输出 wc_cworst 0.01。这是旧批次，不是新标准。 同批 latest/log/report_timing.rpt 中，RX_CLK → DCLK_DATA_MUX_SHORT 的 Setup 路径扣了 200 ps：clock uncertainty -0.200000。要求到达时间 9.575061 ns 减去实际到达时间 9.770309 ns，Slack 为 −0.195248 ns。200 ps 是该路径的时钟裕量，不是串扰量。 新批次同时改变了分析条件，不能给旧 Slack 加回 100 ps 当作新结果。"
+   },
+   {
+    "id": "37-如何确认-SI-真的关闭",
+    "level": 3,
+    "title": "3.7 如何确认 SI 真的关闭",
+    "text": "旧版入口是 pt/各角目录/corner_set.tcl 中的 set SI_CHECK 0（关闭值）。旧版 common/pt_setup.tcl 只在值为 1 时显式开启 SI，跳过分支不等于强制关闭。需要明确关闭时，在全新会话读 SPEF 前设置 set_app_var si_enable_analysis false。服务器已调整，待回传先核对实际脚本，不用按旧版重复修改。 在初始化后、首次更新时序前打印实际状态： puts \"si_enable_analysis = [get_app_var si_enable_analysis]\" 预期为 false。再确认 SPEF 正常标注，按同一运行编号抽查 max 和 min 报告，并核对各时钟及跨钟关系的覆盖。若单位为 ns，常见报告中 Setup 扣 0.100、Hold 加 0.100；应结合检查类型和 required time 判读。只有脚本默认值或只有一条路径都不足以证明全覆盖。"
+   },
+   {
+    "id": "38-如何单独量化串扰影响",
+    "level": 3,
+    "title": "3.8 如何单独量化串扰影响",
+    "text": "可选的定位实验，不是新增签核要求。假设周期 2,000 ps，数据延时 1,850 ps，建立时间 50 ps，串扰使数据晚到 130 ps，时钟不变： | 教学示例 | Slack（ps） | |---|---:| | 关 SI，留 100 ps | 2,000 − 1,850 − 50 − 100 = 0 | | 开 SI，留 0 ps | 2,000 − 1,980 − 50 = −30 | | 开 SI，仍留 100 ps | 2,000 − 1,980 − 50 − 100 = −130 | 前两行只差 30 ps，因为同时改了裕量。第一行和第三行才隔离出 130 ps 的串扰影响。实际对比要固定网表、库、SPEF、耦合处理、OCV、CRPR 和约束。旧 SI 分支还设置了 pba_aocvm_analysis_mode 与 timing_crpr_remove_clock_to_data_crp，应核对两组实际值。 分别留存运行编号，先看 WNS、TNS 和违例端点数，再对齐同一起终点和时钟边沿。开启 SI 的诊断组可用以下命令看各级增量，Hold 将 max 换成 min： report_timing -delay_type max -path_type full_clock_expanded -input_pins -nets -transition_time -crosstalk_delta -max_paths 10"
+   },
+   {
     "id": "4-1V11-约束体系终版",
     "level": 2,
     "title": "4. 1V11 约束体系（终版）",
@@ -510,7 +558,7 @@
     "id": "1-最新实测--2026-12-24-TOSIGNOFF-PT-run1224V0",
     "level": 2,
     "title": "1. 最新实测 · 2026-12-24 TOSIGNOFF PT run（1224V0）",
-    "text": "> 本节范围：PACK_TAR_1224V0 的 PT 回传与同代 pre-PT SDC。功耗结果没有在本包更新，仍以 TOSIGNOFF 1223 历史页 为准。所有 summary 图均直接读取本地回传 CSV，逐角读数保留原值。 27 / 29 generated clocks 有 setup / hold uncertainty 1 SD margin 读数超出窗口 −9.573 ps 最差 PBA setup slack −7.006 ps 最差 PBA hold slack"
+    "text": "| 新批次回传后检查 | 目标 | 核验依据 | |---|---|---| | SI | 关闭 | 同批运行日志中 si_enable_analysis 为 false，SPEF 正常标注 | | Setup | 100 ps | max 路径与时钟关系覆盖 | | Hold | 100 ps | min 路径与时钟关系覆盖 | 先核对运行编号和上述条件，再比较 WNS、TNS 和违例端点数。第 06 章 §3.5：参考表与现行标准的区别。 > 本节范围：PACK_TAR_1224V0 的 PT 回传与同代 pre-PT SDC。功耗结果没有在本包更新，仍以 TOSIGNOFF 1223 历史页 为准。所有 summary 图均直接读取本地回传 CSV，逐角读数保留原值。 27 / 29 generated clocks 有 setup / hold uncertainty 1 SD margin 读数超出窗口 −9.573 ps 最差 PBA setup slack −7.006 ps 最差 PBA hold slack"
    },
    {
     "id": "11-本轮结论",
@@ -1266,7 +1314,7 @@
     "id": "1-背景与时间线代际验证关键坑",
     "level": 2,
     "title": "1. 背景与时间线（代际验证——关键坑）",
-    "text": ""
+    "text": "> 排查 Setup / Hold 违例先看运行批次。 12 月 28 日服务器已调整为 SI 关闭、Setup 和 Hold 各留 100 ps，报告待回传。12 月 24 日旧批次开启了 SI。跨批次的 Slack 差值混合了串扰与时钟裕量变化，不能直接归因于串扰。要定位原因，固定裕量并对齐路径和时钟边沿，见第 06 章 §3.8 的对比算例。"
    },
    {
     "id": "11-事件",
@@ -1662,7 +1710,7 @@
     "id": "33-clock-uncertainty时钟不确定度",
     "level": 3,
     "title": "3.3 clock uncertainty（时钟不确定度）",
-    "text": "set_clock_uncertainty 表达的是：时钟沿不是精确的，有 jitter / skew / OCV，给 setup 和 hold 各留一点。 - 它对 setup 是\"再扣一点\"（更严），对 hold 是\"加一点\"（同样更严）。 - 本项目的 uncertainty 不是\"没设\"，而是藏在 kv_clock / kv_genclock 包装里自动设的（kv_clkio.tcl:101-102）：每次 kv_clock 都执行 set_clock_uncertainty -setup [kv_uncertainty $period $setup_uncty] 和 -hold $hold_uncty。 - 数值（kv_clkio.tcl:3-6）：DC 阶段 setup_uncty=0.400、hold_uncty=0.150；POSTPT 走 kv_clkio_postpt.tcl:3-6：setup_uncty=0.10、hold_uncty=0.07。 - kv_uncertainty proc（kv_clkio.tcl:39-69）还有一个 PT 专用规则：pt_shell 下取 max(5% × period, margin)、封顶 2.0ns——所以慢时钟（I2C 500ns）在 PT 里 uncertainty 会被按比例放大。 - 真实的 clock skew 数据则要靠 CTS 之后（APR，本地不可见）才进网表，POSTPT 里通过 set_propagated_clock [all_clocks] + SPEF 体现（第 15 块）。 自检方法： # 确认时钟周期真的等于 clk_period.tcl 推出来的值 report_clocks # 看 RX_CLK period 应 = 3.81（pt）/3.048（dc） get_clocks -quiet RX_CLK; report_clock -transition_max -transition_min RX_CLK ---"
+    "text": "> 2026-12-28 起，HK1V11 post-PT 按 SI 关闭、Setup 和 Hold 各 100 ps 检查。 服务器已调整，报告待回传。100 ps 是固定时钟裕量，不是实测串扰，也不等于时钟路径 5% OCV。以下包装函数及 70 ps Hold 参数为旧版示例，不作为新配置依据。见第 06 章 §3.7 核验方法。 set_clock_uncertainty 表达的是：时钟沿不是精确的，有 jitter / skew / OCV，给 setup 和 hold 各留一点。 - 它对 setup 是\"再扣一点\"（更严），对 hold 是\"加一点\"（同样更严）。 - 本项目的 uncertainty 不是\"没设\"，而是藏在 kv_clock / kv_genclock 包装里自动设的（kv_clkio.tcl:101-102）：每次 kv_clock 都执行 set_clock_uncertainty -setup [kv_uncertainty $period $setup_uncty] 和 -hold $hold_uncty。 - 历史版本数值（kv_clkio.tcl:3-6）：DC 阶段 setup_uncty=0.400、hold_uncty=0.150；POSTPT 走 kv_clkio_postpt.tcl:3-6：setup_uncty=0.10、hold_uncty=0.07。 - kv_uncertainty proc（kv_clkio.tcl:39-69）还有一个 PT 专用规则：pt_shell 下取 max(5% × period, margin)、封顶 2.0ns——所以慢时钟（I2C 500ns）在 PT 里 uncertainty 会被按比例放大。 - 真实的 clock skew 数据则要靠 CTS 之后（APR，本地不可见）才进网表，POSTPT 里通过 set_propagated_clock [all_clocks] + SPEF 体现（第 15 块）。 自检方法： # 确认时钟周期真的等于 clk_period.tcl 推出来的值 report_clocks # 看 RX_CLK period 应 = 3.81（pt）/3.048（dc） get_clocks -quiet RX_CLK; report_clock -transition_max -transition_min RX_CLK ---"
    },
    {
     "id": "4-create_generated_clock分频反相非整数分频-add",

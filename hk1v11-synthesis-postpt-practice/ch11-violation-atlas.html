@@ -89,6 +89,8 @@
 
 ## 1. 背景与时间线（代际验证——关键坑）
 
+> **排查 Setup / Hold 违例先看运行批次。** 12 月 28 日服务器已调整为 SI 关闭、Setup 和 Hold 各留 100 ps，报告待回传。12 月 24 日旧批次开启了 SI。跨批次的 Slack 差值混合了串扰与时钟裕量变化，不能直接归因于串扰。要定位原因，固定裕量并对齐路径和时钟边沿，见[第 06 章 §3.8 的对比算例](./ch06-postpt.html#38-如何单独量化串扰影响)。
+
 ### 1.1 事件
 
 2026-09-22，HK1V11 做了一次 CPUWR 约束"收窄"重构：将原来宽泛的 `R_REG*` multicycle 豁免组拆细，剔除 10 个分区共 24 个 B 类 bit（bit 级审计判定的"裸 per-beat 消费者、无同步器"位），同时注释掉 G13/G14 两组 from-only multicycle。收窄语义：真正失去豁免的只有三块——(a) 10 分区 24 bit 退出 `cpuwr_reg_grp`；(b) G13 注释；(c) G14 注释。其余删除项均为死约束或空对，功能无变化。
@@ -976,8 +978,8 @@ rep_dir_0922_1456/  新 DC 跑输出目录
   <script src="./js/navigation.js?v=20261225b"></script>
   <script src="./js/site.js?v=20261225b"></script>
   <script src="./js/lightbox.js"></script>
-  <script src="./search.js?v=20261225b"></script>
+  <script src="./search.js?v=20261228si"></script>
   <script src="./fx.js?v=20261225a"></script>
 </body>
 </html>
-<!-- ymzhu 2026-12-25 10:57 -->
+<!-- ymzhu 2026-12-28 14:48 -->
